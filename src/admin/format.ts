@@ -6,6 +6,9 @@ const DATE = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", w
 /** "qui., 17/12, 14:00" */
 export const when = (iso: string) => DATE.format(new Date(iso));
 
+/** An instant as `when`; a bare day ("2026-12-26", rows stored before the time was) as "26/12". */
+export const whenOrDay = (v: string) => (v.length === 10 ? v.split("-").reverse().slice(0, 2).join("/") : when(v));
+
 export const TYPE_LABEL: Record<SocialPost["type"], string> = { reel: "Reel", carousel: "Carrossel", image: "Imagem" };
 
 export const hashtagCount = (caption: string) => (caption.match(/(^|\s)#[\p{L}\p{N}_]+/gu) ?? []).length;
@@ -26,6 +29,9 @@ export function ago(iso: string, now: Date): string {
   const d = Math.round(h / 24);
   return `há ${d} dia${d > 1 ? "s" : ""}`;
 }
+
+/** "há 3 h (qui., 17/12, 14:00)": how long ago, and exactly when. */
+export const agoAt = (iso: string, now: Date) => `${ago(iso, now)} (${when(iso)})`;
 
 /* Brasília has had no daylight saving time since 2019: a fixed -03:00 offset. */
 const BRT_MS = 3 * 3600_000;

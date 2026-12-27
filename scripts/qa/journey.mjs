@@ -176,7 +176,8 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Sugestões: quem vai e Mudar, que volta ao cartão Quem vai", async () => {
     await b.ev(`document.querySelector("a[href*='#quem']").click()`);
     await b.until(`!!document.querySelector("#idade-1")`, 20000);
-    await wait(1500);
+    // The glide to the card takes ~2 s after the screen transition: wait for it, not for a fixed time.
+    await b.until(`document.querySelector("[aria-labelledby=quem-vai]").getBoundingClientRect().top < 200`, 8000);
     const top = await b.ev(`Math.round(document.querySelector("[aria-labelledby=quem-vai]").getBoundingClientRect().top)`);
     return { ok: top >= 0 && top < 300, detail: `cartão a ${top}px do topo` };
   });
@@ -223,7 +224,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: text.includes("Escolhi Florianópolis") && (await b.ev(`new URLSearchParams(location.search).get("rec") === "1" && !location.search.includes("auto")`)), detail: text.slice(0, 120) };
   });
   await b.ev(`[...document.querySelectorAll("main a")].find((a) => a.textContent.startsWith("Prefere"))?.click()`);
-  await b.until(`location.search.includes("destino=urubici") && !!document.querySelector("a[href*='/roteiro']")`, 20000);
+  await b.until(`location.search.includes("destino=urubici") && document.querySelectorAll("a[href*='/roteiro?']").length >= 3`, 20000);
   await check(b, "Me recomende: a 2ª opção troca de cidade sem quebrar a tela", async () => ({
     ok: await b.ev(`location.search.includes("destino=urubici") && document.querySelectorAll("a[href*='/roteiro?']").length >= 3`),
   }));
@@ -334,6 +335,25 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: opened && lit && menu && final && closed && top && seen && reopened, detail: JSON.stringify({ opened, lit, menu, final, closed, top, seen, reopened }) };
   });
   await check(b, "Tour do roteiro: luz e balão andam sem salto de layout", async () => ({ ok: typeof tourShift === "number" && tourShift <= 0.1, detail: `CLS do tour ${tourShift?.toFixed?.(3)}` }));
+  await check(b, "Dica do Personalizar: quem pulou o tour a vê depois do dia 1, uma vez, e ela abre o cartão", async () => {
+    const tip = `document.querySelector("[class*=tuneTip]")`;
+    const before = await b.ev(`!${tip} && localStorage.getItem("planejai:dica-personalizar") === null`);
+    await b.ev(`(() => { const d = document.getElementById("dia-1").getBoundingClientRect(); window.scrollTo({ top: scrollY + d.bottom - 100, behavior: "instant" }); })()`);
+    const shown = await b.until(`!!${tip}`, 5000);
+    await wait(500);
+    await b.shot("roteiro-dica-personalizar");
+    await b.ev(`${tip}?.querySelector("button")?.click()`);
+    const opened = await b.until(`!${tip} && document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "true"`, 5000);
+    await wait(1200);
+    await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
+    await b.until(`document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "false"`, 5000);
+    await wait(800);
+    await b.ev(`(() => { const d = document.getElementById("dia-1").getBoundingClientRect(); window.scrollTo({ top: scrollY + d.bottom - 100, behavior: "instant" }); })()`);
+    await wait(800);
+    const once = await b.ev(`!${tip}`);
+    await b.ev(`window.scrollTo({ top: 0, behavior: "instant" })`);
+    return { ok: before && shown && opened && once, detail: JSON.stringify({ before, shown, opened, once }) };
+  });
   await check(b, "Não quero perder: o roteiro traz os pedidos com o selo", async () => {
     await b.until(`document.querySelectorAll("[class*=requestedBadge]").length >= 2`);
     const names = await b.ev(`[...document.querySelectorAll("[class*=requestedBadge]")].map((x) => x.closest("[class*=stopBody]")?.querySelector("[class*=stopName]")?.textContent).join(" | ")`);

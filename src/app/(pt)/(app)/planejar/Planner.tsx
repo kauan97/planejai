@@ -10,6 +10,7 @@ import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
 import type { TripParams } from "@/prototype/params";
 import { tripQuery } from "@/prototype/query";
 import { pendingQuiz, SKIP_FROM, toggleOption } from "@/prototype/quiz";
+import { formatDay } from "@/i18n/day-format";
 import { useI18n } from "@/i18n/context";
 import type { UiText } from "@/i18n/ui/pt";
 import { track } from "../_ui/track";
@@ -65,8 +66,9 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   useEffect(() => router.prefetch(buildingPath), [router, buildingPath]);
   // Each step is a fresh Planner (key={step}) but the same page: only the query changes, so Next keeps the scroll and a
   // phone could land on the footer instead of the next question (tech lead, 12/12/2026). Start every step at the top,
-  // unless the page was opened at a section (#datas).
-  useEffect(() => {
+  // unless the page was opened at a section (#datas). In the layout phase: a plain effect only ran after the page
+  // transition, so the next question came in by its footer and then jumped to the top (a flicker, 27/12/2026).
+  useLayoutEffect(() => {
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
   const ja = answered.length ? answered.join(",") : undefined;
@@ -127,6 +129,7 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
             className={`${s.option} ${s.enter}`}
             style={{ ["--i" as string]: i }}
             aria-pressed={selected.includes(o.value)}
+            data-exclusive={o.exclusive || undefined}
             onClick={() => (screen.multi ? toggle(o.value) : choose(o.value))}
           >
             <span className={s.emoji} aria-hidden>
@@ -250,7 +253,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   const L = t.planner;
   const today = todayIso();
   const tomorrow = tripEnd(today, 2);
-  const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...opts }).format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, "");
+  const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => formatDay(iso, locale, opts);
   const range = (start: string, last: string) => {
     const sameMonth = start.slice(0, 7) === last.slice(0, 7);
     return `${L.summaryRange(fmt(start, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }), fmt(last, { day: "numeric", month: "short" }))} (${fmt(start, { weekday: "short" })}–${fmt(last, { weekday: "short" })})`;

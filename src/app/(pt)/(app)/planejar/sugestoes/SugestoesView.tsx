@@ -10,6 +10,7 @@ import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { tripQuery } from "@/prototype/query";
+import { orderVersions } from "@/prototype/version-order";
 import { CORE_KEYS } from "@/prototype/core-keys";
 import { chooseDestination, cityReason } from "@/prototype/choose-destination";
 import { destinoOf, recommendDestination } from "@/prototype/recommend";
@@ -18,6 +19,9 @@ import { Mascot } from "../../_ui/Mascot";
 import { WHO_ANCHOR } from "../anchors";
 import { track } from "../../_ui/track";
 import s from "../../prototipo.module.css";
+
+/** From the simplest to the most expensive. */
+const CATEGORY_ORDER = ["mochileiro", "economico", "conforto", "luxo"];
 
 const ARRIVAL_ICON: Record<string, IconName> = { flight: "plane", bus: "bus", own_car: "car", local: "mapPin" };
 
@@ -46,9 +50,25 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const query = tripQuery(trip);
   const plan = budgetPlan(trip, versions);
   const over = plan?.level === "over";
-  // Over budget: the cheapest version first, labelled as the closest to the budget.
-  const shown = over ? [...versions].sort((a, b) => cost(a).total - cost(b).total) : versions;
+  // Over budget, or a cheap trip asked for: the cheapest version first (version-order.ts).
+  const { shown, cheapest, lead, saving } = orderVersions(versions, (v) => cost(v).total, {
+    over,
+    categoria: trip.categoria,
+    fragile: trip.criancas.length > 0 || trip.idosos > 0 || trip.gest || trip.mobilidade,
+  });
+  /** The badge of a card, or null: the first one always has it; the recommended one keeps its own when it is not first. */
+  const badgeOf = (v: (typeof versions)[number], i: number): { icon: IconName; text: string } | null =>
+    i === 0
+      ? { over: { icon: "wallet" as const, text: S.closest }, cheapest: { icon: "wallet" as const, text: S.cheapestBadge }, both: { icon: "users" as const, text: S.bestCheapest }, best: { icon: "users" as const, text: S.best } }[lead]
+      : lead === "cheapest" && v.id === versions[0]!.id
+        ? { icon: "users", text: S.best }
+        : saving > 0 && v.id === cheapest?.id
+          ? { icon: "wallet", text: S.cheapestBadge }
+          : null;
   const best = versions[0]!;
+  /** A cheaper category than the recommended one: the card says what changes, the price alone looks like a free gain. */
+  const simplerOf = (v: (typeof versions)[number]) =>
+    CATEGORY_ORDER.indexOf(v.category) >= CATEGORY_ORDER.indexOf(best.category) ? null : v.category === "mochileiro" ? S.simplerHostel : S.simpler;
   const dest = destinationOf(destino);
   // Funnel: the versions were shown (once per destination and length in this tab).
   useEffect(() => {
@@ -81,11 +101,11 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
                 {plan && cardFits && S.pickedFits(fmt(plan.budget))}
                 {plan && cardFits && current?.overBudget && S.pickedOver(placeName(current.overBudget))}
                 {/* The first card already says "Mais a sua cara"; old links keep their sentence. */}
-                {trip.rec ? "." : S.picked[2]}
+                {trip.rec ? "." : lead === "cheapest" ? S.pickedCheapest : S.picked[2]}
               </>
             ) : (
               <>
-                {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
+                {(lead === "cheapest" ? S.threeCheapest : S.three)(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
                 <strong>{best.title}</strong>.
               </>
             )}
@@ -218,12 +238,14 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
       {over && <h2 className={s.h3}>{S.anyway}</h2>}
 
       <div className={s.suggestGrid}>
-        {shown.map((v, i) => (
+        {shown.map((v, i) => {
+          const badge = badgeOf(v, i);
+          return (
           <article key={v.id} className={`${s.card} ${s.stack} ${s.suggestCard} ${s.enter}`} data-top={(!over && i === 0) || undefined} style={{ ["--i" as string]: i }}>
-            {/* Same slot in every card so prices line up across the grid; only the first one is visible. */}
-            <span className={`${s.badgeSun} ${i === 0 ? "" : s.badgeSlot}`} style={{ width: "fit-content" }} aria-hidden={i !== 0 || undefined}>
-              <Icon name={over ? "wallet" : "users"} size={14} />
-              {over ? S.closest : S.best}
+            {/* Same slot in every card so prices line up across the grid; without a badge it is there but not visible. */}
+            <span className={`${s.badgeSun} ${badge ? "" : s.badgeSlot}`} style={{ width: "fit-content" }} aria-hidden={!badge || undefined}>
+              <Icon name={badge?.icon ?? "users"} size={14} />
+              {badge?.text ?? S.best}
             </span>
             <div className={s.stackSm} style={{ gap: 2 }}>
               <h2 className={s.h3}>{v.title}</h2>
@@ -244,6 +266,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
                 {rangeLabel(exampleRange(cost(v).perPerson))} {t.common.perPerson}
               </span>
             </div>
+            {saving > 0 && v.id === cheapest?.id && (
+              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                {S.saves(fmt(saving))}
+              </p>
+            )}
+            {simplerOf(v) && (
+              <p className={s.small} style={{ margin: 0 }}>
+                {simplerOf(v)}
+              </p>
+            )}
             {cost(v).gap !== null && cost(v).gap! > 0 && (
               <div className={s.overLine}>
                 <Icon name="info" size={14} />
@@ -260,7 +292,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </div>
 
             <ul className={`${s.checklist} ${s.small}`}>
-              {v.reasons.filter((r) => r !== T.version.noneFits).map((r) => (
+              {v.reasons.filter((r) => r !== T.version.noneFits && !(saving > 0 && v.id === cheapest?.id && r === T.version.cheapest)).map((r) => (
                 <li key={r}>
                   <Icon name="check" size={16} />
                   {r}
@@ -275,7 +307,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               onClick={(e) => {
                 // The recommended itinerary: what "Desfazer alterações" goes back to.
                 rememberOriginal(tripQuery(trip, { versao: v.id }));
-                track("escolha", destino, `escolha:${destino}:${trip.dias}:${v.id}`, `versao-${i + 1}`);
+                track("escolha", destino, `escolha:${destino}:${trip.dias}:${v.id}`, `versao-${i + 1}${v.id === cheapest?.id ? "-barata" : ""}`);
                 // The itinerary page takes a moment: a spinner on the tapped button until it opens (08/12/2026).
                 if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) setOpening(v.id);
               }}
@@ -285,7 +317,8 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               <Icon name="chevronRight" size={18} />
             </Link>
           </article>
-        ))}
+          );
+        })}
       </div>
 
       <Link className={s.linkBtn} href={`${path("/planejar")}?${query}`} transitionTypes={["back"]}>

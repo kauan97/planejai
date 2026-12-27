@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import { arrivedWithPass, track } from "../_ui/track";
@@ -9,7 +9,7 @@ import { TOUR_KEY } from "./RoteiroTour";
 
 /** Seen once per device. (The dot on the button follows the answers in the card: TuneToggle.) */
 const SEEN_KEY = "planejai:dica-personalizar";
-const HIDE_AFTER_MS = 8000;
+const HIDE_AFTER_MS = 12_000;
 
 const read = (key: string) => {
   try {
@@ -24,60 +24,99 @@ const write = (key: string) => {
   } catch {}
 };
 
+/** Day 1 was read: its end went past the middle of the window. Hidden (map view, Personalizar) never counts. */
+const readDayOne = () => {
+  const day = document.getElementById("dia-1")?.getBoundingClientRect();
+  return Boolean(day && day.height > 0 && day.bottom < window.innerHeight / 2);
+};
+
 /**
- * The owl points at "Personalizar" the first time an itinerary is built on this device (04/12/2026, product
- * + UX): a small balloon above the button, never over Dia 1. It leaves on a tap, on scroll, after 8 s or when
- * the panel opens.
+ * The owl offers "Personalizar" once per device, above the bottom bar, after day 1 was read (27/12/2026: at the top
+ * it left with the first scroll, and who skipped the tour never saw it). It waits for the first-visit tour, which
+ * explains the same. It leaves on a tap, after 12 s, one screen further or when the panel opens; opening the panel counts as seen.
  */
 export function PersonalizeTip({
   open,
+  busy,
   destino,
+  onOpen,
 }: {
+  /** Personalizar is open. */
   open: boolean;
+  /** The tour is on screen. */
+  busy: boolean;
   destino: string;
+  onOpen: () => void;
 }) {
   const { t } = useI18n();
   const [show, setShow] = useState(false);
-  /** Opens toward the side with room: the button sits at the left on phones and at the right on desktop. */
-  const [side, setSide] = useState<"left" | "right">("right");
-  const ref = useRef<HTMLDivElement>(null);
+  /** The time stops while the finger, the mouse or the focus is on it. */
+  const [held, setHeld] = useState(false);
   useEffect(() => {
-    const anchor = ref.current?.parentElement?.getBoundingClientRect();
-    if (anchor) setSide(anchor.right < 320 ? "left" : "right");
-  }, [show]);
-  useEffect(() => {
-    // The first-visit tour (RoteiroTour) explains Personalizar: the balloon waits until the tour was seen.
+    if (open) {
+      write(SEEN_KEY);
+      setShow(false);
+      return;
+    }
     // Who came from "Abrir no Chrome" came for the PDF: one offer at a time.
-    if (read(SEEN_KEY) !== null || read(TOUR_KEY) === null || arrivedWithPass()) return;
-    write(SEEN_KEY);
-    setShow(true);
-    track("dica", destino, "personalizar");
-    const startY = window.scrollY;
-    const onScroll = () =>
-      Math.abs(window.scrollY - startY) > 80 && setShow(false);
-    const timer = window.setTimeout(() => setShow(false), HIDE_AFTER_MS);
+    if (busy || read(SEEN_KEY) !== null || arrivedWithPass()) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      // Read now, not on mount: the tour may have been skipped a moment ago. A toast on screen goes first.
+      if (read(TOUR_KEY) === null || !readDayOne() || document.querySelector(`.${s.swapToast}`)) return;
+      window.removeEventListener("scroll", onScroll);
+      if (read(SEEN_KEY) !== null) return;
+      write(SEEN_KEY);
+      setShow(true);
+      track("dica", destino, "personalizar");
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(check);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [destino]);
+  }, [open, busy, destino]);
   useEffect(() => {
-    if (open) setShow(false);
-  }, [open]);
-  if (!show) return null;
+    if (!show || held) return;
+    const timer = window.setTimeout(() => setShow(false), HIDE_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [show, held]);
+  // Scrolled on by a whole screen: the offer was ignored.
+  useEffect(() => {
+    if (!show) return;
+    const from = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - from) > window.innerHeight) setShow(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [show]);
+  const visible = show && !busy;
   return (
-    <div ref={ref} className={s.tuneTip} data-side={side} role="status">
-      <Mascot mood="happy" size={28} />
-      <span>{t.tune.tip}</span>
-      <button
-        type="button"
-        className={s.tuneTipClose}
-        aria-label={t.tune.tipClose}
-        onClick={() => setShow(false)}
-      >
-        ×
-      </button>
+    <div
+      className={visible ? s.tuneTip : s.srOnly}
+      onPointerEnter={() => setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
+    >
+      {visible && <Mascot mood="happy" size={28} />}
+      {/* Always on the page: screen readers only announce text that enters a region they already know. */}
+      <span role="status">{visible ? t.tune.tip : ""}</span>
+      {visible && (
+        <>
+          <button type="button" className={s.tuneTipOpen} onClick={onOpen}>
+            {t.tune.label}
+          </button>
+          <button type="button" className={s.tuneTipClose} aria-label={t.tune.tipClose} onClick={() => setShow(false)}>
+            ×
+          </button>
+        </>
+      )}
     </div>
   );
 }

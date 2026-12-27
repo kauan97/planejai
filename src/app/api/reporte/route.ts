@@ -20,7 +20,7 @@ export async function POST(request: Request): Promise<Response> {
     if (await overLimit(env.BEACON_LIMIT, request.headers, 1, "reporte")) return new Response(null, { status: 429 });
     const db = env.DB;
     if (db) {
-      await db.prepare(REPORT_UPSERT).bind(brDay(), report.destino, report.place, report.kind).run();
+      await db.prepare(REPORT_UPSERT).bind(brDay(), report.destino, report.place, report.kind, new Date().toISOString()).run();
       if (Math.random() < 0.01) await db.prepare(REPORT_PRUNE).bind().run();
       const what = { closed: "fechou", hours: "horário errado", location: "lugar errado no mapa", wrong: "informação errada" }[report.kind];
       await addFeed(db, { kind: "reporte", dedupe: `reporte:${today()}:${report.destino}:${report.place}:${report.kind}`, title: `Reporte: ${what}`, detail: `${report.place.replace(/-/g, " ")} (${cityName(report.destino)})`, href: "/admin/interacoes#reportes" });

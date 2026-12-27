@@ -16,6 +16,8 @@ import { FORM_STEPS, type FormStep } from "@/app/api/evento/trips";
 const daysAgo = (now: Date, n: number) => brDay(now, n);
 /** A trip's Brasília day and hour, from its UTC `created_hour` ("2026-12-21T13"). */
 const TRIP_DAY = "substr(datetime(created_hour || ':00:00', '-3 hours'), 1, 10)";
+/** The Brasília day of a rating: older rows hold the day itself, newer ones the UTC instant. */
+const FEEDBACK_DAY = "CASE WHEN length(created_at) = 10 THEN created_at ELSE date(created_at, '-3 hours') END";
 const TRIP_HOUR = "CAST(substr(datetime(created_hour || ':00:00', '-3 hours'), 12, 2) AS INTEGER)";
 /** 0 = Sunday, in Brasília. */
 const TRIP_WEEKDAY = "CAST(strftime('%w', datetime(created_hour || ':00:00', '-3 hours')) AS INTEGER)";
@@ -312,8 +314,7 @@ export async function overview(db: D1Db, now: Date, period: Period, opts: { dest
     prevPeriod.from,
     period.to,
   );
-  const [fromIso, toIso] = hourRange(period).map((h) => `${h}:00:00`) as [string, string];
-  const fb = await one<{ avg: number | null; n: number }>(db, `SELECT AVG(nota) AS avg, COUNT(*) AS n FROM feedback WHERE created_at >= ? AND created_at < ?${dWhere}`, fromIso, toIso, ...dArgs);
+  const fb = await one<{ avg: number | null; n: number }>(db, `SELECT AVG(nota) AS avg, COUNT(*) AS n FROM feedback WHERE ${FEEDBACK_DAY} >= ? AND ${FEEDBACK_DAY} <= ?${dWhere}`, period.from, period.to, ...dArgs);
 
   const per = (t: TripTotals) => perPerson(t) ?? 0;
   const kpis: Kpi[] = [
@@ -633,7 +634,7 @@ export async function tripsPerDay(db: D1Db, f: TripFilter): Promise<Map<string, 
 export type PersonRow = { pessoa: string; coded: number; roteiros: number; dias: number; first: string; last: string; destinos: string; vias: string; kept: number; booked: number; personalized: number };
 
 /** People of the filter, the latest active first, with their itineraries in the filter (Roteiros criados, "Por pessoa"). */
-export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number; offset?: number } = {}): Promise<(PersonRow & { trips: ListedTrip[] })[]> {
+export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number; offset?: number } = {}): Promise<(PersonRow & { last_min: number | null; trips: ListedTrip[] })[]> {
   const limit = Math.min(opts.limit ?? 20, 100);
   const offset = Math.max(0, Math.floor(opts.offset ?? 0));
   const w = tripWhere(f);
@@ -654,7 +655,12 @@ export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number
     ...tw.args,
     ...people.map((p) => p.pessoa),
   );
-  return people.map((p) => ({ ...p, trips: trips.filter((t) => t.pessoa === p.pessoa) }));
+  return people.map((p) => {
+    const own = trips.filter((t) => t.pessoa === p.pessoa);
+    // The minute of the latest itinerary; null when none of that hour has one (made before 24/12/2026).
+    const mins = own.flatMap((t) => (t.created_hour === p.last && t.created_min !== null ? [t.created_min] : []));
+    return { ...p, last_min: mins.length ? Math.max(...mins) : null, trips: own };
+  });
 }
 
 /** The channels that brought trips in the period (the options of the channel filter). */
@@ -663,6 +669,7 @@ export const tripVias = async (db: D1Db, f: TripFilter) => {
   return (await all<{ via: string }>(db, `SELECT via, COUNT(*) AS n FROM trips WHERE ${w.sql} GROUP BY via ORDER BY n DESC`, ...w.args)).map((r) => r.via);
 };
 
+/** `created_at` is an instant (UTC), or only the Brasília day for ratings made before 27/12/2026. */
 export type FeedbackRow = { id: number; created_at: string; destino: string; dias: number | null; nota: number; texto: string | null; publicavel: number; via: string };
 export const recentFeedback = (db: D1Db, limit = 50, offset = 0) =>
   all<FeedbackRow>(db, "SELECT id, created_at, destino, dias, nota, texto, publicavel, via FROM feedback ORDER BY created_at DESC, id DESC LIMIT ?1 OFFSET ?2", limit, Math.max(0, Math.floor(offset)));
@@ -676,11 +683,12 @@ export const guideVotes = (db: D1Db, now: Date) =>
     daysAgo(now, 28),
   );
 
+/** `last` is an instant (UTC), or only the day for reports made before migration 0033. */
 export type ReportRow = { destino: string; place_id: string; kind: string; n: number; last: string };
 export const placeReports = (db: D1Db, now: Date) =>
   all<ReportRow>(
     db,
-    "SELECT destino, place_id, kind, SUM(n) AS n, MAX(day) AS last FROM place_reports WHERE day > ?1 GROUP BY destino, place_id, kind ORDER BY n DESC, last DESC",
+    "SELECT destino, place_id, kind, SUM(n) AS n, MAX(COALESCE(last_at, day)) AS last FROM place_reports WHERE day > ?1 GROUP BY destino, place_id, kind ORDER BY n DESC, last DESC",
     daysAgo(now, 90),
   );
 

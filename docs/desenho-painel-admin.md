@@ -81,7 +81,7 @@ Pedido do tech lead: ver se o produto cresce sem rodar comandos. Desenho e concl
 - **`trips`:** uma linha por roteiro (aba × destino × dias; trocar de versão soma em `versoes`).
   - O navegador manda um resumo em whitelist (`tripSummary`/`readSummary`): dias, versão, mês, adultos, nº de crianças, categoria, ocasião, faixa de orçamento, UF de origem.
   - Nunca `gest`, idades, cozinha ou a query.
-  - Hora arredondada, código aleatório por aba (sessionStorage), 90 dias.
+  - Hora e minuto desde 24/12/2026 (antes, só a hora), código aleatório por aba (sessionStorage), 90 dias.
   - PDF, compartilhar, salvar e reserva gravam só a primeira vez (`WHERE col IS NULL`). A nota vem da avaliação com o mesmo código.
 - **`place_hits`:** agregado diário lugar × (roteiro | PDF), 13 meses. É um agregado, e não lista por roteiro, porque a lista seria um rastro quase único.
 - **`admin_feed`:** o sino das interações.

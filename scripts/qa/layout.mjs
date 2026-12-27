@@ -615,6 +615,7 @@ async function runDevice(entry) {
   await context.addInitScript(() => {
     try {
       localStorage.setItem("planejai:tour-roteiro", "1");
+      localStorage.setItem("planejai:dica-personalizar", "1"); // the owl's tip covers the bottom of the itinerary
       localStorage.setItem("planejai:interno", "1");
     } catch {}
   });

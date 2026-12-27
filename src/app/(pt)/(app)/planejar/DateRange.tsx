@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { formatDay } from "@/i18n/day-format";
 import { useI18n } from "@/i18n/context";
 import { nationalHolidays } from "@/prototype/dates";
 import { textOf } from "@/prototype/text";
@@ -43,7 +44,7 @@ export function DateRange({
   const opener = useRef<HTMLButtonElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
 
-  const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...o }).format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, "");
+  const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => formatDay(iso, locale, o);
   const fieldText = (iso?: string) => (iso ? fmt(iso, { weekday: "short", day: "numeric", month: "short" }) : C.pick);
 
   const names = textOf(lang).dates.holidays as Record<string, string>;

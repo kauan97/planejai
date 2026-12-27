@@ -165,11 +165,19 @@ function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, 
   // Crowds and prices in SC follow the Brazilian calendar; the traveler's days off follow their own country.
   const brazil = new Map([...nationalHolidays(year), ...nationalHolidays(year + 1)].map((h) => [h.date, h]));
   const holidays = country === "BR" ? brazil : new Map([...holidaysOf(year, country), ...holidaysOf(year + 1, country)].map((h) => [h.date, h]));
+  // Neighboring starts share almost all their days: each day is looked up once (the form scores 12 months per tap).
+  const known = new Map<string, { workday: boolean; peak: string | null; rain: number | null }>();
+  const dayOf = (d: string) => {
+    let day = known.get(d);
+    if (!day) known.set(d, (day = { workday: weekdayOf(d) % 6 !== 0 && !holidays.has(d), peak: peakName(d, brazil, names), rain: rainOf(d) }));
+    return day;
+  };
   const evaluate = (start: string) => {
     const dates = Array.from({ length: days }, (_, i) => addDays(start, i));
-    const workdays = dates.filter((d) => weekdayOf(d) % 6 !== 0 && !holidays.has(d)).length;
-    const peaks = dates.map((d) => peakName(d, brazil, names)).filter((p): p is string => p !== null);
-    const rains = dates.map(rainOf).filter((r): r is number => r !== null);
+    const facts = dates.map(dayOf);
+    const workdays = facts.filter((d) => d.workday).length;
+    const peaks = facts.map((d) => d.peak).filter((p): p is string => p !== null);
+    const rains = facts.map((d) => d.rain).filter((r): r is number => r !== null);
     const rain = rains.length ? rains.reduce((a, b) => a + b, 0) / rains.length : 0;
     return { start, dates, workdays, peaks, rain, cost: workdays + peaks.length * 2.5 + rain * rainWeight };
   };

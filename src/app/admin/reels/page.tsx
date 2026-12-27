@@ -208,8 +208,10 @@ export default async function Reels({ searchParams }: { searchParams: Promise<{ 
         {!reels.length && !last ? (
           <section className="adm-card">
             <p className="adm-empty">
-              Sem números ainda. A leitura diária precisa do token do Instagram com a permissão <code>instagram_manage_insights</code>; o primeiro resultado
+              <span>
+                Sem números ainda. A leitura diária precisa do token do Instagram com a permissão <code>instagram_manage_insights</code>; o primeiro resultado
               aparece depois da próxima rodada de &ldquo;Métricas do Instagram&rdquo; no GitHub.
+              </span>
             </p>
           </section>
         ) : (

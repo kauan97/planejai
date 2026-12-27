@@ -36,6 +36,7 @@ describe("journey history (admin)", () => {
     expect(lines[0]!.text).toBe("Quiz · pergunta 1");
     expect(lines[3]!.text).toBe("Trocou Dia 1 · manha: A → B");
     expect(markLabel("escolha:versao-2")).toBe("Escolheu a 2ª sugestão");
+    expect(markLabel("escolha:versao-1-barata")).toBe("Escolheu a 1ª sugestão (a mais barata)");
     expect(markLabel("pdf")).toBe("Baixou o PDF");
     // Inside Instagram the button cannot save the PDF: an attempt, not a download (26/12/2026).
     expect(markLabel("pdf-app")).toBe("Tentou o PDF dentro do app");

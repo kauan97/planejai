@@ -41,7 +41,7 @@ const brDay = (iso: string) => new Date(Date.parse(iso) - 3 * 3_600_000).toISOSt
 export async function followerDays(db: D1Db, days = 60): Promise<FollowerDay[]> {
   const rows = await all<{ day: string; followers: number | null; profile_views: number | null; link_taps: number | null }>(
     db,
-    "SELECT day, followers, profile_views, link_taps FROM ig_account_daily WHERE day >= date('now', ?) ORDER BY day",
+    "SELECT day, followers, profile_views, link_taps FROM ig_account_daily WHERE day >= date('now', '-3 hours', ?) ORDER BY day",
     `-${days} days`,
   );
   let prev: number | null = null;
@@ -125,7 +125,7 @@ export type IgTraffic = {
 export async function igTraffic(db: D1Db, days = 28): Promise<IgTraffic> {
   const rows = await all<{ event: string; via: string; n: number }>(
     db,
-    "SELECT event, via, SUM(n) AS n FROM events WHERE event IN ('ig', 'guia', 'inicio', 'roteiro') AND day >= date('now', ?) GROUP BY event, via",
+    "SELECT event, via, SUM(n) AS n FROM events WHERE event IN ('ig', 'guia', 'inicio', 'roteiro') AND day >= date('now', '-3 hours', ?) GROUP BY event, via",
     `-${days - 1} days`,
   );
   const bySource = Object.fromEntries(IG_SOURCES.map((s) => [s, { guides: 0, starts: 0, trips: 0 }])) as IgTraffic["bySource"];

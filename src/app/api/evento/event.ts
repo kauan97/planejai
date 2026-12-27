@@ -81,7 +81,7 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
             ? d
             : e === "formulario" && (FORM_CARDS as readonly string[]).includes(d)
             ? d
-            : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
+            : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4](-barata)?$/.test(d))
             ? d
             : null;
   const tripId = typeof rid === "string" && TRIP_ID.test(rid) ? rid : null;

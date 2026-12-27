@@ -396,7 +396,7 @@ describe("history", () => {
       "Você pediu uma alteração",
       "Claude enviou o post para revisão (revisão 1)",
     ]);
-    expect(entries[3]).toMatchObject({ chips: ["Slide 2", "Legenda"], quote: "Título em branco", note: "Atende: Slide 2 (pedido de 17/12)" });
+    expect(entries[3]).toMatchObject({ chips: ["Slide 2", "Legenda"], quote: "Título em branco", note: "Atende: Slide 2 (pedido de 17/12, 09:30)" });
     expect(entries[4]?.status).toEqual({ label: "Atendido na revisão 2", tone: "ok" });
     expect(entries[2]?.note).toBeUndefined();
   });

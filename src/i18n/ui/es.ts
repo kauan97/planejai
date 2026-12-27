@@ -402,6 +402,13 @@ export const ui: UiText = {
     /** When the versions stay in different towns (Urubici and São Joaquim). */
     serra: "la Sierra Catarinense",
     three: (place: string) => `Te preparé 3 formas de vivir ${place}. La primera es la que mejor va con ustedes: `,
+    pickedCheapest: ". La primera versión es la más barata.",
+    threeCheapest: (place: string) => `Te preparé 3 formas de vivir ${place}. Empecé por la más barata; la que mejor va con ustedes es: `,
+    cheapestBadge: "La más barata",
+    bestCheapest: "La que más va con vos y la más barata",
+    simplerHostel: "Alojamiento en hostel o camping y comidas más simples",
+    simpler: "Alojamiento y comidas más simples",
+    saves: (value: string) => `Unos R$ ${value} menos que “La que más va con vos”`,
     overTitle: (place: string) => `Tu presupuesto y la cuenta de ${place}`,
     title: "3 versiones de tu viaje",
     /** Who the prices are for: said in full, so a wrong count is noticed. */
@@ -580,7 +587,7 @@ export const ui: UiText = {
     forecastTitle: "Pronóstico del tiempo",
     forecastDay: (n: number, date: string) => `Día ${n}, ${date}`,
     noForecast: "todavía sin pronóstico",
-    forecastSource: (base: string, when: string) => `Pronóstico de MET Norway (CC BY 4.0) para ${base}, consultado el ${when}. El pronóstico cambia: revisalo el día anterior.`,
+    forecastSource: (base: string, when: string) => `Pronóstico de MET Norway (CC BY 4.0) para ${base}, consultado el ${when} — el pronóstico cambia: revisalo el día anterior.`,
     climateOf: (month: string) => `Clima típico de ${month}`,
     climateShort: (min: number, max: number, rainy: number) => `${min}°–${max}° · ~${rainy} días con lluvia`,
     avgTemp: "temperatura promedio",
@@ -785,7 +792,7 @@ export const ui: UiText = {
   },
   tune: {
     avoidToggle: "¿Hay alguna comida que prefieran evitar?",
-    tip: "Podés dejar el itinerario a tu medida: tocá Personalizar.",
+    tip: "¿Querés el itinerario más a tu medida?",
     tipClose: "Cerrar el consejo",
     aria: (answered: number, total: number) => `Personalizar el itinerario: comida, horario, traslados${answered ? ` (${answered} de ${total} preferencias)` : ""}`,
     label: "Personalizar",

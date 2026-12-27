@@ -239,7 +239,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
                         {p.roteiros} roteiro{p.roteiros === 1 ? "" : "s"}
                         {p.dias > 1 && <span className="adm-meta"> em {p.dias} dias</span>}
                       </strong>
-                      <span className="adm-meta">{timeOf(p.last) && `${dayOf(p.last)}, ${timeOf(p.last)}`}</span>
+                      <span className="adm-meta">{`${dayOf(p.last)}, ${timeAt(p.last, p.last_min)}`}</span>
                     </div>
                     <p className="adm-meta">
                       {dests.join(", ")} · via {p.vias.split(",").join(", ")}
@@ -333,7 +333,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
         </section>
         <p className="adm-meta adm-pad">
           Um roteiro é uma aba × destino × duração; trocar de versão não conta como novo. Uma pessoa é o mesmo aparelho e navegador, por um código aleatório que troca a cada 30 dias; &ldquo;3º de
-          4&rdquo; conta os roteiros dela guardados (90 dias). Sem dado pessoal: hora arredondada, só os campos acima.
+          4&rdquo; conta os roteiros dela guardados (90 dias). Datas e horas de Brasília; roteiros anteriores a 24/12/2026 só têm a hora. Sem dado pessoal, só os campos acima.
         </p>
       </main>
     </>

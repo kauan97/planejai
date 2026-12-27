@@ -443,12 +443,19 @@ const dayOfAnchor = (anchor: string): number | null => {
 const ARRIVAL_ICON: Record<string, IconName> = { flight: "plane", bus: "bus", own_car: "car", local: "mapPin" };
 const LOCAL_ICON: Record<string, IconName> = { own_car: "car", rental_car: "car", ride_hailing: "navigation", public_transit: "bus", walk_bike: "route" };
 
+/**
+ * A tap on it is heard by the browser, not by React's onClick (27/12/2026): while a View Transition is being captured
+ * React drops events, and the lost tap followed the link and reloaded the whole page (half a second on a slow phone).
+ */
 function StateLink({
   href,
   showBusy = true,
+  onTap,
   ...rest
-}: AnchorHTMLAttributes<HTMLAnchorElement> & {
+}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "onClick" | "onClickCapture"> & {
   href: string;
+  /** Runs before the change; not on a tap that opens a new tab. */
+  onTap?: () => void;
   /**
    * Spinner on the tapped link until the new itinerary is on screen (tech lead, 08/12/2026: everything that takes
    * a moment). Tied to the transition's pending flag, so it ends exactly when the rebuild commits.
@@ -462,22 +469,30 @@ function StateLink({
     if (!pending) setClicked(false);
   }, [pending]);
   const busy = showBusy && clicked && pending;
+  const link = useRef<HTMLAnchorElement>(null);
+  const tap = useEffectEvent((e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+    e.preventDefault();
+    if (busy) return;
+    onTap?.();
+    // Urgent update first: the spinner paints before the engine recomputes inside the transition.
+    setClicked(true);
+    replace(href);
+  });
+  useEffect(() => {
+    const el = link.current;
+    const listen = (e: MouseEvent) => tap(e);
+    el?.addEventListener("click", listen);
+    return () => el?.removeEventListener("click", listen);
+  }, []);
   return (
     <a
+      ref={link}
       href={href}
       {...rest}
       className={busy ? `${rest.className ?? ""} ${s.linkBusy}` : rest.className}
       aria-busy={busy || undefined}
-      onClick={(e) => {
-        rest.onClick?.(e);
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
-          return;
-        e.preventDefault();
-        if (busy) return;
-        // Urgent update first: the spinner paints before the engine recomputes inside the transition.
-        setClicked(true);
-        replace(href);
-      }}
     />
   );
 }
@@ -617,19 +632,28 @@ function UndoLink({
   short?: boolean;
 }) {
   const { t } = useI18n();
+  // Heard by the browser, like StateLink: a tap React drops would undo everything without asking.
+  const link = useRef<HTMLAnchorElement>(null);
+  const tap = useEffectEvent((e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+    e.preventDefault();
+    onAsk();
+  });
+  useEffect(() => {
+    const el = link.current;
+    const listen = (e: MouseEvent) => tap(e);
+    el?.addEventListener("click", listen);
+    return () => el?.removeEventListener("click", listen);
+  }, []);
   return (
     <a
+      ref={link}
       href={href}
       className={className}
       aria-haspopup="dialog"
       aria-label={short ? t.itinerary.undo : undefined}
       title={short ? t.itinerary.undo : undefined}
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
-          return;
-        e.preventDefault();
-        onAsk();
-      }}
     >
       {short ? t.itinerary.undoShort : t.itinerary.undo}
     </a>
@@ -1031,6 +1055,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       window.history.pushState({ [TUNE_ENTRY]: true }, "", window.location.href);
       tuneEntry.current = "open";
     }
+    applyOnTurn.current = null; // reopened before the turn back ended: the draft goes on from here
     setView("list"); // phones: Personalizar turns the days over, so they must be on screen
     setDaysReady(false);
     setTuneOpen(true);
@@ -1077,28 +1102,34 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     tuneFocus.current = "title";
     document.getElementById(id)?.focus({ preventScroll: true });
     // Back on the days: now rebuild with what was marked (after the turn, so the animation stays smooth).
-    const href = face === "front" ? applyOnTurn.current : null;
+    // Closed before the opening turn ended: "back" settles first, and what was marked waits for the front.
+    if (face === "back") return;
+    const href = applyOnTurn.current;
     applyOnTurn.current = null;
     if (href && href !== location.pathname + location.search) {
       tuneApplying.current = true;
       replaceUrl(href);
-    } else if (face === "front") setDaysReady(true);
+    } else setDaysReady(true);
   }, [replaceUrl]);
+  /** Opens Personalizar from further down the page: the card turns where it is, so the page goes up to it. */
+  const tuneFromTop = () => {
+    openTune();
+    // After the render: on the map view the button is hidden until openTune brings the list back.
+    requestAnimationFrame(() =>
+      document
+        .getElementById("personalizar-botao")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
   /** "Mudar horário de ida e volta" (Chegada and the way home): the back of the card, on its "Ida e volta" block. */
   const editTravel = () => {
     tuneFocus.current = "travel";
-    document
-      .getElementById("personalizar-botao")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    openTune();
+    tuneFromTop();
   };
   const editBudget = () => {
     openSection("orcamento");
     tuneFocus.current = "budget";
-    document
-      .getElementById("personalizar-botao")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    openTune();
+    tuneFromTop();
   };
   useEffect(() => {
     if (!swapped) note.current?.hide();
@@ -1889,16 +1920,13 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
             style={!wide && view === "map" ? { display: "none" } : undefined}
           >
             {!viewOnly && (
-              <span className={s.tuneAnchor}>
-                <PersonalizeTip open={tuneOpen} destino={destino} />
-                <TuneToggle
-                  trip={draftTrip}
-                  open={tuneOpen}
-                  pendingChanges={draftTrip !== trip && tripQuery(draftTrip) !== tripKey}
-                  onToggle={() => (tuneOpen ? closeTune() : openTune())}
-                  icon={<Icon name="sliders" size={16} />}
-                />
-              </span>
+              <TuneToggle
+                trip={draftTrip}
+                open={tuneOpen}
+                pendingChanges={draftTrip !== trip && tripQuery(draftTrip) !== tripKey}
+                onToggle={() => (tuneOpen ? closeTune() : openTune())}
+                icon={<Icon name="sliders" size={16} />}
+              />
             )}
             {/* After any edit, "Desfazer alterações" sits in this row (tech lead, 08/12/2026: its own line wasted space). */}
             {/* Not while Personalizar is open: its choices are a draft until "Aplicar e ver roteiro". */}
@@ -2036,7 +2064,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                                 <StateLink
                                   className={s.link}
                                   href={`${ROTEIRO}?${tripQuery({ ...trip, folga: "nao" }, { versao: version.id })}`}
-                                  onClick={() =>
+                                  onTap={() =>
                                     track(
                                       "ritmo-normal",
                                       destino,
@@ -2637,7 +2665,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                           <StateLink
                             className={`${s.action} ${s.noPrint}`}
                             href={swapHref(dayIndex, "rain", day.rainSwapTo)}
-                            onClick={() =>
+                            onTap={() =>
                               (rainFlash = {
                                 day: dayIndex,
                                 until: Date.now() + 2000,
@@ -2736,7 +2764,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                                 <li key={x.key}>
                                   <StateLink
                                     href={x.href}
-                                    onClick={() => noteEdit(x.note, x.anchor)}
+                                    onTap={() => noteEdit(x.note, x.anchor)}
                                   >
                                     {x.label}
                                   </StateLink>
@@ -2824,7 +2852,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       <h4 className={s.h3} style={{ fontSize: 15 }}>
                         {I.alertsTitle}
                       </h4>
-                      <ul className={s.plainList}>
+                      <ul className={s.weatherAlertList}>
                         {tripAlerts.map((a) => (
                           <li
                             key={a.id}
@@ -3499,6 +3527,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           onSee={showInList}
           onAskUndo={askUndo}
         />
+        {!viewOnly && <PersonalizeTip open={tuneOpen} busy={tourOpen} destino={destino} onOpen={tuneFromTop} />}
         <Actions
           title={I.shareTitle(town === destination.name ? destination.shortName : town, version.title)}
           icons={{
@@ -4341,7 +4370,7 @@ function StopView({
             <StateLink
               className={s.chip}
               href={swapHref}
-              onClickCapture={onSwap}
+              onTap={onSwap}
             >
               {X.confirmYes}
             </StateLink>
@@ -4383,7 +4412,7 @@ function StopView({
               className={s.iconAction}
               {...tourMark("swap")}
               href={swapHref}
-              onClickCapture={onSwap}
+              onTap={onSwap}
               aria-label={X.swapAria(place.name, optionLabel)}
               title={X.swapTitle(optionLabel)}
             >
@@ -4700,11 +4729,11 @@ function StopMenu({
                       />
                     </button>
                   )}
-                  <StateLink href={edit.freeHref} onClick={done(edit.freeNote)}>
+                  <StateLink href={edit.freeHref} onTap={done(edit.freeNote)}>
                     <Icon name="hourglass" size={18} />
                     <span>{X.leaveFree}</span>
                   </StateLink>
-                  <StateLink href={edit.ideaHref} onClick={done(edit.ideaNote)}>
+                  <StateLink href={edit.ideaHref} onTap={done(edit.ideaNote)}>
                     <Icon name="bookmark" size={18} />
                     <span>{X.keepIdea}</span>
                   </StateLink>
@@ -4735,7 +4764,7 @@ function StopMenu({
                     <StateLink
                       key={m.href}
                       href={m.href}
-                      onClick={done(m.note)}
+                      onTap={done(m.note)}
                     >
                       <span className={s.menuMove}>
                         <b>{m.slot}</b>
@@ -4767,7 +4796,7 @@ function StopMenu({
                   <StateLink
                     className={s.btn}
                     href={swap.href}
-                    onClick={() => (swap.onSwap(), close(false))}
+                    onTap={() => (swap.onSwap(), close(false))}
                   >
                     <Icon name="shuffle" size={18} />
                     {X.reportSwap}

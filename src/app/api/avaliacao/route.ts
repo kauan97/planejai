@@ -4,7 +4,6 @@ import { LINK_SELECT } from "../link/link";
 import { addFeed, cityName } from "../feed";
 import { FEEDBACK_INSERT, FEEDBACK_PRUNE, readFeedback, tripOfQuery } from "./feedback";
 import { TRIP_RATING } from "../evento/trips";
-import { brDay } from "@/app/api/day";
 
 type D1Read = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
 
@@ -32,7 +31,8 @@ export async function POST(request: Request): Promise<Response> {
       else linkCode = null;
     }
     if (!destino) return new Response(null, { status: 400 });
-    const now = brDay();
+    // The full instant (UTC): the admin shows it in Brasília time, with hour and minute.
+    const now = new Date().toISOString();
     await db.prepare(FEEDBACK_INSERT).bind(now, destino, dias, fb.nota, fb.texto, fb.publicavel ? 1 : 0, linkCode, fb.via, fb.sinal).run();
     if (Math.random() < 0.01) await db.prepare(FEEDBACK_PRUNE).bind().run();
     // The itinerary row of this tab, when the browser sent it (number only: the text stays in feedback).

@@ -2,7 +2,7 @@
  * Top bar of every admin page: the bell (notifications.ts) and the menu. Both are native popovers: light dismiss,
  * Esc and focus handling come from the browser, with no JS of ours.
  */
-import { ago } from "@/admin/format";
+import { agoAt } from "@/admin/format";
 import { loadBell, type BellItem, type BellKind } from "@/admin/notifications";
 import { localQueueRoot } from "@/admin/queue-source";
 import { adminEnv } from "@/admin/session";
@@ -61,7 +61,7 @@ function BellList({ items, now }: { items: BellItem[]; now: Date }) {
               )}
               {it.detail && <span className="adm-notif-detail">{GUIDE_TITLE.get(it.detail) ?? it.detail}</span>}
               <span className="adm-meta adm-with-ic">
-                <Icon name="clock" size={13} /> {ago(it.at, now)}
+                <Icon name="clock" size={13} /> {agoAt(it.at, now)}
               </span>
             </span>
           </a>

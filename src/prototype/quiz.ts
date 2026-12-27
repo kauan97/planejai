@@ -115,7 +115,7 @@ export const QUIZ: QuizScreen[] = [
       { value: "live_music", label: "Barzinho com música ao vivo", emoji: "🎸" },
       { value: "party", label: "Balada", emoji: "🪩" },
       { value: "sunset_drinks", label: "Pôr do sol com drink", emoji: "🍹" },
-      { value: "early_night", label: "Jantar e cama", emoji: "😴", exclusive: true },
+      { value: "early_night", label: "Jantar e cama", hint: "só isso, sem programa à noite", emoji: "😴", exclusive: true },
     ],
   },
   {
@@ -218,7 +218,7 @@ const WORDS: Record<Lang, QuizWords> = {
         subtitle: "Podés elegir más de uno",
         options: { raiz: "Comida casera y mariscos", quiet: "Restaurante tranquilo", fine_dining: "Alta cocina", local: "Comida típica de la zona" },
       },
-      noite: { title: "¿Y la noche?", subtitle: "Podés elegir más de uno", options: { live_music: "Bar con música en vivo", party: "Boliche", sunset_drinks: "Atardecer con un trago", early_night: "Cena y a dormir" } },
+      noite: { title: "¿Y la noche?", subtitle: "Podés elegir más de uno", options: { live_music: "Bar con música en vivo", party: "Boliche", sunset_drinks: "Atardecer con un trago", early_night: { label: "Cena y a dormir", hint: "solo eso, sin salida a la noche" } } },
       locomocao: { title: "", options: { own_car: "Auto propio", rental_car: "Auto alquilado", ride_hailing: "Uber o 99", public_transit: "Colectivo", walk_bike: "Bici y a pie" } },
       badalado: { title: "¿Lugar de moda o escondido?", options: { popular: "Donde va todo el mundo", hidden: "Lo que solo conocen los locales", mix: "Un poco de cada uno" } },
       conhece: {

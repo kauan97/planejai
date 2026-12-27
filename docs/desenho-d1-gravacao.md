@@ -35,7 +35,8 @@ Proposta de 06/12/2026, depois de o tech lead pedir QR code com link curto no PD
 - **Uso:** item no menu ⋯ de cada parada, "Este lugar fechou ou está errado?". Abre duas opções de um toque: "Fechou" e "Informação errada".
 - **Tabela `place_reports`:**
   - `day`, `destino`, `place_id`, `kind` (`closed` ou `wrong`), `count`;
-  - é um upsert por dia, igual ao funil, sem texto livre.
+  - é um upsert por dia, igual ao funil, sem texto livre;
+  - `last_at` (migração 0033, 27/12/2026): instante UTC do último aviso do dia, só para o `/admin` mostrar hora e minuto. Vazio nos avisos antigos.
 - **Uso interno:**
   - `npm run metrics -- --reports` lista os lugares com 3 ou mais reportes;
   - quem decide é o tech lead, que grava em `closed-overrides.json` com a fonte;
@@ -46,7 +47,7 @@ Proposta de 06/12/2026, depois de o tech lead pedir QR code com link curto no PD
 
 - **Uso:** no fim do roteiro e por um link no PDF (`/avaliar?via=pdf`). A pessoa dá uma nota de 1 a 5 e pode escrever um texto curto opcional, de até 280 caracteres.
 - **Tabela `feedback`:**
-  - `id`, `created_at`, `destino`, `dias`, `nota`;
+  - `id`, `created_at` (instante UTC desde 27/12/2026; antes, só o dia), `destino`, `dias`, `nota`;
   - `texto` (nulo se a pessoa não escrever);
   - `publicavel` (caixa marcada pela pessoa: "pode mostrar meu comentário, sem meu nome");
   - `aprovado` (moderação manual);

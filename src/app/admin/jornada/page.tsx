@@ -65,7 +65,7 @@ function Person({ rows, visitor }: { rows: JourneyEventRow[]; visitor: string })
   return (
     <>
       <p className="adm-meta">
-        Pessoa <code>{visitor}</code> · {rows.length} eventos · {groups.length} {groups.length === 1 ? "sessão" : "sessões"} · {trips.count} {trips.count === 1 ? "roteiro visto" : "roteiros vistos"} · {swaps.length} {swaps.length === 1 ? "troca" : "trocas"}
+        Pessoa <code>{visitor}</code> · {rows.length} {rows.length === 1 ? "evento" : "eventos"} · {groups.length} {groups.length === 1 ? "sessão" : "sessões"} · {trips.count} {trips.count === 1 ? "roteiro visto" : "roteiros vistos"} · {swaps.length} {swaps.length === 1 ? "troca" : "trocas"}
       </p>
       <div className="adm-jn-top">
         {asked.length > 0 && (
@@ -185,7 +185,7 @@ export default async function Jornada({ searchParams }: { searchParams: Promise<
                         <a className="adm-card adm-jn-person" href={`${base}?v=${p.visitor}`}>
                           <strong>{day(p.last)}</strong>
                           <span className="adm-meta">
-                            {p.events} eventos · {p.roteiros} {p.roteiros === 1 ? "roteiro" : "roteiros"} · {p.dias} dias vistos · {p.trocas} trocas
+                            {p.events} {p.events === 1 ? "evento" : "eventos"} · {p.roteiros} {p.roteiros === 1 ? "roteiro" : "roteiros"} · {p.dias} {p.dias === 1 ? "dia visto" : "dias vistos"} · {p.trocas} {p.trocas === 1 ? "troca" : "trocas"}
                           </span>
                           <span className="adm-pills">
                             {p.pdf > 0 && (

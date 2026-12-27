@@ -166,7 +166,7 @@ const MARK_LABEL: Record<string, string> = {
 /** A funnel mark ("reserva:hospedagem-booking", "escolha:versao-2") in words. */
 export function markLabel(detail: string | null): string {
   const [event, rest] = (detail ?? "").split(/:(.*)/s) as [string, string | undefined];
-  if (event === "escolha") return `Escolheu a ${rest?.replace("versao-", "") ?? "?"}ª sugestão`;
+  if (event === "escolha") return `Escolheu a ${rest?.match(/\d/)?.[0] ?? "?"}ª sugestão${rest?.endsWith("-barata") ? " (a mais barata)" : ""}`;
   if (event === "reserva" && rest) {
     const [kind, ...prog] = rest.split("-");
     return `Clicou em reserva: ${BOOKING_KIND_LABEL[kind!] ?? kind} · ${programLabel(prog.join("-"))}`;

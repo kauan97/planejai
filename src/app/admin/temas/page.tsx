@@ -3,7 +3,7 @@
  * the reel and the sources; he approves or refuses each one, or writes his own. The 9h automation makes reels only from
  * the approved ones (src/admin/reel-themes.ts).
  */
-import { ago } from "@/admin/format";
+import { agoAt } from "@/admin/format";
 import { listThemes, parseFontes, THEME_LIMITS, type Theme } from "@/admin/reel-themes";
 import { requireAdmin } from "@/admin/session";
 import { AdminHeader } from "../AdminHeader";
@@ -135,7 +135,7 @@ function ThemeItem({ t, now, decide = false }: { t: Theme; now: Date; decide?: b
         <span className="adm-meta">
           {[t.cidade, t.formato, t.origem === "tech_lead" ? "seu" : null].filter(Boolean).join(" · ")}
           {" · "}
-          {ago(t.created_at, now)}
+          {agoAt(t.created_at, now)}
         </span>
       </p>
       <p className="adm-req-body">

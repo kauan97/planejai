@@ -406,6 +406,14 @@ export const ui = {
     /** When the versions stay in different towns (Urubici and São Joaquim). */
     serra: "a Serra Catarinense",
     three: (place: string) => `Separei 3 jeitos de viver ${place}. O primeiro é o que mais combina com vocês: `,
+    /** A cheap trip was asked for and the first card is the cheapest, not the best match (27/12/2026). */
+    pickedCheapest: ". A primeira versão é a mais barata.",
+    threeCheapest: (place: string) => `Separei 3 jeitos de viver ${place}. Comecei pelo mais barato; o que mais combina com vocês é: `,
+    cheapestBadge: "A mais barata",
+    bestCheapest: "Mais a sua cara e a mais barata",
+    simplerHostel: "Hospedagem em hostel ou camping e refeições mais simples",
+    simpler: "Hospedagem e refeições mais simples",
+    saves: (value: string) => `Cerca de R$ ${value} a menos que a “Mais a sua cara”`,
     overTitle: (place: string) => `Seu orçamento e a conta de ${place}`,
     title: "3 versões da sua viagem",
     /** Who the prices are for: said in full, so a wrong count is noticed. */
@@ -793,7 +801,7 @@ export const ui = {
   },
   tune: {
     avoidToggle: "Tem comida que preferem evitar?",
-    tip: "Dá para deixar o roteiro com a sua cara: toque em Personalizar.",
+    tip: "Quer o roteiro mais a sua cara?",
     tipClose: "Fechar a dica",
     aria: (answered: number, total: number) => `Personalizar o roteiro: comida, horário, locomoção${answered ? ` (${answered} de ${total} preferências)` : ""}`,
     label: "Personalizar",

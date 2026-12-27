@@ -2,7 +2,7 @@
  * "Pedidos ao Claude" (docs/desenho-pedidos-claude.md): the tech lead asks for any fix from the phone, with or without
  * leave to deploy, and follows it here: when it will be read, its status, the Claude's answers and the commit.
  */
-import { ago, when } from "@/admin/format";
+import { agoAt, when } from "@/admin/format";
 import {
   BODY_MAX,
   listRequests,
@@ -193,7 +193,7 @@ function Request({ r, now }: { r: RequestWithThread; now: Date }) {
           {STATUS_LABEL[r.status]}
         </span>
         <span className="adm-meta">
-          #{r.id} · {ago(r.created_at, now)}
+          #{r.id} · {agoAt(r.created_at, now)}
         </span>
         {r.deploy && OPEN_STATUSES.includes(r.status) ? <span className="adm-chip">pode publicar</span> : null}
       </p>

@@ -7,7 +7,7 @@ export const REPORT_KINDS = ["closed", "hours", "location", "wrong"] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
 export const REPORT_UPSERT =
-  "INSERT INTO place_reports (day, destino, place_id, kind, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (day, destino, place_id, kind) DO UPDATE SET n = n + 1";
+  "INSERT INTO place_reports (day, destino, place_id, kind, n, last_at) VALUES (?1, ?2, ?3, ?4, 1, ?5) ON CONFLICT (day, destino, place_id, kind) DO UPDATE SET n = n + 1, last_at = excluded.last_at";
 
 /** The report as stored, or null when it is not a valid report from this site (slugs only, never free text). */
 export function readReport(body: unknown, headers: Headers, siteHost: string): { destino: string; place: string; kind: ReportKind } | null {

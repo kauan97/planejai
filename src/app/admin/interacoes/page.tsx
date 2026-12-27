@@ -1,3 +1,4 @@
+import { whenOrDay } from "@/admin/format";
 import { feedbackCount, guideVotes, placeReports, recentFeedback } from "@/admin/metrics";
 import { requireAdmin } from "@/admin/session";
 import { ALL_CONTENT_PAGES, contentPath } from "@/content/pages";
@@ -11,8 +12,6 @@ export const dynamic = "force-dynamic";
 
 const GUIDE_TITLE = new Map(ALL_CONTENT_PAGES.map((p) => [contentPath(p), p.h1]));
 const REPORT_LABEL: Record<string, string> = { closed: "fechou", hours: "horário errado", location: "lugar errado no mapa", wrong: "informação errada" };
-/** feedback.created_at is a day (route.ts); older test rows may carry a time. */
-const feedbackDay = (v: string) => v.slice(0, 10).split("-").reverse().slice(0, 2).join("/");
 const stars = (n: number) => "★".repeat(n) + "☆".repeat(5 - n);
 
 const FEEDBACK_PAGE = 15;
@@ -82,7 +81,7 @@ export default async function Interacoes({ searchParams }: { searchParams: Promi
                     <span className="adm-stars" aria-label={`nota ${f.nota} de 5`} data-low={f.nota <= 3 || undefined}>
                       {stars(f.nota)}
                     </span>
-                    <span className="adm-meta">{feedbackDay(f.created_at)}</span>
+                    <span className="adm-meta">{whenOrDay(f.created_at)}</span>
                   </div>
                   <p className="adm-meta">
                     {destName(f.destino)}
@@ -162,7 +161,7 @@ export default async function Interacoes({ searchParams }: { searchParams: Promi
                   </strong> <span className="adm-meta">({destName(pl.destino)})</span>
                   <br />
                   <span className="adm-meta">
-                    {pl.kinds.map((k) => `${REPORT_LABEL[k.kind] ?? k.kind} ${k.n}×`).join(" · ")} · último em {pl.last.split("-").reverse().slice(0, 2).join("/")}
+                    {pl.kinds.map((k) => `${REPORT_LABEL[k.kind] ?? k.kind} ${k.n}×`).join(" · ")} · último em {whenOrDay(pl.last)}
                   </span>
                 </li>
               ))}

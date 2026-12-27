@@ -51,7 +51,22 @@ const funnel = [["formulário", step.inicio], ...[1, 2, 3, 4].map((n) => [`pergu
 console.log("\nOnde as pessoas param (28 dias, desde 14/12/2026; % sobre quem abriu o formulário):");
 if (!step.quiz && !step.sugestoes) console.log("  sem dados ainda");
 else for (const [name, n] of funnel) console.log(`  ${name.padEnd(14)} ${String(n ?? 0).padStart(5)}  ${pct(n ?? 0, step.inicio)}`);
-if (step.escolha) console.log(`  versão aberta: ${[1, 2, 3].map((n) => `${n}ª ${picks[`versao-${n}`] ?? 0}`).join(" · ")}`);
+// "-barata" since lote 2 of the funnel: the version opened was visibly the cheapest. Clicks from before have no mark,
+// and every category is in: it says what was opened, not whether the new order works (that is the block below).
+if (step.escolha) {
+  const cheap = (n) => picks[`versao-${n}-barata`] ?? 0;
+  console.log(`  versão aberta: ${[1, 2, 3].map((n) => `${n}ª ${(picks[`versao-${n}`] ?? 0) + cheap(n)}`).join(" · ")} (marcada como a mais barata: ${[1, 2, 3].reduce((sum, n) => sum + cheap(n), 0)})`);
+}
+// Did the cheapest first help who asked for a cheap trip? `versao` is the engine's number (3 = the cheaper take), not the
+// position on the screen, so before and after compare. What decides is the PDF, not the clicks.
+try {
+  const cheapTrips = run(`SELECT date(created_hour || ':00:00', '-3 hours', 'weekday 0', '-6 days') AS week, COUNT(*) AS n, SUM(versao = 3) AS cheap, SUM(versao = 3 AND (pdf_at IS NOT NULL OR shared_at IS NOT NULL)) AS cheap_kept, SUM(pdf_at IS NOT NULL OR shared_at IS NOT NULL) AS kept FROM trips WHERE categoria IN ('economico', 'mochileiro') AND created_hour >= strftime('%Y-%m-%dT%H', 'now', '-56 day') GROUP BY week ORDER BY week`);
+  console.log("\nRoteiros Econômico e Mochileiro, por semana (segunda-feira):");
+  if (!cheapTrips.length) console.log("  sem dados ainda");
+  for (const r of cheapTrips) console.log(`  ${r.week}  ${String(r.n).padStart(3)} roteiros  versão 3: ${r.cheap ?? 0} (${pct(r.cheap ?? 0, r.n)}), ${r.cheap_kept ?? 0} com PDF/compart.  PDF/compart. no total: ${r.kept ?? 0} (${pct(r.kept ?? 0, r.n)})`);
+} catch {
+  console.log("\n(roteiros por categoria: sem leitura neste banco)");
+}
 
 // Time from the form to the first itinerary (promise: under 2 minutes) and the lighter day undone (06/12/2026:
 // above 30%, the lighter day starts at 5 days instead of 4).
@@ -99,7 +114,7 @@ try {
   // Who rated: after the PDF, a share, or reading to the last day (the box only shows after one of these).
   for (const r of run(`SELECT COALESCE(sinal, via) AS sinal, COUNT(*) AS n, ROUND(AVG(nota), 2) AS media FROM feedback WHERE created_at >= date('now','-90 day') GROUP BY 1 ORDER BY n DESC`))
     console.log(`  por sinal: ${String(r.sinal).padEnd(8)} ${r.n} avaliações  média ${r.media}`);
-  const texts = run(`SELECT id, created_at, destino, dias, nota, publicavel, link_code, texto FROM feedback WHERE texto IS NOT NULL AND aprovado = 0 ORDER BY id DESC LIMIT 30`);
+  const texts = run(`SELECT id, CASE WHEN length(created_at) = 10 THEN created_at ELSE strftime('%d/%m/%Y %H:%M', created_at, '-3 hours') END AS created_at, destino, dias, nota, publicavel, link_code, texto FROM feedback WHERE texto IS NOT NULL AND aprovado = 0 ORDER BY id DESC LIMIT 30`);
   if (texts.length) console.log("\nComentários sem moderação (P = pode publicar):");
   for (const r of texts)
     console.log(`  #${r.id} ${r.created_at} ${r.destino} ${r.dias ?? "?"}d nota ${r.nota}${r.publicavel ? " P" : ""}${r.link_code ? ` /r/${r.link_code}` : ""}\n     ${r.texto}`);

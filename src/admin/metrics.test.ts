@@ -273,6 +273,18 @@ describe("metrics", () => {
       ["t00000000003", 0, 1, 1, 1],
     ]);
     expect((await tripTotals(db, { ...ALL, via: "instagram" })).pessoas).toBe(1);
+    // The minute of the latest itinerary; unknown (null) for the ones made before the column.
+    expect(people[0]!.last_min).toBe(Math.max(...people[0]!.trips.filter((t) => t.created_hour === people[0]!.last).map((t) => t.created_min!)));
+    db.sql.exec("UPDATE trips SET created_min = NULL");
+    expect((await listPeople(db, ALL))[0]!.last_min).toBeNull();
+  });
+  it("ratings count on their Brasília day, both the old rows (day only) and the new ones (instant)", async () => {
+    const db = testD1();
+    db.sql.exec(
+      "INSERT INTO feedback (created_at, destino, nota, via) VALUES ('2026-12-17', 'urubici', 1, 'tela'), ('2026-12-18', 'urubici', 5, 'tela'), ('2026-12-18T02:59:00.000Z', 'urubici', 1, 'tela'), ('2026-12-18T03:00:00.000Z', 'urubici', 4, 'tela')",
+    );
+    const today = await overview(db, NOW, parsePeriod({ periodo: "hoje" }, NOW));
+    expect(today.rating).toEqual({ avg: 4.5, n: 2 });
   });
   it("reach per person: people who opened the form and, of them, who built an itinerary in the period", async () => {
     const db = testD1();

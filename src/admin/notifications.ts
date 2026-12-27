@@ -58,7 +58,7 @@ export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
         kind: "resumo",
         title: `Ontem: ${n("roteiro")} roteiro${n("roteiro") === 1 ? "" : "s"}, ${n("pdf")} PDF${n("pdf") === 1 ? "" : "s"}`,
         detail: `${n("inicio")} começaram · ${n("compartilhar")} compartilharam · ${n("salvar")} salvaram · ${n("reserva")} cliques de reserva`,
-        at: `${day}T23:59:00.000Z`,
+        at: new Date(`${day}T23:59:00-03:00`).toISOString(),
       });
     }
   }

@@ -70,6 +70,20 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (5): funil, lote 2, alertas no celular e horários do admin (no ar em 27/12)
+
+Migração `0033_report_last_at.sql`.
+
+- **Sugestões:** em Econômico e Mochileiro, a versão mais barata vem em 1º, com a diferença em reais (`src/prototype/version-order.ts`). Só muda a ordem na tela, não o motor. Com criança, gestante, idoso ou mobilidade reduzida a ordem não muda (a barata pode ser hostel ou camping), e o cartão mais simples diz o que muda na hospedagem e nas refeições.
+- **Quiz:** "Jantar e cama" fica separada das outras opções e diz que é só isso, sem programa à noite.
+- **Personalizar:** quem pula o tour passa a ver a dica da coruja, uma vez, depois do 1º dia. Antes, pular o tour a escondia para sempre.
+- **Calendário do formulário:** menos processamento por toque (`src/i18n/day-format.ts`, `scoreMonth`). Medidas em [desenho-melhorias-funil.md](desenho-melhorias-funil.md), 5f.
+- **Alertas oficiais no Resumo:** o recuo padrão da lista empurrava os cartões para a direita no celular (`.weatherAlertList`).
+- **Admin em Brasília, com hora e minuto em todo relatório** (pedido do tech lead): hora sozinha só nos gráficos. Alguns relatórios agrupavam pelo dia em UTC. Reportes e avaliações passam a guardar o instante; os antigos só têm o dia, e os roteiros anteriores a 24/12 só têm a hora. Contadores diários continuam só com o dia. Privacidade atualizada.
+- **Piscada entre o formulário e a 1ª pergunta do quiz:** a pergunta entrava rolada (aparecia o rodapé) e só depois pulava para o topo, porque o `useEffect` da rolagem roda depois da View Transition. Agora é `useLayoutEffect` (`Planner.tsx`).
+- **Toque perdido no roteiro:** enquanto a View Transition é capturada, o React descarta o evento, e um chip tocado logo ao abrir o Personalizar seguia o link e recarregava a página, perdendo a escolha. `StateLink` e "Desfazer" ouvem o clique direto do navegador. Fechar antes do fim do giro também não perde mais o que foi marcado.
+- **`qa:journey`:** duas checagens mediam no meio da rolagem ou da troca de cidade; agora esperam a condição.
+
 ### 27/12/2026 (4): ícones das quatro redes no site
 
 - Rodapé (pt e es), página Sobre e `sameAs` da organização com Instagram, YouTube, TikTok e Facebook, a partir de `SOCIAL` em `src/app/site.ts`. A Página do Facebook não tem nome de usuário: `facebook.com/roteirosc` é de outra conta, então o link usa o número.

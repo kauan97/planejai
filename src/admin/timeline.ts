@@ -35,10 +35,8 @@ function parseChanges(json: string | null | undefined): Change[] | undefined {
   }
 }
 
-const fmtShort = (iso: string) => {
-  const d = new Date(iso);
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }).format(d);
-};
+const SHORT = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const fmtShort = (iso: string) => SHORT.format(new Date(iso));
 
 export function buildTimeline(post: SocialPost, activity: Activity[]): TimelineEntry[] {
   const out: TimelineEntry[] = [];

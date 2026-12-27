@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "23 de dezembro de 2026";
+const UPDATED = "27 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -62,8 +62,8 @@ export default function PrivacyPage() {
           navegador, cookie nem nada que identifique você; não dá para saber quem fez o quê.
         </p>
         <p>
-          <strong>Resumo de cada roteiro:</strong> quando um roteiro aparece na tela, guardamos um resumo dele com um código aleatório que vale só para aquela aba: a hora
-          (arredondada), o destino, os dias, o mês, quantos adultos e quantas crianças (sem idades), a categoria, a ocasião, a faixa de orçamento, o estado de origem e
+          <strong>Resumo de cada roteiro:</strong> quando um roteiro aparece na tela, guardamos um resumo dele com um código aleatório que vale só para aquela aba: a data,
+          a hora e o minuto, o destino, os dias, o mês, quantos adultos e quantas crianças (sem idades), a categoria, a ocasião, a faixa de orçamento, o estado de origem e
           se o roteiro foi baixado em PDF, compartilhado, salvo, levou a um link de reserva ou recebeu nota. Não guardamos a marca &ldquo;Gestante&rdquo;, idades,
           preferências de comida, IP, navegador nem seu nome. O resumo é apagado depois de 90 dias.
         </p>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
           por até 13 meses. Não guardamos o endereço exato da página nem nada que identifique você.
         </p>
         <p>
-          <strong>&ldquo;Este lugar fechou?&rdquo;:</strong> quando você avisa que um lugar fechou ou está com informação errada, guardamos só a data, o destino, o lugar e o
+          <strong>&ldquo;Este lugar fechou?&rdquo;:</strong> quando você avisa que um lugar fechou ou está com informação errada, guardamos só a data e a hora, o destino, o lugar e o
           tipo do aviso, somados por dia, por até 24 meses. Nada sai do roteiro sozinho: conferimos antes.
         </p>
         <p>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
           QR code e o link curto funcionarem. Ele não tem nome, e-mail, dado de reserva nem a marca “Gestante” (com ela, o PDF usa o endereço completo), e é apagado depois de 12 meses sem uso (se estiver ligado a uma avaliação, fica o mesmo prazo dela, até 24 meses).
         </p>
         <p>
-          <strong>&ldquo;Esse roteiro ajudou?&rdquo;:</strong> guardamos a nota, o comentário (se você escrever), a data, o destino, os dias e o link curto do roteiro avaliado,
+          <strong>&ldquo;Esse roteiro ajudou?&rdquo;:</strong> guardamos a nota, o comentário (se você escrever), a data e a hora, o destino, os dias e o link curto do roteiro avaliado,
           para entender o que funcionou. Não pedimos nome nem e-mail. O comentário só aparece no site se você marcar que pode, sempre sem nome e depois de revisado por nós.
           Tudo é apagado em até 24 meses; para apagar antes, escreva para o e-mail de contato com a data e o texto.
         </p>

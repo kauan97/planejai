@@ -44,7 +44,7 @@ const sent = new Set<string>();
 
 /**
  * `detail`: for "reserva", what was clicked, as "<tipo>-<programa>" (e.g. "hospedagem-booking"); for "roteiro", the
- * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>"; for "formulario", the card. Never about the person.
+ * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>" (the position on screen), plus "-barata" when it was the cheapest; for "formulario", the card. Never about the person.
  */
 /** Listeners of every counted event (journey.ts adds the journey history without track importing it). */
 export const trackHooks: ((event: TrackEvent, detail?: string) => void)[] = [];

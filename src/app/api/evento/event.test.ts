@@ -62,6 +62,8 @@ describe("booking clicks", () => {
     expect(readEvent({ e: "quiz", destino: "bombinhas", d: "pergunta-2" }, H, "roteirosc.com.br")).toMatchObject({ event: "quiz", detail: "pergunta-2" });
     expect(readEvent({ e: "sugestoes", destino: "bombinhas" }, H, "roteirosc.com.br")).toMatchObject({ event: "sugestoes", detail: null });
     expect(readEvent({ e: "escolha", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBe("versao-3");
+    expect(readEvent({ e: "escolha", d: "versao-1-barata" }, H, "roteirosc.com.br")?.detail).toBe("versao-1-barata");
+    expect(readEvent({ e: "escolha", d: "versao-1-cara" }, H, "roteirosc.com.br")?.detail).toBeNull();
     expect(readEvent({ e: "quiz", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBeNull();
     expect(readEvent({ e: "escolha", d: "honeymoon" }, H, "roteirosc.com.br")?.detail).toBeNull();
     // Each card of the form (26/12/2026): only its name, never what was chosen.

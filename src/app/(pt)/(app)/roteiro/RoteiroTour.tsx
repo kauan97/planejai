@@ -26,7 +26,8 @@ import { arrivedWithPass } from "../_ui/track";
 import s from "../prototipo.module.css";
 
 export const TOUR_KEY = "planejai:tour-roteiro";
-/** The owl's "Personalizar" balloon: the tour explains the same, so finishing the tour counts as seeing it. */
+/** The owl's "Personalizar" balloon: the tour explains the same, so going to its last step counts as seeing it.
+ *  Skipping does not (27/12/2026: 6 of 10 skipped it and never heard of Personalizar). */
 const TIP_KEY = "planejai:dica-personalizar";
 /** Opens (detail true) or closes (false) the "Editar" menu of the tour's stop; StopMenu listens. */
 /** Fired when the tour ends: the booking card shines (ItineraryView). */
@@ -50,10 +51,10 @@ export const tourSeen = () => {
     return true; // storage blocked: never nag
   }
 };
-const markSeen = () => {
+const markSeen = (completed = false) => {
   try {
     localStorage.setItem(TOUR_KEY, "1");
-    localStorage.setItem(TIP_KEY, "1");
+    if (completed) localStorage.setItem(TIP_KEY, "1");
   } catch {}
 };
 
@@ -468,9 +469,9 @@ export function RoteiroTour({
   }, [open, step, light]);
 
   const finish = useCallback(
-    (toBooking: boolean) => {
+    (toBooking: boolean, completed = false) => {
       run.current++;
-      markSeen();
+      markSeen(completed);
       window.dispatchEvent(new CustomEvent(TOUR_MENU_EVENT, { detail: false }));
       onClose();
       // "Reservar sua viagem" winks once the page is back at the top (ItineraryView BookChecklist).
@@ -648,7 +649,7 @@ export function RoteiroTour({
               <button
                 type="button"
                 className={`${s.btn} ${s.tourBtn} ${final ? s.tourCta : ""}`}
-                onClick={() => (last ? finish(final) : go(index + 1))}
+                onClick={() => (last ? finish(final, true) : go(index + 1))}
               >
                 {last
                   ? final

@@ -1,4 +1,4 @@
-import { ago } from "@/admin/format";
+import { agoAt } from "@/admin/format";
 import { commentItems, commentLink, radarWithoutDraft, replyItems, sendingStale, type CommentItem, type ReplyItem } from "@/admin/ig-comments";
 import { requireAdmin } from "@/admin/session";
 import { REPLY_MAX } from "@/social/drafts";
@@ -115,7 +115,7 @@ function Reply({ r, now }: { r: ReplyItem; now: Date }) {
   return (
     <li>
       <p className="adm-meta">
-        {ago(r.commented_at, now)} ·{" "}
+        {agoAt(r.commented_at, now)} ·{" "}
         {r.media_permalink ? (
           <a href={r.media_permalink} target="_blank" rel="noopener noreferrer" >
             {r.media_caption ? `No post “${r.media_caption.slice(0, 60)}${r.media_caption.length > 60 ? "…" : ""}”` : "No nosso post"}
@@ -191,7 +191,7 @@ function Comment({ c, now }: { c: CommentItem; now: Date }) {
       <p className="adm-ig-source">
         <strong>{SOURCE(c)}</strong>
         <span className="adm-meta">
-          {c.media_type === "REELS" ? "Reel" : c.media_type === "CAROUSEL_ALBUM" ? "Carrossel" : "Post"} · {ago(c.posted_at, now)}
+          {c.media_type === "REELS" ? "Reel" : c.media_type === "CAROUSEL_ALBUM" ? "Carrossel" : "Post"} · {agoAt(c.posted_at, now)}
           {likes !== null && (
             <>
               {" · "}

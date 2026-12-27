@@ -1,4 +1,4 @@
-import { ago } from "@/admin/format";
+import { agoAt } from "@/admin/format";
 import { BUSINESS_STATUSES, contactHref, countBusiness, listBusiness, type BusinessRow, type BusinessStatus } from "@/admin/business";
 import { requireAdmin } from "@/admin/session";
 import { DESTINATIONS } from "@/data/destinations";
@@ -105,7 +105,7 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
   return (
     <li id={`n${r.id}`}>
       <p className="adm-meta">
-        #{r.id} · {ago(r.created_at, now)} · {TIPO[r.tipo] ?? r.tipo} · {cityOf(r.destino)}
+        #{r.id} · {agoAt(r.created_at, now)} · {TIPO[r.tipo] ?? r.tipo} · {cityOf(r.destino)}
         {r.faixa && ` · ${FAIXA[r.faixa] ?? r.faixa}`}
       </p>
       <p>
@@ -178,11 +178,11 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
       <ul className="adm-meta">
         <li>
           E-mail de recebido: {mailLabel(r.email_recebido, "recebido", r)}
-          {r.email_recebido_at && ` · ${ago(r.email_recebido_at, now)}`}
+          {r.email_recebido_at && ` · ${agoAt(r.email_recebido_at, now)}`}
         </li>
         <li>
           E-mail de aprovação: {mailLabel(r.email_aprovado, "aprovado", r)}
-          {r.email_aprovado_at && ` · ${ago(r.email_aprovado_at, now)}`}
+          {r.email_aprovado_at && ` · ${agoAt(r.email_aprovado_at, now)}`}
         </li>
       </ul>
       <form className="adm-form" method="post" action="/admin/acoes/negocio">
