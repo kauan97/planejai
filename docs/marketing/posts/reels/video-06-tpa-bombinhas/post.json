@@ -8,8 +8,9 @@
   "revision": 3,
   "contentHash": "2c4c5663ddbebe08",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-de248cbe-video-06-tpa-bombinhas.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-6f3bbee3-video-06-tpa-bombinhas-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-2354e302-video-06-tpa-bombinhas-neutro.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-6971b710-video-06-tpa-bombinhas-capa.jpg",
+    "neutral": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-2354e302-video-06-tpa-bombinhas-neutro.mp4"
   },
   "approvedAt": "2026-12-20T12:04:54-03:00",
   "publishedAt": "2026-12-20T12:05:34-03:00",
@@ -23,5 +24,22 @@
   "video": "video-06-tpa-bombinhas.mp4",
   "cover": "video-06-tpa-bombinhas-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-20T12:06:22-03:00"
+  "neutralVideo": "video-06-tpa-bombinhas-neutro.mp4",
+  "targets": {
+    "youtube": {
+      "title": "TPA de Bombinhas: como pagar a taxa uma vez só",
+      "description": "Vai de carro para Bombinhas? A taxa de entrada (TPA) pode sair uma vez só.\n\nComo funciona: de 15 de novembro a 15 de abril, uma câmera lê a placa na entrada. Não tem cancela. Você paga no site oficial da TPA, antes de ir ou em até 30 dias depois de entrar.\n\n1. Ficou na cidade? Paga uma vez, mesmo passando a semana.\n2. Saiu e voltou mais de 24 horas depois da entrada? Paga de novo.\n3. Vem do norte? Deixe o Beto Carrero e Balneário Camboriú para a ida ou para a volta, que é caminho.\n4. Praia do dia pelo vento: com vento sul, Bombas. Com nordeste, Zimbros.\n\nValor: R$ 40 por carro de passeio. Regras e isenções podem mudar: confira no site oficial antes de viajar.\n\nVocê vai para Bombinhas nesta temporada?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: SBT News (valor, 15/11/2026). Mapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #betocarrero #santacatarina",
+      "publishAt": "2026-12-28T11:45:00-03:00"
+    },
+    "facebook": {
+      "title": "TPA de Bombinhas: como pagar a taxa uma vez só",
+      "description": "Vai de carro para Bombinhas? A taxa de entrada (TPA) pode sair uma vez só.\n\nComo funciona: de 15 de novembro a 15 de abril, uma câmera lê a placa na entrada. Não tem cancela. Você paga no site oficial da TPA, antes de ir ou em até 30 dias depois de entrar.\n\n1. Ficou na cidade? Paga uma vez, mesmo passando a semana.\n2. Saiu e voltou mais de 24 horas depois da entrada? Paga de novo.\n3. Vem do norte? Deixe o Beto Carrero e Balneário Camboriú para a ida ou para a volta, que é caminho.\n4. Praia do dia pelo vento: com vento sul, Bombas. Com nordeste, Zimbros.\n\nValor: R$ 40 por carro de passeio. Regras e isenções podem mudar: confira no site oficial antes de viajar.\n\nVocê vai para Bombinhas nesta temporada?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: SBT News (valor, 15/11/2026). Mapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #betocarrero #santacatarina",
+      "publishAt": "2026-12-28T11:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "TPA de Bombinhas: como pagar a taxa uma vez só",
+      "description": "Vai de carro para Bombinhas? A taxa de entrada (TPA) pode sair uma vez só.\n\nComo funciona: de 15 de novembro a 15 de abril, uma câmera lê a placa na entrada. Não tem cancela. Você paga no site oficial da TPA, antes de ir ou em até 30 dias depois de entrar.\n\n1. Ficou na cidade? Paga uma vez, mesmo passando a semana.\n2. Saiu e voltou mais de 24 horas depois da entrada? Paga de novo.\n3. Vem do norte? Deixe o Beto Carrero e Balneário Camboriú para a ida ou para a volta, que é caminho.\n4. Praia do dia pelo vento: com vento sul, Bombas. Com nordeste, Zimbros.\n\nValor: R$ 40 por carro de passeio. Regras e isenções podem mudar: confira no site oficial antes de viajar.\n\nVocê vai para Bombinhas nesta temporada?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: SBT News (valor, 15/11/2026). Mapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #betocarrero #santacatarina",
+      "publishAt": "2026-12-28T11:45:00-03:00"
+    }
+  }
 }
