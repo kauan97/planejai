@@ -8,8 +8,9 @@
   "revision": 5,
   "contentHash": "b3e6e0c6559f1b18",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e6d0090a-video-16-fila-sc401.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-2f5995fc-video-16-fila-sc401-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-a09240f1-video-16-fila-sc401-neutro.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-cc282209-video-16-fila-sc401-capa.jpg",
+    "neutral": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-a09240f1-video-16-fila-sc401-neutro.mp4"
   },
   "approvedAt": "2026-12-24T10:57:08-03:00",
   "publishedAt": "2026-12-24T12:26:21-03:00",
@@ -84,5 +85,22 @@
   "video": "video-16-fila-sc401.mp4",
   "cover": "video-16-fila-sc401-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-24T12:27:28-03:00"
+  "neutralVideo": "video-16-fila-sc401-neutro.mp4",
+  "targets": {
+    "youtube": {
+      "title": "Fila na SC-401: por onde ir às praias de Floripa",
+      "description": "Fila na SC-401? Depende da praia. Os caminhos saindo da Ponte Hercílio Luz:\n\n1. Ingleses: 31 km pela SC-401. Pelo leste (Lagoa e Rio Vermelho) são uns 7 km a mais, e só compensa se a Lagoa estiver livre.\n2. Jurerê: 24 km, sem desvio (SC-401 e SC-402).\n3. Campeche: uns 15 km pela Via Expressa Sul e pelo elevado do Rio Tavares.\n\nVá cedo e volte antes das 16h. O horário vem de um dia de pico (02/01/2026): confira o trânsito antes de sair.\n\nPara qual praia você vai?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (02/01/2026) e © colaboradores do OpenStreetMap (distâncias). Narração com voz sintética.\n\n#florianopolis #floripa #santacatarina",
+      "publishAt": "2026-12-28T17:45:00-03:00"
+    },
+    "facebook": {
+      "title": "Fila na SC-401: por onde ir às praias de Floripa",
+      "description": "Fila na SC-401? Depende da praia. Os caminhos saindo da Ponte Hercílio Luz:\n\n1. Ingleses: 31 km pela SC-401. Pelo leste (Lagoa e Rio Vermelho) são uns 7 km a mais, e só compensa se a Lagoa estiver livre.\n2. Jurerê: 24 km, sem desvio (SC-401 e SC-402).\n3. Campeche: uns 15 km pela Via Expressa Sul e pelo elevado do Rio Tavares.\n\nVá cedo e volte antes das 16h. O horário vem de um dia de pico (02/01/2026): confira o trânsito antes de sair.\n\nPara qual praia você vai?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (02/01/2026) e © colaboradores do OpenStreetMap (distâncias). Narração com voz sintética.\n\n#florianopolis #floripa #santacatarina",
+      "publishAt": "2026-12-28T17:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "Fila na SC-401: por onde ir às praias de Floripa",
+      "description": "Fila na SC-401? Depende da praia. Os caminhos saindo da Ponte Hercílio Luz:\n\n1. Ingleses: 31 km pela SC-401. Pelo leste (Lagoa e Rio Vermelho) são uns 7 km a mais, e só compensa se a Lagoa estiver livre.\n2. Jurerê: 24 km, sem desvio (SC-401 e SC-402).\n3. Campeche: uns 15 km pela Via Expressa Sul e pelo elevado do Rio Tavares.\n\nVá cedo e volte antes das 16h. O horário vem de um dia de pico (02/01/2026): confira o trânsito antes de sair.\n\nPara qual praia você vai?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (02/01/2026) e © colaboradores do OpenStreetMap (distâncias). Narração com voz sintética.\n\n#florianopolis #floripa #santacatarina",
+      "publishAt": "2026-12-28T17:45:00-03:00"
+    }
+  }
 }
