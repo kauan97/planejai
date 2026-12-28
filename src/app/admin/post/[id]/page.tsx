@@ -68,8 +68,10 @@ function TargetCard({ post, name }: { post: SocialPost; name: TargetName }) {
           </>
         ) : target.status === "erro" ? (
           `Não saiu: ${target.error}`
+        ) : target.publishAt ? (
+          `Sai ${when(target.publishAt)}, na fila das outras redes. O Instagram segue o horário dele.`
         ) : (
-          "Sai junto com o Instagram, com o mesmo vídeo sem o logo do Instagram. Um não segura o outro."
+          "Sai junto com o Instagram. Um não segura o outro."
         )}
       </p>
     </section>

@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026: reposts nas outras redes e skeletons do admin (pedidos #10 e #11)
+
+- **Fila própria no YouTube, Facebook e TikTok:** cada rede aceita `publishAt` no `post.json`; o Instagram não muda. Os 5 reels com mais visualizações no Instagram saem primeiro nas outras redes, sem "Amanhã: ..." nem "link na bio": 06 (TPA), 16 (SC-401), 19 (Praia do Rosa), 13 (praias de Bombinhas) e 05 (vento sul), de 28/12 11h45 a 30/12 11h45. O 04 (Natal no Vale) tinha mais visualizações que o 13 e o 05, mas o tema acaba em dezembro.
+- **Em espera:** o 25 sai nas outras redes em 30/12 17h45 e o 26 em 31/12 11h45. O reel aprovado depois entra no fim dessa fila sozinho, ~5 horários atrás do Instagram.
+- **Skeletons do admin:** os cartões encolhiam até virar uma faixa no meio da tela (margem automática dentro de `grid`) e o menu ficava aberto por cima. Agora usam a moldura real da tela (`adm-main`, larga em Métricas, Jornada e Roteiros), o menu fecha no toque e um filtro da mesma tela só esmaece a página.
+
 ### 27/12/2026 (9): usuários simulados, limpeza do código e Lighthouse
 
 Pedido do tech lead. No ar em 28/12/2026.

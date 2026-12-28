@@ -49,6 +49,7 @@ import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTar
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
 import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, openTargets, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
+import { nextTargetSlot, withTargetTime } from "./target-queue";
 import { YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
@@ -368,6 +369,11 @@ async function approve(id: string, now: Date, revision?: number, publishAt?: str
     approved = { ...approved, publishAt };
     if (approved.contentHash) approved = { ...approved, contentHash: reviewHash(approved) };
     entry = { ...entry, post: approved };
+  }
+  const slot = nextTargetSlot(approved, readQueue(QUEUE_ROOT).map((e) => e.post));
+  if (slot) {
+    approved = withTargetTime(approved, slot);
+    console.log(`${id}: as outras redes têm fila; lá sai em ${slot}`);
   }
   writePost(entry.file, approved);
   console.log(`${id}: aprovado (revisão ${entry.post.revision}), sai a partir de ${entry.post.publishAt}.`);

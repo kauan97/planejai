@@ -86,6 +86,8 @@ const target = (mediaId: RegExp) => z
       .min(1)
       .refine((d) => new TextEncoder().encode(d).length <= YT_DESCRIPTION_MAX_BYTES, `no máximo ${YT_DESCRIPTION_MAX_BYTES} bytes`)
       .refine(noAngleBrackets, "descrição sem < e >"),
+    /** Its own time on this network, never before the post's. Left out: goes out with the post (28/12/2026). */
+    publishAt: z.iso.datetime({ offset: true }).optional(),
     status: z.enum(["publicado", "erro"]).optional(),
     /** The network's video id. Also kept on an error after the upload, so a retry never publishes twice. */
     mediaId: z.string().regex(mediaId).optional(),
@@ -272,6 +274,11 @@ export function openTargets(post: SocialPost): TargetName[] {
   return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
 }
 
+/** When a network may go out: the post's time or its own, whichever is later. */
+export function targetTime(post: SocialPost, name: TargetName): number {
+  return Math.max(Date.parse(post.publishAt), Date.parse(targetOf(post, name)?.publishAt ?? post.publishAt));
+}
+
 /** How long a failed network keeps the media in the release, so `social retry` still has something to send. */
 export const TARGET_RETRY_DAYS = 7;
 
@@ -282,8 +289,10 @@ export const TARGET_RETRY_DAYS = 7;
 export function mediaDone(post: SocialPost, now: Date = new Date()): boolean {
   if (post.status !== "publicado" || (post.stories ?? []).some((st) => st.status === undefined)) return false;
   if (openTargets(post).length > 0) return false;
-  const failed = targetNames(post).some((name) => targetOf(post, name)?.status === "erro");
-  return !failed || (post.publishedAt !== undefined && now.getTime() - Date.parse(post.publishedAt) >= TARGET_RETRY_DAYS * 86_400_000);
+  // An old reel sent again counts from the network's own time, not from when it was on Instagram.
+  return targetNames(post)
+    .filter((name) => targetOf(post, name)?.status === "erro")
+    .every((name) => post.publishedAt !== undefined && now.getTime() - Math.max(Date.parse(post.publishedAt), targetTime(post, name)) >= TARGET_RETRY_DAYS * 86_400_000);
 }
 
 /**

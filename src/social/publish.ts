@@ -5,7 +5,7 @@
 import type { BufferClient } from "./buffer";
 import { reelUrl, type FacebookClient } from "./facebook";
 import type { GraphClient, RecentMedia } from "./graph";
-import { isVideoFile, networkVideoUrl, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
+import { isVideoFile, networkVideoUrl, openTargets, targetOf, targetTime, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
 import { shortsUrl, type YoutubeClient } from "./youtube";
 
 export function isDue(post: SocialPost, now: Date): boolean {
@@ -150,8 +150,8 @@ export function applyStoryOutcome(
  * failure there does not hold the Short, and a failed Short never repeats the reel.
  */
 export function dueTargets(post: SocialPost, now: Date): TargetName[] {
-  if (post.status === "pendente" || !post.approvedAt || Date.parse(post.publishAt) > now.getTime() || !networkVideoUrl(post)) return [];
-  return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
+  if (post.status === "pendente" || !post.approvedAt || !networkVideoUrl(post)) return [];
+  return openTargets(post).filter((name) => targetTime(post, name) <= now.getTime());
 }
 
 export type TargetOutcome =

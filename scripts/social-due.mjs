@@ -14,6 +14,8 @@ import { join } from "node:path";
 
 const root = "docs/marketing/posts";
 const now = Date.now();
+/** targetTime in src/social/schema.ts: the post's time or the network's own, whichever is later. */
+const targetTime = (post, target) => Math.max(Date.parse(post.publishAt), Date.parse(target.publishAt ?? post.publishAt));
 /** TARGET_RETRY_DAYS in src/social/schema.ts. */
 const RETRY_MS = 7 * 86_400_000;
 for (const kind of existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []) {
@@ -24,16 +26,16 @@ for (const kind of existsSync(root) ? readdirSync(root, { withFileTypes: true })
     const post = JSON.parse(readFileSync(file, "utf8"));
     if (post.status === "aprovado" && Date.parse(post.publishAt) <= now) console.log(post.id);
     const targets = Object.entries(post.targets ?? {});
-    if (post.status !== "pendente" && post.approvedAt && Date.parse(post.publishAt) <= now && (post.neutralVideo ? post.uploaded?.neutral : post.uploaded?.video)) {
-      for (const [name, target] of targets) if (!target.status) console.log(`${post.id} ${name}`);
+    if (post.status !== "pendente" && post.approvedAt && (post.neutralVideo ? post.uploaded?.neutral : post.uploaded?.video)) {
+      for (const [name, target] of targets) if (!target.status && targetTime(post, target) <= now) console.log(`${post.id} ${name}`);
     }
     if (post.status === "publicado" && post.publishedAt) {
       (post.stories ?? []).forEach((st, i) => {
         const delay = (st.delayMinutes ?? 120) * 60_000;
         if (!st.status && st.url && Date.parse(post.publishedAt) + delay <= now) console.log(`${post.id} story ${i + 1}`);
       });
-      const retryOver = now - Date.parse(post.publishedAt) >= RETRY_MS;
-      const targetsDone = targets.every(([, t]) => t.status === "publicado" || (t.status === "erro" && retryOver));
+      const retryOver = (t) => now - Math.max(Date.parse(post.publishedAt), targetTime(post, t)) >= RETRY_MS;
+      const targetsDone = targets.every(([, t]) => t.status === "publicado" || (t.status === "erro" && retryOver(t)));
       if (!post.mediaRemovedAt && (post.stories ?? []).every((st) => st.status) && targetsDone) console.log(`${post.id} limpar`);
     }
   }

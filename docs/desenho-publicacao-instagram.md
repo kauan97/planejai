@@ -76,6 +76,9 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 - **Um vídeo só para todas as redes (tech lead, 27/12/2026):** reel novo traz `@roteiro_sc` sem ícone de rede. Vale para os que ainda não foram criados; os prontos ficam como estão.
 - `post.json` do reel ganha `targets.youtube`, `targets.facebook` e/ou `targets.tiktok`, cada um com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
 - Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube` (ou `facebook`, `tiktok`), com commit e push do `post.json`.
+- **Horário próprio por rede (28/12/2026):** `targets.<rede>.publishAt` é opcional; vale o maior entre ele e o `publishAt` do post, então nenhuma rede sai antes do Instagram. Sem ele, a rede sai junto com o post.
+- **Fila das outras redes:** enquanto houver rede esperando com horário próprio, o `approve` põe o reel novo no próximo horário livre (11h45 ou 17h45) depois do último (`src/social/target-queue.ts`). O Instagram segue a data dele. Para voltar a sair junto, tire o `publishAt` das redes.
+- **Repostar um reel antigo:** renderize a versão sem a chamada do dia seguinte nem o ícone, envie ao release, ponha em `neutralVideo` e `uploaded.neutral`, tire o `mediaRemovedAt` e preencha `targets` com o horário.
 - A mídia do release só é apagada quando todas as redes terminam; uma rede com erro segura os arquivos por 7 dias.
 - Sem os secrets, a rede sai com erro e abre uma issue (o Instagram publica normalmente).
 - `neutralVideo` é opcional e serve só ao reel antigo que tem o logo do Instagram na imagem: é a versão sem ele, enviada às outras redes no lugar do vídeo principal. Reel novo não usa. O motor de vídeo (`.cache/video/anim/engine.mjs`, fora do git) já esconde o ícone.

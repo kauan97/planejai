@@ -127,6 +127,11 @@ describe("fila das outras redes", () => {
       expect(run(reel({ ...live, targets: { youtube: { ...TEXT, status: "erro", error: "x" } } }))).toEqual([]);
       expect(run(reel({ ...live, targets: { youtube: { ...TEXT, status: "publicado", mediaId: ID, publishedAt: PUBLISHED.publishedAt } } }))).toEqual(["video-30-teste limpar"]);
       expect(run(reel({ publishAt: "2100-01-01T11:45:00-03:00" }))).toEqual([]);
+      const later = { youtube: { ...TEXT, publishAt: "2100-01-01T11:45:00-03:00" } };
+      expect(run(reel({ ...past, targets: later }))).toEqual(["video-30-teste"]);
+      expect(run(reel({ ...live, targets: later }))).toEqual([]);
+      const resent = { ...TEXT, status: "erro", error: "x", publishAt: new Date(Date.now() - 3600_000).toISOString() };
+      expect(run(reel({ ...live, publishedAt: "2020-01-02T11:45:00-03:00", targets: { youtube: resent } }))).toEqual([]);
     } finally {
       rmSync(dir, { recursive: true });
     }

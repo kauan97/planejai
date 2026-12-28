@@ -4,7 +4,7 @@
  * media removed). Pure, so it is tested without a Worker.
  */
 import type { Change } from "@/social/revision";
-import { TARGET_LABELS, targetNames, targetOf, type SocialPost } from "@/social/schema";
+import { TARGET_LABELS, targetNames, targetOf, targetTime, type SocialPost } from "@/social/schema";
 import { when } from "./format";
 import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
@@ -100,7 +100,7 @@ export function buildTimeline(post: SocialPost, activity: Activity[]): TimelineE
       out.push({ key: name, at: target.publishedAt, actor: "sistema", title: `Publicado no ${label}`, ...(target.permalink ? { link: { href: target.permalink, label: `Ver no ${label}` } } : {}) });
     }
     if (target?.status === "erro") {
-      out.push({ key: name, at: post.publishedAt ?? post.publishAt, actor: "sistema", title: `${label} falhou`, status: { label: target.error ?? "erro", tone: "erro" } });
+      out.push({ key: name, at: new Date(targetTime(post, name)).toISOString(), actor: "sistema", title: `${label} falhou`, status: { label: target.error ?? "erro", tone: "erro" } });
     }
   }
   if (post.mediaRemovedAt) out.push({ key: "removed", at: post.mediaRemovedAt, actor: "sistema", title: "Mídia apagada do release (cada rede guarda a dela)" });
