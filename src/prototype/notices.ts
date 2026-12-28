@@ -7,6 +7,7 @@
  * A notice stops showing after `validUntil` (trip start), so a stale price never reaches a new season:
  * re-check the source and move the date forward.
  */
+import { localToday } from "./today";
 import type { DestinationId } from "../data/destinations";
 import { nationalHolidays } from "./dates";
 import type { Lang } from "../i18n/lang";
@@ -35,6 +36,8 @@ type TripRule = {
   /** Peak week the trip has to touch (computed per year). */
   peak?: "carnival";
   needsCar?: boolean;
+  /** Only for trips with a pet. */
+  pet?: true;
   text: Bilingual;
   source: NoticeSource;
   /** ISO: not shown for trips starting after this date (the value or rule may change). */
@@ -82,10 +85,22 @@ const NSC_REVEILLON_BC: NoticeSource = {
 };
 const LOCAL_CURATION: NoticeSource = { url: "", checked: "2026-12-04", label: "Roteiro SC", local: true };
 
+const NSC_MORRO_IGREJA: NoticeSource = { url: "https://www.nsctotal.com.br/?p=6598617", checked: "2026-12-27", label: "NSC Total, visita ao Morro da Igreja com agendamento" };
 const NSC_SPITZKOPF: NoticeSource = { url: "https://www.nsctotal.com.br/?p=6806198", checked: "2026-12-05", label: "NSC Total, 30/03/2023" };
 const WIKI_MUSEU_AGUA: NoticeSource = { url: "https://pt.wikipedia.org/wiki/Museu_da_%C3%81gua_(Blumenau)", checked: "2026-12-09", label: "Wikipédia, Museu da Água (Blumenau)" };
 
 export const TRIP_RULES: TripRule[] = [
+  {
+    // Decree 29.014 of 27/02/2026: the city closed the sand to dogs, except two stretches with fixed hours.
+    id: "cachorro-na-areia",
+    destinations: ["florianopolis"],
+    pet: true,
+    text: {
+      pt: "Em Florianópolis, cachorro só pode na areia em dois trechos: 200 m no Campeche (altura da Rua Radialista Dakir Polidoro) e nos Ingleses (perto do Morro das Feiticeiras), até as 9h e depois das 17h. Nas outras praias, passeie pelo calçadão ou combine quem fica com ele.",
+      es: "En Florianópolis, los perros solo pueden estar en la arena en dos tramos: 200 m en Campeche (a la altura de la Rua Radialista Dakir Polidoro) y en Ingleses (cerca del Morro das Feiticeiras), hasta las 9 y después de las 17. En las otras playas, paseá por la vereda o combinen quién se queda con él.",
+    },
+    source: { url: "https://www.legisweb.com.br/legislacao/?id=491558", checked: "2026-12-27", label: "Decreto municipal 29.014/2026" },
+  },
   {
     id: "tpa-bombinhas",
     destinations: ["bombinhas"],
@@ -181,6 +196,26 @@ export const PLACE_RULES: PlaceRule[] = [
       es: "Mascota: en general el parque solo acepta animales chicos en caja de transporte o perro guía, y las fuentes no coinciden. Confirmá con el parque antes y resolvé dónde queda la mascota ese día.",
     },
     source: { url: "https://www.betocarrero.com.br/", checked: "2026-12-04", label: "Beto Carrero World" },
+  },
+  {
+    // Press sources only, no 2026 park document: always "confirm with the park".
+    id: "morro-da-igreja-booking",
+    places: ["morro-da-igreja", "morro-da-igreja-1010835049"],
+    text: {
+      pt: "A subida ao Morro da Igreja (vista da Pedra Furada) é gratuita, mas precisa de agendamento por veículo com o Parque Nacional de São Joaquim, em geral aberto cerca de uma semana antes e com vagas limitadas por dia. Confirme as regras com o parque antes de subir.",
+      es: "La subida al Morro da Igreja (vista de la Pedra Furada) es gratuita, pero requiere reserva por vehículo con el Parque Nacional de São Joaquim, que en general abre cerca de una semana antes y con cupos limitados por día. Confirmá las reglas con el parque antes de subir.",
+    },
+    source: NSC_MORRO_IGREJA,
+  },
+  {
+    // The same day of the "Serra leste": people expect the Morro da Igreja and must know why it is not a stop.
+    id: "corvo-branco-morro-da-igreja",
+    places: ["serra-corvo-branco"],
+    text: {
+      pt: "Quer ver também o Morro da Igreja, com a Pedra Furada? Ele fica nesta região e precisa de agendamento por veículo com o Parque Nacional de São Joaquim: confirme com o parque uma semana antes.",
+      es: "¿Querés ver también el Morro da Igreja, con la Pedra Furada? Queda en esta zona y requiere reserva por vehículo con el Parque Nacional de São Joaquim: confirmá con el parque una semana antes.",
+    },
+    source: NSC_MORRO_IGREJA,
   },
   {
     id: "corvo-branco-road",
@@ -361,6 +396,9 @@ function carnivalDays(dates: string[]): Set<string> {
 export type TripNotice = { id: string; text: string; source: NoticeSource };
 
 /** Trip-level notices for the Resumo, in the trip's language. */
+/** Cities where dogs are kept off the sand by decree (rule "cachorro-na-areia"): said on each beach stop too. */
+export const DOG_FREE_SAND: readonly string[] = ["florianopolis"];
+
 export function tripNotices(ctx: TripNoticeContext, lang: Lang): TripNotice[] {
   const start = ctx.dates[0] ?? "";
   const carnival = TRIP_RULES.some((r) => r.peak === "carnival") ? carnivalDays(ctx.dates) : new Set<string>();
@@ -369,6 +407,7 @@ export function tripNotices(ctx: TripNoticeContext, lang: Lang): TripNotice[] {
       (r.destinations as string[]).includes(ctx.destino) &&
       (!r.validUntil || start <= r.validUntil) &&
       (!r.needsCar || ctx.hasCar) &&
+      (!r.pet || ctx.pet) &&
       (!r.window || ctx.dates.some((d) => inWindow(d, r.window!))) &&
       (r.peak !== "carnival" || ctx.dates.some((d) => carnival.has(d))),
   ).map((r) => ({ id: r.id, text: r.text[lang], source: r.source }));
@@ -386,7 +425,7 @@ export function placeNotes(placeId: string, opts: { month: number; pet: boolean;
 }
 
 /** Places the engine leaves out on its own on this date (outside PlaceRule.season), still valid when chosen. */
-export function offSeasonIds(date: string, today = new Date().toISOString().slice(0, 10)): Set<string> {
+export function offSeasonIds(date: string, today = localToday()): Set<string> {
   return new Set(PLACE_RULES.filter((r) => r.season && !inSeason(r.season, date) && (!r.validUntil || r.validUntil >= today)).flatMap((r) => r.places));
 }
 

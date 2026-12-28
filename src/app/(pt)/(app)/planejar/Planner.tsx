@@ -1,5 +1,6 @@
 "use client";
 
+import { localToday } from "@/prototype/today";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -60,7 +61,7 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   const [picked, setPicked] = useState<string | null>(null);
   const update = (patch: Partial<TripParams>) => setTrip((t) => ({ ...t, ...patch }));
 
-  const QUIZ = pendingQuiz(trip.destino, answered, lang, trip);
+  const QUIZ = pendingQuiz(trip.destino, answered, lang, { adultos: trip.adultos + trip.idosos, criancas: trip.criancas });
   // Load "Montando" ahead (its code and static shell), so the step after the last answer never shows a blank page.
   const buildingPath = path("/planejar/montando");
   useEffect(() => router.prefetch(buildingPath), [router, buildingPath]);
@@ -189,11 +190,6 @@ function Stepper({ label, value, min, max, onChange, icons }: { label: string; v
 }
 
 const MAX_DAYS = 15;
-/** Today in the traveler's calendar, as YYYY-MM-DD (the form only renders in the browser). */
-const todayIso = () => {
-  const d = new Date();
-  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
-};
 
 /** Monthly rain and sea for the form (manifest): the destination's, or the mean of the listed cities for "Me recomende". */
 function climateOf(destino: TripParams["destino"]) {
@@ -251,7 +247,7 @@ function useAnchorArrival(anchor: string, onArrive?: () => void) {
 function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: Partial<TripParams>) => void; icons: PlannerIcons }) {
   const { t, T, lang, locale } = useI18n();
   const L = t.planner;
-  const today = todayIso();
+  const today = localToday();
   const tomorrow = tripEnd(today, 2);
   const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => formatDay(iso, locale, opts);
   const range = (start: string, last: string) => {
@@ -653,7 +649,7 @@ function TripForm({
           {icons.who}
           {L.who}
         </span>
-        <Stepper icons={icons} label={L.adults} value={trip.adultos} min={1} max={12} onChange={(v) => update({ adultos: v })} />
+        <Stepper icons={icons} label={L.adults} value={trip.adultos} min={trip.idosos > 0 ? 0 : 1} max={12} onChange={(v) => update({ adultos: v })} />
         <Stepper icons={icons} label={L.kids} value={ages.length} min={0} max={8} onChange={setKids} />
         <p id="falta-idade" role="alert" className={askAges && missingAge >= 0 ? s.fieldMissing : s.srOnly}>
           {askAges && missingAge >= 0 ? L.ageMissing(ages.length) : ""}
@@ -685,7 +681,7 @@ function TripForm({
             </select>
           </div>
         ))}
-        <Stepper icons={icons} label={L.seniors} value={trip.idosos} min={0} max={8} onChange={(v) => update({ idosos: v })} />
+        <Stepper icons={icons} label={L.seniors} value={trip.idosos} min={trip.adultos === 0 ? 1 : 0} max={8} onChange={(v) => update({ idosos: v })} />
         <div className={s.chips}>
           <button type="button" className={s.chip} aria-pressed={trip.pet} onClick={() => update({ pet: !trip.pet })}>
             {L.pet}

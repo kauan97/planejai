@@ -13,7 +13,7 @@ const GENERIC = new Set(["centro", "praia", "mirante", "lagoa", "trilha", "bar",
 const WALK =
   "(?:bairro|passear (?:em|no|na|por|pelo|pela)|passeio (?:em|no|na|por|pelo|pela)|(?:dar )?uma volta (?:em|no|na|por|pelo|pela)|caminhar (?:em|no|na|por|pelo|pela)|conhecer o bairro|conhecer|visitar|ver|ir (?:em|no|na|ao|a|pro|pra|para o|para a))";
 /** Words people drop when they name a place: the town at the end ("Projeto Tamar Florianópolis"), "World". */
-const TOWNS = "florianopolis|floripa|balneario camboriu|camboriu|bombinhas|urubici|itapema|penha|porto belo|navegantes|itajai|sc|world";
+const TOWNS = "florianopolis|floripa|balneario camboriu|camboriu|bombinhas|urubici|itapema|penha|porto belo|navegantes|itajai|blumenau|pomerode|garopaba|imbituba|sao joaquim|sc|world";
 const TRAILING = new RegExp(`(?: (?:${TOWNS}))+$`);
 const TOWN = new RegExp(`^(?:${TOWNS})$`);
 /** ...and the kind at the start of a long name ("Mirante da Serra do Rio do Rastro" → "Serra do Rio do Rastro"). */

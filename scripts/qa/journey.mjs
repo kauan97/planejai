@@ -96,7 +96,9 @@ const click = (selectorOrText) =>
 const setField = (selector, text) =>
   `(() => { const t = document.querySelector(${JSON.stringify(selector)}); if (!t) return false; const proto = t.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(proto, "value").set.call(t, ${JSON.stringify(text)}); t.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`;
 
-const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
+// From Curitiba: whoever lives in the destination sleeps at home, so there is no lodging to book (checked on its own).
+const ITINERARY = "/roteiro?de=4106902&dias=4&destino=florianopolis";
+const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
 
 // ---------------------------------------------------------------- Phone (390 px)
 {
@@ -385,7 +387,11 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: /Hercílio/.test(names) && /Passeio por Jurerê/.test(names), detail: names };
   });
   await check(b, "Não quero perder: trocar um pedido pede confirmação", async () => {
-    await b.ev(`document.querySelector("[class*=requestedBadge]")?.closest("[class*=stopBody]")?.querySelector("button[class*=iconAction]")?.click()`);
+    // Days 2+ start folded and inert on phones: open them, as the traveler would.
+    await b.ev(`[...document.querySelectorAll("section[id^=dia-] button")].filter((x) => /Ver dia completo/.test(x.textContent)).forEach((x) => x.click())`);
+    await wait(500);
+    // A request with nothing to swap (a single option) shows a note instead: tap one that opens the confirmation.
+    await b.ev(`[...document.querySelectorAll("[class*=requestedBadge]")].map((x) => x.closest("[class*=stopBody]")?.querySelector("button[aria-controls^=confirmar-]")).find(Boolean)?.click()`);
     const asked = (await b.until(`!!document.querySelector("[class*=confirmSwap]")`)) && (await b.until(`document.activeElement?.textContent === "Manter"`));
     await b.ev(`document.querySelector("[class*=confirmSwap]")?.scrollIntoView({ block: "center" })`);
     await b.shot("roteiro-pedido-confirmar-troca");
@@ -515,6 +521,13 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Link só para ver: sem controles de edição", async () => ({
     ok: (await b.ev(`!document.querySelector("a[title^=Trocar]") && !![...document.querySelectorAll("a")].find((x) => x.textContent.includes("Editar uma cópia"))`)) === true,
   }));
+  await b.go(AT_HOME);
+  await check(b, "Quem mora no destino dorme em casa: sem hospedagem no orçamento e com saída para quem está hospedado", async () => {
+    await b.ev(`document.querySelector("#resumo [class*=sectionPeek][aria-expanded=false]")?.click()`);
+    await wait(400);
+    const text = await b.ev(`document.body.textContent`);
+    return { ok: text.includes("Dormindo em casa") && text.includes("Já está hospedado por aqui?") && text.includes("Prefere dormir fora?") };
+  });
   // Reservar + Já tenho reserva, on a trip that flies (Campinas → Florianópolis).
   await b.go("/roteiro?de=3509502&dias=4&mes=3&destino=florianopolis&chegada=flight");
   await b.ev(`document.querySelector("[class*=offerRow]")?.closest("[class*=card]")?.scrollIntoView({ block: "center" })`);

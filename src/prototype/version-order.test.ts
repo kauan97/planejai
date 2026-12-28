@@ -30,6 +30,12 @@ describe("orderVersions", () => {
     expect(order([4000, 4500, 3180], "conforto", true)).toMatchObject({ ids: "cab", lead: "over" });
     expect(order([4500, 4000, 3180], "economico", true)).toMatchObject({ ids: "cba", lead: "over" });
   });
+  it("a stated budget the recommended one passes: the cheapest first, even with children or in Conforto", () => {
+    const o = (budget: number, fragile = true) => orderVersions(list(6500, 7000, 5800), (v) => v.total, { over: false, budget, categoria: "conforto", fragile });
+    expect(o(6000)).toMatchObject({ lead: "cheapest", saving: 700 });
+    expect(o(6000).shown.map((v) => v.id).join("")).toBe("cab");
+    expect(o(7000)).toMatchObject({ lead: "best", saving: 0 });
+  });
   it("works with a single version", () => {
     expect(order([3000])).toMatchObject({ ids: "a", lead: "best" });
   });

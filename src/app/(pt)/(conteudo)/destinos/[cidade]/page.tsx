@@ -86,7 +86,7 @@ export default async function CityHub({ params }: { params: Params }) {
             className={s.contentPhoto}
             src={photoSrc(cityCover, 1200)}
             srcSet={photoSrcSet(cityCover)}
-            sizes="(min-width: 760px) 704px, 100vw"
+            sizes="(min-width: 760px) 704px, calc(100vw - 32px)"
             width={cityCover.width}
             height={cityCover.height}
             alt={`${cityCoverPlace.name}, ${d.name}`}

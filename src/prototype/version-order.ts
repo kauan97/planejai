@@ -23,7 +23,7 @@ export type VersionOrder<T extends Versioned> = {
  * `fragile` (child, pregnancy, elderly, reduced mobility): the cheaper one may be a hostel or a camp site, so it gets
  * its badge where it is and never the first place.
  */
-export function orderVersions<T extends Versioned>(versions: readonly T[], cost: (v: T) => number, trip: { over: boolean; categoria: string; fragile: boolean }): VersionOrder<T> {
+export function orderVersions<T extends Versioned>(versions: readonly T[], cost: (v: T) => number, trip: { over: boolean; budget?: number | undefined; categoria: string; fragile: boolean }): VersionOrder<T> {
   const byCost = [...versions].sort((a, b) => cost(a) - cost(b));
   const lowest = byCost[0]!;
   const best = versions[0]!;
@@ -32,6 +32,11 @@ export function orderVersions<T extends Versioned>(versions: readonly T[], cost:
   const cheapest = next && gap(next, lowest) >= STEP ? lowest : null;
   const plain: VersionOrder<T> = { shown: [...versions], cheapest, lead: "best", saving: 0 };
   if (trip.over) return { ...plain, shown: byCost, lead: "over" };
+  // The recommended one passes the budget and another costs less: a ceiling was stated, so the cheapest leads,
+  // whoever travels (27/12/2026, a family with "no máximo 6 mil" saw a dearer card first).
+  if (trip.budget && cheapest && cheapest.id !== best.id && cost(best) > trip.budget) {
+    return { shown: [cheapest, ...versions.filter((v) => v.id !== cheapest.id)], cheapest, lead: "cheapest", saving: gap(best, cheapest) };
+  }
   if (trip.categoria !== "economico" && trip.categoria !== "mochileiro") return plain;
   if (!cheapest) return plain;
   if (cheapest.id === best.id) return { ...plain, lead: "both" };

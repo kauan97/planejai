@@ -7,6 +7,7 @@
  *   - the order ends near where the traveler arrived (same airport both ways, tech lead's decision);
  *   - each city gets at least 2 nights; the city the traveler picked first gets the extra night.
  */
+import { localToday } from "./today";
 import { DESTINATIONS, type DestinationId } from "../data/destinations";
 import { haversineKm } from "./cities";
 import { buildItinerary, buildVersions, itineraryCosts, originOf, tripDatesOf, withAirportOf, type BuildOptions, type Itinerary, type ItineraryCosts, type Pins, type Version } from "./engine";
@@ -15,7 +16,7 @@ import comboRoutes from "../../data/br/combo-routes.json";
 import type { TripParams } from "./params";
 import { travelerCount } from "./trip";
 
-export { COMBO_PAIRS, comboMinDays, comboPair, combinableWith, noCarChosen } from "./combo-pairs";
+export { comboMinDays, comboPair, combinableWith, noCarChosen } from "./combo-pairs";
 import { comboMinDays, comboPair, noCarChosen } from "./combo-pairs";
 const MIN_NIGHTS = 2;
 /** The mountains need 3 nights: the arrival and the moving day leave little time otherwise (travel-critic, 05/12/2026). */
@@ -89,7 +90,7 @@ export function planCombo(t: TripParams, flying: boolean): ComboPlan | null {
   return { legs: [leg1, leg2], airportOf };
 }
 
-export type Transfer = { from: string; to: string; fromCity: string; toCity: string; km: number; minutes: number; byCar: boolean; leaveAt: string; arriveAt: string; cost: number; heavyTraffic: boolean; busToBombinhas: boolean; mountain: boolean };
+export type Transfer = { from: string; to: string; fromCity: string; toCity: string; km: number; minutes: number; byCar: boolean; leaveAt: string; arriveAt: string; cost: number; /** The road takes the lunch hour. */ lunchOnRoad: boolean; heavyTraffic: boolean; busToBombinhas: boolean; mountain: boolean };
 
 const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(Math.round(minutes % 60)).padStart(2, "0")}`;
 const toMin = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
@@ -108,7 +109,7 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
   const head = chosen ?? probe[0];
   if (!head) return null;
   // One set of dates for the whole trip (only the month given: the best stretch for all the days), then each leg.
-  const whole = tripDatesOf({ ...t, com: undefined }, options.today ?? new Date().toISOString().slice(0, 10));
+  const whole = tripDatesOf({ ...t, com: undefined }, options.today ?? localToday());
   const plan = planCombo({ ...t, inicio: whole.dates[0] }, head.arrival.mode === "flight");
   if (!plan) return null;
   const [l1, l2] = plan.legs;
@@ -176,8 +177,8 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     const v2 = versionFor({ ...l2, trip: t2 });
     // Pins of leg 2: its first day takes what is left of the moving day after leg 1's slots.
     const moving = pins[l1.days - 1];
-    const pins2: Pins = moving ? [{ stops: moving.stops.slice(lastDay1.slots.length), rain: null }, ...pins.slice(l1.days)] : pins.slice(l1.days);
-    const it2 = buildItinerary(t2, v2, { ...options, pins: pins2 });
+    const pins2: Pins = moving ? [{ stops: moving.stops.slice(lastDay1.slots.length), rain: moving.rain }, ...pins.slice(l1.days)] : pins.slice(l1.days);
+    const it2 = buildItinerary(t2, v2, { ...options, pins: pins2, afterDrive: true });
     const people = Math.max(1, travelerCount(t));
     const cost = byCar ? km * EXAMPLE_PRICES.carPerKm : km * EXAMPLE_PRICES.busPerPerson.perKm * people;
     const transfer: Transfer = {
@@ -191,6 +192,7 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
       leaveAt: clock(leaveAt),
       arriveAt: clock(arriveAt),
       cost: Math.round(cost / 10) * 10,
+      lunchOnRoad: leaveAt <= 12 * 60 + 30 && leaveAt + minutes >= 13 * 60 + 30,
       heavyTraffic: traffic > 1,
       mountain,
       // Without a car, Bombinhas means an intercity bus to Porto Belo/Itajaí and a local one (travel-critic).
@@ -198,7 +200,9 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     };
     // One list of days: leg 1, the moving day (leg 1's morning + leg 2's afternoon), leg 2.
     const first2 = it2.days[0]!;
-    const movingDay = { ...lastDay1, slots: [...lastDay1.slots, ...first2.slots], free: [...lastDay1.free, ...first2.free], stops: [...lastDay1.stops, ...first2.stops], sunset: first2.sunset };
+    // A program after the move: the rainy plan is in the city they sleep in, not in the one left behind (travel-critic, 28/12/2026).
+    const rain = first2.stops.some((st) => st.role !== "meal" && st.role !== "night") ? { rainPlan: first2.rainPlan, rainFarKm: first2.rainFarKm, rainSwapTo: first2.rainSwapTo } : {};
+    const movingDay = { ...lastDay1, slots: [...lastDay1.slots, ...first2.slots], free: [...lastDay1.free, ...first2.free], stops: [...lastDay1.stops, ...first2.stops], sunset: first2.sunset, ...rain };
     const days = [...it1.days.slice(0, -1), movingDay, ...it2.days.slice(1)].map((d, i) => ({ ...d, number: i + 1 }));
     const merged: ComboItinerary = {
       ...it1,

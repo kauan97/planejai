@@ -58,4 +58,3 @@ export const PautaDaySchema = z
     }
     if (!ids.has(d.reserva)) ctx.addIssue({ code: "custom", path: ["reserva"], message: `reserva ${d.reserva} não existe` });
   });
-export type PautaDay = z.infer<typeof PautaDaySchema>;

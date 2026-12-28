@@ -1,5 +1,6 @@
 import { toolRobots } from "@/app/site";
 import { Suspense } from "react";
+import { DataPreload } from "@/app/(pt)/(app)/_ui/DataPreload";
 import { guideLinks } from "@/content/pages";
 import { RoteiroClient, RoteiroLoading } from "./RoteiroClient";
 
@@ -10,8 +11,11 @@ export const metadata = { title: "Seu roteiro", robots: toolRobots };
 
 export default function ItineraryPage() {
   return (
-    <Suspense fallback={<RoteiroLoading />}>
-      <RoteiroClient guides={guideLinks()} />
-    </Suspense>
+    <>
+      <DataPreload lang="pt" />
+      <Suspense fallback={<RoteiroLoading />}>
+        <RoteiroClient guides={guideLinks()} />
+      </Suspense>
+    </>
   );
 }

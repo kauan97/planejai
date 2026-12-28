@@ -4,7 +4,8 @@ import { LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { rememberOriginal } from "../../roteiro/original-trip";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
+import { budgetFit, budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
+import { localOriginName } from "@/prototype/origins";
 import { buildCombo, comboCosts } from "@/prototype/combo";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
@@ -46,6 +47,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const costsOf = new Map(versions.map((v) => { const c = combos.get(v.id); return [v.id, c ? comboCosts(trip, c) : itineraryCosts(trip, buildItinerary(trip, v))]; }));
   const cost = (v: (typeof versions)[number]) => costsOf.get(v.id)!;
   const origin = originOf(trip);
+  const originName = localOriginName(origin.name, lang);
   const people = travelerCount(trip);
   const query = tripQuery(trip);
   const plan = budgetPlan(trip, versions);
@@ -53,6 +55,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   // Over budget, or a cheap trip asked for: the cheapest version first (version-order.ts).
   const { shown, cheapest, lead, saving } = orderVersions(versions, (v) => cost(v).total, {
     over,
+    budget: trip.orcamento,
     categoria: trip.categoria,
     fragile: trip.criancas.length > 0 || trip.idosos > 0 || trip.gest || trip.mobilidade,
   });
@@ -66,9 +69,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
           ? { icon: "wallet", text: S.cheapestBadge }
           : null;
   const best = versions[0]!;
+  /** Lives in the destination and sleeps at home: no lodging in the price, so no word about it. */
+  const sleepsHome = best.arrival.mode === "local" && !trip.hosp;
+  /** The middle of the range fits and its top does not: said on the card, not only in the itinerary (27/12/2026). */
+  const maybeOf = (v: (typeof versions)[number]) => {
+    const fit = budgetFit(cost(v).total, trip.orcamento);
+    return fit?.kind === "maybe" ? fit.overTop : 0;
+  };
   /** A cheaper category than the recommended one: the card says what changes, the price alone looks like a free gain. */
   const simplerOf = (v: (typeof versions)[number]) =>
-    CATEGORY_ORDER.indexOf(v.category) >= CATEGORY_ORDER.indexOf(best.category) ? null : v.category === "mochileiro" ? S.simplerHostel : S.simpler;
+    CATEGORY_ORDER.indexOf(v.category) >= CATEGORY_ORDER.indexOf(best.category) ? null : v.category === "mochileiro" && !(v.arrival.mode === "local" && !trip.hosp) ? S.simplerHostel : S.simpler;
   const dest = destinationOf(destino);
   // Funnel: the versions were shown (once per destination and length in this tab).
   useEffect(() => {
@@ -78,6 +88,8 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   // Came from "Prefere X?": the way back to the city we had picked (`ou`, only on this screen).
   const before = LISTED_IDS.find((id) => id === raw.ou && id !== destino) ?? null;
   const other = before ?? current?.second ?? null;
+  // The floor counts on the family's own car and no card drives: said out loud, or the two prices look like a mistake.
+  const floorByCar = plan?.floor.mode === "own_car" && !versions.some((v) => v.arrival.mode === "own_car");
   const maxLine = plan ? Math.max(plan.budget, plan.floor.total) : 1;
 
   return (
@@ -86,8 +98,8 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
         {over && plan ? (
           <Mascot mood="worried">
             {plan.firm
-              ? S.firm(fmt(plan.budget), t.common.people(people), trip.dias, dest.shortName, origin.name, fmt(plan.floor.total))
-              : S.tightOwl(fmt(plan.floor.total), fmt(plan.budget))}
+              ? S.firm(fmt(plan.budget), t.common.people(people), trip.dias, dest.shortName, originName, fmt(plan.floor.total), floorByCar)
+              : (plan.floor.total <= plan.budget ? S.barelyOwl : S.tightOwl)(fmt(plan.floor.total), fmt(plan.budget), floorByCar)}
           </Mascot>
         ) : (
           <Mascot mood="wave">
@@ -105,7 +117,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               </>
             ) : (
               <>
-                {(lead === "cheapest" ? S.threeCheapest : S.three)(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
+                {(lead === "cheapest" ? S.threeCheapest : S.three)(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) && destino === "urubici" ? S.serra : dest.shortName)}
                 <strong>{best.title}</strong>.
               </>
             )}
@@ -141,7 +153,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
           </span>
           <span>
             <Icon name="mapPin" size={16} />
-            {S.from(origin.name)}
+            {S.from(originName)}
           </span>
           {trip.orcamento ? (
             <span>
@@ -206,10 +218,10 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               .
             </p>
             <p className={s.small} style={{ margin: 0 }}>
-              {plan.maxDays >= 1 ? S.maxDays(fmt(plan.budget), plan.maxDays) : S.noDay(fmt(plan.budget), origin.name)}
+              {plan.maxDays >= 1 ? S.maxDays(fmt(plan.budget), plan.maxDays) : S.noDay(fmt(plan.budget), originName)}
             </p>
             <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
-              {S.reserveNote}
+              {sleepsHome ? S.reserveNoteHome : S.reserveNote}
             </p>
           </section>
 
@@ -235,7 +247,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
         </div>
       )}
 
-      {over && <h2 className={s.h3}>{S.anyway}</h2>}
+      {over && plan && (
+        <div className={s.stackSm} style={{ gap: 4 }}>
+          <h2 className={s.h3}>{S.anyway}</h2>
+          {cost(shown[0]!).total > plan.floor.total + 50 && (
+            <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+              {S.anywayNote(fmt(plan.floor.total), sleepsHome)}
+            </p>
+          )}
+        </div>
+      )}
 
       <div className={s.suggestGrid}>
         {shown.map((v, i) => {
@@ -281,6 +302,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
                 <Icon name="info" size={14} />
                 {S.over(fmt(cost(v).gap!))}
               </div>
+            )}
+            {maybeOf(v) > 0 && (
+              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                {S.mayExceed(fmt(maybeOf(v)))}
+              </p>
+            )}
+            {cost(v).unpriced.length > 0 && (
+              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                {S.unpriced(cost(v).unpriced.length)}
+              </p>
             )}
 
             <div className={s.row}>

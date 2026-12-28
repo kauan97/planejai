@@ -776,7 +776,7 @@
    "description": null
   },
   "la-cave": {
-   "of": "f5e52114",
+   "of": "9c961d4f",
    "why": "Local en el centro que, según su sitio, es un bar.",
    "description": null
   },
@@ -1311,8 +1311,8 @@
    "description": null
   },
   "ponte-hercilio-luz": {
-   "of": "9091157e",
-   "why": "El puente más antiguo entre la isla y el continente: obra iniciada en 1922 (OSM) e inaugurada en 1926.",
+   "of": "43ae4349",
+   "why": "El puente más antiguo entre la isla y el continente: obra iniciada en 1922 e inaugurada en 1926.",
    "description": "El puente más antiguo entre la isla de Florianópolis y el continente, con obra iniciada en 1922 e inaugurada en 1926."
   },
   "ponto-do-cafe": {
@@ -1366,8 +1366,8 @@
    "description": null
   },
   "praia-da-armacao": {
-   "of": "e8980cd8",
-   "why": "Playa de arena en el sur de la isla, marcada en OSM como punto de surf.",
+   "of": "c047328a",
+   "why": "Playa de arena en el sur de la isla, punto de surf.",
    "description": "Playa de arena en el barrio Armação, en el sur de la isla, con punto de surf."
   },
   "praia-da-barra-da-lagoa": {
@@ -1416,8 +1416,8 @@
    "description": null
   },
   "praia-da-joaquina": {
-   "of": "76dd5cfa",
-   "why": "Playa de mar abierto cerca de la Lagoa da Conceição, marcada en OSM como punto de surf.",
+   "of": "e717a963",
+   "why": "Playa de mar abierto cerca de la Lagoa da Conceição, punto de surf.",
    "description": "Playa de arena en la zona de la Lagoa da Conceição, con punto de surf."
   },
   "praia-da-lagoinha": {
@@ -1441,8 +1441,8 @@
    "description": "Playa de arena del barrio Canasvieiras, en el norte de la isla."
   },
   "praia-de-ponta-das-canas": {
-   "of": "1dca8d1b",
-   "why": "Playa de arena en el norte de la isla, con acceso público marcado en OSM.",
+   "of": "4340325f",
+   "why": "Playa de arena en el norte de la isla, con acceso público.",
    "description": null
   },
   "praia-do-bom-abrigo": {
@@ -1456,8 +1456,8 @@
    "description": null
   },
   "praia-do-campeche": {
-   "of": "937d55ec",
-   "why": "Playa larga de mar abierto en el sur de la isla, marcada en OSM como punto de surf.",
+   "of": "c0c1ea9f",
+   "why": "Playa larga de mar abierto en el sur de la isla, punto de surf.",
    "description": "Playa de arena en el barrio Campeche, en el sur de la isla, con punto de surf."
   },
   "praia-do-forte": {
@@ -1476,13 +1476,13 @@
    "description": null
   },
   "praia-do-matadeiro": {
-   "of": "256143f5",
-   "why": "Playa de mar abierto en el sur de la isla, al lado de Armação, marcada en OSM como punto de surf.",
+   "of": "55c012cc",
+   "why": "Playa de mar abierto en el sur de la isla, al lado de Armação, punto de surf.",
    "description": "Playa de arena en el sur de la isla, con punto de surf."
   },
   "praia-do-mocambique": {
-   "of": "8995f748",
-   "why": "Playa larga de mar abierto en el este de la isla, marcada en OSM como punto de surf.",
+   "of": "def2cbd0",
+   "why": "Playa larga de mar abierto en el este de la isla, punto de surf.",
    "description": "Playa de arena en el este de la isla, con punto de surf."
   },
   "praia-do-morro-das-pedras": {
@@ -1506,8 +1506,8 @@
    "description": null
   },
   "praia-do-rio-tavares": {
-   "of": "129f0b6a",
-   "why": "Tramo de mar abierto entre Joaquina y Campeche, marcado en OSM como punto de surf.",
+   "of": "ef4f8afa",
+   "why": "Tramo de mar abierto entre Joaquina y Campeche, punto de surf.",
    "description": null
   },
   "praia-do-rita": {
@@ -1531,8 +1531,8 @@
    "description": null
   },
   "praia-dos-ingleses": {
-   "of": "9b08f716",
-   "why": "Playa de arena en el norte de la isla, marcada en OSM como punto de surf.",
+   "of": "f1f1b347",
+   "why": "Playa de arena en el norte de la isla, punto de surf.",
    "description": "Playa de arena en el barrio Ingleses, en el norte de la isla."
   },
   "praia-dos-naufragados": {
@@ -1791,8 +1791,8 @@
    "description": null
   },
   "trilha-das-feiticeiras": {
-   "of": "ff6ba19c",
-   "why": "Sendero de tierra en el norte de la isla, en Praia Brava, bien señalizado según OSM.",
+   "of": "e1ebb74f",
+   "why": "Sendero de tierra en el norte de la isla, en Praia Brava, bien señalizado.",
    "description": null
   },
   "trilha-das-piscinas": {
@@ -1806,8 +1806,8 @@
    "description": null
   },
   "trilha-do-dolmen-da-oracao": {
-   "of": "b2431f04",
-   "why": "Sendero en Barra da Lagoa que lleva al Dólmen da Oração, registrado en OSM como sitio arqueológico.",
+   "of": "52841cb1",
+   "why": "Sendero en Barra da Lagoa que lleva al Dólmen da Oração, sitio arqueológico.",
    "description": null
   },
   "trilha-do-farol-barra-da-lagoa": {
@@ -1866,8 +1866,8 @@
    "description": null
   },
   "velha-figueira": {
-   "of": "f85fbd70",
-   "why": "Higuera centenaria, de 1871 (a confirmar), símbolo de la Praça XV.",
+   "of": "9cc67a53",
+   "why": "Higuera centenaria, símbolo de la Praça XV.",
    "description": null
   },
   "vipizza": {

@@ -1,5 +1,6 @@
 "use client";
 
+import { localToday } from "@/prototype/today";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DESTINATIONS } from "@/data/destinations";
@@ -18,7 +19,7 @@ export function ViagensClient({ icons }: { icons: { open: ReactNode; device: Rea
   const [trips, setTrips] = useState<SavedTrip[] | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const [guides, setGuides] = useState<SavedGuide[]>([]);
   const refresh = () => {
     setTrips(sortTrips(listTrips(), today));
@@ -32,9 +33,9 @@ export function ViagensClient({ icons }: { icons: { open: ReactNode; device: Rea
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (trips === null) return <div className={s.skeleton} aria-busy="true" />;
+  if (trips === null) return <div className={s.tripsPage} aria-busy="true" />;
   return (
-    <div className={`${s.narrow} ${s.stack}`}>
+    <div className={`${s.narrow} ${s.stack} ${s.tripsPage}`}>
       <div className={s.between}>
         <h1 className={s.h2}>{V.title}</h1>
         <Link href={path("/")} className={`${s.btnSoft} ${s.tapTarget} ${s.nowrap}`}>

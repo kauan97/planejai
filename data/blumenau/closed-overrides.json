@@ -129,5 +129,34 @@
     },
     "verificadoEm": "2026-12-13"
   },
-  {"id": "1824-cafe-bistro", "tipo": "permanente", "motivo": "Consta como fechada para sempre.", "fonte": {"url": "https://wanderlog.com/list/geoCategory/208895", "label": "Wanderlog"}, "verificadoEm": "2026-12-14"}
+  {
+    "id": "1824-cafe-bistro",
+    "tipo": "permanente",
+    "motivo": "Consta como fechada para sempre.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/208895",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-14"
+  },
+  {
+    "id": "blumenau",
+    "tipo": "engano",
+    "motivo": "O registro só traz o nome da cidade, sem site nem telefone: não dá para saber que bar é.",
+    "fonte": {
+      "url": "https://overturemaps.org/",
+      "label": "Overture Maps"
+    },
+    "verificadoEm": "2026-12-27"
+  },
+  {
+    "id": "blumenau-blumenau",
+    "tipo": "engano",
+    "motivo": "O registro só traz o nome da cidade, sem site nem telefone: não dá para saber que bar é.",
+    "fonte": {
+      "url": "https://overturemaps.org/",
+      "label": "Overture Maps"
+    },
+    "verificadoEm": "2026-12-27"
+  }
 ]

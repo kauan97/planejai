@@ -320,9 +320,6 @@ export function targetProblem(post: SocialPost): string | undefined {
 }
 
 export type SocialPost = z.infer<typeof SocialPostSchema>;
-export type ReelPost = Extract<SocialPost, { type: "reel" }>;
-export type CarouselPost = Extract<SocialPost, { type: "carousel" }>;
-export type ImagePost = Extract<SocialPost, { type: "image" }>;
 export type SocialStory = NonNullable<SocialPost["stories"]>[number];
 
 export type MediaSlot = "video" | "cover" | "image" | "story" | "neutral";

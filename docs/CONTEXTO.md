@@ -70,6 +70,28 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (9): usuários simulados, limpeza do código e Lighthouse
+
+Pedido do tech lead. No ar em 28/12/2026.
+
+- **Usuários simulados:** 32 perfis (grupos, idades, bolsos, origens e temperamentos diferentes) geraram o roteiro pelo "Conte sua viagem" e pelo formulário e criticaram o que receberam, em 3 rodadas. Nota média 3,7 → 3,9 → 4,5 (de 10); baixariam o PDF 4 → 6 → 10 de 32. A 3ª nota é anterior aos últimos ajustes. Serve para achar defeito, não para prever nota de gente.
+- **Leitura do texto livre:** hora de saída, orçamento, pernoite na estrada, cidade citada e grupos lidos com mais acerto; o que não dá para atender é dito na tela.
+- **Dias:** a manhã depois da balada começa às 10h30 e a balada só cai em sexta ou sábado; sem trilha no dia da volta quando já houve outra; mar abaixo de 20 °C encurta a praia (2 h) sem tirá-la do inverno; um pôr do sol em praia voltada para o oeste quando há uma perto; 2ª vinícola em viagem de 4 dias ou mais para quem pediu; cadeirante com até 4 paradas; barco sem bebê; jantar 2h30 depois do café colonial; café entre os planos de chuva; penalidade para restaurante muito concorrido.
+- **Estrada:** velocidade calibrada com o OSRM (erro médio do tempo 13,7% → 7,7%); almoço no caminho na troca de cidade, na tela e no PDF.
+- **Avisos novos:** fuso de quem vem de AM, RO, RR, MT, MS e AC; quem viaja só; jantar de 12/06.
+- **Limpeza:** saiu o `LinkPending.tsx`, 19 classes do `prototipo.module.css` (−6 kB), 11 textos sem uso por idioma e exportações sem quem as importasse. `sharp` declarado no `devDependencies` (era usado sem estar lá).
+- **Lighthouse:** medido em produção local (`next start`), 22 páginas-tipo e as outras 67 do sitemap, celular e desktop.
+  - **Públicas:** desktop 99–100 em tudo; celular 78–94 de desempenho (maioria 85–91) e 100 em acessibilidade, boas práticas e SEO; CLS 0. O que segura o celular é a foto de capa do Unsplash (LCP simulado de 2,5–3,4 s; hotlink obrigatório) e o JS.
+  - **Ferramenta:** desktop 82–99; celular `planejar` 80, `sugestoes` 62, `roteiro` 55, `r` 49. O peso é o motor (tarefa de ~0,9 s em celular fraco). SEO 63–69 é só o `noindex`, de propósito.
+  - **Corrigido:** saltos de `/viagens` (CLS 0,317 → 0) e do roteiro no desktop (0,062 → no máximo 0,018); cabeçalho e logo do rodapé só fazem prefetch na intenção (`IntentLink.tsx`; ~130–170 kB a menos por visita); foto de capa no tamanho certo (`UNSPLASH_WIDTHS`, 298 → 245 kB no iPhone); dados da viagem adiantados por script inline em roteiro e sugestões (`preload-script.ts`; LCP com limite real de rede 7,7 → 6,4 s e 5,8 → 4,9 s).
+  - **`inlineCss` true × false (mediana de 3, celular):** `false` dá +5 a +10 de nota nas públicas, metade do TBT e −85 kB, mas LCP +0,1 a +0,25 s em home, hub e planejar. Desligado em 28/12/2026 (ok do tech lead), com o CSS em cache de 1 ano. Religar se o LCP em campo dos guias passar de 2,5 s (p75).
+  - **Não medido:** telas logadas do `/admin`.
+- **Bug do "hoje" em UTC:** entre 21h e 0h, "amanhã" no "Conte sua viagem" virava depois de amanhã. Corrigido em `src/prototype/today.ts` (`localToday`).
+- **Quem mora a menos de 25 km dorme em casa:** sem hospedagem no custo nem botão de reserva, e o deslocamento parte de casa.
+- **Ajustes dos revisores (28/12/2026):** o bônus dos lugares de assinatura e do bairro da base só vale na região do dia; estrada longa da serra a 50 km/h; piscinas de pedra fora de maio a outubro para criança pequena e gestante; sem carro, pôr do sol a até 9 km da base; no dia de troca de cidade, pôr do sol e jantar perto da base nova e plano de chuva da cidade de chegada; aviso de temporada da balada na própria parada. Testes em `src/prototype/reviewed-days.test.ts`. O motor mudou alguns dias dos guias estáticos (Bombinhas, Urubici e a chuva de BC e Floripa); URL, title e H1 iguais.
+- **Cache:** `/_next/static/*` com cache imutável de 1 ano em `public/_headers`.
+- **Limites, sem fonte para resolver:** preço por lugar, dieta confirmada, ônibus urbano, valor de ingresso, segurança por lugar, calendário do Beto Carrero.
+
 ### 27/12/2026 (7): tour do roteiro em 3 passos
 
 Item 5d do [desenho do funil](desenho-melhorias-funil.md): 6 de cada 10 pessoas pulavam o tour longo.

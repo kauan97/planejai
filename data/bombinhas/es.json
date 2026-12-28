@@ -56,7 +56,7 @@
    "description": null
   },
   "caffe-haus": {
-   "of": "37f659cd",
+   "of": "b2df5b08",
    "why": "Local en el centro de Bombinhas que, por el nombre, es un café.",
    "description": null
   },
@@ -71,8 +71,8 @@
    "description": null
   },
   "casa-do-homem-do-mar": {
-   "of": "a112983d",
-   "why": "Museo en Bombas cuyo nombre remite a la vida en el mar.",
+   "of": "281a78a6",
+   "why": "Museo en Bombas.",
    "description": null
   },
   "casa-jaguar": {
@@ -81,7 +81,7 @@
    "description": "Jardín cervecero."
   },
   "casarao-da-massa": {
-   "of": "cb34d72d",
+   "of": "8b1a4b26",
    "why": "Restaurante en el centro de Bombinhas que, por el nombre, hace pastas.",
    "description": null
   },
@@ -101,7 +101,7 @@
    "description": null
   },
   "concha-das-ostras": {
-   "of": "76ec466a",
+   "of": "8b1a4b26",
    "why": "Restaurante en el centro de Bombinhas que, por el nombre, tiene ostras en la carta.",
    "description": null
   },
@@ -141,7 +141,7 @@
    "description": null
   },
   "frango-da-praia": {
-   "of": "e58155e2",
+   "of": "0cff8e34",
    "why": "Local sencillo en el centro de Bombinhas que, por el nombre, hace pollo.",
    "description": null
   },
@@ -461,7 +461,7 @@
    "description": null
   },
   "restaurante-e-petiscaria-casa-da-lagosta": {
-   "of": "0da65d4c",
+   "of": "933ee22e",
    "why": "Restaurante y picadas en el centro de Bombinhas que, por el nombre, hace pescados y mariscos.",
    "description": null
   },
@@ -486,7 +486,7 @@
    "description": null
   },
   "sabores-do-mar": {
-   "of": "64b81e27",
+   "of": "57d4cad5",
    "why": "Restaurante en Canto Grande que, por el nombre, hace pescados y mariscos.",
    "description": null
   },

@@ -111,8 +111,8 @@
    "description": null
   },
   "cafe-du-centre": {
-   "of": "ce7ec5d5",
-   "why": "Cafetería y dulcería en el centro de Itapema, según la descripción de OSM.",
+   "of": "cb68621b",
+   "why": "Cafetería y dulcería en el centro de Itapema.",
    "description": null
   },
   "california-bar-e-restaurante": {
@@ -181,8 +181,8 @@
    "description": null
   },
   "churrascaria-ferrari": {
-   "of": "279a0fae",
-   "why": "Parrilla en el centro, con sistema de espeto corrido según la descripción de OSM.",
+   "of": "d8d27472",
+   "why": "Parrilla en el centro, con sistema de espeto corrido.",
    "description": null
   },
   "churrascaria-imperio-de-restaurante": {
@@ -366,8 +366,8 @@
    "description": null
   },
   "mirante-da-praia-vermelha": {
-   "of": "eb7a68a2",
-   "why": "Mirador sobre Praia Vermelha, en Penha, marcado en OSM como punto de vuelo libre.",
+   "of": "51946ffb",
+   "why": "Mirador sobre Praia Vermelha, en Penha, punto de vuelo libre.",
    "description": null
   },
   "mirante-de-taquarinhas": {
@@ -391,7 +391,7 @@
    "description": null
   },
   "o-pescador": {
-   "of": "16baa214",
+   "of": "546c66c2",
    "why": "Restaurante en Canto da Praia, en Itapema; por el nombre, con pescados y mariscos.",
    "description": null
   },
@@ -501,8 +501,8 @@
    "description": null
   },
   "praca-do-trapiche": {
-   "of": "7ceecd6e",
-   "why": "Plaza en Armação do Itapocorói, en Penha, marcada como histórica en OSM.",
+   "of": "910fd302",
+   "why": "Plaza histórica en Armação do Itapocorói, en Penha.",
    "description": null
   },
   "praia-alegre": {
@@ -591,8 +591,8 @@
    "description": null
   },
   "praia-do-pinho": {
-   "of": "d4cedb7c",
-   "why": "Playa naturista en Interpraias, según la nota ligada al lugar en OSM; tenelo en cuenta.",
+   "of": "5d8aadf7",
+   "why": "Playa naturista en Interpraias; tenelo en cuenta.",
    "description": "Playa naturista de Balneário Camboriú, en la zona de Interpraias."
   },
   "praia-do-porto": {

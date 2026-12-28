@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { destinationData } from "./data";
 
 const CLIMATE = destinationData("florianopolis").climate;
-import { candidatePeriods, easter, longWeekends, nationalHolidays, peaksOf, pickDates, tripEnd, weekdayOf } from "./dates";
+import { holidayNamesIn, candidatePeriods, easter, longWeekends, nationalHolidays, peaksOf, pickDates, tripEnd, weekdayOf } from "./dates";
 
 describe("holidays", () => {
   it("computes Easter and the movable dates", () => {
@@ -30,6 +30,21 @@ describe("pickDates", () => {
   it("stays away from Christmas–New Year when another option costs the same workdays", () => {
     const { start } = pickDates(12, 4, CLIMATE, "2026-11-06");
     expect(start < "2026-12-21").toBe(true);
+  });
+
+  it("keeps the trip inside the month, off the crowds and on the party nights when asked (27/12/2026)", () => {
+    const T = "2026-12-27";
+    for (const [m, d] of [[2, 10], [3, 5], [4, 4], [5, 3]] as const) expect(tripEnd(pickDates(m, d, CLIMATE, T).start, d).slice(5, 7)).toBe(String(m).padStart(2, "0"));
+    for (const m of [1, 4, 5, 9, 10, 11]) {
+      const { start, reasons } = pickDates(m, 4, CLIMATE, T, "pt", false, "BR", { quiet: true });
+      expect(holidayNamesIn(Array.from({ length: 4 }, (_, i) => tripEnd(start, i + 1)))).toEqual([]);
+      if (m === 1) expect(start > "2027-01-10").toBe(true);
+      expect(reasons.join(" ")).toMatch(/Longe de feriado/);
+    }
+    const party = pickDates(3, 4, CLIMATE, T, "pt", false, "BR", { party: true });
+    expect([4, 5]).toContain(weekdayOf(party.start));
+    expect(holidayNamesIn(["2027-09-07"])).toHaveLength(1);
+    expect(holidayNamesIn(["2027-02-08"])).toEqual([]); // Carnaval is a peak, named by peaksOf
   });
 
   it("rides a holiday when there is one", () => {

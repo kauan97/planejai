@@ -7,10 +7,12 @@
  * Measured against texts written by personas who never saw these rules
  * (__fixtures__/personas.json, `npx tsx src/prototype/personas.eval.ts`).
  */
-import { DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
+import { localToday } from "./today";
+import { DESTINATIONS, LISTED_IDS, townId, type Destination, type DestinationId } from "../data/destinations";
 import { comboPair } from "./combo-pairs";
 import type { TripParams } from "./params";
 import { CUISINES, type Cuisine } from "./trip";
+import { findOriginIn } from "./understand-origin";
 
 export type Understood = {
   trip: Partial<TripParams>;
@@ -38,6 +40,12 @@ const UNUSED: [RegExp, string][] = [
   [/\bcruzeiro\b/, "cruzeiro"],
   [/\ball inclusive\b/, "“all inclusive”"],
   [/\b(ver neve|com neve)\b/, "neve: não dá para prever com antecedência"],
+  [/\b(seguranca|lugar segur\w*|cidade segur\w*)\b/, "segurança: não temos esse dado por lugar"],
+  [/\b(autis\w*|tea)\b/, "autismo: fugimos de lotação, mas não sabemos o barulho de cada lugar"],
+  [/\bbeach clubs?\b/, "beach club: confira os da região na hora de reservar"],
+  [/\b(fotos?|instagramav\w*)\b/, "lugares para foto: não escolhemos por isso, mas os mirantes entram"],
+  [/\bsurf\w*\b/, "surfe: não sabemos as condições do mar nem indicamos escola"],
+  [/\bcafes?\b(?! (da|de) manha| colonia)/, "cafés: o roteiro sugere onde almoçar e jantar"],
 ];
 
 const MONTHS = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -61,6 +69,8 @@ const CITY_ALIASES: Record<string, string> = {
   bh: "belo horizonte", poa: "porto alegre", sampa: "sao paulo", sp: "sao paulo", rio: "rio de janeiro", rj: "rio de janeiro",
   cwb: "curitiba", bsb: "brasilia", floripa: "florianopolis", bc: "balneario camboriu", "sao jose dos pinhais": "sao jose dos pinhais",
 };
+/** "já estou na cidade", "estamos aqui": there is no trip to plan to get there. */
+const HERE_ALREADY = /\b(ja (estou|estamos|to|tamo|tamos) (na cidade|aqui|em|la)|(estou|estamos) (aqui|na cidade)|moro aqui|moramos aqui)\b/;
 /** Airports people name instead of their city. */
 const AIRPORTS = new Set(["viracopos", "guarulhos", "congonhas", "confins", "galeao", "santos dumont", "salgado filho", "afonso pena", "hercilio luz"]);
 
@@ -71,6 +81,16 @@ const COVERED: { id: DestinationId; pattern: RegExp; label: string }[] = (LISTED
   pattern: new RegExp(`\\b(${[plain(d.name), ...d.aliases].join("|")})\\b`),
   label: d.name,
 }));
+/** Towns of the destination (`regions[].town`) in the text; the main one counts only next to another. */
+function townsNamedIn(text: string, id: DestinationId): { id: string; name: string }[] {
+  const destination = DESTINATIONS[id] as Destination;
+  const others = [...new Set(Object.values(destination.regions).flatMap((r) => (r.town ? [r.town] : [])))]
+    .filter((town) => new RegExp(`\\b${plain(town)}\\b`).test(text))
+    .slice(0, 2)
+    .map((name) => ({ id: townId(name), name }));
+  const main = new RegExp(`\\b(${id === "balneario-camboriu" ? "bc|balneario|camboriu" : plain(destination.shortName)})\\b`);
+  return others.length && main.test(text) ? [{ id, name: destination.shortName }, ...others] : others;
+}
 /** Every destination's name and aliases, for "de Curitiba para <destino>". */
 const DESTINATION_WORDS = (LISTED_IDS.map((id) => DESTINATIONS[id]) as { name: string; aliases: readonly string[] }[]).flatMap((d) => [plain(d.name), ...d.aliases]).join("|");
 /** "Vamos de avião até Florianópolis": the airport, not the destination (Urubici, Bombinhas). */
@@ -125,7 +145,7 @@ function readMoney(text: string): { value: number; at: number; end: number } | n
   return best;
 }
 
-export function understand(input: string, today: string = new Date().toISOString().slice(0, 10), lang: "pt" | "es" = "pt"): Understood {
+export function understand(input: string, today: string = localToday(), lang: "pt" | "es" = "pt"): Understood {
   const pt = understandPt(lang === "es" ? fromSpanish(fold(input)) : input, today);
   return lang === "es" ? toSpanish(pt, fold(input)) : pt;
 }
@@ -144,7 +164,7 @@ function understandPt(input: string, today: string): Understood {
     new RegExp(`\\b(?:saindo|partindo|sai|saio|saimos|saem|partimos|parto|vamos sair|vou sair|indo) (?:de|do|da|desde) ([a-z][a-z' -]*?)${STOP}`, "g"),
     new RegExp(`\\b(?:moro|moramos|mora|morando|vivo|vivemos) (?:em|no|na) ([a-z][a-z' -]*?)${STOP}`, "g"),
     new RegExp(`\\b(?:a gente|nos|eu) (?:e|somos|sou) (?:de|do|da) ([a-z][a-z' -]*?)${STOP}`, "g"),
-    new RegExp(`\\bde (?!aviao|carro|onibus)([a-z][a-z' -]*?) (?:pra|para|ate) (?:${DESTINATION_WORDS}|navegantes|sc|santa catarina)\\b`, "g"),
+    new RegExp(`\\bde (?!aviao|carro|onibus)([a-z][a-z' -]*?) (?=(?:pra|para|ate) (?:${DESTINATION_WORDS}|navegantes|sc|santa catarina)\\b)`, "g"),
   ];
   const originHits = originPatterns
     .flatMap((re) => [...text.matchAll(re)])
@@ -154,6 +174,18 @@ function understandPt(input: string, today: string): Understood {
   if (originHits[0]) {
     originName = CITY_ALIASES[originHits[0].name] ?? originHits[0].name;
     for (const h of originHits) text = text.replace(h.raw, " ");
+  } else {
+    // "2 amigos, ribeirão preto, 7 dias", "casal de poa": a city dropped in the text, looked up in the origins index.
+    const toSc = /\b(sc|santa catarina)\b/.test(text) || COVERED.some((d) => d.pattern.test(text));
+    const found = findOriginIn(text, (name) => OUTSIDE.some(([re]) => re.test(name)), toSc);
+    if (found) {
+      originName = found.name;
+      text = text.replace(found.raw, " ");
+    } else if (HERE_ALREADY.test(text)) {
+      // Already in town: the trip starts there, with no arrival (the engine's "local" mode).
+      const here = COVERED.find((d) => d.pattern.test(text));
+      if (here) originName = plain(here.label);
+    }
   }
 
   // ---- Destination: covered ones (the flight target does not count), then the honest "not yet".
@@ -177,10 +209,29 @@ function understandPt(input: string, today: string): Understood {
     trip.destino = "auto";
     chips.push(covered.length >= 2 ? `Destino: me ajude a escolher (${covered.map((c) => c.label).join(" ou ")})` : "Destino: me recomende");
   }
+  // "Blumenau e Pomerode", "Penha": the towns named inside one destination, so each gets its day.
+  if (covered.length === 1) {
+    const named = townsNamedIn(destinationText, covered[0]!.id);
+    if (named.length) {
+      trip.cidades = named.map((n) => n.id);
+      chips.push(`Incluir ${named.map((n) => n.name).join(" e ")}`);
+    }
+  }
   const outside = OUTSIDE.filter(([re]) => re.test(text)).map(([, label]) => label);
+  // No city named, but the wish only fits one of ours: the festival is Blumenau's, fireplace and cold wine are the serra's.
+  const oktoberfest = /\b(oktober|oktoberfest|octoberfest)\b/.test(text);
+  if (!trip.destino && !outside.length) {
+    const only = oktoberfest ? "blumenau" : /\blareira\b/.test(text) || (/\b(frio|friozinho)\b/.test(text) && /\b(serra|vinhos?|vinicolas?|chale)\b/.test(text)) ? "urubici" : null;
+    if (only) {
+      trip.destino = only;
+      chips.push(COVERED.find((c) => c.id === only)!.label);
+    }
+  }
 
   // ---- How long: "5 dias", "quatro noites" (= 5 days), "uma semana", "fim de semana".
   const days = new RegExp(`\\b${NUM} ?(dias|diarias)\\b`).exec(text);
+  // "1 dia", "só um dia livre"; never "dia 20" nor "um dia de praia".
+  const oneDay = /\b(1 dia|(?:so|apenas|tenho|temos) um dia|um dia (?:livre|so|inteiro))\b(?! de (?!janeiro|viagem))/.test(text);
   const nights = new RegExp(`\\b${NUM} ?noites?\\b`).exec(text);
   const weeks = new RegExp(`\\b${NUM} semanas?\\b`).exec(text);
   const fromDays = days ? toNumber(days[1]!) : null;
@@ -188,14 +239,15 @@ function understandPt(input: string, today: string): Understood {
   const dias =
     fromDays !== null || fromNights !== null
       ? Math.max(fromDays ?? 0, fromNights ?? 0)
-      : weeks ? toNumber(weeks[1]!) * 7 : has(text, /\b(uma|1) semana\b/) ? 7 : has(text, /\b(fim|final) de semana\b/) ? 3 : null;
+      : weeks ? toNumber(weeks[1]!) * 7 : has(text, /\b(uma|1) semana\b/) ? 7 : has(text, /\b(fim|final) de semana\b/) ? 3 : oneDay ? 1 : null;
   if (dias !== null && dias > 0) {
     trip.dias = Math.max(1, Math.min(15, dias));
     chips.push(`${trip.dias} dia${trip.dias > 1 ? "s" : ""}${dias > 15 ? " (máximo por enquanto)" : ""}`);
   }
 
   // ---- When: month (abbreviations like "mar" collide with the sea, so only full names).
-  const month = MONTHS.findIndex((m) => new RegExp(`\\b${m}\\b`).test(text));
+  const namedMonth = MONTHS.findIndex((m) => new RegExp(`\\b${m}\\b`).test(text));
+  const month = namedMonth < 0 && oktoberfest ? 9 : namedMonth;
   // ---- Exact dates (tech lead, 05/12/2026): "11 de maio", "de 11 a 15 de maio", "11/05 a 15/05", "até 15 de maio".
   // With the nights or days, the other end follows ("11 de maio, 4 noites" → until 15 de maio).
   const exact = exactDates(text, today, trip.dias ?? null);
@@ -234,11 +286,11 @@ function understandPt(input: string, today: string): Understood {
   }
 
   // ---- Kids: "2 filhos de 4 e 9", "2 filhos (5 e 2)", "Davi (5 anos)", "ela tem um aninho", "os 2 pequenos".
-  const KID_NOUN = "(filh[oa]s|criancas|pequenos|pequenas|netos|netas|baixinhos)";
+  const KID_NOUN = "(filh[oa]s|criancas|pequenos|pequenas|netos|netas|baixinhos|guris?|gurias|moleques|bebes)";
   const kidsGroup = new RegExp(`\\b${NUM} ${KID_NOUN}\\b(?:\\s*\\(|,? (?:de|com) )?((?:\\s*\\d{1,2}(?: anos)?\\)?(?:, | e |\\)| ))*)`).exec(text);
-  const oneKid = /\b(?:um|uma|meu|minha|1) (filh[oa]|crianca|bebe)\b(?: (?:de|com) (\d{1,2}) (anos|meses))?/.exec(text);
+  const oneKid = /\b(?:um|uma|meu|minha|nosso|nossa|1) (filh[oa]|crianca|bebe|guri|guria|net[oa])\b(?:,? (?:de|com|tem) (\d{1,2}) (anos?|meses))?/.exec(text);
   const namedAges = [...text.matchAll(/\b[a-z]+ \((\d{1,2}) anos?\)/g)].map((m) => Number(m[1])).filter((a) => a <= 17);
-  const kidContext = /\b(filh|crianca|pequen|bebe|neto|neta)/.test(text);
+  const kidContext = /\b(filh|crianca|pequen|bebe|neto|neta|guri|moleque)/.test(text);
   const toldAges = kidContext
     ? [...text.matchAll(new RegExp(`\\btem (?:um |uma )?(\\d{1,2}|um|uma|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)( (?:anos|aninhos?|ano)\\b|\\b)(?! (?:dias|reais|mil|noites|horas))`, "g"))]
         .map((m) => (/aninho|ano\b/.test(m[2] ?? "") || /^\d+$/.test(m[1]!) || NUMBER_WORDS[m[1]!] ? toNumber(m[1]!) : NaN))
@@ -247,14 +299,23 @@ function understandPt(input: string, today: string): Understood {
   // Without a count, the ages say how many: "as crianças de 5 e 8 anos", "meus filhos de 3, 6 e 10" (video take, 06/12/2026).
   const agesOnly = kidsGroup ? null : new RegExp(`\\b${KID_NOUN} (?:de|com) (\\d{1,2}(?:(?:, | e )\\d{1,2})+)(?: anos)?\\b`).exec(text);
   const agesOnlyList = agesOnly ? [...agesOnly[2]!.matchAll(/\d{1,2}/g)].map((m) => Number(m[0])).filter((a) => a <= 17) : [];
+  // "os dois guri, um de 7 e outro de 10".
+  const oneAndOther = kidContext ? /\buma? de (\d{1,2})(?: anos)?,? e (?:o |a )?outr[oa] (?:de )?(\d{1,2})\b/.exec(text) : null;
+  if (oneAndOther) namedAges.push(...[Number(oneAndOther[1]), Number(oneAndOther[2])].filter((a) => a <= 17));
   if (kidsGroup || oneKid || namedAges.length || agesOnlyList.length || (kidContext && toldAges.length)) {
     const count = kidsGroup ? toNumber(kidsGroup[1]!) : Math.max(namedAges.length, toldAges.length, agesOnlyList.length, oneKid ? 1 : 0);
     const groupAges = kidsGroup ? [...(kidsGroup[3] ?? "").matchAll(/\d{1,2}/g)].map((m) => Number(m[0])) : agesOnlyList;
-    const oneAge = oneKid?.[2] ? [oneKid[3] === "meses" ? 0 : Number(oneKid[2])] : oneKid?.[1] === "bebe" ? [0] : [];
+    const oneAge = oneKid?.[2] ? [oneKid[3] === "meses" ? Math.floor(Number(oneKid[2]) / 12) : Number(oneKid[2])] : oneKid?.[1] === "bebe" ? [0] : [];
     const ages = (groupAges.length ? groupAges : namedAges.length ? namedAges : toldAges.length ? toldAges : oneAge).filter((a) => a <= 17).slice(0, count);
     trip.criancas = ages;
     kidsWithoutAge = Math.max(0, count - ages.length);
-    chips.push(`${count} criança${count > 1 ? "s" : ""}${ages.length ? ` (${ages.join(" e ")} anos)` : ""}`);
+    chips.push(`${count} criança${count > 1 ? "s" : ""}${ages.length ? ` (${ages.join(" e ")} ${ages.length === 1 && ages[0] === 1 ? "ano" : "anos"})` : ""}`);
+  }
+  if (!trip.criancas && /(?<!\b(?:sem|nao (?:vai|vao|vou|vamos)) )\b(com|e|mais) (as |os |o |a |meus? |minhas? |noss[oa]s? )?(criancas?|filh[oa]s?|gurizada|net[oa]s?)\b/.test(text)) {
+    // Children named without a number: the form opens with one age to fill, and the "+" adds the others.
+    trip.criancas = [];
+    kidsWithoutAge = 1;
+    chips.push("Com crianças");
   }
   const kids = (trip.criancas?.length ?? 0) + kidsWithoutAge;
 
@@ -262,7 +323,12 @@ function understandPt(input: string, today: string): Understood {
   const parents = /\bmeus pais\b/.test(text) || (/\bmeu pai\b/.test(text) && /\bminha mae\b/.test(text));
   const seniorHint = /\b(idos\w*|aposentad\w*|terceira idade|sessenta|setenta|oitenta|[6-9]\d anos|de [6-9]\d e [6-9]\d)\b/.test(text);
   const grandparents = /\bmeus avos\b/.test(text) ? 2 : /\b(minha avo|meu avo)\b/.test(text) ? 1 : 0;
-  const seniors = grandparents || (parents && seniorHint ? 2 : /\bidos[oa]\b/.test(text) && !parents ? 1 : 0);
+  // "Somos idosos", "casal de idosos": the travelers themselves, so no other adult.
+  const seniorCouple = /\b(casal( de)? idos[oa]s?|(nos |ambos |os dois )?somos (os dois |ambos |um casal( de)? )?idos[oa]s?)\b/.test(text);
+  const seniorsN = new RegExp(`\\b${NUM} idos[oa]s\\b`).exec(text);
+  // "Minha mãe de 63 anos", "meu sogro, 71".
+  const elder = [...text.matchAll(/\b(?:minha mae|meu pai|minha sogra|meu sogro|minha tia|meu tio)\b[^.;]{0,8}?\b([6-9]\d)\b/g)].length;
+  const seniors = grandparents || (parents && seniorHint ? 2 : seniorCouple ? 2 : seniorsN ? toNumber(seniorsN[1]!) : elder ? elder : /\bidos[oa]\b/.test(text) && !parents ? 1 : 0);
   if (seniors) {
     trip.idosos = seniors;
     chips.push(`${seniors} idoso${seniors > 1 ? "s" : ""}`);
@@ -270,22 +336,25 @@ function understandPt(input: string, today: string): Understood {
 
   // ---- Adults: explicit counts first, then couples, friends, "eu e o Rodrigo".
   const adultsN = new RegExp(`\\b${NUM} adult[oa]s\\b`).exec(text);
-  const couples = new RegExp(`\\b(dois|2) casais\\b`).test(text) ? 4 : /\bcasal (de )?amig[oa]s\b/.test(text) && /\b(marido|esposa|namorad[oa]|noiv[oa]|mulher)\b/.test(text) ? 4 : null;
+  const couplesN = new RegExp(`\\b${NUM} casais\\b`).exec(text);
+  const couples = couplesN ? toNumber(couplesN[1]!) * 2 : /\bcasal (de )?amig[oa]s\b/.test(text) && /\b(marido|esposa|namorad[oa]|noiv[oa]|mulher)\b/.test(text) ? 4 : null;
   const friendsN = new RegExp(`\\b${NUM} (amig[oa]s|parcas|brothers|manos|amigos e amigas)\\b`).exec(text);
-  const plusN = new RegExp(`\\beu e mais ${NUM}\\b`).exec(text);
+  const plusN = new RegExp(`\\beu e mais ${NUM}\\b`).exec(text) ?? new RegExp(`\\b(?:eu(?:,| e| mais| com)?|com) (?:mais |os |as |uns |umas |meus |minhas )?${NUM} (?:amig[oa]s|parcas|brothers|manos)\\b`).exec(text);
+  const peopleN = new RegExp(`\\b${NUM} pessoas\\b`).exec(text);
   const weAre = new RegExp(`\\b(somos|seremos|vamos em|viagem (para|pra)|grupo de) ${NUM}( pessoas)?\\b(?! casa)`).exec(text);
   // "eu e o Lucas com a Camila e o Bruno": the writer plus each name.
-  const named = /\beu((?:,? (?:e|com) (?:o|a) [a-z]+)+)/.exec(text);
+  const named = /\beu((?:,? (?:e|com) (?:o|a) (?!cachorr|cao|gat|pet|dog|crianc|filh|bebe|guri|net[oa]\b)[a-z]+)+)/.exec(text);
   const namedCount = named ? [...named[1]!.matchAll(/(?:e|com) (?:o|a) /g)].length + 1 : 0;
-  const total = weAre ? toNumber(weAre[weAre.length - 2]!) : null;
-  const couple = /\b(minha|meu|o meu|a minha)? ?(namorad[ao]|espos[ao]|marido|noiv[ao]|companheir[ao]|parceir[ao]|mozao|mozinho)\b|\b(casal|nos dois|a dois|em casamento)\b|\beu e (o|a) [a-z]+\b(?! (anos|dias))/;
+  const total = weAre ? toNumber(weAre[weAre.length - 2]!) : peopleN ? toNumber(peopleN[1]!) : null;
+  const couple = /\b(minha|meu|o meu|a minha)? ?(namorad[ao]|espos[ao]|marido|noiv[ao]|companheir[ao]|parceir[ao]|mozao|mozinho)\b|\b(a|minha) (mulher|patroa)\b|\b(minha|meu|uma|um) (melhor )?amig[oa]\b|\beu e (a |o )?(minha|meu) (mae|pai|sogr[oa]|ti[oa]|irma|irmao|prim[oa])\b|\b(casal|nos dois|a dois|em casamento)\b|\beu e (o|a) [a-z]+\b(?! (anos|dias))/;
   const alone = /\b(sozinh[oa]|so eu)\b/;
+  const partner = /\b(namorad[ao]|marido|espos[ao]|mulher|patroa|noiv[ao]|companheir[ao]|casal)\b/;
   const adultos = adultsN
     ? toNumber(adultsN[1]!)
-    : couples ?? (plusN ? toNumber(plusN[1]!) + 1 : friendsN ? toNumber(friendsN[1]!) : namedCount > 2 ? namedCount : total !== null ? Math.max(1, total - kids - seniors) : parents && seniors ? 1 : couple.test(text) ? 2 : alone.test(text) ? 1 : null);
+    : couples ?? (plusN ? toNumber(plusN[1]!) + 1 : friendsN ? toNumber(friendsN[1]!) : namedCount > 2 ? namedCount : total !== null ? Math.max(seniors ? 0 : 1, total - kids - seniors) : seniorCouple ? 0 : parents && seniors ? 1 : couple.test(text) ? (elder && !partner.test(text) ? 1 : 2) : elder && /\beu\b/.test(text) ? 1 : alone.test(text) ? 1 : null);
   if (adultos !== null) {
-    trip.adultos = Math.max(1, Math.min(12, adultos));
-    chips.push(`${trip.adultos} adulto${trip.adultos > 1 ? "s" : ""}`);
+    trip.adultos = Math.max(seniors ? 0 : 1, Math.min(12, adultos));
+    if (trip.adultos) chips.push(`${trip.adultos} adulto${trip.adultos > 1 ? "s" : ""}`);
   }
   if (has(text, /\b(cachorr\w*|cao|pet|gat[oa]|golden|labrador|vira-lata|dog)\b/)) [(trip.pet = true), chips.push("Com pet")];
   // Pregnancy (07/12/2026): a calmer trip; sensitive data, kept only in the URL of this device.
@@ -310,7 +379,11 @@ function understandPt(input: string, today: string): Understood {
 
   // ---- How they get there and around: "vamos de X" wins over "acesso de carro".
   const goBy = /\b(?:vamos|vou|ir|indo|iremos|pretendemos ir|pensamos em ir|queremos ir) (?:de|d) (aviao|carro|onibus)\b/.exec(text);
-  const arrival = goBy?.[1] ?? (has(text, /\b(de aviao|voando|voo|passage(?:m|ns) aereas?|aeroporto)\b/) ? "aviao" : has(text, /\b(de carro|carro proprio|nosso carro|meu carro|no carro)\b/) && !has(text, /\bcarro alugado\b/) ? "carro" : has(text, /\bde onibus\b/) ? "onibus" : null);
+  // "Não sei se de avião ou de carro": still to decide. "Medo de avião" is not a flight.
+  const undecided = /\b(aviao|carro|onibus) ou (de |d )?(aviao|carro|onibus)\b/.test(text);
+  const noFlight = /\b(medo|sem|nao|odeio|detesto|nunca)\b[^,.;]{0,16}\baviao\b|\baviao (es)?(ta|e|ficou|muito|mto|mt)\b[^,.;]{0,8}\bcar[oa]\b/.test(text);
+  const busTrip = /\bonibus\b/.test(text) && !/\b(sem|nao|andar|passear|rodar|medo)\b[^,.;]{0,14}\bonibus\b|\bonibus (turistico|de turismo|urbano|la)\b/.test(text);
+  const arrival = undecided ? null : goBy?.[1] ?? (!noFlight && has(text, /\b(aviao|voando|voo|passage(?:m|ns) aereas?|aeroporto)\b/) ? "aviao" : has(text, /\b(de carro|carro proprio|nosso carro|meu carro|no carro)\b/) && !has(text, /\bcarro alugado\b/) ? "carro" : busTrip ? "onibus" : null);
   if (arrival === "aviao") [(trip.chegada = "flight"), chips.push("Indo de avião")];
   else if (arrival === "carro") [(trip.chegada = "own_car"), chips.push("Indo de carro")];
   else if (arrival === "onibus") [(trip.chegada = "bus"), chips.push("Indo de ônibus")];
@@ -347,7 +420,7 @@ function understandPt(input: string, today: string): Understood {
   const evitar: NonNullable<TripParams["evitar"]> = [];
   if (avoids(text, "(trilhas?|caminhada|caminhar|subida|nada (muito )?puxado|muito puxado)") || has(text, /\bnada (muito )?puxado\b/)) evitar.push("hard_trails");
   if (avoids(text, "(pegar )?filas?")) evitar.push("queues");
-  if (avoids(text, "(praias? )?(lotad\\w*|multid\\w*|muita gente|cheio de gente)")) evitar.push("crowds");
+  if (avoids(text, "(praias? )?(lotad\\w*|multid\\w*|muita gente|cheio de gente|lugar(es)? cheios?|barulh\\w*)")) evitar.push("crowds");
   if (avoids(text, "(estradas? de (terra|chao)|chao batido)")) evitar.push("dirt_roads");
   if (avoids(text, "(acordar (muito )?cedo|madrugar)")) evitar.push("early_wake_up");
   if (avoids(text, "(mar (agitado|grosso|bravo)|ondas?( fortes?)?)")) evitar.push("rough_sea");
@@ -364,6 +437,8 @@ function understandPt(input: string, today: string): Understood {
   const livelyBeach = /\b(praias?( \w+){0,2} (agitad\w*|movimentad\w*|badalad\w*|famos\w*|com galera|com agito|com gente)|agito)\b/;
   if (quietBeach.test(liked)) lugares.push("beach_quiet");
   if (livelyBeach.test(liked)) lugares.push("beach_lively");
+  // Surf has no interest of its own: the beach with waves is the closest one.
+  if (!lugares.length && /\b(surf\w*|surf trip)\b/.test(liked)) lugares.push("beach_lively");
   let rest = liked.replace(new RegExp(quietBeach.source, "g"), " praia ").replace(new RegExp(livelyBeach.source, "g"), " praia ");
   if (!lugares.length && /\bpraias?\b/.test(rest)) genericBeach = true;
   if (has(rest, /\b(trilhas?|natureza|cachoeiras?|montanhas?|ecoturismo|mergulh\w*|passeio de barco|snorkel|paisage\w*)\b/)) lugares.push("nature");
@@ -401,7 +476,7 @@ function understandPt(input: string, today: string): Understood {
 
   // ---- Pace (the beach mood words were cut above).
   const paceText = liked.replace(new RegExp(quietBeach.source, "g"), " ");
-  if (has(paceText, /\b(tranquil\w*|relax\w*|descans\w*|sem pressa|devagar|sossego|calma)\b/)) [(trip.ritmo = "relaxed"), answered.add("ritmo"), chips.push("Ritmo tranquilo")];
+  if (has(paceText, /\b(tranquil\w*|relax\w*|descans\w*|sem pressa|devagar|sossego|calma|sem correria|nada corrido|nao (pode ser|quero|queremos|queria) (nada |muito )?(corrid[oa]|correria))\b/)) [(trip.ritmo = "relaxed"), answered.add("ritmo"), chips.push("Ritmo tranquilo")];
   else if (has(paceText, /\b(intens\w*|aproveitar (ao )?maximo|ver tudo|conhecer tudo|correria|tudo que der)\b/)) [(trip.ritmo = "intense"), answered.add("ritmo"), chips.push("Ritmo intenso")];
 
   // ---- Evenings.
@@ -626,12 +701,19 @@ const ES_UNUSED = [
   "crucero",
   "“all inclusive”",
   "nieve: no se puede prever con anticipación",
+  "seguridad: no tenemos ese dato por lugar",
+  "autismo: evitamos las aglomeraciones, pero no sabemos cuánto ruido hay en cada lugar",
+  "beach club: consultá los de la zona al reservar",
+  "lugares para fotos: no elegimos por eso, pero los miradores entran",
+  "surf: no sabemos las condiciones del mar ni indicamos escuela",
+  "cafés: el itinerario sugiere dónde almorzar y cenar",
 ];
 const list = (v: string) => v.split(", ").map((x) => ES_LABEL[x] ?? x).join(", ");
 const plural = (n: string, one: string, many: string) => `${n} ${n === "1" ? one : many}`;
 function chipEs(c: string): string {
   if (ES_EXACT[c]) return ES_EXACT[c];
   let m: RegExpExecArray | null;
+  if ((m = /^Incluir (.*)$/.exec(c))) return `Incluir ${m[1]!.replace(/ e /g, " y ")}`;
   if ((m = /^Destino: me ajude a escolher \((.*)\)$/.exec(c))) return `Destino: ayudame a elegir (${m[1]!.replace(/ ou /g, " o ")})`;
   if ((m = /^(\d+) dias?( \(máximo por enquanto\))?$/.exec(c))) return plural(m[1]!, "día", "días") + (m[2] ? " (máximo por ahora)" : "");
   if ((m = /^De (\d+) de (\S+) a (\d+) de (\S+) \((\d+) dias?\)$/.exec(c))) return `Del ${m[1]} de ${ES_MONTH[m[2]!]} al ${m[3]} de ${ES_MONTH[m[4]!]} (${plural(m[5]!, "día", "días")})`;

@@ -159,7 +159,7 @@ export function PlaceView({ page }: { page: PlacePage }) {
             className={s.contentPhoto}
             src={photoSrc(photo, 1200)}
             srcSet={photoSrcSet(photo)}
-            sizes="(min-width: 760px) 704px, 100vw"
+            sizes="(min-width: 760px) 704px, calc(100vw - 32px)"
             width={photo.width}
             height={photo.height}
             alt={`${place.name}, ${city}`}

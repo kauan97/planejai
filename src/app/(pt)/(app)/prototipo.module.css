@@ -564,18 +564,6 @@
   color: var(--brand);
 }
 
-.tileSun {
-  composes: tile;
-  background: var(--accent-soft);
-  color: color-mix(in srgb, var(--accent) 70%, var(--ink));
-}
-
-.chevron {
-  margin-left: auto;
-  color: var(--muted);
-  flex: none;
-}
-
 .callout {
   display: flex;
   gap: 10px;
@@ -965,6 +953,12 @@
 .skeleton {
   display: grid;
   gap: 12px;
+}
+
+/* "Minhas viagens" is read from the device: a screen tall from the start, so the footer stays below the fold. */
+.tripsPage {
+  align-content: start;
+  min-height: calc(100svh - var(--appbar-h));
 }
 
 .skeletonBlock {
@@ -1822,12 +1816,6 @@
   transform: scale(0.95);
 }
 
-.actionPrimary {
-  composes: action;
-  background: var(--brand-soft);
-  color: var(--brand-strong);
-}
-
 /* Travel or free time between two stops, drawn on the rail. */
 /* Between two stops, belonging to neither (09/12/2026: it sat pulled into the stop above and read as part of the
    stop below): the same space above (the stop's own bottom padding) and below, the rail on the stops' dots,
@@ -2115,7 +2103,6 @@
   color: var(--ink);
 }
 
-
 .priceTag[data-kind="free"] {
   color: var(--ok);
 }
@@ -2238,11 +2225,6 @@
   transform: translateX(4px);
 }
 
-.exampleGrid {
-  display: grid;
-  gap: 12px;
-}
-
 .cardLink:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 32px -18px color-mix(in srgb, var(--brand) 60%, transparent);
@@ -2334,7 +2316,6 @@
     justify-self: start;
   }
 
-  .exampleGrid,
   .suggestGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2978,6 +2959,15 @@
   animation: must-pop 0.25s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
+/* The question on its own line, the two choices side by side; "Manter" is the safe one, never a dashed "add". */
+.confirmSwap > span {
+  flex-basis: 100%;
+}
+
+.confirmSwap .chipGhost {
+  border-style: solid;
+}
+
 /* "Não quero perder" closed: one line (a dashed card) that opens the search. */
 .mustOpen {
   display: flex;
@@ -3483,26 +3473,6 @@
   background: #fff;
 }
 
-.destCredit {
-  position: absolute;
-  left: 10px;
-  bottom: 6px;
-  max-width: calc(100% - 20px);
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.65);
-  font-size: 12px;
-  color: #fff;
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.destCredit:hover {
-  text-decoration: underline;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .destStripWrap,
   .destPreview,
@@ -3685,7 +3655,6 @@
     width: var(--stop-time-w);
     text-align: left;
   }
-
 
   .stopRail {
     grid-column: 2;
@@ -4258,7 +4227,8 @@
 
 /* Wide screens: summary | days | map, on a wider page. */
 @media (min-width: 1280px) {
-  .main:has(.tripLayoutMap) {
+  /* The skeleton too: the page widened when the itinerary arrived (CLS 0,06). */
+  .main:has(:is(.tripLayoutMap, .tripSkel)) {
     max-width: 1480px;
   }
 
@@ -4828,24 +4798,6 @@
   border-style: dashed;
 }
 
-.shareRow {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 2px 16px;
-  margin: 0;
-  font-size: 14px;
-}
-
-.shareRow a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-}
-
 .dayNavLabel {
   display: inline-flex;
   align-items: center;
@@ -4972,25 +4924,6 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* The one disclosure line: why booking through our links matters (same price, keeps the app free). */
-.reserveHere {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border-left: 4px solid var(--brand);
-  border-radius: 12px;
-  background: var(--brand-soft);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.reserveHere svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--accent, var(--brand));
 }
 
 .bookedGrid {
@@ -6101,14 +6034,6 @@
   color: inherit;
 }
 
-.whenPane {
-  animation: when-pane-in 0.28s var(--ease) both;
-}
-
-.whenPaneDates {
-  animation-name: when-pane-in-right;
-}
-
 @keyframes when-pane-in {
   from {
     opacity: 0;
@@ -6385,59 +6310,6 @@
   }
 }
 
-/* Long weekends: a row that scrolls sideways on phones (no wrap: 4 cards would push the form down). */
-.weekendRow {
-  display: flex;
-  gap: 8px;
-  margin-inline: -4px;
-  padding: 4px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-/* Mouse and trackpad (no swipe): the long weekends wrap in a grid instead of hiding past the edge
-   ("Sexta-feira Santa" was cut on desktop, 02/12/2026). Phones keep the swipeable row. */
-@media (hover: hover) and (pointer: fine) {
-  .weekendRow {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
-  }
-}
-
-.weekendChip {
-  flex: 0 0 auto;
-  display: grid;
-  gap: 2px;
-  min-width: 150px;
-  padding: 10px 14px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  scroll-snap-align: start;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-}
-
-.weekendChip span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.weekendChip:active {
-  transform: scale(0.97);
-}
-
-.weekendChip[aria-pressed="true"] {
-  border-color: var(--brand);
-  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
-  box-shadow: 0 0 0 1px var(--brand);
-}
-
 /* "Quando você pode ir?" (07/12/2026): suggestions as radio cards, best first; the shortcut chips quieter. */
 .periodList {
   display: grid;
@@ -6483,7 +6355,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .whenDays,
-  .whenPane,
   .whenPeak {
     animation: none;
   }
@@ -6641,7 +6512,6 @@
   margin-top: 10px;
   font-size: 13px;
 }
-
 
 /* ------------------------------------------------------------------ Content pages (/destinos/...) */
 .contentNavCta {
@@ -7329,7 +7199,6 @@
   background: var(--surface-2);
 }
 
-
 /*
  * Mouse and trackpad (no swipe): rows that scroll sideways must not hide days past the edge
  * (qa:layout, 02/12/2026). The map's day chips wrap; the days bar shows a thin scrollbar.
@@ -7907,28 +7776,6 @@
   white-space: nowrap;
 }
 
-.showcaseCity {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-  margin-top: 14px;
-  scroll-margin-top: calc(var(--appbar-h, 56px) + 12px);
-}
-
-.cityHead {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.cityHead .contentH2 {
-  margin: 0;
-}
-
-
 .guideCards {
   display: grid;
   gap: 10px;
@@ -8220,7 +8067,6 @@
 }
 
 .contentPage h2[id]:target,
-.contentPage section[id]:target .cityHead,
 .contentPage section[id]:target > h2,
 .contentPage .slider[id]:target .sliderTitle {
   border-radius: 10px;
@@ -8245,7 +8091,6 @@
   }
 
   .contentPage h2[id]:target,
-  .contentPage section[id]:target .cityHead,
   .contentPage section[id]:target > h2,
   .contentPage .slider[id]:target .sliderTitle {
     animation: none;
@@ -8342,19 +8187,6 @@
   object-fit: cover;
 }
 
-.cityHead .contentH2 a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-.cityHead .contentH2 a:hover {
-  color: var(--brand-strong);
-  text-decoration-color: currentColor;
-}
-
 /* Icons on the guides (06/12/2026, ux-critic): they reinforce a label, never replace it (aria-hidden). */
 .contentH2Icon {
   display: flex;
@@ -8364,28 +8196,6 @@
 
 .contentH2Icon svg {
   flex: none;
-  color: var(--brand);
-}
-
-.contentLinkList {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contentLinkList a {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 6px;
-  min-height: 32px;
-  padding-block: 4px;
-}
-
-.contentLinkList a svg {
-  flex: none;
-  margin-top: 0.3em;
   color: var(--brand);
 }
 
@@ -9005,10 +8815,6 @@
   padding-left: 40px;
 }
 
-.okText {
-  color: var(--ok, #1f7a4d);
-}
-
 /* ---- Days 2+ collapsed on phones (07/12/2026): preview button; desktop and print always show everything ---- */
 .dayPreview,
 .daysToggle {
@@ -9066,21 +8872,6 @@
     font-size: 15px;
     font-weight: 650;
     cursor: pointer;
-  }
-
-  .dayPreviewStops {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-    min-width: 0;
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  .dayPreviewStops > span:not(:last-child)::after {
-    content: "·";
-    margin-left: 6px;
-    color: var(--muted);
   }
 
   .dayPreviewOpen {
@@ -9564,13 +9355,6 @@
   color: var(--ok);
 }
 
-.bookMissing {
-  display: block;
-  margin-top: 2px;
-  color: var(--accent-strong, #b45309);
-  font-weight: 600;
-}
-
 /* "Valores de exemplo": a banner on wide screens, one small line under the price on phones (07/12/2026). */
 .examplesInline {
   display: none;
@@ -9584,24 +9368,6 @@
   .examplesInline {
     display: block;
     margin-top: -4px;
-  }
-
-  /* Day preview and section peek: at most 2 lines (ux-critic, 07/12/2026). */
-  .dayPreviewStops {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-
-  .dayPreviewStops > span {
-    display: inline;
-  }
-
-  .dayPreviewStops > span:not(:last-child)::after {
-    content: " · ";
-    margin-left: 0;
   }
 }
 
@@ -9913,17 +9679,6 @@
   }
 }
 
-/* A link's icon while its page loads (LinkPending). */
-.linkSpinner {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-
 /* Home: "Veja como funciona" video (15/12/2026). A 9:16 cover button (brand blue, the logo's map) that turns into
    the video on tap; next to the steps on wide screens. */
 .howWithVideo {
@@ -10205,65 +9960,6 @@ html[data-theme="dark"] .bizBubble {
   font-weight: 600;
   color: var(--brand, #0b6fa4);
   white-space: nowrap;
-}
-.bizMore {
-  border: 1px solid var(--field-line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-.bizMore > summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 56px;
-  padding: 12px 16px;
-  font-weight: 650;
-  color: var(--ink);
-  cursor: pointer;
-  border-radius: var(--r-md);
-}
-.bizMore > summary::-webkit-details-marker {
-  display: none;
-}
-.bizMore > summary small {
-  display: block;
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 14px;
-}
-.bizMore > summary::after {
-  content: "";
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid var(--brand);
-  border-bottom: 2px solid var(--brand);
-  transform: translateY(-3px) rotate(45deg);
-  transition: transform 0.2s ease;
-}
-.bizMore[open] > summary::after {
-  transform: translateY(2px) rotate(-135deg);
-}
-.bizMore > summary:hover {
-  background: var(--brand-soft);
-}
-.bizMore > summary:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-.bizMore[open] > summary {
-  border-bottom: 1px solid var(--field-line);
-  border-radius: var(--r-md) var(--r-md) 0 0;
-}
-.bizMore > .bizSet {
-  padding: 16px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .bizMore > summary::after {
-    transition: none;
-  }
 }
 /* The form failed: the way out is the WhatsApp of the tech lead (21/12/2026). Green dark enough for white text (AA). */
 .bizFail {

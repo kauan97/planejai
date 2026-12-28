@@ -8,8 +8,6 @@ import { DatabaseSync } from "node:sqlite";
 
 const MIGRATIONS = join(process.cwd(), "migrations");
 
-export type TestD1 = ReturnType<typeof testD1>;
-
 export function testD1() {
   const sqlite = new DatabaseSync(":memory:");
   for (const f of readdirSync(MIGRATIONS).filter((n) => n.endsWith(".sql")).sort()) sqlite.exec(readFileSync(join(MIGRATIONS, f), "utf8"));

@@ -359,7 +359,7 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
   for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]!, "roteirosc:hours": "guides" } } : p));
   const sunsetSpots = new Set(SUNSET_SPOTS[dir.split("/").pop() ?? ""] ?? []);
-  if (sunsetSpots.size) places.attraction = (places.attraction ?? []).map((p) => (sunsetSpots.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:sunset": "yes" } } : p));
+  if (sunsetSpots.size) for (const kind of ["attraction", "beach"]) places[kind] = (places[kind] ?? []).map((p) => (sunsetSpots.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:sunset": "yes" } } : p));
   const photosPath = join(dir, "photos.json");
   const allPhotos = existsSync(photosPath) ? z.record(z.string(), Photo).parse(readJson(photosPath)) : {};
   // Only photos a person reviewed, or with a Commons quality mark: automatic picks showed streets and strangers.
@@ -566,6 +566,8 @@ const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
  */
 const SUNSET_SPOTS: Record<string, readonly string[]> = {
   "balneario-camboriu": ["complexo-turistico-cristo-luz", "fg-big-wheel"],
+  // West side of the island and the mainland bay: the drafts describe the sunset there.
+  floripa: ["praia-comprida", "praia-da-barra-do-sambaqui", "praia-do-cacupe-grande", "praia-do-sambaqui", "praia-do-bom-abrigo", "praia-do-itaguacu"],
 };
 
 /** The engine's tag for a curated experience; null for a winery without a visit (a shop). */

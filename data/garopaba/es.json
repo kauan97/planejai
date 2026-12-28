@@ -161,7 +161,7 @@
    "description": null
   },
   "goen-temaki-lounge": {
-   "of": "655d0614",
+   "of": "cba5cad4",
    "why": "Restaurante en Ibiraquera, cerca de Rosa; por el nombre, comida japonesa.",
    "description": null
   },
@@ -171,13 +171,13 @@
    "description": null
   },
   "igreja-sant-ana-de-vila-nova": {
-   "of": "a722ed03",
-   "why": "Iglesia de 1747 en Vila Nova, Imbituba, marcada en OSM como patrimonio.",
+   "of": "83b039d4",
+   "why": "Iglesia de 1747 en Vila Nova, Imbituba, patrimonio.",
    "description": null
   },
   "igreja-sao-joaquim-da-garopaba": {
-   "of": "96bb4d14",
-   "why": "Iglesia en el centro de Garopaba, marcada como patrimonio histórico en OpenStreetMap.",
+   "of": "fecd81d5",
+   "why": "Iglesia en el centro de Garopaba, patrimonio histórico.",
    "description": null
   },
   "lua-marinha": {

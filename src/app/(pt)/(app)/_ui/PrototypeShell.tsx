@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Suspense, ViewTransition, type ReactNode } from "react";
 import { localePath, type Lang } from "@/i18n/lang";
 import { GUIDES_PATH } from "@/content/pages";
 import { uiOf } from "@/i18n/server";
 import { BackButton, LanguageHint, LanguageLink, ThemeToggle, TripsLink } from "./AppChrome";
 import { Icon, IconSprite } from "./Icon";
+import { IntentLink } from "./IntentLink";
 import { Logo } from "./Logo";
 import s from "../prototipo.module.css";
 import { SiteFooter } from "./SiteFooter";
@@ -24,15 +24,15 @@ export function PrototypeShell({ lang, children }: { lang: Lang; children: React
       <header className={s.appBar}>
         <div className={s.appBarInner}>
           <BackButton icon={<Icon name="arrowLeft" size={20} />} />
-          <Link href={localePath(lang, "/")} className={s.logo} aria-label={t.chrome.home} transitionTypes={["back"]}>
+          <IntentLink href={localePath(lang, "/")} className={s.logo} aria-label={t.chrome.home} transitionTypes={["back"]}>
             <Logo className={s.logoSvg} />
-          </Link>
+          </IntentLink>
           <span className={s.spacer} />
           {/* Guides are in Portuguese only (for now): linked from both languages, plain links for crawlers. */}
-          <Link href={GUIDES_PATH} className={s.navLink} title={t.chrome.guidesTitle} aria-label={t.chrome.guidesTitle}>
+          <IntentLink href={GUIDES_PATH} className={s.navLink} title={t.chrome.guidesTitle} aria-label={t.chrome.guidesTitle}>
             <Icon name="bookOpen" size={20} />
             <span className={s.navLinkText}>{t.chrome.guides}</span>
-          </Link>
+          </IntentLink>
           <LanguageLink icon={<Icon name="globe" size={18} />} />
           <TripsLink icon={<Icon name="bookmark" size={20} />} />
           <ThemeToggle sun={<Icon name="sun" size={20} />} moon={<Icon name="moon" size={20} />} />

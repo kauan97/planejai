@@ -10,7 +10,7 @@ import { fromThisSite } from "../evento/event";
 import { ACCESS, asksCadastur, BEACH_DISTANCE, BUSINESS_OFFERS, BUSINESS_TYPES, doesTours, doesTransfer, hasPhotos, isRental, offersFor } from "./offers";
 import { tourOptions } from "./tours";
 
-export { BUSINESS_OFFERS, BUSINESS_TYPES, CROSS_OFFERS, doesTransfer, GENERAL_OFFERS, offersFor, RENTAL_OFFERS, TRANSFER_OFFERS } from "./offers";
+export { BUSINESS_OFFERS, BUSINESS_TYPES, doesTransfer, offersFor } from "./offers";
 
 export const BUSINESS_PRICE = ["economico", "conforto", "luxo"] as const;
 const CADASTUR = /^[0-9./-]{6,30}$/;

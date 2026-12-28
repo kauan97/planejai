@@ -1,5 +1,6 @@
 "use client";
 
+import { localToday } from "@/prototype/today";
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { BOOK_SHINE_EVENT, RoteiroTour, TOUR_MENU_EVENT, useFirstTour } from "./RoteiroTour";
@@ -854,6 +855,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     itinerary.days.some((d) => alertsOn([a], d.date).length > 0),
   );
   const people = travelerCount(trip);
+  /** Day trips from home, with no stay informed: there is no lodging to sell nor to charge. */
+  const sleepsHome = version.arrival.mode === "local" && !itinerary.ownLodging;
+  const own = (text: string) => (sleepsHome ? textOf(lang).fromStart(text) : text);
   /** Saved in "Minhas viagens": kept by every link of this screen, so edits update the saved copy. */
   const salva = one("salva") ?? undefined;
   /** A link someone shared "só para ver": no edit controls; "Editar uma cópia" drops the flag. */
@@ -1244,7 +1248,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     : [];
   // From Brazil: travel insurance as one optional line in "Antes de ir" (Melhor Seguro, 12/12/2026). Screen only.
   const insuranceOffers: BookingLink[] =
-    !origin.id.startsWith("ext-") && first && last
+    !origin.id.startsWith("ext-") && !sleepsHome && first && last
       ? withPartners(
           insuranceLinks({
             depart: first.date,
@@ -1312,7 +1316,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       when: T.slot[x.slot],
       time: detailed && x.start ? `${x.start}–${x.end}` : null,
       travel: x.travel
-        ? `~${x.travel.minutes} min · ${String(x.travel.km).replace(".", ",")} km ${k === 0 ? I.fromLodging : I.fromPrevious}`
+        ? `~${x.travel.minutes} min · ${String(x.travel.km).replace(".", ",")} km ${k === 0 ? (sleepsHome ? I.fromHome(version.baseName) : I.fromLodging) : I.fromPrevious}`
         : null,
       region: areaLabelOf(destOf(x.place.id), { ...x.place, region: x.place.region ?? d.region }, lang),
       sunset: x.slot === "sunset" ? d.sunset : null,
@@ -1537,7 +1541,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     const out = itinerary.travel.outbound;
     if (out)
       return [
-        I.leaveHomePeriod(out.leaveHome, out.arrive, minutesLabel(doorToDoor), out.afterMidnight),
+        I.leaveHomePeriod(out.leaveHome, out.arrive, minutesLabel(doorToDoor), out.afterMidnight, out.nextDay),
         out.reason,
       ]
         .filter(Boolean)
@@ -1578,14 +1582,16 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           kind: "hospedagem" as const,
           booked: false,
         }))
-      : [
-          {
-            text: I.checkLodging(version.baseName),
-            links: stayOffers,
-            kind: "hospedagem" as const,
-            booked: Boolean(itinerary.ownLodging),
-          },
-        ]),
+      : sleepsHome
+        ? []
+        : [
+            {
+              text: I.checkLodging(version.baseName),
+              links: stayOffers,
+              kind: "hospedagem" as const,
+              booked: Boolean(itinerary.ownLodging),
+            },
+          ]),
     ...(version.arrival.mode === "flight"
       ? [
           {
@@ -1653,6 +1659,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       : null,
     // Pregnancy (07/12/2026): one line, no medical claim.
     trip.gest ? { text: I.checkPregnant, links: [], kind: null } : null,
+    trip.criancas.includes(0) ? { text: I.checkBaby, links: [], kind: null } : null,
+    trip.mobilidade && !sleepsHome ? { text: I.checkRoom, links: [], kind: null } : null,
     // A long drive with a pregnant traveler: stops on the road (travel-critic, 07/12/2026), no medical claim.
     // Stops every 2 hours only when a road leg takes that long (p00, PDF review 07/12/2026: a flyer got it for a 1h15 transfer).
     trip.gest &&
@@ -1794,7 +1802,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       shortDate(last.date, T),
                     )
                   : null,
-                legs ? null : version.baseName,
+                legs || sleepsHome ? null : version.baseName,
               ]
                 .filter(Boolean)
                 .join(" · ")}
@@ -1814,7 +1822,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     ? t.suggestions.flight
                     : t.suggestions.road(
                         version.arrival.mode === "bus",
-                        Math.round(version.arrival.hours),
+                        // The drive goes to the lodging's town (São Joaquim is not Urubici): same number as the way home.
+                        Math.round(version.arrival.mode === "own_car" ? doorToDoor / 60 : version.arrival.hours),
                       )}
               </li>
               <li className={s.badge}>
@@ -1823,7 +1832,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               </li>
               <li className={s.badge}>
                 <Icon name="wallet" size={14} />
-                {categoryLabel(version.category, lang)}
+                {sleepsHome ? I.mealsLevel(categoryLabel(version.category, lang)) : categoryLabel(version.category, lang)}
               </li>
               {trip.pet && <li className={s.badge}>{t.planner.pet}</li>}
               {trip.mobilidade && <li className={s.badge}>{t.planner.mobility}</li>}
@@ -1855,6 +1864,12 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
             <span className={`${s.tiny} ${s.muted} ${s.examplesInline}`}>
               {I.examples}
             </span>
+            {/* Which stops they are is in the budget: one tap away. */}
+            {(costs.unpriced?.length ?? 0) > 0 && (
+              <a href="#orcamento" className={`${s.linkBtn} ${s.tiny}`} onClick={() => openSection("orcamento")}>
+                {t.suggestions.unpriced(costs.unpriced!.length)}
+              </a>
+            )}
             {itinerary.dateChoice && first && last && (
               <details className={`${s.details} ${s.small}`}>
                 <summary>{I.whyDates}</summary>
@@ -2064,7 +2079,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                               {I.lightDay}
                             </summary>
                             <span>
-                              {I.lightDayWhy}{" "}
+                              {own(I.lightDayWhy)}{" "}
                               {!viewOnly && (
                                 <StateLink
                                   className={s.link}
@@ -2094,7 +2109,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                         ) : detailed && day.leaveAt ? (
                           <span>
                             <Icon name="clock" size={15} />
-                            {I.leaveLodging(day.leaveAt)}
+                            {(sleepsHome ? I.leaveHomeAt : I.leaveLodging)(day.leaveAt)}
                           </span>
                         ) : null}
                         {alertsOn(forecast?.alerts ?? [], day.date).map((a) => (
@@ -2191,6 +2206,14 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                                 style={{ display: "block", marginTop: 4 }}
                               >
                                 {I.transferTraffic}
+                              </span>
+                            )}
+                            {combo.combo.transfer.lunchOnRoad && (
+                              <span
+                                className={s.small}
+                                style={{ display: "block", marginTop: 4 }}
+                              >
+                                {I.transferLunch}
                               </span>
                             )}
                             {combo.combo.transfer.mountain && (
@@ -2312,7 +2335,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                                       <span>
                                         ~{stop.travel.minutes}
                                         {"\u00a0min"}
-                                        {i === 0 ? ` ${I.fromLodging}` : ""}
+                                        {i === 0 ? ` ${sleepsHome ? I.fromHome(version.baseName) : I.fromLodging}` : ""}
                                         {/* Next door (0 km after rounding): no "· 0 km". */}
                                         {stop.travel.km >= 0.1 && (
                                           <span className={s.nowrap}>
@@ -2467,7 +2490,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                         <p className={s.muted}>
                           {dayIndex === 0 && itinerary.travel.outbound
                             ? I.arrivalOnlyDay
-                            : I.restDay}
+                            : dayIndex === itinerary.days.length - 1 && itinerary.departure
+                              ? I.leavingDay
+                              : I.restDay}
                         </p>
                       )}
                     </div>
@@ -2623,6 +2648,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                             {I.assumedLeave(
                               itinerary.departure.leaveAt,
                               vehicle,
+                              itinerary.departure.rideFrom,
                             )}
                           </p>
                         ) : (
@@ -2656,13 +2682,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                             <NewTab />
                           </a>
                           <span className={s.muted}>
-                            {I.covered(
-                              regionLabelOf(
-                                destOf(day.rainPlan.id),
-                                day.rainPlan.region ?? day.region,
-                                lang,
+                            {own(
+                              I.covered(
+                                regionLabelOf(
+                                  destOf(day.rainPlan.id),
+                                  day.rainPlan.region ?? day.region,
+                                  lang,
+                                ),
+                                day.rainFarKm,
                               ),
-                              day.rainFarKm,
                             )}
                           </span>
                         </span>
@@ -3078,6 +3106,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       : I.searchCarCity(
                           carPickupCity(destination.hubs.airport.iata) ??
                             destination.name,
+                          destination.name,
                         )
                   }
                   links={carOffers}
@@ -3146,7 +3175,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     <h3 className={s.h3}>
                       {I.whereToStayIn(leg.name, leg.version.baseName)}
                     </h3>
-                    <Price tag={lodgingPrice(leg.version.category, lang)} />
+                    <Price tag={lodgingPrice(leg.version.category, lang, people)} />
                   </div>
                   <p className={s.small} style={{ margin: 0 }}>
                     {I.stayPitchDays(
@@ -3171,18 +3200,22 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                   <h3 className={s.h3}>
                     {itinerary.ownLodging
                       ? I.ownLodging(itinerary.ownLodging.name)
-                      : I.whereToStay(version.baseName)}
+                      : sleepsHome
+                        ? I.sleepHome
+                        : I.whereToStay(version.baseName)}
                   </h3>
-                  {!itinerary.ownLodging && (
-                    <Price tag={lodgingPrice(version.category, lang)} />
+                  {!itinerary.ownLodging && !sleepsHome && (
+                    <Price tag={lodgingPrice(version.category, lang, people)} />
                   )}
                 </div>
                 {!itinerary.ownLodging && (
                   <p className={s.small} style={{ margin: 0 }}>
-                    {I.stayPitch(
-                      version.pitch,
-                      categoryLabel(version.category, lang),
-                    )}
+                    {sleepsHome
+                      ? I.sleepHomeText
+                      : I.stayPitch(
+                          version.pitch,
+                          categoryLabel(version.category, lang),
+                        )}
                   </p>
                 )}
                 {/* Registered lodgings on top of the booking buttons (24/12/2026); nothing at all when none fits. */}
@@ -3223,6 +3256,17 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       {I.booked[1]}
                     </span>
                   </p>
+                ) : sleepsHome ? (
+                  stayOffers.length > 0 && (
+                    <details className={`${s.details} ${s.small}`}>
+                      <summary>{I.sleepHomeAway}</summary>
+                      <Offers
+                        title={I.searchStay(version.baseName)}
+                        links={stayOffers}
+                        kind="hospedagem"
+                      />
+                    </details>
+                  )
                 ) : (
                   stayOffers.length > 0 && (
                     <>
@@ -3245,7 +3289,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     </>
                   )
                 )}
-                {itinerary.lodging.length > 0 && !itinerary.ownLodging && (
+                {itinerary.lodging.length > 0 && !itinerary.ownLodging && !sleepsHome && (
                   <details className={`${s.details} ${s.small}`}>
                     <summary>{I.mappedLodging}</summary>
                     <ul className={s.plainList}>
@@ -3606,7 +3650,8 @@ function fitText(
   const fit = budgetFit(costs.total, budget);
   if (!fit || fit.kind === "over") return null;
   if (fit.kind === "maybe") return I.fitsTop(fmt(fit.overTop));
-  const names = (costs.unpriced ?? []).slice(0, 3).join(", ");
+  const unpriced = costs.unpriced ?? [];
+  const names = unpriced.slice(0, 3).join(", ") + (unpriced.length > 3 ? I.moreUnpriced(unpriced.length - 3) : "");
   return names
     ? I.fitsIfTickets(names, fmt(fit.slack))
     : I.fits(fmt(fit.slack));
@@ -3678,10 +3723,12 @@ function PrintView({
   const costs = pCombo
     ? comboCosts(trip, itinerary as ComboItinerary)
     : itineraryCosts(trip, itinerary);
+  const sleepsHome = version.arrival.mode === "local" && !itinerary.ownLodging;
   const first = itinerary.days[0];
   const last = itinerary.days[itinerary.days.length - 1];
   const { climate } = itinerary;
   const { lang, t, T, locale } = useI18n();
+  const own = (text: string) => (sleepsHome ? textOf(lang).fromStart(text) : text);
   const P = t.print;
   const [onlineUrl, setOnlineUrl] = useState<string | null>(null);
   // Short link + QR code (short-link.ts), prepared by "Baixar PDF"; Ctrl+P keeps the long link.
@@ -3765,10 +3812,11 @@ function PrintView({
             </strong>
           </div>
           <div>
-            <span>{itinerary.ownLodging ? P.lodging : P.base}</span>
+            <span>{itinerary.ownLodging || sleepsHome ? P.lodging : P.base}</span>
             <strong>
-              {itinerary.ownLodging?.name ??
-                `${version.baseName} · ${categoryLabel(version.category, lang)}`}
+              {sleepsHome
+                ? `${t.itinerary.sleepHome} · ${t.itinerary.mealsLevel(categoryLabel(version.category, lang))}`
+                : (itinerary.ownLodging?.name ?? `${version.baseName} · ${categoryLabel(version.category, lang)}`)}
             </strong>
           </div>
           <div>
@@ -3871,7 +3919,7 @@ function PrintView({
                   </h2>
                   <p>{leg.version.pitch}.</p>
                   <p>
-                    {priceText(lodgingPrice(leg.version.category, lang), T)}
+                    {priceText(lodgingPrice(leg.version.category, lang, people), T)}
                   </p>
                 </Fragment>
               ))
@@ -3880,15 +3928,19 @@ function PrintView({
                 <h2>
                   {itinerary.ownLodging
                     ? P.whereYouStay
-                    : t.itinerary.whereToStay(version.baseName)}
+                    : sleepsHome
+                      ? t.itinerary.sleepHome
+                      : t.itinerary.whereToStay(version.baseName)}
                 </h2>
                 <p>
                   {itinerary.ownLodging
                     ? P.bookedAt(itinerary.ownLodging.name)
-                    : `${version.pitch}.`}
+                    : sleepsHome
+                      ? t.itinerary.sleepHomeText
+                      : `${version.pitch}.`}
                 </p>
-                {!itinerary.ownLodging && (
-                  <p>{priceText(lodgingPrice(version.category, lang), T)}</p>
+                {!itinerary.ownLodging && !sleepsHome && (
+                  <p>{priceText(lodgingPrice(version.category, lang, people), T)}</p>
                 )}
               </>
             )}
@@ -3930,7 +3982,7 @@ function PrintView({
         // Leave-home time on day 1 and the month's rain are already on the cover (PDF review, 07/12/2026: said twice).
         const meta = [
           detailed && day.leaveAt && !(dayIndex === 0 && arrivalPlan)
-            ? t.itinerary.leaveLodging(day.leaveAt)
+            ? (sleepsHome ? t.itinerary.leaveHomeAt : t.itinerary.leaveLodging)(day.leaveAt)
             : null,
           ...day.tips,
         ].filter((x): x is string => Boolean(x));
@@ -3978,6 +4030,8 @@ function PrintView({
                   pCombo.transfer.to,
                 )}
                 {pCombo.transfer.byCar ? "" : ` ${t.itinerary.transferBus}`}
+                {pCombo.transfer.lunchOnRoad &&
+                  ` ${t.itinerary.transferLunch}`}
               </p>
             )}
             <table className={s.pTable}>
@@ -4053,12 +4107,12 @@ function PrintView({
               </tbody>
             </table>
             {!day.stops.length && !day.free.length && (
-              <p className={s.pMeta}>{t.itinerary.restDay}</p>
+              <p className={s.pMeta}>{dayIndex === itinerary.days.length - 1 && itinerary.departure ? t.itinerary.leavingDay : t.itinerary.restDay}</p>
             )}
             {day.rainPlan && (
               <p className={s.pRain}>
                 <strong>{P.ifRain}</strong> {day.rainPlan.name} ·{" "}
-                {P.covered(regionLabel(day.rainPlan.region ?? day.region), day.rainFarKm)}
+                {own(P.covered(regionLabel(day.rainPlan.region ?? day.region), day.rainFarKm))}
               </p>
             )}
             {dayIndex === itinerary.days.length - 1 && itinerary.departure && (
@@ -4070,6 +4124,7 @@ function PrintView({
                   ? P.assumed(
                       itinerary.departure.leaveAt,
                       vehicle(version.arrival.mode),
+                      itinerary.departure.rideFrom,
                     )
                   : P.leave(
                       itinerary.departure.leaveAt,
@@ -4874,7 +4929,7 @@ function useForecast(
       destino,
       at,
       dates,
-      new Date().toISOString().slice(0, 10),
+      localToday(),
     ).then((f) => alive && setForecast(f));
     return () => {
       alive = false;

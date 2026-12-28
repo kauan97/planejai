@@ -980,7 +980,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Trilha de chão batido no Norte da Ilha, na Praia Brava, com sinalização boa no OSM.",
+      "Trilha de chão batido no Norte da Ilha, na Praia Brava, com sinalização boa.",
       "Nível 'hiking' na escala SAC, o mais leve."
     ],
     "description": null,
@@ -1197,7 +1197,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Trilha na Barra da Lagoa que leva ao Dólmen da Oração, registrado no OSM como sítio arqueológico."
+      "Trilha na Barra da Lagoa que leva ao Dólmen da Oração, sítio arqueológico."
     ],
     "description": null,
     "facts": {},

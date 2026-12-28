@@ -47,6 +47,13 @@ describe("Ida e volta", () => {
     const it = build({ ...BY_CAR, de: "3550308", ida: "unknown", volta: "unknown" }); // São Paulo, ~9 h by road
     expect(minutes(it.travel.outbound!.leaveHome)).toBeLessThanOrEqual(6 * 60);
     expect(it.travel.outbound!.reason).toMatch(/sair cedo/);
+    // Over 9 h of road: the way back starts early too, to get home before dark (simulated users, 27/12/2026).
+    expect(minutes(it.travel.back!.leave)).toBeLessThanOrEqual(9 * 60);
+    expect(it.travel.back!.reason).toMatch(/não dirigir de noite/);
+  });
+
+  it("'Me recomende' by car from closer: back in the early afternoon", () => {
+    const it = build({ ...BY_CAR, de: "4106902", ida: "unknown", volta: "unknown" }); // Curitiba, ~4 h
     expect(it.travel.back).toMatchObject({ leave: "14:00" });
     // Busy dates (season, holiday, Sunday return) warn about traffic; calm ones just say why early afternoon.
     expect(it.travel.back!.reason).toMatch(/costuma travar|começo da tarde/);

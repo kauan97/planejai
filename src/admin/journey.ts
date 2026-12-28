@@ -99,6 +99,7 @@ export const KEY_LABEL: Record<string, string> = {
   folga: "Folga",
   inclui: "Incluir",
   quero: "Quer ver",
+  cidades: "Cidades citadas",
 };
 const HIDDEN_KEYS = new Set(["passo", "ja", "fixo", "pular", "via", "rec", "versao", "v", "dia"]);
 

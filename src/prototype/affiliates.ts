@@ -72,5 +72,3 @@ export const AFFILIATES: Partial<Record<ProgramId, Affiliate>> = {
   deonibus: { wrap: awin(65292) },
   "melhor-seguro": { wrap: awin(120992) },
 };
-
-export const isMonetized = (id: string): boolean => id in AFFILIATES;

@@ -97,7 +97,6 @@ export function gscClient(token: string, site: string, f: Fetch = fetch) {
     },
   };
 }
-export type GscClient = ReturnType<typeof gscClient>;
 
 /** `<loc>` (and `<lastmod>`) of each `<url>` in a sitemap. */
 export function parseSitemap(xml: string): { url: string; lastmod?: string }[] {

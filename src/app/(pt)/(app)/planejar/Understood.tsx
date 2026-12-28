@@ -54,6 +54,11 @@ export function Understood({ fixHref, onlyMonth }: { fixHref: string | null; onl
           {L.originMissing(tell.originAsked)}
         </p>
       )}
+      {!tell.originAsked && !tell.originFound && (
+        <p className={`${s.small} ${s.warnText}`} style={{ margin: 0 }}>
+          {L.originUnsaid}
+        </p>
+      )}
       {tell.kidsWithoutAge > 0 && (
         <p className={`${s.small} ${s.warnText}`} style={{ margin: 0 }}>
           {L.kidsAge(tell.kidsWithoutAge)}

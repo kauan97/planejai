@@ -101,7 +101,8 @@ export function parseAirports(csv: string): Airport[] {
     .map((a) => ({
       iata: a.iata_code!,
       name: a.name!,
-      city: a.municipality || a.name!,
+      // OurAirports writes "Rio De Janeiro": Portuguese particles go lowercase.
+      city: (a.municipality || a.name!).replace(/ (D[aeo]s?|E) /g, (m) => m.toLowerCase()),
       country: a.iso_country!,
       geo: { lat: round(Number(a.latitude_deg), 5), lng: round(Number(a.longitude_deg), 5) },
       size: SIZE[a.type!]!,

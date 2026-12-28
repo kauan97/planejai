@@ -285,10 +285,10 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Zoológico no Centro de Pomerode, programa de meio dia com criança.",
+      "Zoológico no Centro de Pomerode, programa de meio dia.",
       "Dá para combinar com um almoço no Centro de Pomerode."
     ],
-    "description": "Zoológico no Centro de Pomerode, com entrada paga segundo o OpenStreetMap.",
+    "description": "Zoológico no Centro de Pomerode, com entrada paga.",
     "facts": {
       "fee": "yes",
       "tourism": "zoo"
@@ -612,7 +612,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Casa-museu de esculturas em madeira no centro de Pomerode (OSM)."
+      "Casa-museu de esculturas em madeira no centro de Pomerode."
     ],
     "description": null,
     "facts": {
@@ -751,7 +751,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu de Ecologia na casa do naturalista Fritz Müller, com entrada gratuita (OSM).",
+      "Museu de Ecologia na casa do naturalista Fritz Müller, com entrada gratuita.",
       "Acervo de cerca de quatro mil itens: insetos, fósseis, minerais e animais taxidermizados."
     ],
     "description": "Museu de Ecologia Fritz Müller: cerca de quatro mil itens, entre insetos, animais taxidermizados, fósseis e minerais, além de pertences do biólogo.",
@@ -1016,7 +1016,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Casa histórica protegida no Testo Alto, em Pomerode, com horário de visita no OSM.",
+      "Casa histórica protegida no Testo Alto, em Pomerode, com horário de visita.",
       "Combina com outras casas antigas do Testo Alto num passeio de carro."
     ],
     "description": null,
@@ -1087,7 +1087,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Casa histórica de 1913 no Testo Alto, com visita guiada (OSM).",
+      "Casa histórica de 1913 no Testo Alto, com visita guiada.",
       "Fica no caminho rural de Pomerode, bom para quem está de carro."
     ],
     "description": null,
@@ -1157,7 +1157,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Casa histórica de 1895 no Testo Alto, em Pomerode, protegida como patrimônio (OSM).",
+      "Casa histórica de 1895 no Testo Alto, em Pomerode, protegida como patrimônio.",
       "Parada curta para fotos no passeio de carro pelo Testo Alto."
     ],
     "description": null,
@@ -2408,7 +2408,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Ecomuseu em área rural de Blumenau, com contato próprio no OSM.",
+      "Ecomuseu em área rural de Blumenau.",
       "Confirme visitação e agendamento antes de ir; o acesso é de carro."
     ],
     "description": null,
@@ -3690,7 +3690,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Igreja luterana de 1877 no Garcia, protegida como patrimônio (OSM).",
+      "Igreja luterana de 1877 no Garcia, protegida como patrimônio.",
       "Parada curta para quem segue do centro em direção ao Spitzkopf."
     ],
     "description": null,
@@ -4010,7 +4010,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Mausoléu do fundador da cidade, no centro, com entrada gratuita e acessível (OSM).",
+      "Mausoléu do fundador da cidade, no centro, com entrada gratuita e acessível.",
       "Fica ao lado do Museu da Família Colonial: dá para ver os dois juntos."
     ],
     "description": null,
@@ -4345,7 +4345,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Mirante no Morro Azul, em Pomerode, no fim de uma trilha registrada no OSM.",
+      "Mirante no Morro Azul, em Pomerode, no fim de uma trilha.",
       "Programa de natureza para combinar com o centro de Pomerode."
     ],
     "description": null,
@@ -4479,7 +4479,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Mirante no Morro do Sapo (798 m), na região do Garcia, com trilha registrada no OSM.",
+      "Mirante no Morro do Sapo (798 m), na região do Garcia, com trilha.",
       "Programa de meio período para quem gosta de caminhar; confirme regras de acesso."
     ],
     "description": null,
@@ -5286,7 +5286,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu no centro de Pomerode, com contato próprio no OSM.",
+      "Museu no centro de Pomerode.",
       "Confirme o acervo e se abre com regularidade antes de ir."
     ],
     "description": null,
@@ -5354,7 +5354,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu da Água de Blumenau, com entrada gratuita (OSM).",
+      "Museu da Água de Blumenau, com entrada gratuita.",
       "Programa curto e coberto, bom para dia de chuva com crianças."
     ],
     "description": "Museu na cidade de Blumenau dedicado à água.",
@@ -5502,7 +5502,7 @@
     },
     "why_templates": [
       "Três casas tombadas pelo patrimônio histórico de SC, com acervo de famílias colonizadoras.",
-      "No centro, perto do Mausoléu do Doutor Blumenau; entrada paga (OSM)."
+      "No centro, perto do Mausoléu do Doutor Blumenau; entrada paga."
     ],
     "description": "Complexo de três casas tombadas pelo patrimônio de SC, criado em 1967 para preservar a cultura material de famílias blumenauenses.",
     "facts": {
@@ -5573,7 +5573,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu de arte no centro de Blumenau, com entrada gratuita (OSM)."
+      "Museu de arte no centro de Blumenau, com entrada gratuita."
     ],
     "description": "Museu de arte em Blumenau, Santa Catarina.",
     "facts": {
@@ -5718,7 +5718,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu de automóveis no centro de Pomerode, acessível para cadeira de rodas (OSM).",
+      "Museu de automóveis no centro de Pomerode, acessível para cadeira de rodas.",
       "Programa coberto para dia de chuva."
     ],
     "description": null,
@@ -5786,7 +5786,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu de brinquedos no centro de Pomerode, acessível para cadeira de rodas (OSM).",
+      "Museu de brinquedos no centro de Pomerode, acessível para cadeira de rodas.",
       "Programa coberto pensado para famílias com crianças."
     ],
     "description": null,
@@ -6068,7 +6068,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu na Escola Agrícola, com site e telefone próprios no OSM; o acervo não é leve para crianças.",
+      "Museu na Escola Agrícola; o acervo não é leve para crianças.",
       "Confira o tema do acervo e se precisa agendar antes de ir."
     ],
     "description": null,
@@ -6135,7 +6135,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Museu da Hering, marca têxtil nascida em Blumenau, no Bom Retiro; entrada gratuita (OSM).",
+      "Museu da Hering, marca têxtil nascida em Blumenau, no Bom Retiro; entrada gratuita.",
       "Conta a história industrial da imigração alemã no vale.",
       "Acessível para cadeira de rodas (a confirmar)."
     ],
@@ -6848,7 +6848,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Parque natural municipal em Pomerode, com horário de visita no OSM.",
+      "Parque natural municipal em Pomerode, com horário de visita.",
       "Programa de natureza tranquilo perto da cidade."
     ],
     "description": null,
@@ -13214,7 +13214,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Visita à fábrica de chocolates Nugali, no Testo Alto, acessível para cadeira de rodas (OSM).",
+      "Visita à fábrica de chocolates Nugali, no Testo Alto, acessível para cadeira de rodas.",
       "Programa coberto e leve, bom para encaixar com as casas históricas do Testo Alto."
     ],
     "description": null,

@@ -40,7 +40,7 @@ export function stayMessage(S: StayText, trip: StayTrip): string {
   const M = S.message;
   const nights = M.nights(Math.max(1, trip.days - 1));
   const when = trip.dates ? M.dates(dayMonth(trip.dates.from), dayMonth(trip.dates.to), nights) : M.month(trip.month, nights);
-  const parts = [M.adults(trip.adultos), ...(trip.idosos ? [M.seniors(trip.idosos)] : []), ...(trip.criancas.length ? [M.kids(trip.criancas)] : [])];
+  const parts = [...(trip.adultos ? [M.adults(trip.adultos)] : []), ...(trip.idosos ? [M.seniors(trip.idosos)] : []), ...(trip.criancas.length ? [M.kids(trip.criancas)] : [])];
   const who = parts.length > 1 ? `${parts.slice(0, -1).join(M.list)}${M.and}${parts.at(-1)}` : parts[0]!;
   const lines = [
     when,

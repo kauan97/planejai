@@ -43,6 +43,9 @@ export type TransportProfile = {
   walkableRegions: readonly string[];
 };
 
+/** Id of a town in the trip's `cidades`: "São Joaquim" → "sao-joaquim". */
+export const townId = (name: string): string => name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, "-");
+
 export type DayTrip = {
   /** Place id in this destination's data (imported through `extraOsm`). */
   place: string;
@@ -364,7 +367,7 @@ export const DESTINATIONS = {
     id: "balneario-camboriu",
     name: "Balneário Camboriú",
     shortName: "BC",
-    aliases: ["bc", "balneario", "beto carrero", "beto carrero world", "itapema", "penha", "unipraias", "cristo luz"],
+    aliases: ["bc", "balneario", "camboriu", "beto carrero", "beto carrero world", "beto carreiro", "itapema", "penha", "unipraias", "cristo luz"],
     searchBox: [-48.72, -27.18, -48.53, -26.74],
     searchTowns: ["Balneário Camboriú", "Itapema", "Penha"],
     kind: "beach",

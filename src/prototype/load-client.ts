@@ -86,10 +86,6 @@ export async function loadOriginClient(id: string, fetcher: typeof fetch = fetch
   if (!originById(id)) await loadShard(originShardKey(DEFAULT_ORIGIN), fetcher);
 }
 
-export function prefetchOrigin(id: string): void {
-  loadOriginClient(id).catch(() => {});
-}
-
 /** Search index of every origin (the planner's "Saindo de" field). */
 export function loadOriginIndexClient(fetcher: typeof fetch = fetch): Promise<void> {
   if (isOriginIndexLoaded()) return Promise.resolve();

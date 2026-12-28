@@ -7,7 +7,7 @@ import { loadDestinationClient, loadOriginIndexClient } from "@/prototype/load-c
 import { matchPlaces } from "@/prototype/understand-places";
 import { strollName } from "@/prototype/text";
 import { DESTINATIONS } from "@/data/destinations";
-import { searchOrigins } from "@/prototype/origins";
+import { localOriginName, localRegion, searchOrigins } from "@/prototype/origins";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { pendingQuiz } from "@/prototype/quiz";
 import { understand } from "@/prototype/understand";
@@ -77,11 +77,11 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       return;
     }
     setBusy(true);
+    // The search index (~55 KB, cached) finds the city in the text and gives its IBGE code.
+    await loadOriginIndexClient().catch(() => {});
     const u = understand(text, undefined, lang);
     let de: string | undefined;
     if (u.originName) {
-      // The search index (~55 KB, cached) resolves "curitiba" to its IBGE code.
-      await loadOriginIndexClient().catch(() => {});
       de = searchOrigins(u.originName, 1)[0]?.id;
     }
     const found = de ? searchOrigins(u.originName!, 1)[0] : undefined;
@@ -103,7 +103,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       }
     }
     saveTell({
-      chips: [...(found ? [...u.chips, L.origin(found.name, found.region)] : u.chips), ...(wanted.length ? [L.wanted(wanted.join(", "))] : [])],
+      chips: [...(found ? [...u.chips, L.origin(localOriginName(found.name, lang), localRegion(found.region, lang))] : u.chips), ...(wanted.length ? [L.wanted(wanted.join(", "))] : [])],
       outside: u.outside,
       kidsWithoutAge: u.kidsWithoutAge,
       kids: (u.trip.criancas?.length ?? 0) + u.kidsWithoutAge,

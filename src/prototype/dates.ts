@@ -152,8 +152,17 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
  */
 type RainOf = (date: string) => number | null;
 
+/** What the quiz answers ask of the dates: away from crowds, or the nights when the parties happen. */
+export type DateWish = { quiet?: boolean; party?: boolean };
+/** Early January is the fullest week in SC after New Year's Eve; "less crowd" also skips every national holiday. */
+const crowded = (date: string, brazil: Map<string, Holiday>) =>
+  (date.slice(5) >= "01-02" && date.slice(5) <= "01-10") || [-1, 0, 1].some((d) => brazil.has(addDays(date, d)) && weekdayOf(date) % 6 === 0) || brazil.has(date);
+
+/** Days a family needs to book the trip: an earlier start only wins when the month has nothing close to it. */
+const BOOKING_DAYS = 12;
+
 /** Each possible start in the month (from tomorrow; this year, or next when the month has passed), scored. */
-function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, rainWeight: number, names: DomainText["dates"]["peaks"], country: HolidayCountry = "BR") {
+function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, rainWeight: number, names: DomainText["dates"]["peaks"], country: HolidayCountry = "BR", wish: DateWish = {}) {
   const [ty, tm] = today.split("-").map(Number) as [number, number];
   const daysInMonth = (y: number) => new Date(Date.UTC(y, month, 0)).getUTCDate();
   const yearFor = (y: number) => {
@@ -179,9 +188,17 @@ function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, 
     const peaks = facts.map((d) => d.peak).filter((p): p is string => p !== null);
     const rains = facts.map((d) => d.rain).filter((r): r is number => r !== null);
     const rain = rains.length ? rains.reduce((a, b) => a + b, 0) / rains.length : 0;
-    return { start, dates, workdays, peaks, rain, cost: workdays + peaks.length * 2.5 + rain * rainWeight };
+    const crowd = wish.quiet ? dates.filter((d) => crowded(d, brazil)).length * 2.5 : 0;
+    // Clubs open on Friday and Saturday: both nights inside the trip (the last day has no night).
+    const nights = new Set(dates.slice(0, -1).map(weekdayOf));
+    const noParty = wish.party ? [5, 6].filter((w) => !nights.has(w)).length * 5 : 0;
+    // "Em janeiro" typed on December 27th is not a trip in six days (simulated users): time to book, when the month has it.
+    const hurry = start < addDays(today, BOOKING_DAYS) ? 3 : 0;
+    return { start, dates, workdays, peaks, rain, cost: workdays + peaks.length * 2.5 + rain * rainWeight + crowd + noParty + hurry };
   };
-  const options = starts.map(evaluate);
+  // "Em março" ends in March: a start that spills into the next month only when nothing else fits.
+  const inside = starts.filter((d) => Number(tripEnd(d, days).slice(5, 7)) === month);
+  const options = (inside.length ? inside : starts).map(evaluate);
   const best = [...options].sort((a, b) => a.cost - b.cost || (a.start < b.start ? -1 : 1))[0]!;
   return { options, best, holidays, brazil };
 }
@@ -206,16 +223,18 @@ export const rainWeightFor = (sunny: boolean) => (sunny ? 12 : 6);
  * Christmas–New Year, Carnival, Holy Week and the July holidays), mean rain chance (×6, ×12 when the traveler
  * asked for sun).
  */
-export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string, lang: Lang = "pt", sunny = false, country: HolidayCountry = "BR"): DateChoice {
+export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string, lang: Lang = "pt", sunny = false, country: HolidayCountry = "BR", wish: DateWish = {}): DateChoice {
   const T = textOf(lang);
   const W = T.dates;
-  const { options, best, holidays, brazil } = scoreMonth(month, days, today, dailyRain(climate), rainWeightFor(sunny), W.peaks, country);
+  const { options, best, holidays, brazil } = scoreMonth(month, days, today, dailyRain(climate), rainWeightFor(sunny), W.peaks, country, wish);
   const last = best.dates[best.dates.length - 1]!;
 
   const reasons: string[] = [];
   // The price and crowd warning comes first: it is what changes the decision.
   const and = (items: string[]) => items.join(T.and);
   if (best.peaks.length) reasons.push(W.peak(and([...new Set(best.peaks)])));
+  if (wish.quiet && !best.peaks.length && !best.dates.some((d) => crowded(d, brazil))) reasons.push(W.quiet);
+  if (wish.party && [5, 6].every((w) => best.dates.slice(0, -1).some((d) => weekdayOf(d) === w))) reasons.push(W.party);
   reasons.push(W.span(onDay(T, best.start), onDay(T, last)));
   // Brazilian holidays: more people at the destination. From abroad, the traveler's own ones come first: a day off at home.
   if (country !== "BR") {
@@ -241,6 +260,16 @@ export function peaksOf(start: string, days: number, lang: Lang = "pt"): string[
   const names = textOf(lang).dates.peaks;
   const found = Array.from({ length: days }, (_, i) => peakName(addDays(start, i), holidays, names)).filter((p): p is string => p !== null);
   return [...new Set(found)];
+}
+
+/** Brazilian holidays that make a long weekend inside the trip (a Wednesday holiday fills no hotel). */
+export function holidayNamesIn(dates: string[], lang: Lang = "pt"): string[] {
+  const year = Number(dates[0]!.slice(0, 4));
+  const T = textOf(lang).dates;
+  const names = [...nationalHolidays(year), ...nationalHolidays(year + 1)]
+    .filter((h) => dates.includes(h.date) && [1, 2, 4, 5].includes(weekdayOf(h.date)) && !peaksOf(h.date, 1, lang).length)
+    .map((h) => T.holidays[h.name] ?? h.name);
+  return [...new Set(names)];
 }
 
 export type LongWeekend = {

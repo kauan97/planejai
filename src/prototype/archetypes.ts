@@ -16,6 +16,8 @@ export type Archetype = {
   /** Region of the base neighborhood when its id is not the region's: the cost of a city whose data is not loaded needs it (mainVersionCost). */
   baseRegion?: string;
   pitch: string;
+  /** Places the title and pitch promise: they go up in the draw of the days, never past a filter (27/12/2026). */
+  signature?: readonly string[];
   score: (t: TripParams) => number;
   /** Example nightly price relative to the category average (Jurerê costs more than Campeche). */
   lodgingFactor?: number;
@@ -36,6 +38,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "campeche",
       lodgingFactor: 0.95,
       pitch: "Praias mais calmas, trilhas e a vila de pescadores do Pântano do Sul",
+      signature: ["praia-do-pantano-do-sul", "praia-do-matadeiro"],
       score: (t) =>
         pts(has(t.lugares, "beach_quiet"), 3) + pts(has(t.lugares, "nature"), 2) + pts(t.badalado === "hidden", 2) + pts(t.ritmo === "relaxed", 1) + pts(t.evitar.includes("crowds"), 1),
     },
@@ -44,6 +47,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Agito na Lagoa",
       base: "lagoa-da-conceicao",
       pitch: "Base no meio da ilha, perto de Joaquina e Mole, com bares e vida noturna",
+      signature: ["praia-da-joaquina", "praia-mole"],
       score: (t) =>
         pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 3) + pts(t.ocasiao === "friends", 2) + pts(t.horario === "late", 1) - pts(hasSmallKids(t), 2),
     },
@@ -72,6 +76,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Mirantes e cachoeiras",
       base: "centro",
       pitch: "Base no centro, perto das cachoeiras e da estrada para os mirantes da serra",
+      signature: ["cascata-do-avencal", "morro-da-igreja", "cascata-veu-de-noiva"],
       score: (t) => pts(has(t.lugares, "nature"), 3) + pts(t.conhece === "first_time", 2) + pts(t.ritmo === "intense", 1) + pts(t.badalado === "popular", 1),
     },
     {
@@ -88,6 +93,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "centro",
       maxKmFromBase: 12,
       pitch: "Passeios curtos a até 12 km do centro, sem estrada de serra à noite",
+      signature: ["cascata-do-avencal"],
       score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 3) + pts(t.ritmo === "relaxed", 1),
     },
     {
@@ -110,6 +116,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "centro",
       lodgingFactor: 1.1,
       pitch: "Praia de Bombinhas e Quatro Ilhas, água clara para snorkel e tudo a pé",
+      signature: ["praia-de-bombinhas", "praia-de-quatro-ilhas"],
       score: (t) => pts(has(t.lugares, "beach_lively"), 3) + pts(has(t.lugares, "nature"), 2) + pts(t.conhece === "first_time", 2) + pts(t.badalado === "popular", 1),
     },
     {
@@ -117,6 +124,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Família em Bombas",
       base: "bombas",
       pitch: "Mar calmo, faixa de areia larga e estrutura para crianças",
+      signature: ["praia-de-bombas"],
       score: (t) => pts(hasKids(t), 4) + pts(t.evitar.includes("rough_sea"), 2) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ocasiao === "first_trip_with_baby", 3),
     },
     {
@@ -124,6 +132,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Sossego em Zimbros",
       base: "zimbros",
       pitch: "Vila de pescadores, frutos do mar e praias mais tranquilas (fora do verão, quase vazias)",
+      signature: ["praia-de-zimbros"],
       lodgingFactor: 0.9,
       score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(has(t.lugares, "gastronomy"), 2) + pts(t.comida.includes("local"), 1) + pts(t.evitar.includes("crowds"), 1),
     },
@@ -136,6 +145,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "centro",
       lodgingFactor: 1.15,
       pitch: "Barra Sul, roda-gigante, bondinho do Unipraias e noite animada, quase tudo a pé",
+      signature: ["praia-central-centro", "fg-big-wheel", "parque-unipraias"],
       score: (t) => pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 3) + pts(t.ocasiao === "friends", 2) + pts(t.conhece === "first_time", 1) - pts(hasSmallKids(t), 2),
     },
     {
@@ -152,6 +162,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Sossego na Interpraias",
       base: "taquaras",
       pitch: "Praias agrestes de Taquaras e Estaleiro, mar azul e pousadas tranquilas, a 15 minutos do Centro de BC",
+      signature: ["praia-de-taquaras", "praia-do-estaleiro"],
       score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(t.evitar.includes("crowds"), 1) + pts(t.ritmo === "relaxed", 1) + pts(has(t.lugares, "gastronomy"), 1),
     },
   ],
@@ -162,6 +173,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Centro e Vila Germânica",
       base: "centro",
       pitch: "Rua XV, casas enxaimel, cervejarias e a Vila Germânica, quase tudo perto",
+      signature: ["parque-vila-germanica"],
       score: (t) => pts(has(t.lugares, "culture"), 3) + pts(has(t.lugares, "gastronomy"), 2) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 2) + pts(t.conhece === "first_time", 1) + pts(t.ocasiao === "friends", 1),
     },
     {
@@ -177,6 +189,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Natureza no Garcia",
       base: "garcia",
       pitch: "Base perto do Parque das Nascentes e do Spitzkopf, com cachoeiras e trilhas de Mata Atlântica",
+      signature: ["trilha-da-travessia-das-nascentes", "spitzkopf"],
       score: (t) => pts(has(t.lugares, "nature"), 3) + pts(t.ritmo === "intense", 1) + pts(t.evitar.includes("crowds"), 1) - pts(t.evitar.includes("hard_trails"), 2) - pts(hasSmallKids(t), 1),
     },
   ],
@@ -187,6 +200,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "region:rosa",
       lodgingFactor: 1.15,
       pitch: "Pousadas no morro, trilhas até a praia, restaurantes caprichados e a Lagoa de Ibiraquera",
+      signature: ["praia-do-rosa", "praia-barra-do-ibiraquera"],
       score: (t) => pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 3) + pts(has(t.lugares, "gastronomy"), 2) + pts(has(t.lugares, "beach_quiet"), 1) + pts(t.noite.includes("sunset_drinks"), 1) + pts(has(t.lugares, "nature"), 1),
     },
     {
@@ -194,6 +208,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Família no Centro de Garopaba",
       base: "centro",
       pitch: "Enseada de mar mais calmo, centrinho com tudo a pé e saída para as outras praias",
+      signature: ["praia-de-garopaba"],
       score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ocasiao === "first_trip_with_baby", 2) + pts(t.evitar.includes("rough_sea"), 1),
     },
     {
@@ -202,6 +217,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "prainha-do-silveira",
       baseRegion: "centro",
       pitch: "Ondas do Silveira, trilha da Praia da Gamboa e a Ferrugem perto para a noite",
+      signature: ["praia-do-silveira", "praia-da-gamboa", "praia-da-ferrugem"],
       score: (t) => pts(has(t.lugares, "beach_lively"), 2) + pts(has(t.lugares, "nature"), 2) + pts(t.ocasiao === "friends", 2) + pts(t.ritmo === "intense", 1) + pts(t.noite.includes("party"), 1) - pts(hasSmallKids(t), 3),
     },
   ],

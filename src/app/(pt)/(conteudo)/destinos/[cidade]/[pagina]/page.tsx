@@ -197,7 +197,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
             className={s.contentPhoto}
             src={photoSrc(cover, 1200)}
             srcSet={photoSrcSet(cover)}
-            sizes="(min-width: 760px) 704px, 100vw"
+            sizes="(min-width: 760px) 704px, calc(100vw - 32px)"
             width={cover.width}
             height={cover.height}
             alt={`${coverPlace.name}, ${city}`}
@@ -460,7 +460,7 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
                     className={s.contentPhoto}
                     src={photoSrc(photo, i === 0 ? 1200 : 500)}
                     srcSet={photoSrcSet(photo)}
-                    sizes={i === 0 ? "(min-width: 760px) 704px, 100vw" : "(min-width: 600px) 200px, 120px"}
+                    sizes={i === 0 ? "(min-width: 760px) 704px, calc(100vw - 32px)" : "(min-width: 600px) 200px, 120px"}
                     width={photo.width}
                     height={photo.height}
                     alt={`${place.name}, ${city}`}
@@ -517,7 +517,7 @@ function ExampleItinerary({ id, block, destino, trip }: { id: string; block: Ext
                     className={s.contentPhoto}
                     src={photoSrc(photo, 800)}
                     srcSet={photoSrcSet(photo)}
-                    sizes="(min-width: 760px) 704px, 100vw"
+                    sizes="(min-width: 760px) 704px, calc(100vw - 32px)"
                     width={photo.width}
                     height={photo.height}
                     alt={`${withPhoto.place.name}, ${DESTINATIONS[destino].name}`}

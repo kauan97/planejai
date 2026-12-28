@@ -276,7 +276,6 @@ export const Place = z.discriminatedUnion("kind", [
   TransitHub,
 ]);
 export type Place = z.infer<typeof Place>;
-export type PlaceKind = Place["kind"];
 
 // ---------------------------------------------------------------------------
 // Conhecimento local, preços, eventos, balneabilidade

@@ -49,6 +49,7 @@ export const DEFAULTS: TripParams = {
   folga: "any",
   inclui: [],
   quero: [],
+  cidades: [],
   lang: "pt",
 };
 

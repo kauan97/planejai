@@ -10,7 +10,7 @@ export type BeachAccess = { access: "trail" | "boat_or_trail"; note: string; rev
 const FLORIPA_BEACH_ACCESS: Record<string, BeachAccess> = {
   "praia-da-lagoinha-do-leste": { access: "trail", note: "Acesso só por trilha (cerca de 1h30 desde o Pântano do Sul)" },
   "praia-da-galheta": { access: "trail", note: "Acesso por trilha curta desde a Praia Mole" },
-  "praia-do-gravata": { access: "trail", note: "Acesso só por trilha" },
+  "praia-do-gravata": { access: "boat_or_trail", note: "Só por trilha, com subida íngreme no começo (conte até 1h de ida), ou de barco" },
   "praia-dos-naufragados": { access: "boat_or_trail", note: "Acesso por trilha ou de barco" },
   "praia-saquinho": { access: "trail", note: "Acesso por trilha desde a Solidão" },
   "praia-do-saquinho": { access: "boat_or_trail", note: "Na Costa da Lagoa: de barco ou por trilha", review: true },
@@ -32,8 +32,12 @@ const FLORIPA_CROWDED = new Set([
   "praia-da-joaquina", "praia-do-campeche", "praia-do-santinho", "praia-da-lagoinha",
   // travel-critic, 50-profile eval (04/12/2026): the north bay beaches are packed in summer too.
   "praia-da-daniela", "praia-do-forte", "praia-da-cachoeira-do-bom-jesus", "praia-de-ponta-das-canas",
+  // The most famous restaurant of the island: a queue in summer, not for who avoids crowds (simulated users, 27/12/2026).
+  "bar-do-arante",
 ]);
 /** Open sea with strong surf or currents (travel-critic, 50-profile eval 04/12/2026; review): never with children under 12 or older travelers. */
+/** Viewpoints over the open sea to the east: the sun rises there and sets behind the hills (simulated travelers, 27/12/2026). */
+const FLORIPA_NO_SUNSET = new Set(["mirante-do-morro-das-pedras", "mirante-da-barra-da-lagoa-norte", "mirante-da-barra-da-lagoa-sul"]);
 const FLORIPA_ROUGH = new Set(["praia-do-mocambique", "prainha-do-leste", "praia-mole", "praia-da-joaquina"]);
 /** Bombinhas (travel-critic, 04/12/2026; review): open-sea beaches, and the packed ones in summer. */
 const BOMBINHAS_ROUGH = new Set(["praia-de-quatro-ilhas", "praia-do-mariscal", "praia-de-morrinhos", "praia-da-tainha", "praia-do-cacao", "praia-de-canto-grande-mar-de-fora"]);
@@ -80,6 +84,8 @@ export type LocalFacts = {
   crowded: Set<string>;
   rough: Set<string>;
   noSunset: Set<string>;
+  /** Sea pools reached over the rocks: from May to October never for small children or a pregnant traveler. */
+  wetRocks?: Set<string>;
   /** Restaurants that are fine but say nothing about the place: only when nothing better is near. */
   plainMeal?: Set<string>;
   signatureCuisine?: RegExp;
@@ -120,9 +126,9 @@ const GAROPABA_BEACH_ACCESS: Record<string, BeachAccess> = {
 };
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: FLORIPA_NO_SUNSET, signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY },
   urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET, signatureCuisine: /trout|fondue|regional/ },
-  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, signatureCuisine: SEAFOOD },
+  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, wetRocks: new Set(["piscina-natural-da-sepultura"]), signatureCuisine: SEAFOOD },
   "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
   // 05/12/2026: no curated access, naturism or rough-sea list yet (to fill during curation).
   // German food is the point of a Blumenau trip; with +5 the itineraries fell to pizza, poke and Chinese (11/12/2026).

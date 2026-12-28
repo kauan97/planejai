@@ -41,7 +41,8 @@ export const TripParams = z.object({
   /** Origin city id (see cities.ts); geolocation picks the nearest one. */
   /** IBGE code or ext-<slug>; old slugs map to codes (links already shared). Existence is checked by the engine. */
   de: z.string().optional().catch(undefined).transform(normalizeOriginId),
-  adultos: int(1, 12, 2),
+  /** 0 only when a senior travels (27/12/2026): "casal de idosos" is 2 seniors, not 2 adults plus 2 seniors. See parseTrip. */
+  adultos: int(0, 12, 2),
   /** Children ages, e.g. "6,9". */
   criancas: csv(z.coerce.number().int().min(0).max(17), 10).catch([]),
   idosos: int(0, 12, 0),
@@ -103,6 +104,8 @@ export const TripParams = z.object({
   inclui: csv(z.enum(INCLUDES), 3).catch([]),
   /** "Não quero perder": places (or `bairro-<id>` strolls) the itinerary is built around. */
   quero: csv(z.string().regex(/^[a-z0-9-]+$/), 8).catch([]),
+  /** Towns of the destination named in "Conte a viagem" ("Blumenau e Pomerode", "Penha"): each gets a day (`townId`). */
+  cidades: csv(z.string().regex(/^[a-z0-9-]+$/), 3).catch([]),
   /**
    * Language of the texts the engine writes (reasons, tips, labels). The route decides it (/es/...):
    * screens set it after decoding, and tripQuery never writes it to the URL.
@@ -120,6 +123,7 @@ export function parseTrip(search: RawSearchParams | URLSearchParams): TripParams
     const v = Array.isArray(value) ? value[0] : value;
     if (v !== undefined) flat[key] = v;
   }
-  return TripParams.parse(flat);
+  const trip = TripParams.parse(flat);
+  return trip.adultos === 0 && trip.idosos === 0 ? { ...trip, adultos: 2 } : trip;
 }
 

@@ -99,7 +99,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     rec: flat.rec === "1",
     com: (DESTINATION_IDS as readonly string[]).includes(flat.com ?? "") ? (flat.com as DestinationId) : undefined,
     de: normalizeOriginId(flat.de),
-    adultos: int(flat.adultos, 1, 12, 2),
+    adultos: int(flat.adultos, int(flat.idosos, 0, 12, 0) > 0 ? 0 : 1, 12, 2),
     criancas: kids.length <= 10 && kidAges.every((a) => Number.isInteger(a) && a >= 0 && a <= 17) ? kidAges : [],
     idosos: int(flat.idosos, 0, 12, 0),
     pet: flat.pet === "1",
@@ -139,6 +139,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     evitar: list(flat.evitar, DEALBREAKERS, 7),
     inclui: list(flat.inclui, INCLUDES, 3),
     quero: slugs(flat.quero, MAX_REQUESTS),
+    cidades: slugs(flat.cidades, 3),
     lang: oneOf(flat.lang, LANGS, "pt"),
   };
 }

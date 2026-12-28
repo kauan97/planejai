@@ -32,9 +32,8 @@ export const ui = {
     itineraryTitle: (days: number, place: string, kids: boolean) => `Roteiro de ${days} dia${s(days)} em ${place}${kids ? " com crianças" : ""}`,
     /** Preview of a shared itinerary link (WhatsApp, /r): who goes and what the link opens. */
     sharedDescription: (adults: number, kids: number, seniors: number) =>
-      `Roteiro dia a dia para ${[`${adults} adulto${s(adults)}`, kids ? `${kids} criança${s(kids)}` : "", seniors ? `${seniors} idoso${s(seniors)}` : ""].filter(Boolean).join(", ")}: onde ficar, o que fazer e quanto custa. Abra para ver e baixar o PDF.`,
+      `Roteiro dia a dia para ${[adults ? `${adults} adulto${s(adults)}` : "", kids ? `${kids} criança${s(kids)}` : "", seniors ? `${seniors} idoso${s(seniors)}` : ""].filter(Boolean).join(", ")}: onde ficar, o que fazer e quanto custa. Abra para ver e baixar o PDF.`,
     opening: "Abrindo o roteiro…",
-    openNow: "Abrir o roteiro",
   },
   chrome: {
     home: "Roteiro SC, início",
@@ -117,10 +116,11 @@ export const ui = {
     little: "Não consegui tirar muita coisa do texto. Complete abaixo, é rápido.",
     outside: (asked: string, ours: string) => `Ainda não temos ${asked}. Por enquanto, só ${ours}, com dados conferidos: deixei “Me recomende” marcado, e você pode escolher um deles abaixo.`,
     unused: (items: string) => `Não consegui usar: ${items}.`,
+    originUnsaid: "Você não disse de onde sai, então consideramos São Paulo. Se não for, troque em “Saindo de” abaixo: muda a chegada, os dias e o preço.",
     originMissing: (name: string) => `Não achei a cidade “${name}”. Confira o campo “Saindo de”.`,
     kidsAge: (n: number) => `Faltou a idade de ${n === 1 ? "uma criança" : `${n} crianças`}: ela muda praia, trilha e horários. Informe abaixo.`,
-    noDates: "Você não disse quando: indico o melhor período, com menos fila e chuva. Já tem as datas?",
-    onlyMonth: (month: string) => `Só o mês de ${month}: escolho os dias com menos fila e chuva. Já tem as datas?`,
+    noDates: "Você não disse quando: indico o período que gasta menos dias de folga, fora dos picos e com menos chuva. Já tem as datas?",
+    onlyMonth: (month: string) => `Só o mês de ${month}: escolho os dias que gastam menos folga, fora dos picos e com menos chuva. Já tem as datas?`,
     datesBelow: " Informe em “Quando e por quanto tempo?”, abaixo.",
     giveDates: "Informar as datas",
     onlyMissing: "Agora só o que ficou faltando.",
@@ -165,7 +165,7 @@ export const ui = {
       hint: "Duas cidades na mesma viagem, com pelo menos 2 noites em cada uma.",
       how: "A gente decide a ordem e as noites de cada cidade, terminando perto de onde você chega.",
       raised: (days: number) => `Aumentamos para ${days} dias: o mínimo para aproveitar as duas cidades.`,
-      byCar: "Com Bombinhas, a viagem vai de carro (alugado, se você não for com o seu).",
+      byCar: "Com as duas cidades, a viagem vai de carro (alugado, se você não for com o seu).",
     },
     must: {
       title: "Algum lugar imperdível para você?",
@@ -354,15 +354,13 @@ export const ui = {
   building: {
     title: (place: string) => `Montando sua viagem para ${place}`,
     /** "Me recomende", while the origin loads (its distance is part of the cost). */
-    choosing: "Escolhendo a cidade que mais combina com vocês",
+    choosing: "Escolhendo a cidade que mais combina com a sua viagem",
     mapFrom: (origin: string) => `de ${origin}`,
     priorities: (what: string) => `Priorizando ${what}`,
     going: (place: string) => `Calculando a ida até ${place}`,
     local: (place: string) => `Você já está em ${place}: sem deslocamento`,
     from: (origin: string, km: number) => `Calculando a ida desde ${origin} (~${km} km)`,
     climate: (month: string, place: string) => `Conferindo o clima de ${month} em ${place}`,
-    stepDone: "(concluído)",
-    stepActive: "(em andamento)",
     // Steps written from what the traveler filled in (02/12/2026): their origin, group, month, interests, budget.
     /** `airport`: the destination's airport when it is far from the town (Urubici flies to Floripa). */
     fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number, flight?: { airport: string | null; note: "confirm" | "connection" | null }) =>
@@ -370,9 +368,13 @@ export const ui = {
     group: (days: number, who: string) => `${days} ${days === 1 ? "dia" : "dias"} para ${who}`,
     who: (adults: number, kids: number[], seniors: number) =>
       kids.length
-        ? `${adults === 2 ? "um casal" : `${adults} adultos`} e ${kids.length === 1 ? `uma criança de ${kids[0]}` : `crianças de ${kids.slice(0, -1).join(", ")} e ${kids.at(-1)}`}`
-        : seniors && seniors === adults
-          ? `${seniors} pessoas da melhor idade`
+        ? `${adults === 2 && !seniors ? "um casal" : adults + seniors === 1 ? "um adulto" : `${adults + seniors} adultos`} e ${kids.length === 1 ? `uma criança de ${kids[0]}` : `crianças de ${kids.slice(0, -1).join(", ")} e ${kids.at(-1)}`}`
+        : seniors
+          ? adults
+            ? `${adults + seniors} pessoas`
+            : seniors === 1
+              ? "uma pessoa da melhor idade"
+              : `${seniors} pessoas da melhor idade`
           : adults === 1
             ? "você"
             : adults === 2
@@ -394,10 +396,11 @@ export const ui = {
   suggestions: {
     comboLine: (legs: string) => legs,
     comboNights: (city: string, n: number) => `${city} ${n} noite${n === 1 ? "" : "s"}`,
-    firm: (budget: string, people: string, days: number, place: string, origin: string, floor: string) =>
-      `Com R$ ${budget} para ${people} em ${days} dias, ${place} não fecha saindo de ${origin}. A opção mais em conta custa cerca de R$ ${floor}. Veja abaixo como chegar perto.`,
-    tightOwl: (floor: string, budget: string) => `Está apertado: a opção mais em conta custa cerca de R$ ${floor}, um pouco acima dos seus R$ ${budget}. Depende do preço real; veja como chegar perto.`,
-    picked: ["Escolhi ", ": ", ". A primeira versão é a que mais combina com vocês."] as [string, string, string],
+    firm: (budget: string, people: string, days: number, place: string, origin: string, floor: string, byCar: boolean) =>
+      `Com R$ ${budget} para ${people} em ${days} dias, ${place} não fecha saindo de ${origin}. A opção mais em conta${byCar ? ", indo com o próprio carro," : ""} custa cerca de R$ ${floor}. Veja abaixo como chegar perto.`,
+    barelyOwl: (floor: string, budget: string, byCar: boolean) => `Cabe por pouco: a opção mais em conta${byCar ? ", indo com o próprio carro," : ""} custa cerca de R$ ${floor}, dentro dos seus R$ ${budget}, mas com pouca folga para imprevistos.`,
+    tightOwl: (floor: string, budget: string, byCar: boolean) => `Está apertado: a opção mais em conta${byCar ? ", indo com o próprio carro," : ""} custa cerca de R$ ${floor}, um pouco acima dos seus R$ ${budget}. Depende do preço real; veja como chegar perto.`,
+    picked: ["Escolhi ", ": ", ". A primeira versão é a que mais combina com a sua viagem."] as [string, string, string],
     /** "Me recomende" with a budget (13/12/2026): it fits, and the better match that did not. */
     pickedFits: (budget: string) => `, dentro dos seus R$ ${budget}`,
     pickedOver: (place: string) => `. ${place.charAt(0).toUpperCase()}${place.slice(1)} combinava mais, mas passaria disso`,
@@ -405,10 +408,10 @@ export const ui = {
     secondBack: (place: string) => `Voltar para ${place}`,
     /** When the versions stay in different towns (Urubici and São Joaquim). */
     serra: "a Serra Catarinense",
-    three: (place: string) => `Separei 3 jeitos de viver ${place}. O primeiro é o que mais combina com vocês: `,
+    three: (place: string) => `Separei 3 jeitos de viver ${place}. O primeiro é o que mais combina com a sua viagem: `,
     /** A cheap trip was asked for and the first card is the cheapest, not the best match (27/12/2026). */
     pickedCheapest: ". A primeira versão é a mais barata.",
-    threeCheapest: (place: string) => `Separei 3 jeitos de viver ${place}. Comecei pelo mais barato; o que mais combina com vocês é: `,
+    threeCheapest: (place: string) => `Separei 3 jeitos de viver ${place}. Comecei pelo mais barato; o que mais combina com a sua viagem é: `,
     cheapestBadge: "A mais barata",
     bestCheapest: "Mais a sua cara e a mais barata",
     simplerHostel: "Hospedagem em hostel ou camping e refeições mais simples",
@@ -421,7 +424,7 @@ export const ui = {
       [adults ? `${adults} adulto${s(adults)}` : "", seniors ? `${seniors} idoso${seniors === 1 ? "" : "s"}` : "", kids ? `${kids} criança${s(kids)}` : "sem crianças"].filter(Boolean).join(", "),
     changeParty: "Mudar",
     changePartyLabel: "Mudar quem vai na viagem",
-    days: (n: number) => `${n} dias`,
+    days: (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`,
     from: (origin: string) => `saindo de ${origin}`,
     upTo: (budget: string) => `até R$ ${budget}`,
     note: "Lugares e clima reais; preços são faixas de exemplo, não cotações.",
@@ -429,11 +432,14 @@ export const ui = {
     missing: (value: string) => `Faltam cerca de R$ ${value} para a opção mais em conta`,
     barelyFits: "A opção mais em conta cabe, por pouco",
     yourBudget: "Seu orçamento",
-    cheapest: "Opção mais em conta",
+    cheapest: "No modo mais econômico",
     weighs: "O que mais pesa:",
     maxDays: (budget: string, n: number) => `Com R$ ${budget}, dá para fazer ${n} dia${s(n)} aqui, no modo mais econômico.`,
     noDay: (budget: string, origin: string) => `Com R$ ${budget}, só a ida e a volta saindo de ${origin} já pesam demais para ficar ao menos um dia.`,
-    reserveNote: "Já incluímos 10% para imprevistos. A opção mais em conta usa ônibus ou carro, hostel e cozinha própria.",
+    reserveNote: "Já incluímos 10% para imprevistos. O modo mais econômico usa ônibus ou carro, hostel e cozinha própria.",
+    reserveNoteHome: "Já incluímos 10% para imprevistos. O modo mais econômico usa cozinha própria e o transporte mais barato.",
+    /** Under "Ou veja as versões mesmo assim": why the cards cost more than the figure above (27/12/2026, people got lost among three totals). */
+    anywayNote: (floor: string, home: boolean) => `Custam mais que os R$ ${floor} do modo mais econômico porque incluem ${home ? "refeições em restaurante" : "restaurantes e mais conforto na hospedagem ou no transporte"}.`,
     exitsTitle: "Como aproximar o orçamento da viagem",
     exitMin: "o mínimo para esta viagem, com reserva",
     exitTotal: (total: string, fits: boolean) => `fica em cerca de R$ ${total}${fits ? ", cabe no orçamento" : ""}`,
@@ -442,6 +448,8 @@ export const ui = {
     closest: "Mais perto do seu orçamento",
     best: "Mais a sua cara",
     over: (gap: string) => `R$ ${gap} acima do orçamento`,
+    mayExceed: (gap: string) => `No cenário mais caro, passa cerca de R$ ${gap} do orçamento`,
+    unpriced: (n: number) => (n === 1 ? "Fora da conta: 1 parada que pode ter ingresso" : `Fora da conta: ${n} paradas que podem ter ingresso`),
     local: "Já está no destino",
     flight: "Avião",
     road: (bus: boolean, hours: number) => `${bus ? "Ônibus" : "Carro"}, ~${hours} h`,
@@ -462,6 +470,7 @@ export const ui = {
     transferTitle: (from: string, to: string) => `${from} → ${to}`,
     transferLine: (leave: string, time: string, km: number, to: string) => `~${time} (estimativa) · ~${km} km até a base em ${to}\nSaída sugerida por volta das ${leave}`,
     transferBus: "De ônibus intermunicipal ou transfer: horários a confirmar.",
+    transferLunch: "Almoço na estrada: programe uma parada no caminho.",
     transferMountain: "Estrada de serra, com curvas e neblina: faça o trecho de dia e confira as condições da estrada antes de sair.",
     transferTraffic: "Alta temporada: a BR-101 trava, principalmente no fim de semana. Se puder, saia cedo.",
     transferNoCarBombinhas: "Sem carro: para Bombinhas é ônibus até Porto Belo ou Itajaí e depois ônibus local, e quase não há Uber. Confira os horários antes e chegue de dia.",
@@ -476,8 +485,6 @@ export const ui = {
     list: "Lista",
     map: "Mapa",
     format: "Formato do roteiro",
-    withTimes: "Com horários",
-    byPeriod: "Por período",
     undo: "Desfazer alterações",
     undoShort: "Desfazer",
     undoTitle: "Desfazer suas mudanças?",
@@ -486,6 +493,7 @@ export const ui = {
     undoNo: "Manter",
     day: (n: number) => `Dia ${n}`,
     mapDay: (n: number, weekday: string, date: number) => `Dia ${n} · ${weekday} ${date}`,
+    fromHome: (base: string) => `saindo de ${base}`,
     fromLodging: "da hospedagem",
     fromPrevious: "da parada anterior",
     ideas: (n: number) => `Ideias (${n})`,
@@ -512,7 +520,7 @@ export const ui = {
     checkLodging: (base: string) => `Reservar a hospedagem em ${base}`,
     checkFlight: (airport: string) => `Comprar as passagens de ida e volta para o ${airport}`,
     checkBus: (station: string) => `Comprar as passagens de ônibus de ida e volta (${station})`,
-    checkCar: "Reservar o carro (retirada no aeroporto ou no centro)",
+    checkCar: "Reservar o carro: retirada perto de onde você chega, devolução antes da volta",
     checkInsurance: (seniors: boolean) => `Seguro viagem é opcional em viagem pelo Brasil. Na cotação, ajuste as idades: usamos 30 anos para adultos${seniors ? " e 60 para idosos" : ""}.`,
     checkEsim: "Comprar um eSIM para chegar com internet no celular",
     // Seat by age (CTB, Contran 819/2021): under 1 bebê-conforto, 1 to 4 cadeirinha, 4 to 7½ assento de elevação.
@@ -526,8 +534,11 @@ export const ui = {
     checkHours: "Conferir os horários de restaurantes e atrações: nem todos informam no mapa",
     /** Crossing the border by road (E3): a line from the origin country's government page, with its source. */
     checkBorder: (text: string, site: string, date: string) => `${text} Fonte: ${site}, ${date}.`,
+    checkBaby: "Bebê com menos de 6 meses fica na sombra, com roupa e chapéu: a Sociedade Brasileira de Pediatria não indica protetor solar nessa idade",
+    checkRoom: "Quarto adaptado: peça por escrito, com a largura da porta e do banheiro, antes de pagar",
     checkPregnant: "Gestante: confirme com seu médico a viagem e os passeios",
     checkPregnantRoad: "Na estrada, programe uma parada a cada 2 horas para esticar as pernas e se hidratar.",
+    leaveHomeAt: (time: string) => `Saída de casa às ${time}`,
     leaveLodging: (time: string) => `Saída da hospedagem às ${time}`,
     lightDay: "Dia mais leve",
     lightDayWhy: "Um programa só de manhã, perto da hospedagem, para descansar no meio da viagem. Quer mais coisa nesse dia? Use o ＋ Adicionar.",
@@ -549,6 +560,7 @@ export const ui = {
     noDrinksDone: "Pronto: sem cervejaria e vinícola nesta viagem",
     noSwapNote: (name: string) => `Por enquanto, ${name} é a melhor opção por perto para esse horário. Você pode adicionar outro lugar no ＋ do dia ou deixar o horário livre no ⋯.`,
     restDay: "Dia livre para descansar.",
+    leavingDay: "Dia da volta: café da manhã e saída, sem programa marcado.",
     arrivalOnlyDay: "Dia da viagem: chegue, faça o check-in e descanse. O passeio começa amanhã.",
     seeOnMap: "Ver no mapa",
     dayRoute: "Rota do dia no Google Maps",
@@ -556,13 +568,15 @@ export const ui = {
     goingHome: "Volta para casa",
     tripTags: "Como é esta viagem",
     kidsTag: (n: number) => ` · ${n} criança${n === 1 ? "" : "s"}`,
-    leaveHomePeriod: (leave: string, arrive: string, time: string, afterMidnight: boolean) =>
-      `Saindo de casa por volta das ${leave}, chegada estimada às ${arrive} (~${time} porta a porta)${afterMidnight ? ", já de madrugada: o dia 1 é só a chegada" : ""}`,
+    leaveHomePeriod: (leave: string, arrive: string, time: string, afterMidnight: boolean, nextDay: boolean) =>
+      `Saindo de casa por volta das ${leave}, chegada estimada às ${arrive}${nextDay ? " do dia seguinte" : ""} (~${time} porta a porta)${nextDay ? ": a viagem ocupa o dia 1" : afterMidnight ? ", já de madrugada: o dia 1 é só a chegada" : ""}`,
     backPeriod: (time: string) => `Saída de volta por volta das ${time} (estimada).`,
     changeTravel: "Mudar horário de ida e volta",
     vehicle: { flight: "voo", bus: "ônibus", other: "horário" },
-    assumedLeave: (time: string, vehicle: string) =>
-      `Supomos a saída por volta das ${time}, depois do último programa. Se o seu ${vehicle} for mais cedo, corte o último item ou informe o horário em “Já tenho reserva”.`,
+    assumedLeave: (time: string, vehicle: string, rideFrom?: string) =>
+      rideFrom
+        ? `Saindo do último programa às ${time}, com o trajeto e a antecedência, dá para pegar um ${vehicle} a partir das ${rideFrom}. Se o seu for mais cedo, corte o último item ou informe o horário em “Já tenho reserva”.`
+        : `Supomos que você sai do último programa por volta das ${time}. Se precisar sair antes, corte o último item ou informe o horário em “Já tenho reserva”.`,
     leaveAt: ["Saia às ", " para o seu ", " das ", "."] as [string, string, string, string],
     ifRain: "Se chover:",
     covered: (region: string, farKm: number | null) => ` · lugar coberto, ${region}${farKm === null ? "" : `, a ~${farKm} km da hospedagem`}`,
@@ -607,15 +621,19 @@ export const ui = {
     searchFlights: "Buscar passagens",
     searchBus: "Buscar ônibus",
     searchCar: (iata: string) => `Alugar carro no aeroporto (${iata})`,
-    searchCarCity: (city: string) => `Alugar carro em ${city} (retirada no aeroporto)`,
+    searchCarCity: (city: string, stay: string) => (city === stay ? `Alugar carro em ${city} (retirada na cidade ou no aeroporto)` : `Alugar carro (a busca abre em ${city}: veja se há loja em ${stay}, perto da sua chegada)`),
     esimTitle: "Internet no Brasil (eSIM)",
     esimHint: "Para chegar com internet no celular. Precisa de aparelho compatível com eSIM e desbloqueado; outra opção é um chip pré-pago no Brasil, com passaporte.",
     estimate: (reason: string, flight: boolean, factor: string) =>
       `${reason}. Tempos e distâncias estimados${flight ? ": o voo usa a distância em linha reta" : `: a estrada usa ${factor} vez a distância em linha reta`}.`,
     ownLodging: (name: string) => `Sua hospedagem: ${name}`,
+    sleepHome: "Dormindo em casa",
+    mealsLevel: (level: string) => `Refeições: ${level}`,
+    sleepHomeText: "A viagem começa na própria região, então o orçamento não inclui hospedagem. Já está hospedado por aqui? Informe em “Já tenho reserva”.",
+    sleepHomeAway: "Prefere dormir fora? Ver hospedagens",
     whereToStay: (base: string) => `Onde ficar: ${base}`,
-    stayPitch: (pitch: string, category: string) => `${pitch}. Todos os dias do roteiro saem daqui, com ${category.toLowerCase()} como referência de preço.`,
-    stayPitchDays: (pitch: string, from: number, to: number, category: string) => `${pitch}. Os dias ${from} a ${to} saem daqui, com ${category.toLowerCase()} como referência de preço.`,
+    stayPitch: (pitch: string, category: string) => `${pitch}. Todos os dias do roteiro saem daqui, com hospedagem e comida no nível ${category} (preços estimados).`,
+    stayPitchDays: (pitch: string, from: number, to: number, category: string) => `${pitch}. Os dias ${from} a ${to} saem daqui, com hospedagem e comida no nível ${category} (preços estimados).`,
     booked: ["Você já tem reserva em ", ": o roteiro sai de lá."] as [string, string],
     searchStay: (base: string) => `Buscar hospedagem em ${base}`,
     mappedLodging: "Algumas hospedagens mapeadas no bairro",
@@ -676,11 +694,11 @@ export const ui = {
     makeFit: "Ver como fazer caber",
     fits: (slack: string) => `Cabe no seu orçamento, com R$ ${slack} de folga.`,
     fitsTop: (over: string) => `Cabe no cenário mais barato; no mais caro passa cerca de R$ ${over}.`,
+    moreUnpriced: (n: number) => ` e mais ${n}`,
     fitsIfTickets: (names: string, slack: string) => `Cabe se o que está sem preço (${names}) ficar abaixo de R$ ${slack} no total.`,
     unpriced: (names: string) => `Podem ter custo, que não está na conta: ${names}. Confira antes de ir.`,
     allFree: "Grátis",
     andMore: (names: string, n: number) => `${names} e mais ${n}`,
-    toConfirmValue: "a confirmar",
     toConfirmCount: (n: number) => `${n} sem preço`,
     updating: "Atualizando o roteiro…",
     plusToConfirm: (value: string, n: number) => `${value} + ${n} sem preço`,
@@ -755,7 +773,8 @@ export const ui = {
     ifRain: "Se chover:",
     covered: (region: string, farKm: number | null) => `lugar coberto, ${region}${farKm === null ? "" : `, a ~${farKm} km da hospedagem`}`,
     goingHome: "Volta para casa:",
-    assumed: (time: string, vehicle: string) => `saída por volta das ${time}, depois do último programa (suposição: ajuste ao seu ${vehicle}).`,
+    assumed: (time: string, vehicle: string, rideFrom?: string) =>
+      rideFrom ? `saindo do último programa às ${time}, dá para pegar um ${vehicle} a partir das ${rideFrom} (suposição).` : `saída do último programa por volta das ${time} (suposição).`,
     leave: (time: string, vehicle: string, at: string) => `saia às ${time} para o seu ${vehicle} das ${at}.`,
     budget: (yours: string | null) => `Orçamento ${yours ? `(seus R$ ${yours})` : ""}`,
     totalEstimate: "Total estimado",
@@ -764,9 +783,6 @@ export const ui = {
     openOnline: "abrir o roteiro no Roteiro SC",
     qrLine: "Aponte a câmera para abrir a versão atualizada: ",
     map: "mapa",
-    dayMap: "Mapa do dia:",
-    dayMapLink: "abrir a rota no Google Maps",
-    dayMapQr: "ou aponte a câmera para o código",
     makeYours: "Quer montar a sua viagem? Montar o roteiro é grátis em ",
     instagram: " · Instagram ",
     credits: "Dados © colaboradores do OpenStreetMap (ODbL). Fontes e créditos de fotos: roteirosc.com.br/creditos. Preços são valores de exemplo, não cotações.",
@@ -841,7 +857,6 @@ export const ui = {
     note: "Buscas prontas: você reserva direto no site.",
     // Always true: the flight link is round trip with dates; the others carry dates and people.
     tag: { voo: "Ida e volta", onibus: "Busca pronta", carro: "Na chegada", esim: "Antes de embarcar", hospedagem: "Busca pronta", seguro: "Opcional" },
-    reserveHere: "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis.",
     partnerShort: "★ Parceiro: você paga igual e o app segue grátis.",
     quoteAt: (site: string) => `Cotar no ${site}`,
     reserveAt: (site: string) => `Reservar no ${site}`,
@@ -946,7 +961,6 @@ export const ui = {
     goToDay: "Ir para o dia",
     showOnMap: "Mostrar no mapa",
     all: "Todos",
-    allDays: "Ver todos os dias",
     failed: "Não consegui carregar o mapa. Confira a conexão.",
     aria: "Mapa da viagem: hospedagem e programas de cada dia",
     dayStops: (n: number) => `${n} parada${s(n)}`,

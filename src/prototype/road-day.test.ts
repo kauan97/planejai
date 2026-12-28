@@ -46,8 +46,10 @@ describe("the last day before a long drive", () => {
   });
 
   it("says when they get home late, unless they chose the time", () => {
-    const tips = (raw: Record<string, string>) => lastDays({ destino: "florianopolis", mes: "4", ...raw })[0]!.itinerary.days.at(-1)!.tips.join(" ");
-    expect(tips({})).toContain("tarde da noite");
+    const tips = (raw: Record<string, string>) => lastDays({ destino: "balneario-camboriu", mes: "4", ...raw })[0]!.itinerary.days.at(-1)!.tips.join(" ");
+    expect(tips({})).toContain("tarde da noite"); // 8,5 h: still leaves after lunch
+    // Florianópolis is past the 9 h of a driving day: leaves after breakfast, so nobody gets home late.
+    expect(tips({ destino: "florianopolis" })).not.toContain("tarde da noite");
     expect(tips({ volta: "tarde" })).not.toContain("tarde da noite");
   });
 

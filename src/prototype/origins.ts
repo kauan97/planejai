@@ -138,6 +138,8 @@ export function registerOriginIndex(raw: OriginIndex): void {
 }
 
 export const isShardLoaded = (key: string) => shards.has(key);
+/** Every origin, by population (null until the index loads). */
+export const originIndexEntries = () => index?.entries ?? null;
 export const isOriginIndexLoaded = () => index !== null;
 
 /** The origin, when its shard is loaded. */

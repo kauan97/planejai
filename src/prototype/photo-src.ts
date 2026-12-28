@@ -11,7 +11,8 @@ const COMMONS_WIDTHS = [500, 960, 1280] as const;
 /** Same as LOCAL_PHOTO_WIDTHS/localWidths in runtime.ts (kept here: this file is bundled for the browser, runtime.ts is not). */
 const LOCAL_WIDTHS = [500, 640, 760, 960, 1280] as const;
 const localWidthsOf = (originalWidth: number) => LOCAL_WIDTHS.filter((w, i) => i === 0 || w <= originalWidth);
-const UNSPLASH_WIDTHS = [480, 640, 800, 1200, 1600] as const;
+/** 720 and 1080: phones at 2x and 3x, whose photo is the screen minus 32 px; without them they took 800 and 1200. */
+const UNSPLASH_WIDTHS = [480, 640, 720, 800, 1080, 1200, 1600] as const;
 
 /** An absolute URL (structured data needs one; our own photos are served from /fotos). */
 export const absoluteUrl = (src: string, origin: string) => (src.startsWith("/") ? `${origin}${src}` : src);

@@ -1693,7 +1693,7 @@
     },
     "why_templates": [
       "Almoço todos os dias no Garcia.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -1822,7 +1822,7 @@
       "Choperia de cozinha alemã com mais de 15 chopes, ao lado da Vila Germânica.",
       "Música ao vivo, segundo a descrição do próprio lugar."
     ],
-    "description": "Choperia com cervejas artesanais, gastronomia germânica e música ao vivo, segundo a descrição no OpenStreetMap.",
+    "description": "Choperia com cervejas artesanais, gastronomia germânica e música ao vivo.",
     "facts": {
       "amenity": "restaurant",
       "cuisine": "german",
@@ -1888,7 +1888,7 @@
     },
     "why_templates": [
       "Restaurante e pizzaria no centro de Pomerode, com mesas ao ar livre.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -2949,7 +2949,7 @@
     },
     "why_templates": [
       "Padaria e café no Testo Central, em Pomerode, aberta todos os dias.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -3558,7 +3558,7 @@
     },
     "why_templates": [
       "Café no centro de Pomerode.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -4111,7 +4111,7 @@
     },
     "why_templates": [
       "Café, lanches e sorvete no Garcia, aberto todos os dias.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -5622,7 +5622,7 @@
     },
     "why_templates": [
       "Confeitaria na Velha, aberta de segunda a sábado e domingo à tarde.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -6933,7 +6933,7 @@
     },
     "why_templates": [
       "Restaurante no centro de Pomerode com almoço diário.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -7499,7 +7499,7 @@
     },
     "why_templates": [
       "Sorvetes e café no Testo Central, em Pomerode.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": "Sorvetes e café.",
     "facts": {
@@ -16475,7 +16475,7 @@
     },
     "why_templates": [
       "Cozinha chinesa no Centro, com almoço e jantar.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -18969,7 +18969,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Buffet no almoço com pratos típicos alemães, segundo a descrição no OSM.",
+      "Buffet no almoço com pratos típicos alemães.",
       "À noite vira rodízio de pizzas, bom para família."
     ],
     "description": "Buffet no almoço, incluindo pratos típicos, e rodízio de pizzas à noite.",
@@ -19160,7 +19160,7 @@
     },
     "why_templates": [
       "Cozinha alemã e internacional no Testo Central, em Pomerode.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {
@@ -20384,7 +20384,7 @@
     },
     "why_templates": [
       "Pizzaria no centro de Pomerode, com almoço e jantar.",
-      "Acesso para cadeira de rodas registrado no OSM."
+      "Acesso para cadeira de rodas."
     ],
     "description": null,
     "facts": {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IntentLink } from "./IntentLink";
 import { localePath, type Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import { footerAreas, GUIDES_PATH } from "@/content/pages";
@@ -27,9 +28,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       {wa && <WhatsAppButton number={wa} text={contact} variant="floating" />}
       <div className={s.siteFooterInner}>
         <div className={s.footerBrand}>
-          <Link href={localePath(lang, "/")} className={s.logo} aria-label={uiOf(lang).chrome.home}>
+          <IntentLink href={localePath(lang, "/")} className={s.logo} aria-label={uiOf(lang).chrome.home}>
             <Logo className={s.logoSvg} />
-          </Link>
+          </IntentLink>
           <p>{t.tagline}</p>
           <SocialLinks label={t.social} />
           {wa && <WhatsAppButton number={wa} text={contact} variant="footer" />}

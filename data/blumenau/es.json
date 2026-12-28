@@ -116,9 +116,9 @@
    "description": null
   },
   "bier-vila-choperia": {
-   "of": "e394352b",
+   "of": "a8cc1106",
    "why": "Cervecería de cocina alemana con más de 15 chopps, al lado de la Vila Germânica.",
-   "description": "Cervecería con cervezas artesanales, gastronomía alemana y música en vivo, según la descripción de OpenStreetMap."
+   "description": "Cervecería con cervezas artesanales, gastronomía alemana y música en vivo."
   },
   "biergarten-pomerania": {
    "of": "79870577",
@@ -136,9 +136,9 @@
    "description": null
   },
   "bioparque-zoo-pomerode": {
-   "of": "f4a01fef",
-   "why": "Zoológico en el centro de Pomerode, programa de medio día con chicos.",
-   "description": "Zoológico en el centro de Pomerode, con entrada paga según OpenStreetMap."
+   "of": "ebbe9fb7",
+   "why": "Zoológico en el centro de Pomerode, programa de medio día.",
+   "description": "Zoológico en el centro de Pomerode, con entrada paga."
   },
   "bistro-bazza": {
    "of": "d4bb33b9",
@@ -356,8 +356,8 @@
    "description": null
   },
   "casa-do-escultor-ervin-curt-teichmann": {
-   "of": "92fca4b4",
-   "why": "Casa museo de esculturas en madera en el centro de Pomerode (OSM).",
+   "of": "f2357d79",
+   "why": "Casa museo de esculturas en madera en el centro de Pomerode.",
    "description": null
   },
   "casa-do-imigrante-carl-weege": {
@@ -371,8 +371,8 @@
    "description": null
   },
   "casa-fritz-muller": {
-   "of": "5ef72ca9",
-   "why": "Museo de Ecología en la casa del naturalista Fritz Müller, con entrada gratis (OSM).",
+   "of": "690dfb92",
+   "why": "Museo de Ecología en la casa del naturalista Fritz Müller, con entrada gratis.",
    "description": "Museo de Ecología Fritz Müller: cerca de cuatro mil piezas, entre insectos, animales embalsamados, fósiles y minerales, además de objetos del biólogo."
   },
   "casa-haut": {
@@ -381,18 +381,18 @@
    "description": null
   },
   "casa-raduenz": {
-   "of": "d94cd7bb",
-   "why": "Casa histórica protegida en Testo Alto, en Pomerode, con horario de visita en OSM.",
+   "of": "51959d2d",
+   "why": "Casa histórica protegida en Testo Alto, en Pomerode, con horario de visita.",
    "description": null
   },
   "casa-siewert": {
-   "of": "5947fd38",
-   "why": "Casa histórica de 1913 en Testo Alto, con visita guiada (OSM).",
+   "of": "852ca4df",
+   "why": "Casa histórica de 1913 en Testo Alto, con visita guiada.",
    "description": null
   },
   "casa-strutz": {
-   "of": "7c8f12df",
-   "why": "Casa histórica de 1895 en Testo Alto, en Pomerode, protegida como patrimonio (OSM).",
+   "of": "212f2fcd",
+   "why": "Casa histórica de 1895 en Testo Alto, en Pomerode, protegida como patrimonio.",
    "description": null
   },
   "castelo-da-pizza": {
@@ -606,8 +606,8 @@
    "description": null
   },
   "ecomuseu-doutor-agobar-fagundes": {
-   "of": "9637f42f",
-   "why": "Ecomuseo en una zona rural de Blumenau, con contacto propio en OSM.",
+   "of": "a96a84d9",
+   "why": "Ecomuseo en una zona rural de Blumenau.",
    "description": null
   },
   "eis-haus": {
@@ -796,8 +796,8 @@
    "description": null
   },
   "igreja-do-espirito-santo": {
-   "of": "d8f6b584",
-   "why": "Iglesia luterana de 1877 en Garcia, protegida como patrimonio (OSM).",
+   "of": "fed1c14c",
+   "why": "Iglesia luterana de 1877 en Garcia, protegida como patrimonio.",
    "description": null
   },
   "ill-gatto-nero": {
@@ -961,8 +961,8 @@
    "description": null
   },
   "mausoleu-doutor-blumenau": {
-   "of": "9e2307ce",
-   "why": "Mausoleo del fundador de la ciudad, en el centro, con entrada gratis y accesible (OSM).",
+   "of": "561dded4",
+   "why": "Mausoleo del fundador de la ciudad, en el centro, con entrada gratis y accesible.",
    "description": null
   },
   "memorial-arthur-schmidt": {
@@ -986,8 +986,8 @@
    "description": null
   },
   "mirante-morro-azul": {
-   "of": "9ac2bbb5",
-   "why": "Mirador en el Morro Azul, en Pomerode, al final de un sendero registrado en OSM.",
+   "of": "1acfac87",
+   "why": "Mirador en el Morro Azul, en Pomerode, al final de un sendero.",
    "description": null
   },
   "mirante-morro-da-turquia": {
@@ -996,8 +996,8 @@
    "description": null
   },
   "mirante-morro-do-sapo": {
-   "of": "217ae2a6",
-   "why": "Mirador en el Morro do Sapo (798 m), en la zona de Garcia, con un sendero registrado en OSM.",
+   "of": "d6df9359",
+   "why": "Mirador en el Morro do Sapo (798 m), en la zona de Garcia, con un sendero.",
    "description": null
   },
   "mistura-brasileira": {
@@ -1041,8 +1041,8 @@
    "description": null
   },
   "museu-benetton-harleyro": {
-   "of": "fa18336c",
-   "why": "Museo en el centro de Pomerode, con contacto propio en OSM.",
+   "of": "40142b0e",
+   "why": "Museo en el centro de Pomerode.",
    "description": null
   },
   "museu-da-cerveja": {
@@ -1056,8 +1056,8 @@
    "description": "Conjunto de tres casas protegidas por el patrimonio de SC, creado en 1967 para preservar la cultura material de familias de Blumenau."
   },
   "museu-de-arte-de-blumenau": {
-   "of": "266fb6c3",
-   "why": "Museo de arte en el centro de Blumenau, con entrada gratis (OSM).",
+   "of": "5773da85",
+   "why": "Museo de arte en el centro de Blumenau, con entrada gratis.",
    "description": "Museo de arte en Blumenau, Santa Catarina."
   },
   "museu-de-habitos-e-costumes": {
@@ -1066,13 +1066,13 @@
    "description": "Museo en Blumenau, Santa Catarina."
   },
   "museu-do-automovel-pomerode": {
-   "of": "5d83bd89",
-   "why": "Museo de autos en el centro de Pomerode, accesible en silla de ruedas (OSM).",
+   "of": "03641485",
+   "why": "Museo de autos en el centro de Pomerode, accesible en silla de ruedas.",
    "description": null
   },
   "museu-do-brinquedo-pomerode": {
-   "of": "43304e21",
-   "why": "Museo de juguetes en el centro de Pomerode, accesible en silla de ruedas (OSM).",
+   "of": "5f4b3447",
+   "why": "Museo de juguetes en el centro de Pomerode, accesible en silla de ruedas.",
    "description": null
   },
   "museu-do-cristal-de-blumenau": {
@@ -1091,13 +1091,13 @@
    "description": null
   },
   "museu-haas": {
-   "of": "b6a1ef6e",
-   "why": "Museo en Escola Agrícola, con sitio y teléfono propios en OSM; la colección no es liviana para chicos.",
+   "of": "e35e91b2",
+   "why": "Museo en Escola Agrícola; la colección no es liviana para chicos.",
    "description": null
   },
   "museu-hering": {
-   "of": "05cec29a",
-   "why": "Museo de Hering, marca textil nacida en Blumenau, en Bom Retiro; entrada gratis (OSM).",
+   "of": "e0ce4e21",
+   "why": "Museo de Hering, marca textil nacida en Blumenau, en Bom Retiro; entrada gratis.",
    "description": "Museo de Hering en Blumenau, Santa Catarina."
   },
   "museu-interativo-brasil-alemanha": {
@@ -1301,8 +1301,8 @@
    "description": null
   },
   "parque-natural-municipal-freymund-germer": {
-   "of": "bbe228cc",
-   "why": "Parque natural municipal en Pomerode, con horario de visita en OSM.",
+   "of": "f1500e1a",
+   "why": "Parque natural municipal en Pomerode, con horario de visita.",
    "description": null
   },
   "parque-ramiro-ruediger": {
@@ -1661,8 +1661,8 @@
    "description": null
   },
   "restaurante-vila-germanica": {
-   "of": "5a25ffd5",
-   "why": "Buffet al mediodía con platos típicos alemanes, según la descripción de OSM.",
+   "of": "e0dec03b",
+   "why": "Buffet al mediodía con platos típicos alemanes.",
    "description": "Buffet al mediodía, con platos típicos, y pizza libre a la noche."
   },
   "restaurante-vitoria": {
@@ -1961,8 +1961,8 @@
    "description": null
   },
   "tour-nugali": {
-   "of": "8a6f3574",
-   "why": "Visita a la fábrica de chocolates Nugali, en Testo Alto, accesible en silla de ruedas (OSM).",
+   "of": "126d7943",
+   "why": "Visita a la fábrica de chocolates Nugali, en Testo Alto, accesible en silla de ruedas.",
    "description": null
   },
   "trattoria-la-farina": {
@@ -1981,8 +1981,8 @@
    "description": null
   },
   "trilha-da-saude": {
-   "of": "1ecd4744",
-   "why": "Sendero corto en el centro de Pomerode, con piso de ripio fino (OSM).",
+   "of": "19c643e4",
+   "why": "Sendero corto en el centro de Pomerode, con piso de ripio fino.",
    "description": null
   },
   "trilha-do-tatu": {

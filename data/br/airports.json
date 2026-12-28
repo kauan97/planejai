@@ -428,7 +428,7 @@
     {
       "iata": "CZS",
       "name": "Cruzeiro do Sul Airport",
-      "city": "Cruzeiro Do Sul",
+      "city": "Cruzeiro do Sul",
       "country": "BR",
       "geo": {
         "lat": -7.59991,
@@ -549,7 +549,7 @@
     {
       "iata": "GIG",
       "name": "Rio de Janeiro Galeão – Tom Jobim International Airport",
-      "city": "Rio De Janeiro",
+      "city": "Rio de Janeiro",
       "country": "BR",
       "geo": {
         "lat": -22.81,
@@ -1319,7 +1319,7 @@
     {
       "iata": "SJK",
       "name": "Professor Urbano Ernesto Stumpf Airport",
-      "city": "São José Dos Campos",
+      "city": "São José dos Campos",
       "country": "BR",
       "geo": {
         "lat": -23.2292,
