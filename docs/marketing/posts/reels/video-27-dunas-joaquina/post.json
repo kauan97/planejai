@@ -1,0 +1,120 @@
+{
+  "id": "video-27-dunas-joaquina",
+  "caption": "Marque quem vai descer a duna com você! 🏄\nSandboard nas Dunas da Joaquina, em Floripa:\n\n1️⃣ As pranchas se alugam por hora, ao pé das dunas.\n2️⃣ Primeira vez? Duna mais baixa, sentado, e só desça com o caminho livre.\n3️⃣ Depois, Praia da Joaquina: no canto das pedras, com mar calmo, costuma ter piscininha.\n\n🧭 A mais importante: no verão, vá antes das 10h ou depois das 16h. Chinelo pra areia quente, e saia se armar temporal. Criança, sempre com um adulto do lado.\n\nPreço do aluguel: confira no local (as fontes citam R$ 30 a 50 por hora, dez/2026).\n\nFontes: NSC Total e Accor. Fotos: criativopippa e jdbenthien (Pixabay), MTur Destinos (domínio público), Papa Pic (CC0) e Otávio Nogueira (CC BY 2.0), via Wikimedia Commons.\n\nAmanhã: um dia em Balneário Camboriú, na ordem certa. Siga o Roteiro SC para mais dicas.\n\n📍 Praia da Joaquina: roteirosc.com.br/ig\n\n#florianopolis #joaquina #sandboard #santacatarina #feriasnapraia",
+  "publishAt": "2026-12-29T11:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Praia da Joaquina: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê desce em pé ou sentado? 😅",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/praia-da-joaquina",
+    "label": "Praia da Joaquina"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Surfar sem entrar no mar? Em Floripa dá. E a dica mais importante tá no final."
+      },
+      {
+        "id": "e1",
+        "text": "Dunas da Joaquina, no leste da Ilha. As pranchas se alugam por hora, ao pé das dunas."
+      },
+      {
+        "id": "e2",
+        "text": "Primeira vez? Comece na duna mais baixa, sentado, e só desça com o caminho livre."
+      },
+      {
+        "id": "e3",
+        "text": "Depois, desce pra Joaquina: no canto das pedras, com mar calmo, costuma ter piscininha."
+      },
+      {
+        "id": "app",
+        "text": "E pro resto da viagem em Floripa, o Roteiro SC monta dia a dia, de graça."
+      },
+      {
+        "id": "e4",
+        "text": "Agora, a mais importante: no verão, vá antes das dez ou depois das quatro. Leve chinelo pra areia quente, e saia se armar temporal. Criança, sempre com um adulto do lado."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Duna da Joaquina",
+        "credit": "criativopippa / Pixabay"
+      },
+      {
+        "label": "Surf na Joaquina",
+        "credit": "Papa Pic / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Praia da Joaquina vista do alto",
+        "credit": "MTur Destinos / Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Pranchas de aluguel nas dunas",
+        "credit": "criativopippa / Pixabay"
+      },
+      {
+        "label": "Prancha de sandboard",
+        "credit": "criativopippa / Pixabay"
+      },
+      {
+        "label": "Sol na praia",
+        "credit": "Papa Pic / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Pedras e piscininha",
+        "credit": "Otávio Nogueira / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Surf",
+        "credit": "Papa Pic / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Joaquina cheia",
+        "credit": "jdbenthien / Pixabay"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NSC Total: sandboard, onde fazer e quanto custa",
+        "url": "https://www.nsctotal.com.br/?p=7775121",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Accor: uma hora nas dunas da Joaquina",
+        "url": "https://all.accor.com/pt-br/brasil/magazine/one-hour-one-day-one-week/uma-hora-nas-dunas-da-praia-da-joaquina-f7c38.shtml",
+        "date": "2026-12-28"
+      }
+    ],
+    "pauta": "2026-12-29"
+  },
+  "type": "reel",
+  "video": "video-27-dunas-joaquina.mp4",
+  "cover": "video-27-dunas-joaquina-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Sandboard nas Dunas da Joaquina: dicas pra primeira vez",
+      "description": "Sandboard nas Dunas da Joaquina, em Florianópolis:\n\n1. As pranchas se alugam por hora, ao pé das dunas.\n2. Primeira vez: duna mais baixa, sentado, caminho livre.\n3. Depois, Praia da Joaquina: com mar calmo, piscininha no canto das pedras.\n4. No verão, vá antes das 10h ou depois das 16h; chinelo pra areia quente; criança sempre com adulto.\n\nFontes: NSC Total e Accor. Fotos: Pixabay e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "facebook": {
+      "title": "Sandboard nas Dunas da Joaquina: dicas pra primeira vez",
+      "description": "Sandboard nas Dunas da Joaquina, em Florianópolis:\n\n1. As pranchas se alugam por hora, ao pé das dunas.\n2. Primeira vez: duna mais baixa, sentado, caminho livre.\n3. Depois, Praia da Joaquina: com mar calmo, piscininha no canto das pedras.\n4. No verão, vá antes das 10h ou depois das 16h; chinelo pra areia quente; criança sempre com adulto.\n\nFontes: NSC Total e Accor. Fotos: Pixabay e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "tiktok": {
+      "title": "Sandboard nas Dunas da Joaquina: dicas pra primeira vez",
+      "description": "Sandboard nas Dunas da Joaquina, em Florianópolis:\n\n1. As pranchas se alugam por hora, ao pé das dunas.\n2. Primeira vez: duna mais baixa, sentado, caminho livre.\n3. Depois, Praia da Joaquina: com mar calmo, piscininha no canto das pedras.\n4. No verão, vá antes das 10h ou depois das 16h; chinelo pra areia quente; criança sempre com adulto.\n\nFontes: NSC Total e Accor. Fotos: Pixabay e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-27-dunas-joaquina-650c304f-video-27-dunas-joaquina.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-27-dunas-joaquina-02ce5ddd-video-27-dunas-joaquina-capa.jpg"
+  },
+  "contentHash": "4e00c910f515e333"
+}
