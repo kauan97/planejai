@@ -19,6 +19,7 @@
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
  * npm run social -- retry <id> youtube|facebook|tiktok → opens a failed network again; commit and push the post.json
+ * npm run social -- youtube-cover <id> → (CI, capa-youtube.yml) sends the post's cover to its Short again, video untouched
  * npm run social -- health          → (CI) the tokens still reach the accounts; exit 1 otherwise
  * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
  * npm run social -- insights        → (CI, insights-social.yml) daily snapshot of the reels and the account into D1 (docs/desenho-metricas-instagram.md)
@@ -45,12 +46,12 @@ import { GraphClient, GraphError } from "./graph";
 import { collectInsights, insightsSql } from "./insights";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
-import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishTiktok, publishYoutube, retryTarget, toIsoOffset, type TargetOutcome } from "./publish";
+import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishTiktok, publishYoutube, retryTarget, toIsoOffset, youtubeCoverOf, type TargetOutcome } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
 import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, openTargets, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
 import { nextTargetSlot, withTargetTime } from "./target-queue";
-import { YoutubeClient } from "./youtube";
+import { shortsUrl, YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
@@ -704,6 +705,16 @@ function retry(id: string, network: string): void {
   console.log(`${id}: ${TARGET_LABELS[name]} sai na próxima rodada. Falta o commit e o push de ${entry.file}.`);
 }
 
+/** The cover comes from the repo: the release copy is deleted once the post is out. */
+async function youtubeCover(id: string): Promise<void> {
+  const entry = findPost(id, QUEUE_ROOT);
+  const { mediaId, file } = youtubeCoverOf(entry.post);
+  const path = join(entry.dir, file);
+  if (!existsSync(path)) throw new Error(`${id}: a capa ${file} não está no repositório (falta o commit dela)`);
+  await youtube().setThumbnail(mediaId, new Uint8Array(readFileSync(path)));
+  console.log(`${id}: capa enviada para ${shortsUrl(mediaId)}`);
+}
+
 /** Each account on its own: a dead YouTube token must not hide the Instagram one, nor the reverse. */
 async function health(): Promise<number> {
   let failures = 0;
@@ -824,6 +835,10 @@ async function main(): Promise<number> {
       retry(arg, network);
       return 0;
     }
+    case "youtube-cover":
+      if (!arg) throw new Error("uso: social youtube-cover <id>");
+      await youtubeCover(arg);
+      return 0;
     case "health":
       return health();
     case "radar":
@@ -849,7 +864,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube|facebook|tiktok | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube|facebook|tiktok | youtube-cover <id> | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

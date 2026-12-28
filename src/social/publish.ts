@@ -161,6 +161,14 @@ export type TargetOutcome =
 type Youtube = Pick<YoutubeClient, "recentUploads" | "upload" | "privacy" | "setThumbnail">;
 type Download = (url: string) => Promise<Uint8Array<ArrayBuffer>>;
 
+/** What the Short needs to get its cover again: the video already on the channel and the cover file of the post. */
+export function youtubeCoverOf(post: SocialPost): { mediaId: string; file: string } {
+  const mediaId = targetOf(post, "youtube")?.mediaId;
+  if (!mediaId) throw new Error(`${post.id}: ainda não está no YouTube`);
+  if (post.type !== "reel" || !post.cover) throw new Error(`${post.id}: post sem capa`);
+  return { mediaId, file: post.cover };
+}
+
 export async function publishYoutube(client: Youtube, download: Download, post: SocialPost): Promise<TargetOutcome> {
   let mediaId = targetOf(post, "youtube")?.mediaId;
   try {

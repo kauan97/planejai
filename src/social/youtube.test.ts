@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyTargetOutcome, dueTargets, publishYoutube, retryTarget } from "./publish";
+import { applyTargetOutcome, dueTargets, publishYoutube, retryTarget, youtubeCoverOf } from "./publish";
 import { mediaDone, networkVideoUrl, reviewHash, SocialPostSchema, targetOf, targetProblem, type SocialPost } from "./schema";
 import { shortsUrl, YoutubeClient, YoutubeError, type HttpFetch, type HttpResponse } from "./youtube";
 import { authUrl, newPkce, parseClientFile, readCallback, readRefreshToken, YOUTUBE_SCOPES } from "./youtube-oauth";
@@ -174,6 +174,13 @@ describe("publicação no YouTube", () => {
   it("capa recusada não derruba o Short", async () => {
     const f = fake({ setThumbnail: async () => Promise.reject(new Error("capa recusada")) });
     expect(await publishYoutube(f.client, download, reel())).toMatchObject({ kind: "published", coverError: "capa recusada" });
+  });
+
+  it("reenvio da capa pede o Short no ar e a capa do post", () => {
+    const live = { youtube: { ...TEXT, status: "publicado", publishedAt: PUBLISHED.publishedAt, mediaId: ID, permalink: shortsUrl(ID) } };
+    expect(youtubeCoverOf(reel({ ...PUBLISHED, targets: live }))).toEqual({ mediaId: ID, file: "c.jpg" });
+    expect(() => youtubeCoverOf(reel())).toThrow(/não está no YouTube/);
+    expect(() => youtubeCoverOf(reel({ ...PUBLISHED, targets: live, cover: undefined }))).toThrow(/sem capa/);
   });
 });
 

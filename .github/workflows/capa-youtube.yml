@@ -1,0 +1,46 @@
+# Sends the cover of one of our published reels to its YouTube Short again; the video is not touched
+# (docs/desenho-publicacao-instagram.md, "Outras redes"). The cover jpg must be committed in the post's folder.
+# Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+name: Capa no YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "id do post na fila (ex.: video-06-tpa-bombinhas)"
+        required: true
+        type: string
+
+concurrency:
+  group: capa-youtube-${{ inputs.post }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validar o id
+        env:
+          POST_ID: ${{ inputs.post }}
+        run: '[[ "$POST_ID" =~ ^[a-z0-9-]{3,80}$ ]] || { echo "id inválido"; exit 1; }'
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Capa
+        env:
+          POST_ID: ${{ inputs.post }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: npm run -s social -- youtube-cover "$POST_ID"
