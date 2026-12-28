@@ -1,0 +1,115 @@
+{
+  "dia": "2026-12-29",
+  "geradaEm": "2026-12-28T10:30:00-03:00",
+  "candidatas": [
+    {
+      "id": "dunas-da-joaquina-sandboard",
+      "tema": "Sandboard nas Dunas da Joaquina: dicas pra primeira vez",
+      "gancho": "Surfar sem entrar no mar? Em Floripa dá.",
+      "porQueAgora": "Tema 13, aprovado em /admin/temas; anunciado no cartão final do reel 26. Reel de fotos depois do mapa do 26.",
+      "fatos": [
+        {
+          "texto": "Pranchas alugadas por hora (R$ 30 a 50, conforme o fornecedor), com barracas ao pé das dunas; aulas para quem nunca desceu; comece em duna de baixa inclinação, sentado.",
+          "fonte": {
+            "label": "NSC Total: sandboard, onde fazer e quanto custa",
+            "url": "https://www.nsctotal.com.br/?p=7775121",
+            "date": "2026-12-28"
+          }
+        },
+        {
+          "texto": "Protetor solar sobretudo das 10h às 16h; água e óculos, porque a areia clara reflete o sol.",
+          "fonte": {
+            "label": "Accor: uma hora nas dunas da Joaquina",
+            "url": "https://all.accor.com/pt-br/brasil/magazine/one-hour-one-day-one-week/uma-hora-nas-dunas-da-praia-da-joaquina-f7c38.shtml",
+            "date": "2026-12-28"
+          }
+        }
+      ],
+      "guia": "/destinos/florianopolis/praia-da-joaquina",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 4,
+        "gancho": 4,
+        "variedade": 5,
+        "imagem": 3
+      }
+    },
+    {
+      "id": "bc-um-dia-teleferico-roda",
+      "tema": "Sem Shakira em BC: um dia em Balneário Camboriú na ordem certa",
+      "gancho": "A gente já sabe: a Shakira não vem pra BC. Mas o que mais dá pra fazer na cidade?",
+      "porQueAgora": "Tema 4, aprovado em /admin/temas, com o gancho do pedido #12 do tech lead: o show da Shakira no Réveillon de BC foi cancelado em 18/12/2026.",
+      "fatos": [
+        {
+          "texto": "O show de Shakira no Réveillon de Balneário Camboriú foi cancelado em 18/12/2026; a prefeita confirmou que não acontece mais na Praia Central.",
+          "fonte": {
+            "label": "SBT News: show de Shakira no Réveillon de BC é cancelado",
+            "url": "https://sbtnews.sbt.com.br/noticia/brasil/show-de-shakira-no-reveillon-de-balneario-camboriu-e-cancelado",
+            "date": "2026-12-28"
+          }
+        },
+        {
+          "texto": "O bondinho do Unipraias vai da Barra Sul à estação Mata Atlântica e à Praia de Laranjeiras.",
+          "fonte": {
+            "label": "Parksnet: bondinhos do Unipraias",
+            "url": "https://parksnet.com.br/destino/santa-catarina/bondinhos-unipraias",
+            "date": "2026-12-28"
+          }
+        },
+        {
+          "texto": "A tirolesa até Laranjeiras sai da estação Mata Atlântica, é paga à parte e tem peso e altura mínimos.",
+          "fonte": {
+            "label": "CLICSC: Parque Unipraias, preço e horário (09/11/2026)",
+            "url": "https://clicsc.com.br/parque-unipraias-bondinho-preco-horario/",
+            "date": "2026-12-28"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/o-que-fazer",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 5,
+        "gancho": 5,
+        "variedade": 4,
+        "imagem": 4
+      }
+    },
+    {
+      "id": "pomerode-um-dia",
+      "tema": "Pomerode em um dia, saindo de Blumenau: 4 paradas no mapa",
+      "gancho": "A cidade mais alemã do Brasil fica a uns 40 minutos de Blumenau.",
+      "porQueAgora": "Tema 1, aprovado em /admin/temas; reserva, anunciado no cartão final do reel 28.",
+      "fatos": [
+        {
+          "texto": "Pomerode fica a cerca de 40 minutos de Blumenau; Rota do Enxaimel, Portal Turístico e Zoo Pomerode.",
+          "fonte": {
+            "label": "Viagens e Caminhos: o que fazer em Pomerode",
+            "url": "https://www.viagensecaminhos.com/pomerode-sc/",
+            "date": "2026-12-28"
+          }
+        }
+      ],
+      "guia": "/destinos/blumenau",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 3,
+        "gancho": 4,
+        "variedade": 5,
+        "imagem": 4
+      }
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2026-12-29T11:45:00-03:00",
+      "candidata": "dunas-da-joaquina-sandboard",
+      "post": "video-27-dunas-joaquina"
+    },
+    {
+      "slot": "2026-12-29T17:45:00-03:00",
+      "candidata": "bc-um-dia-teleferico-roda",
+      "post": "video-28-bc-um-dia"
+    }
+  ],
+  "reserva": "pomerode-um-dia"
+}

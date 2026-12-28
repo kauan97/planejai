@@ -1,0 +1,121 @@
+{
+  "id": "video-28-bc-um-dia",
+  "caption": "Marque quem vai pra BC com você! 🎡\nA gente já sabe: a Shakira não vem pra BC. Mas dá pra fazer muito na cidade, num dia só:\n\n1️⃣ Comece cedo pelo bondinho do Unipraias, na Barra Sul. Com vento forte, ele pode parar.\n2️⃣ Ele vai até a Praia de Laranjeiras. Da estação do meio, tem tirolesa até a praia, paga à parte.\n3️⃣ No fim da tarde, a roda-gigante FG, no norte da praia (confira o horário no site dela).\n\n🧭 A mais importante: a ordem. Sul de manhã, norte no fim da tarde, sem cruzar a cidade à toa. À noite, caminhe um trecho da Avenida Atlântica.\n\nFontes: SBT News e Omelete (cancelamento do show, 18/12/2026), Parksnet e CLICSC. Fotos: janilson furtado, Luiz Eduardo Vitesse e Alex Caceres (Unsplash) e HVL (CC BY 4.0, Wikimedia Commons). Mapa: contém dados modificados Copernicus Sentinel 2025–2026.\n\nAmanhã: Pomerode em um dia. Siga o Roteiro SC para mais dicas.\n\n📍 O que fazer em BC: roteirosc.com.br/ig\n\n#balneariocamboriu #bc #santacatarina #unipraias #reveillon",
+  "publishAt": "2026-12-29T17:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 O que fazer em Balneário Camboriú: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nFaltou o quê nesse dia em BC? 👀",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/balneario-camboriu/o-que-fazer",
+    "label": "O que fazer em Balneário Camboriú"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "A gente já sabe: a Shakira não vem pra BC. Mas o que mais dá pra fazer na cidade? A dica mais importante tá no final."
+      },
+      {
+        "id": "s1",
+        "text": "Comece cedo pelo bondinho do Unipraias, na Barra Sul. Com vento forte, ele pode parar."
+      },
+      {
+        "id": "s2",
+        "text": "Ele vai até a Praia de Laranjeiras. Coragem? Da estação do meio, tem tirolesa até a praia, paga à parte."
+      },
+      {
+        "id": "s3",
+        "text": "No fim da tarde, a roda-gigante FG, no norte da praia, com a cidade inteira lá embaixo."
+      },
+      {
+        "id": "app",
+        "text": "E pros outros dias em BC, o Roteiro SC monta o roteiro, de graça."
+      },
+      {
+        "id": "s4",
+        "text": "Agora, a mais importante: a ordem. Sul de manhã, norte no fim da tarde, sem cruzar a cidade à toa. E à noite, caminhe um trecho da Avenida Atlântica."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Abertura: BC de dia, do alto",
+        "credit": "Alex Caceres / Unsplash"
+      },
+      {
+        "label": "Abertura: BC à noite",
+        "credit": "Alex Caceres / Unsplash"
+      },
+      {
+        "label": "Bondinho do Unipraias",
+        "credit": "janilson furtado / Unsplash"
+      },
+      {
+        "label": "Vista do Unipraias",
+        "credit": "HVL / Wikimedia Commons (CC BY 4.0)"
+      },
+      {
+        "label": "Tirolesa até Laranjeiras",
+        "credit": "HVL / Wikimedia Commons (CC BY 4.0)"
+      },
+      {
+        "label": "Roda-gigante FG",
+        "credit": "Luiz Eduardo Vitesse / Unsplash"
+      },
+      {
+        "label": "Roda-gigante FG",
+        "credit": "janilson furtado / Unsplash"
+      },
+      {
+        "label": "Praia Central e Barra Sul do alto",
+        "credit": "Alex Caceres / Unsplash"
+      }
+    ],
+    "sources": [
+      {
+        "label": "SBT News: show de Shakira no Réveillon de BC é cancelado",
+        "url": "https://sbtnews.sbt.com.br/noticia/brasil/show-de-shakira-no-reveillon-de-balneario-camboriu-e-cancelado",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Parksnet: bondinhos do Unipraias",
+        "url": "https://parksnet.com.br/destino/santa-catarina/bondinhos-unipraias",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "CLICSC: Parque Unipraias, preço e horário (09/11/2026)",
+        "url": "https://clicsc.com.br/parque-unipraias-bondinho-preco-horario/",
+        "date": "2026-12-28"
+      }
+    ],
+    "pauta": "2026-12-29"
+  },
+  "type": "reel",
+  "video": "video-28-bc-um-dia.mp4",
+  "cover": "video-28-bc-um-dia-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Sem Shakira em BC: um dia em Balneário Camboriú na ordem certa",
+      "description": "Um dia em Balneário Camboriú, na ordem certa:\n\n1. Bondinho do Unipraias cedo, na Barra Sul (com vento forte, pode parar).\n2. Praia de Laranjeiras; tirolesa da estação do meio, paga à parte.\n3. Roda-gigante FG no fim da tarde, no norte da praia.\n4. À noite, um trecho da Avenida Atlântica a pé.\n\nFontes: SBT News e Omelete (18/12/2026), Parksnet e CLICSC. Fotos: Unsplash e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "facebook": {
+      "title": "Sem Shakira em BC: um dia em Balneário Camboriú na ordem certa",
+      "description": "Um dia em Balneário Camboriú, na ordem certa:\n\n1. Bondinho do Unipraias cedo, na Barra Sul (com vento forte, pode parar).\n2. Praia de Laranjeiras; tirolesa da estação do meio, paga à parte.\n3. Roda-gigante FG no fim da tarde, no norte da praia.\n4. À noite, um trecho da Avenida Atlântica a pé.\n\nFontes: SBT News e Omelete (18/12/2026), Parksnet e CLICSC. Fotos: Unsplash e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "tiktok": {
+      "title": "Sem Shakira em BC: um dia em Balneário Camboriú na ordem certa",
+      "description": "Um dia em Balneário Camboriú, na ordem certa:\n\n1. Bondinho do Unipraias cedo, na Barra Sul (com vento forte, pode parar).\n2. Praia de Laranjeiras; tirolesa da estação do meio, paga à parte.\n3. Roda-gigante FG no fim da tarde, no norte da praia.\n4. À noite, um trecho da Avenida Atlântica a pé.\n\nFontes: SBT News e Omelete (18/12/2026), Parksnet e CLICSC. Fotos: Unsplash e Wikimedia Commons.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-28-bc-um-dia-0673899c-video-28-bc-um-dia.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-28-bc-um-dia-bf27eba5-video-28-bc-um-dia-capa.jpg"
+  },
+  "contentHash": "00091b4b347ebca6"
+}
