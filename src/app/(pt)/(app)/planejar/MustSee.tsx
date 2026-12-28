@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/context";
 import { strollName } from "@/prototype/text";
 import { DESTINATIONS } from "@/data/destinations";
 import { PlaceSearch } from "../_ui/PlaceSearch";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 
 /**

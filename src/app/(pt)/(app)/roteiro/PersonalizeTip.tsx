@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import { arrivedWithPass, track } from "../_ui/track";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { TOUR_KEY } from "./RoteiroTour";
 
 /** Seen once per device. (The dot on the button follows the answers in the card: TuneToggle.) */

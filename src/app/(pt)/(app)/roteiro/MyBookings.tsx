@@ -17,7 +17,7 @@ import {
   type MyBooking,
   type TripFacts,
 } from "@/prototype/saved-trips";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { ReplaceContext } from "./replace";
 import { takePendingBooking } from "../_ui/booking-store";
 import { useI18n } from "@/i18n/context";

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { arrivedWithPass, consumePass, dropPass, makePass, track, VIA_KEY } from "../_ui/track";
 import { signalEngaged } from "./FeedbackBox";
 import {

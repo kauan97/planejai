@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { useI18n } from "@/i18n/context";
 
 export type TripMapStop = {

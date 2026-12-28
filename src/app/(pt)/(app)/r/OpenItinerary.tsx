@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * Sends the browser on to the itinerary without reloading the page (router.replace: the app shell and the

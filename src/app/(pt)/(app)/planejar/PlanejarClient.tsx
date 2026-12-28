@@ -14,7 +14,7 @@ import { Mascot } from "../_ui/Mascot";
 import { Planner } from "./Planner";
 import { Understood } from "./Understood";
 import { markStart, track } from "../_ui/track";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * Form and quiz, entirely in the browser: the page is a static shell (no server work per step) and

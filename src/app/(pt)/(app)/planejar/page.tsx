@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { publicRobots } from "@/app/site";
 import { Suspense } from "react";
 import { PlanejarClient } from "./PlanejarClient";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 // The fallback holds the screen until the form hydrates: without it the footer jumped down (CLS 0,14).
 // Static shell (no request-time work on the server); the form and the quiz run in the browser.

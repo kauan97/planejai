@@ -17,7 +17,7 @@ import { extrasLoaded, knowsPlace } from "@/prototype/registry";
 import { destinoOf } from "@/prototype/recommend";
 import { DestinationFailed, useDestinationReady } from "../_ui/useDestination";
 import { skeletonTripOf, TripSkeleton } from "../_ui/TripSkeleton";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { itineraryTitle, ItineraryView } from "./ItineraryView";
 import { PendingContext, ReplaceContext } from "./replace";
 import { GuidesContext } from "./guides";

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DestinationId } from "@/data/destinations";
 import { loadDestinationClient } from "@/prototype/load-client";
 import { loadedData } from "@/prototype/registry";
-import s from "../../prototipo.module.css";
+import s from "../../toolStyles";
 
 export type BuildStep = { icon: ReactNode; text: string };
 

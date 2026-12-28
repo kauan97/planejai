@@ -4,7 +4,7 @@ import type { UiText } from "@/i18n/ui/pt";
 import { decodeTrip, travelerCount } from "@/prototype/trip";
 import { Icon } from "./Icon";
 import { Mascot } from "./Mascot";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * The itinerary while its data downloads (06/12/2026, tech lead + ux-critic): the shape of the real screen,

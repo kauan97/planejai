@@ -8,7 +8,7 @@ import { deleteTrip, duplicateTrip, listTrips, renameTrip, sortTrips, type Saved
 import { listSavedGuides, removeSavedGuide, type SavedGuide } from "@/prototype/saved-guides";
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 const dateBr = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 

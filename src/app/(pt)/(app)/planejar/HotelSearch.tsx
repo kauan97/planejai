@@ -7,7 +7,7 @@ import { loadDestinationClient, loadExtrasClient } from "@/prototype/load-client
 import { destinationData, isLoaded } from "@/prototype/registry";
 import { useI18n } from "@/i18n/context";
 import { PlaceSearch } from "../_ui/PlaceSearch";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /** Every lodging we know there: OSM (curated) and Overture (search-only, with vacation rentals). */
 function lodgingCatalog(destino: DestinationId): CatalogEntry[] {

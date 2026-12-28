@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { loadOriginClient, loadOriginIndexClient, locateOriginClient } from "@/prototype/load-client";
 import { DEFAULT_ORIGIN, isOriginIndexLoaded, originById, originLabel, originLabelById, searchOrigins, type OriginHit } from "@/prototype/origins";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 const MAX_RESULTS = 8;
 

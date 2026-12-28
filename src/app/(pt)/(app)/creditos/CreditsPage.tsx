@@ -4,7 +4,7 @@ import { uiOf } from "@/i18n/server";
 import { loadDestination } from "@/prototype/data";
 import { placeById } from "@/prototype/engine";
 import { PREVIEW_PHOTO_OVERRIDES } from "@/prototype/preview-photos";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * Every source and every photo credit, in one page linked from the footer: the screens stay clean and the

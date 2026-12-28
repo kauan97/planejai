@@ -109,7 +109,7 @@ import { tripBrief } from "@/prototype/brief";
 import { Icon, type IconName } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
 import { joinSentences } from "./join-sentences";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
 import { PendingContext, ReplaceContext } from "./replace";

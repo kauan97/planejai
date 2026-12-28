@@ -24,7 +24,7 @@ import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import { TOUR_PIN_EVENT } from "./TripMap";
 import { arrivedWithPass } from "../_ui/track";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 export const TOUR_KEY = "planejai:tour-roteiro";
 /** The owl's "Personalizar" balloon: the tour explains the same, so going to its last step counts as seeing it.

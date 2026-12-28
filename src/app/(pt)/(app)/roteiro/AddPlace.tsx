@@ -3,7 +3,7 @@
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import type { CatalogEntry, Slot } from "@/prototype/engine";
 import { PlaceSearch } from "../_ui/PlaceSearch";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { ReplaceContext } from "./replace";
 import { useI18n } from "@/i18n/context";
 

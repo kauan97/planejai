@@ -959,7 +959,7 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
             </span>
             {photos.length > 0 && (
               <>
-                <label className={`${s.bizCheck} ${s.bizFull} ${invalid("fotos_direitos") ? s.bizCheckBad : ""}`}>
+                <label className={`${s.bizCheck} ${invalid("fotos_direitos") ? s.bizCheckBad : ""}`}>
                   <input type="checkbox" name="fotos_direitos" {...aria("fotos_direitos")} onChange={ticked("fotos_direitos")} />
                   <span>As fotos são minhas ou tenho direito de usá-las, e autorizo o Roteiro SC a publicá-las junto com este cadastro.</span>
                 </label>

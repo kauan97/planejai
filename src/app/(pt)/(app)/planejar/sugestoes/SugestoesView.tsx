@@ -19,7 +19,7 @@ import { Icon, type IconName } from "../../_ui/Icon";
 import { Mascot } from "../../_ui/Mascot";
 import { WHO_ANCHOR } from "../anchors";
 import { track } from "../../_ui/track";
-import s from "../../prototipo.module.css";
+import s from "../../toolStyles";
 
 /** From the simplest to the most expensive. */
 const CATEGORY_ORDER = ["mochileiro", "economico", "conforto", "luxo"];

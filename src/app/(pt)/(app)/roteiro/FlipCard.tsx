@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 type Face = "front" | "back";
 

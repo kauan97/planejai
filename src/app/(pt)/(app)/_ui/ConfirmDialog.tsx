@@ -7,7 +7,7 @@
  * choice (cancel) and goes back to the button that opened it.
  */
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 export type ConfirmDialogProps = {
   open: boolean;

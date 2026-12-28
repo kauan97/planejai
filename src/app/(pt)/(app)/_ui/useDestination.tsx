@@ -6,7 +6,7 @@ import { loadDestinationClient, loadOriginClient } from "@/prototype/load-client
 import { isLoaded } from "@/prototype/registry";
 import { normalizeOriginId, originById } from "@/prototype/origins";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { Mascot } from "./Mascot";
 
 export type DestinationState = "ready" | "loading" | "failed";

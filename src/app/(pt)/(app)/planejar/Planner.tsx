@@ -25,7 +25,7 @@ import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destination
 import { OriginField } from "./OriginField";
 import { DateRange } from "./DateRange";
 import { DATES_ANCHOR, WHO_ANCHOR } from "./anchors";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 type DestinationChoice = { id: TripParams["destino"]; name: string; emoji: string; hint: string };
 const destinationChoices = (t: UiText["planner"]): DestinationChoice[] => ([

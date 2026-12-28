@@ -1,6 +1,6 @@
 import { ui as pt } from "@/i18n/ui/pt";
 import { ui as es } from "@/i18n/ui/es";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { FeedbackBox } from "../roteiro/FeedbackBox";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };

@@ -6,7 +6,7 @@ import type { TripParams } from "@/prototype/params";
 import { useI18n } from "@/i18n/context";
 import { savePendingBooking, type PendingBooking } from "../_ui/booking-store";
 import { HotelSearch } from "./HotelSearch";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 

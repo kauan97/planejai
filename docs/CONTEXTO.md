@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026 (2): CSS das páginas públicas separado do da ferramenta (no ar em 28/12)
+
+- **O que mudou:** o `prototipo.module.css` (210 kB) virou dois. Ele ficou com o que as páginas públicas usam (81 kB), e o que só a ferramenta usa foi para o `tool.module.css` (128 kB). Saíram 9 classes sem uso.
+- **Ganho:** guias, destinos e Sobre baixam 15,6 kB de CSS comprimido em vez de 28,4 kB (−45%). O `/planejar` sobe cerca de 2 kB no total.
+- **Como usar:** tela da ferramenta importa `s` de `(app)/toolStyles.ts`, que junta os dois arquivos; página pública importa só o `prototipo.module.css`. Classe nova da ferramenta entra no `tool.module.css`. Classe que existe nos dois vira dois nomes separados por espaço, então não serve em `classList` nem em seletor. O `css-split.test.ts` barra os erros.
+- **Conferência:** estilo calculado de cada elemento, antigo × novo, em 25 telas (celular, tema escuro, desktop e impressão), sem diferença.
+
 ### 28/12/2026: reposts nas outras redes e skeletons do admin (pedidos #10 e #11)
 
 - **Fila própria no YouTube, Facebook e TikTok:** cada rede aceita `publishAt` no `post.json`; o Instagram não muda. Os 5 reels com mais visualizações no Instagram saem primeiro nas outras redes, sem "Amanhã: ..." nem "link na bio": 06 (TPA), 16 (SC-401), 19 (Praia do Rosa), 13 (praias de Bombinhas) e 05 (vento sul), de 28/12 11h45 a 30/12 11h45. O 04 (Natal no Vale) tinha mais visualizações que o 13 e o 05, mas o tema acaba em dezembro.

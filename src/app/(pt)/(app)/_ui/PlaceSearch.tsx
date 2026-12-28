@@ -4,7 +4,7 @@ import { useId, useState, type Ref } from "react";
 import type { CatalogEntry } from "@/prototype/engine";
 import { normalizeName } from "@/prototype/origins";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 const MAX_RESULTS = 8;
 

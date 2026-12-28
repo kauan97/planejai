@@ -8,7 +8,7 @@ import {
   updateTrip,
   type TripFacts,
 } from "@/prototype/saved-trips";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { ReplaceContext } from "./replace";
 import { useI18n } from "@/i18n/context";
 import { track } from "../_ui/track";

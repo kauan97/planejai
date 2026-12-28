@@ -5,7 +5,7 @@ import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destination
 import { DESTINATION_PREVIEW, type PreviewPhoto } from "@/prototype/runtime/previews";
 import { ISLAND_PATH, PIN_AT, projectSC, SC_PATH, SC_VIEWBOX } from "@/prototype/sc-map";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 const SLIDE_MS = 4200;
 const IDS = LISTED_IDS;

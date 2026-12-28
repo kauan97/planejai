@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/context";
 import { nationalHolidays } from "@/prototype/dates";
 import { textOf } from "@/prototype/text";
 import { addDaysIso, isDisabled, isWeekend, monthGrid, shiftMonth, spanDays, tapDay, type Phase } from "./range";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * Departure and return in one calendar (tech lead, 12/12/2026). The two fields open it; the first tap is the

@@ -3,7 +3,7 @@ import { uiOf } from "@/i18n/server";
 import { ISLAND, STATE } from "../../_ui/Logo";
 import { FRAME } from "./route-geometry";
 import m from "./RouteMap.module.css";
-import s from "../../prototipo.module.css";
+import s from "../../toolStyles";
 
 /**
  * What "Montando" shows before the client reads the URL: the same card (the state's map, the title line and three

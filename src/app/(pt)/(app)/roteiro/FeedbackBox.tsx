@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import { currentTripId, isInternal } from "../_ui/track";
 import { requestShortCode } from "./short-link";
 

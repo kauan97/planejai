@@ -6,7 +6,7 @@ import { DESTINATIONS, LISTED_IDS } from "@/data/destinations";
 import { useI18n } from "@/i18n/context";
 import { readTell, type TellSummary } from "../_ui/tell-store";
 import { DATES_ANCHOR } from "./anchors";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /**
  * "Entendi": what the free text gave. Above the form, or above the first question when the text had

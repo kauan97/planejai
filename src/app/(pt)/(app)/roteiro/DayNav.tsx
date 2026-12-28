@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/context";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 
 /** `color`: the day's color on the map, repeated here so list and map read as one. */
 /** `city`: combined trip, said on the first chip of each city (and "→ city" on the moving day); `groupStart` adds a separator. */

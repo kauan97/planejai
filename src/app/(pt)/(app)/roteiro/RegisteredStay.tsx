@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/context";
 import type { Itinerary } from "@/prototype/engine";
 import { Icon } from "../_ui/Icon";
 import { track } from "../_ui/track";
-import s from "../prototipo.module.css";
+import s from "../toolStyles";
 import r from "./RegisteredStay.module.css";
 import { ReplaceContext } from "./replace";
 import { stayMessage, stayReasons, stayWhatsappLink, type StayTrip } from "./registered-stay";

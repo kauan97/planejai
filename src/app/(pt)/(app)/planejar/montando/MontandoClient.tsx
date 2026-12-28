@@ -17,7 +17,7 @@ import { Mascot } from "../../_ui/Mascot";
 import { fmt } from "@/prototype/engine";
 import { haversineKm } from "@/prototype/cities";
 import { hubName } from "@/prototype/text";
-import s from "../../prototipo.module.css";
+import s from "../../toolStyles";
 
 /**
  * The waiting screen, in the browser. "Me recomende" is answered here, once: the city goes into the URL of the next
