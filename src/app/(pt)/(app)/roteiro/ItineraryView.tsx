@@ -209,9 +209,9 @@ const seenJourneyDays = new Set<string>();
 let pendingEditAnchor: string | null = null;
 /** An edit from the menu or "Adicionar": the stops it changes fade out and in (ViewTransition "vt-edit"), the page stays. */
 let pendingFade = false;
-/** "Se chover" swapped (tech lead, 07/12/2026): that day's new rain row flashes and fades slowly (.rainFlash);
- * module-level like pendingSwap, so it survives the re-render the swap causes. */
-let rainFlash: { day: number; until: number } | null = null;
+/** "Se chover" swapped: that day's rain row turns like a swapped stop (vt-swap, tech lead 28/12/2026: the old
+ * flash read as two blinks, an error); module-level like pendingSwap, so it survives the swap's re-render. */
+let pendingRainSwap: { day: number; until: number } | null = null;
 export const noteEdit = (text: string, anchor: string | null = null) => {
   pendingEdit = text;
   pendingEditAnchor = anchor;
@@ -403,35 +403,6 @@ function BookChecklist({
         </p>
       )}
     </section>
-  );
-}
-/** Sections that start closed on phones (07/12/2026). */
-const COLLAPSIBLE = ["resumo", "orcamento"];
-
-/** Phones only (CSS): the one-line peek of a closed section and the tap that opens it. */
-function SectionPeek({
-  open,
-  onToggle,
-  text,
-}: {
-  open: boolean;
-  onToggle: () => void;
-  text: string;
-}) {
-  const { t } = useI18n();
-  return (
-    <button
-      type="button"
-      className={`${s.sectionPeek} ${s.noPrint}`}
-      aria-expanded={open}
-      onClick={onToggle}
-    >
-      <span>{text}</span>
-      <span className={s.dayPreviewOpen}>
-        {open ? t.itinerary.closeSection : t.itinerary.openSection}
-        <Icon name="chevronDown" size={16} />
-      </span>
-    </button>
   );
 }
 /** "dia-3" or "parada-3-lunch" → 3. */
@@ -1133,7 +1104,6 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     tuneFromTop();
   };
   const editBudget = () => {
-    openSection("orcamento");
     tuneFocus.current = "budget";
     tuneFromTop();
   };
@@ -1161,7 +1131,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   const adults = trip.adultos + trip.idosos;
   const totalRange = exampleRange(costs.total);
   const perPersonRange = exampleRange(costs.perPerson);
-  // "Reservar": filled-in searches, same buttons with or without a partner (withPartners, 04/12/2026).
+  // "Reservar": filled-in searches; only partner links plus Booking, Airbnb and Rentcars (withPartners, 28/12/2026).
   const origin = originOf(trip);
   const stayQuery = (place: string) =>
     first && last
@@ -1337,21 +1307,6 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       if (sessionStorage.getItem(ALL_DAYS_KEY) === "1") setAllDaysOpen(true);
     } catch {}
   }, []);
-  /** Resumo and Orçamento start closed on phones too (one line of peek); the same links and print open them. */
-  const [openSections, setOpenSections] = useState<ReadonlySet<string>>(
-    () => new Set(),
-  );
-  const openSection = useCallback(
-    (id: string) =>
-      setOpenSections((prev) => (prev.has(id) ? prev : new Set([...prev, id]))),
-    [],
-  );
-  const toggleSection = (id: string) =>
-    setOpenSections((prev) =>
-      prev.has(id)
-        ? new Set([...prev].filter((x) => x !== id))
-        : new Set([...prev, id]),
-    );
   const openDay = useCallback(
     (n: number) =>
       setOpenDays((prev) => (prev.has(n) ? prev : new Set([...prev, n]))),
@@ -1374,7 +1329,6 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       const id = a?.getAttribute("href")!.slice(1) ?? "";
       const n = dayOfAnchor(id);
       if (n !== null) flushSync(() => openDay(n));
-      if (COLLAPSIBLE.includes(id)) flushSync(() => openSection(id));
     };
     document.addEventListener("click", onClick, true);
     const fromHash = dayOfAnchor(
@@ -1388,14 +1342,13 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           ?.scrollIntoView({ block: "start" }),
       );
     }
-    // The approval e-mail's link (#stay-<id>, 24/12/2026): Resumo opens and the business sees its own card.
+    // The approval e-mail's link (#stay-<id>, 24/12/2026): the business sees its own card in Resumo.
     const hash = decodeURIComponent(window.location.hash.slice(1));
-    if (hash.startsWith("stay-") || COLLAPSIBLE.includes(hash)) {
-      openSection(hash.startsWith("stay-") ? "resumo" : hash);
+    if (hash.startsWith("stay-")) {
       setTimeout(() => document.getElementById(hash)?.closest("article, section")?.scrollIntoView({ block: "center" }), 300);
     }
     return () => document.removeEventListener("click", onClick, true);
-  }, [openDay, openSection]);
+  }, [openDay]);
   /**
    * The stop picked on the map or in the list (04/12/2026): the list glides to it, a highlight fades out on it
    * and its popup stays open on the map until the traveler scrolls the itinerary.
@@ -1850,9 +1803,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               <a
                 href="#orcamento"
                 className={`${s.linkBtn} ${s.small}`}
-                // Opens the split too, not just the section (tech lead, 08/12/2026).
+                // Opens the split too (tech lead, 08/12/2026).
                 onClick={() => {
-                  openSection("orcamento");
                   const split = document.getElementById("divisao-custos");
                   if (split instanceof HTMLDetailsElement) split.open = true;
                 }}
@@ -1866,7 +1818,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
             </span>
             {/* Which stops they are is in the budget: one tap away. */}
             {(costs.unpriced?.length ?? 0) > 0 && (
-              <a href="#orcamento" className={`${s.linkBtn} ${s.tiny}`} onClick={() => openSection("orcamento")}>
+              <a href="#orcamento" className={`${s.linkBtn} ${s.tiny}`} >
                 {t.suggestions.unpriced(costs.unpriced!.length)}
               </a>
             )}
@@ -2666,16 +2618,25 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     )}
 
                     {day.rainPlan && (
-                      <div
-                        key={day.rainPlan.id}
-                        className={`${s.rainRow} ${rainFlash?.day === dayIndex && Date.now() < rainFlash.until ? s.rainFlash : ""}`}
+                      <ViewTransition
+                        name={`rain-${dayIndex}`}
+                        update={
+                          pendingRainSwap?.day === dayIndex && Date.now() < pendingRainSwap.until
+                            ? { swap: "vt-swap", default: "none" }
+                            : "none"
+                        }
+                        default="none"
                       >
+                      <div className={s.rainRow}>
                         <Icon name="cloudRain" size={18} />
                         <span style={{ flex: 1 }}>
                           {I.ifRain}{" "}
                           <a
                             className={s.link}
-                            href={mapsUrl(day.rainPlan)}
+                            href={reviewsUrl(
+                              day.rainPlan,
+                              townOf(destOf(day.rainPlan.id), day.rainPlan.region ?? day.region),
+                            )}
                             {...EXT}
                           >
                             {day.rainPlan.name}
@@ -2699,9 +2660,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                             className={`${s.action} ${s.noPrint}`}
                             href={swapHref(dayIndex, "rain", day.rainSwapTo)}
                             onTap={() =>
-                              (rainFlash = {
+                              (pendingRainSwap = {
                                 day: dayIndex,
-                                until: Date.now() + 2000,
+                                until: Date.now() + 4000,
                               })
                             }
                           >
@@ -2710,6 +2671,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                           </StateLink>
                         )}
                       </div>
+                      </ViewTransition>
                     )}
                     {/* Where the reading ends (26/12/2026): the same PDF as the bar's button. */}
                     {dayIndex === lastDay && (
@@ -2826,17 +2788,12 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           {/* Summary: weather, arrival and where to stay */}
           <section
             id="resumo"
-            className={`${s.stack} ${s.day} ${openSections.has("resumo") ? "" : s.sectionCollapsed}`}
+            className={`${s.stack} ${s.day}`}
             aria-labelledby="resumo-titulo"
           >
             <h2 id="resumo-titulo" className={s.h3}>
               {I.summary}
             </h2>
-            <SectionPeek
-              open={openSections.has("resumo")}
-              onToggle={() => toggleSection("resumo")}
-              text={I.summaryPeek}
-            />
             {!viewOnly && (
               <DayTripCard
                 offer={combo ? null : dayTripOffer(trip, version, itinerary)}
@@ -3368,16 +3325,11 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           {/* Budget */}
           <section
             id="orcamento"
-            className={`${s.card} ${s.stack} ${s.day} ${openSections.has("orcamento") ? "" : s.sectionCollapsed}`}
+            className={`${s.card} ${s.stack} ${s.day}`}
           >
             <h2 className={s.h3}>
               {I.howWeSplit(trip.orcamento ? fmt(trip.orcamento) : null)}
             </h2>
-            <SectionPeek
-              open={openSections.has("orcamento")}
-              onToggle={() => toggleSection("orcamento")}
-              text={`${I.total}: ${rangeLabel(totalRange)}${costs.gap !== null && costs.gap > 0 ? ` · ${I.overShort}` : ""}`}
-            />
             <details className={s.details} id="divisao-custos">
               <summary>{I.splitDetail}</summary>
               <div className={s.stack} style={{ paddingBottom: 8 }}>
@@ -5399,7 +5351,7 @@ function TuneChips({
 type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim" | "seguro" | "passeio";
 
 /**
- * "Reservar": filled-in searches in a fixed order, the same with or without a partner (withPartners), on a
+ * "Reservar": filled-in searches in a fixed order, only the ones withPartners lets through, on a
  * warm band that draws the eye (tech lead, 04/12/2026); no badge per button: the disclosure is the "Reserve
  * pelos links do Roteiro SC" line in "Antes de ir". Partner links keep rel="sponsored". Never in the PDF.
  */

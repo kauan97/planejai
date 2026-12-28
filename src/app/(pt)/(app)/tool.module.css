@@ -5531,16 +5531,6 @@
     cursor: pointer;
   }
 
-  .dayPreviewOpen {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
-    font-size: 14px;
-    font-weight: 650;
-    color: var(--brand);
-  }
-
   .daysToggle {
     display: inline-flex;
     align-items: center;
@@ -5551,39 +5541,6 @@
 
   .daysToggle[aria-pressed="true"] svg {
     transform: rotate(180deg);
-  }
-}
-
-/* Resumo and Orçamento: closed on phones with a one-line peek (07/12/2026); open on wider screens and in print. */
-.sectionPeek {
-  display: none;
-}
-
-@media screen and (max-width: 759px) {
-  .sectionPeek {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md, 12px);
-    background: var(--surface-2);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .sectionPeek[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-
-  .sectionCollapsed > :not(h2):not(.sectionPeek) {
-    display: none;
   }
 }
 
@@ -6001,18 +5958,6 @@
   .examplesInline {
     display: block;
     margin-top: -4px;
-  }
-}
-
-/* "Se chover" swapped: a quick bright flash that fades out slowly (tech lead, 07/12/2026). Box shadows only,
-   so the callout keeps its own background. */
-.rainFlash {
-  animation: rain-flash 2s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rainFlash {
-    animation: none;
   }
 }
 
@@ -6543,30 +6488,6 @@
   from {
     opacity: 0;
     transform: translateY(6px);
-  }
-}
-
-@keyframes rain-flash {
-  0% {
-    box-shadow: inset 0 0 0 999px transparent, 0 0 0 0 transparent;
-  }
-  8% {
-    box-shadow:
-      inset 0 0 0 999px color-mix(in srgb, var(--brand) 22%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--brand) 60%, transparent);
-  }
-  18% {
-    box-shadow:
-      inset 0 0 0 999px color-mix(in srgb, var(--brand) 6%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
-  }
-  28% {
-    box-shadow:
-      inset 0 0 0 999px color-mix(in srgb, var(--brand) 20%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--brand) 55%, transparent);
-  }
-  100% {
-    box-shadow: inset 0 0 0 999px transparent, 0 0 0 3px transparent;
   }
 }
 
