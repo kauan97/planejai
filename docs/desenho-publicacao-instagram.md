@@ -68,7 +68,7 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 
 | Rede | Estado | Caminho |
 | --- | --- | --- |
-| YouTube Shorts | No ar desde 27/12/2026 (reel 21); a capa foi recusada por falta de permissão do canal, e vale um quadro do vídeo | API oficial, grátis (`src/social/youtube.ts`) |
+| YouTube Shorts | No ar desde 27/12/2026 (reel 21); capa própria desde 28/12/2026, com o canal verificado por telefone | API oficial, grátis (`src/social/youtube.ts`) |
 | TikTok | No ar desde 27/12/2026 (reel 21) | Buffer grátis (`src/social/buffer.ts`): a API própria do TikTok só publica como privado sem auditoria |
 | Facebook | No ar desde 27/12/2026 (reel 21) | Reels da Página pela Graph API, com o app que já existe (`src/social/facebook.ts`) |
 
@@ -76,6 +76,7 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 - **Um vídeo só para todas as redes (tech lead, 27/12/2026):** reel novo traz `@roteiro_sc` sem ícone de rede. Vale para os que ainda não foram criados; os prontos ficam como estão.
 - `post.json` do reel ganha `targets.youtube`, `targets.facebook` e/ou `targets.tiktok`, cada um com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
 - Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube` (ou `facebook`, `tiktok`), com commit e push do `post.json`.
+- **Só a capa do YouTube (28/12/2026):** `gh workflow run capa-youtube.yml -f post=<id>` reenvia a capa sem mexer no vídeo. O jpg da capa precisa estar no git, na pasta do post, porque a cópia do release é apagada depois de publicar. Para conferir, veja `https://i.ytimg.com/vi/<id do vídeo>/sardefault.jpg`, a imagem da aba Shorts; a `oardefault.jpg` continua com o quadro automático.
 - **Horário próprio por rede (28/12/2026):** `targets.<rede>.publishAt` é opcional; vale o maior entre ele e o `publishAt` do post, então nenhuma rede sai antes do Instagram. Sem ele, a rede sai junto com o post.
 - **Fila das outras redes:** enquanto houver rede esperando com horário próprio, o `approve` põe o reel novo no próximo horário livre (11h45 ou 17h45) depois do último (`src/social/target-queue.ts`). O Instagram segue a data dele. Para voltar a sair junto, tire o `publishAt` das redes.
 - **Repostar um reel antigo:** renderize a versão sem a chamada do dia seguinte nem o ícone, envie ao release, ponha em `neutralVideo` e `uploaded.neutral`, tire o `mediaRemovedAt` e preencha `targets` com o horário.

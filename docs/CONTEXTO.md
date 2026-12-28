@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026 (3): capa própria no YouTube
+
+- **Causa:** o YouTube recusava a capa porque o canal não tinha o telefone verificado. O tech lead verificou, e a API passou a aceitar.
+- **O que mudou:** o `capa-youtube.yml` (`social youtube-cover <id>`) reenvia só a capa, sem mexer no vídeo. Reels 21, 24 e 06 trocados e conferidos na imagem que a aba Shorts usa.
+
 ### 28/12/2026 (2): CSS das páginas públicas separado do da ferramenta (no ar em 28/12)
 
 - **O que mudou:** o `prototipo.module.css` (210 kB) virou dois. Ele ficou com o que as páginas públicas usam (81 kB), e o que só a ferramenta usa foi para o `tool.module.css` (128 kB). Saíram 9 classes sem uso.
