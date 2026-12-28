@@ -522,6 +522,26 @@ export type BookingKind = (typeof BOOKING_KINDS)[number];
 export type BookingProgram = { program: string; cliques: number; parceiro: number; semParceiro: number; lista: number };
 export type BookingSegment = { kind: BookingKind; cliques: number; programs: BookingProgram[] };
 
+export type TicketRow = { place: string; cliques: number; bySource: Record<string, number> };
+
+/** Taps on ticket links in the period (ticket_clicks), by sight and by where the tap was, most tapped first. */
+export async function ticketClicks(db: D1Db, period: Pick<Period, "from" | "to">): Promise<TicketRow[]> {
+  const rows = await all<{ place: string; source: string; n: number }>(
+    db,
+    "SELECT place, source, SUM(n) AS n FROM ticket_clicks WHERE day >= ? AND day <= ? GROUP BY place, source",
+    period.from,
+    period.to,
+  );
+  const byPlace = new Map<string, TicketRow>();
+  for (const r of rows) {
+    const row = byPlace.get(r.place) ?? { place: r.place, cliques: 0, bySource: {} };
+    row.cliques += r.n;
+    row.bySource[r.source] = r.n;
+    byPlace.set(r.place, row);
+  }
+  return [...byPlace.values()].sort((a, b) => b.cliques - a.cliques || a.place.localeCompare(b.place));
+}
+
 /** Splits a click detail; null for anything that is not a booking click. */
 export function parseBookingDetail(detail: string): { kind: BookingKind; program: string; partner: boolean; where: "lista" | null } | null {
   const m = detail.match(/^([a-z]+)-([a-z0-9-]+?)(-sem)?(-lista)?$/);

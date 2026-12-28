@@ -11,12 +11,13 @@ import { Icon, type IconName } from "./icons";
 
 const GUIDE_TITLE = new Map(ALL_CONTENT_PAGES.map((p) => [contentPath(p), p.h1]));
 
-export type Section = "pedidos" | "temas" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
+export type Section = "pedidos" | "temas" | "stories" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
 
 const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] = [
   { id: "instagram", label: "Fila do Instagram", href: "/admin", icon: "instagram" },
   { id: "pedidos", label: "Pedidos ao Claude", href: "/admin/pedidos", icon: "sparkles" },
   { id: "temas", label: "Temas dos reels", href: "/admin/temas", icon: "calendar" },
+  { id: "stories", label: "Stories de ingressos", href: "/admin/stories", icon: "ticket" },
   { id: "comentarios", label: "Comentários do Instagram", href: "/admin/comentarios", icon: "send" },
   { id: "reels", label: "Desempenho dos reels", href: "/admin/reels", icon: "play" },
   { id: "metricas", label: "Métricas", href: "/admin/metricas", icon: "chart" },

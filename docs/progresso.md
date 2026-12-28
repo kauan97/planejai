@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 28/12/2026 | Sem mudança de nota | Roteiro só com links de afiliado nosso, mais Booking, Airbnb e Rentcars, e ingressos com cupom, fases 1 e 2: roteiro, guias de BC, `/ig`, stories e reels. Receita segue em 4/9 até a primeira comissão |
 | 26/12/2026 | Sem mudança de nota | Funil, lote 1 (no ar em 27/12): "Continuar" depois do essencial, PDF que sai do Instagram para o Chrome, botão no topo dos hubs e medição mais fina. A nota só muda com o número de campo: alvos em [desenho-melhorias-funil.md](desenho-melhorias-funil.md) |
 | 26/12/2026 | Sem mudança de nota | Hospedagem cadastrada: WhatsApp do Refúgio Chalés ligado com a autorização do dono e mensagem pronta mais rica (noites, quem vai, origem, pet, acessibilidade, pedido de valor); versão com hospedagem própria não cita mais o bairro do arquétipo; "Ver no roteiro" no admin |
 | 24/12/2026 | Sem mudança de nota | Cadastro automático: aprovado no admin entra no app pela sessão de automações, que avisa no sininho; o e-mail segue manual |

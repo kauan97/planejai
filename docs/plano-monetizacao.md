@@ -14,7 +14,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 ## Decisões do tech lead (03/12/2026)
 
 - **Pessoa física** nesta primeira fase, sem MEI. Os programas têm de aceitar CPF.
-- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link. **Identificação vigente (desde 05/12/2026, ver CLAUDE.md):** ★ nos botões de reserva dos blocos que têm link de afiliado (com "parceiro do Roteiro SC" para leitor de tela; nunca nos links "Reservar no X") e a linha única "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis" em "Antes de ir", só se houver parceiro no roteiro. O clique sem parceiro é medido como `-sem` para ver a canibalização.
+- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** → **revisto em 28/12/2026: só link com afiliado nosso, mais Booking, Airbnb e Rentcars; os outros ficam ocultos até o programa aprovar.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link. **Identificação vigente (desde 05/12/2026, ver CLAUDE.md):** ★ nos botões de reserva dos blocos que têm link de afiliado (com "parceiro do Roteiro SC" para leitor de tela; nunca nos links "Reservar no X") e a linha única "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis" em "Antes de ir", só se houver parceiro no roteiro. O clique sem parceiro é medido como `-sem` para ver a canibalização.
 - **A busca já vem filtrada:** quartos pelo grupo (`roomsFor`: casal ou família = 1 quarto; senão 1 a cada 2 adultos) e nota mínima 7 (`MIN_REVIEW_SCORE`, `nflt=review_score=70` na Booking).
 - **Aviso no tom de "apoie":** "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis…", sempre dizendo que há comissão e que o preço não muda.
 - **Cadastros nos programas:** o tech lead faz depois (pendente).
@@ -67,7 +67,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
    - **Nunca na faixa de fatos da página de lugar** ("Acesso livre", "~1h30 de visita", "Ver no mapa"): o fato não pode parecer venda (`revenue-strategist`, 06/12/2026). Candidato do mês 4–6, junto com os guias: um link de passeio abaixo do texto, só para atrações com produto Civitatis na lista curada.
 3. **Celular:** no máximo 2 botões por bloco.
 4. **PDF:** sem afiliado; só o link de volta ao site. Desde 06/12/2026 o PDF tem QR e link curto (`/r/<código>`, `via=qr`): é canal de volta ao roteiro online, onde ficam as reservas. Se um dia quisermos monetizar o PDF, o caminho é "Reservar pelo roteiro online", não link de afiliado impresso.
-5. **Guias e páginas de lugar:** sem afiliado por enquanto. **O roteiro ganha os links já:** ele não é indexado, então o Google não o avalia (domínio novo + monetização é o pior cenário para a avaliação de qualidade do Google). Reavaliar em 4–6 semanas com o Search Console, começando por 3–5 guias fortes, com até 1 link por seção.
+5. **Guias e páginas de lugar:** desde 28/12/2026, ingresso de atração liberado onde fizer sentido ([desenho-ingressos-afiliados.md](desenho-ingressos-afiliados.md)); os outros afiliados seguem fora. Antes: sem afiliado por enquanto. **O roteiro ganha os links já:** ele não é indexado, então o Google não o avalia (domínio novo + monetização é o pior cenário para a avaliação de qualidade do Google). Reavaliar em 4–6 semanas com o Search Console, começando por 3–5 guias fortes, com até 1 link por seção.
 6. **Aviso** (revisto em 05/12/2026; o texto de 03/12 acima dos botões saiu):
    - ★ nos botões de reserva dos blocos com link de afiliado, com "parceiro do Roteiro SC" para leitor de tela;
    - em "Antes de ir", uma linha única "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis", que só aparece se houver parceiro no roteiro;
@@ -122,7 +122,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 
 - Ordenar por comissão.
 - Pop-up, interstitial, banner fixo, urgência falsa ou "a partir de R$" sem fonte.
-- Afiliado no PDF ou nos guias agora.
+- Afiliado no PDF; nos guias, qualquer afiliado que não seja ingresso de atração (28/12/2026).
 - Script de afiliado que reescreve links (o "drive" da Travelpayouts).
 - Lomadee, Skyscanner ou Kayak agora.
 - Seguro viagem doméstico.
@@ -154,4 +154,5 @@ AdSense continua esperando o gatilho do CLAUDE.md.
   - ligados: QEEQ, Airalo e Saily;
   - **premium recusado em 05/12/2026** (Booking, Trip.com, Viator, Agoda e outros, por falta de tráfego): reenviar depois de 3 meses de tráfego estável (no mínimo março de 2027);
   - o Hotellook foi encerrado em 10/2025.
-- **Civitatis:** cadastro em aprovação.
+- **Civitatis:** cadastro em aprovação; links ocultos no roteiro até lá (28/12/2026).
+- **Parksnet (28/12/2026):** ingressos de BC, Penha, Pomerode, Gaspar e Itapema. Cadastro feito, plano Creators; link `link.parksnet.com.br/roteirosc` (`bookingAgency=8017`) e cupom `ROTEIROSC` ativos e testados em 10 atrações de BC. Integração pronta só no local ([desenho](desenho-ingressos-afiliados.md)). Faltam a tabela de comissões, a validade do cupom e os termos.

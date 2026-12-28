@@ -70,6 +70,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026 (4): só links de afiliado no roteiro e ingressos com cupom, fases 1 e 2 (no ar em 28/12)
+
+- **Decisão do tech lead:** o roteiro mostra só link com afiliado nosso, mais Booking, Airbnb e Rentcars. Revoga "os mesmos botões com ou sem parceiro" (04/12). Motivo: ter receita para impulsionar os reels.
+- **Feito:** o filtro fica em `withPartners` (`booking.ts`, `PLAIN_ALLOWED`), antes do corte em 2 botões. Saíram Civitatis, Google Voos, Skyscanner, ClickBus, Buser e Hostelworld; cada um volta sozinho ao entrar em `AFFILIATES`.
+- **Efeitos:** o bloco de busca de voo some inteiro; ônibus só aparece com rota conferida da DeÔnibus; o Mochileiro volta a ter o Airbnb.
+- **Ingressos com a Parksnet, fases 1 e 2** ([desenho-ingressos-afiliados.md](desenho-ingressos-afiliados.md)):
+  - **Site:** botão no roteiro, nos guias de BC e na página do lugar (`TicketButton.tsx`), seção na `/ig` e link curto `/i/<atração>` (302, `noindex`). A oferta some sozinha 30 dias depois da última conferência (`tickets.ts`).
+  - **Medição:** tabela `ticket_clicks` (migração 0034, **aplicada em produção em 28/12**), só contagem por dia, atração, vendedor e origem.
+  - **Redes:** `/admin/stories` com 4 artes para baixar e o link para copiar; `social cupom <id>`; trava no `social check`/`stage`; cena animada do cupom nos modelos de reel.
+  - **Cupom `ROTEIROSC`:** testado no carrinho em 11 atrações de BC, válido em 10 (Beto Carrero não validado). Aparecem só as 4 com preço oficial conferido.
+  - **Ajustes dos revisores (SEO, viagem e UX):** na `/ig`, os ingressos vêm logo depois do post mais recente; nas listas a linha é "Publicidade · cupom ROTEIROSC", com o aviso completo uma vez por guia; os nomes são iguais aos das artes; `onde-ficar` não tem botão. As dicas dos stories foram corrigidas pelos sites oficiais.
+  - **Prazo:** guia e página de lugar são HTML estático. As ofertas atuais vencem em 27/01/2027: até lá, reconferir preço e cupom e publicar de novo.
+
 ### 28/12/2026 (3): capa própria no YouTube
 
 - **Causa:** o YouTube recusava a capa porque o canal não tinha o telefone verificado. O tech lead verificou, e a API passou a aceitar.
@@ -109,6 +122,12 @@ Pedido do tech lead. No ar em 28/12/2026.
 - **Ajustes dos revisores (28/12/2026):** o bônus dos lugares de assinatura e do bairro da base só vale na região do dia; estrada longa da serra a 50 km/h; piscinas de pedra fora de maio a outubro para criança pequena e gestante; sem carro, pôr do sol a até 9 km da base; no dia de troca de cidade, pôr do sol e jantar perto da base nova e plano de chuva da cidade de chegada; aviso de temporada da balada na própria parada. Testes em `src/prototype/reviewed-days.test.ts`. O motor mudou alguns dias dos guias estáticos (Bombinhas, Urubici e a chuva de BC e Floripa); URL, title e H1 iguais.
 - **Cache:** `/_next/static/*` com cache imutável de 1 ano em `public/_headers`.
 - **Limites, sem fonte para resolver:** preço por lugar, dieta confirmada, ônibus urbano, valor de ingresso, segurança por lugar, calendário do Beto Carrero.
+
+### 27/12/2026 (8): reels com zoom out leve e recorte do site sobre a paisagem
+
+- **Pedido do painel (video-25, 19h04), regra para todos os reels:** as fotos não correm para o lado nem para cima, só um zoom out de 4% por plano (`photo-reel.mjs`; cartões e foto de abertura do `map-tour.mjs`). O recorte do site perdeu o fundo azul: a foto ou o mapa continua por baixo com uma sombra leve, e o celular sobe de baixo com a navegação. Detalhe na pauta de reels.
+- **Reel 25 (Guarda do Embaú):** fotos trocadas por outras melhores do Commons (Douglas Scortegagna e Rodrigo Soldon, CC BY 2.0; `broll/guarda-embau/credits.json`). Unsplash e Pixabay não têm fotos da Guarda.
+- **Reel 24 (Réveillon):** a pedido do tech lead, os Ingleses têm balsa de fogos própria; final com voz Gemini aprovado para 17h44 (536a9b4).
 
 ### 27/12/2026 (7): tour do roteiro em 3 passos
 
@@ -185,7 +204,7 @@ Desenho, base e critério de leitura em [desenho-melhorias-funil.md](desenho-mel
 
 ### 26/12/2026 (7): título da versão com hospedagem própria, botão "Ver no roteiro" e limpeza dos testes de cadastro
 
-- Com `hosp`, o título e o texto da versão citavam a base do arquétipo ("Mar azul no Centro", "tudo a pé") com o viajante saindo de outro bairro. Agora: "<hospedagem>: <estilo>" e "Todos os dias saem da sua hospedagem, com foco em …" (`archetypeFocus` nos dois dicionários; sem entrada, "Base em <hospedagem>"). Teste em `picks.test.ts`. No ar.
+- Com `hosp`, o título e o texto da versão citavam a base do arquétipo ("Mar azul no Centro", "tudo a pé") com o viajante saindo de outro bairro. Agora: "<hospedagem>: <estilo>" e "Todos os dias saem da sua hospedagem, com foco em …" (`archetypeFocus` nos dois dicionários; sem entrada, "Base em <hospedagem>"). Teste em `picks.test.ts`. Local, falta o deploy.
 - `/admin/negocios`: botão "Ver no roteiro" (link com `interno=1`) no card dos aprovados, no ar (deploy 598de6dc).
 - Limpeza: envios de teste 1, 2, 6 e 7, os avisos deles no sininho e o print 7 no R2 apagados a pedido do tech lead. Fica só o Refúgio Chalés (nº 3), com o e-mail de aprovação já enviado pelo tech lead (o print ainda mostrava "Ver o anúncio": o WhatsApp foi ligado depois).
 - O vigia das automações, religado em 26/12 às 20:53, já lê a fila de negócios aprovados.
@@ -204,6 +223,20 @@ Desenho, base e critério de leitura em [desenho-melhorias-funil.md](desenho-mel
 - **Encerrar sessões:** botão em `/admin/acesso` encerra todas as sessões menos a atual (geração da chave no D1, `admin_meta`, migração 0030, `src/admin/session-gen.ts`). Remover um aparelho do Face ID também encerra as sessões dele. Falha fechada se o D1 errar. Detalhe em `docs/desenho-painel-admin.md`.
 - **Limite por IP nas APIs:** a regra de Rate Limiting do painel da Cloudflare ficou dispensada. Outra sessão está pondo os bindings `ratelimits` do Workers (`JOURNEY_LIMIT`, `BEACON_LIMIT`, `FORM_LIMIT`) em todas as rotas de gravação; `/api/cambio` e `/api/tempo` só leem e ficam em cache na borda.
 - **Turnstile no cadastro de negócios:** decisão do tech lead (no lugar de mandar o e-mail só depois da aprovação). Espera a site key e o segredo `TURNSTILE_SECRET`.
+
+### 26/12/2026 (4): reel 19 com voz Gemini e recorte do site (publicado às 12h15, commit fcac04a, pedido #8)
+
+- **A voz do rascunho não é a da versão final.** O pedido #8 ("a voz do Garopaba não é a do viral de Bombinhas") veio do rascunho no painel, que usa a voz grátis (Francisca). A versão final usa a Gemini Leda, com o mesmo STYLE e o mesmo ritmo (1,1) do reel 06. O painel deveria deixar claro qual voz está em cada versão (pendência).
+- **Primeiro reel com o recorte do site** (regra de 26/12, teste em 4 reels). O `map-tour.mjs` ganhou a cena `app` (`cfg.app = { line, quizA, quizB, tap, roteiro, pdf, url }`): celular com o toque no quiz, o dia do roteiro com o lugar e o PDF subindo. A fala do recorte é uma linha própria do roteiro, antes da última dica. As telas vêm de `.cache/video/app-shots.mjs`. Neste reel o recorte caiu em ~21 s, não em 12–18 s, porque o roteiro já existia: num reel novo, posicione o recorte já no roteiro.
+- **"Amanhã: ..." fora da voz:** o tema do próximo reel aparece só no cartão final e na legenda. O fecho falado ficou "Já foi no Rosa? Conta aqui! Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!".
+- **Pressa para publicar no mesmo dia:**
+  - um render final travou por 77 min (0% de CPU, sem quadros). Na nova tentativa, o mesmo comando rodou sem problema. Depois de 3–5 min, confira se a pasta `tmp-anim/<reel>` está ganhando quadros (`f*.jpg`); se não estiver, mate e rode de novo, sem esperar;
+  - `vitest` e `next build` de outras sessões na mesma máquina deixam o render 4× mais lento (4 s por quadro em vez de 1 s). Com o ok do tech lead, pausei esses processos com SIGSTOP e retomei com SIGCONT no fim;
+  - o render final leva uns 15 a 20 min com a máquina livre (1134 quadros para 38 s). Some ~5 min para stage, final, push e publicação;
+  - para publicar na hora: deixe `publishAt` no passado, rode `social final` (que já aprova), faça commit e push do `post.json` e dispare `gh workflow run publicar-social.yml`. O cron sozinho só roda aos :15 e aos :45.
+- **O `label` de cada imagem em `script.images` tem no máximo 80 caracteres.** Passou disso, o `social list` acusa o post como inválido e a fila trava.
+- **Fotos de trilha para o reel de 27/12 (adiado a pedido):** o Commons devolve HTTP 429 nas miniaturas de 2400 px; a de 1920 px, pedida pela API com `iiurlwidth=1920`, funciona. Gravatá, Saquinho e Naufragados ficaram sem foto livre boa (Naufragados só tem fotos em preto e branco). As boas, em CC0 e por Papa Pic, são as do Matadeiro e da Lagoinha do Leste. A pauta está em `docs/marketing/pautas/2026-12-27.json` e ainda diz "3 trilhas…" com Naufragados: ajuste antes de produzir.
+- **Pull bloqueado por cópias locais antigas:** os `post.json` locais dos reels 19, 20 e 21 estavam atrás do GitHub e foram para o stash ("copias locais antigas antes do pull 26/12"). Dá para apagar o stash depois de conferir.
 
 ### 26/12/2026 (3): CPU do Worker, páginas prontas antes do Next e /ig em cache (no ar, deploy 6e22bfbc, commit 0de5337)
 
@@ -285,7 +318,7 @@ Desenho, base e critério de leitura em [desenho-melhorias-funil.md](desenho-mel
 
 ### 24/12/2026 (4): reels automáticos em 2 fases (local, sem commit nem deploy)
 
-- **O que é:** às 9h, o vigia acorda a sessão de automações para os horários vagos de amanhã (12h e 18h). O Claude levanta as pautas (`docs/marketing/pautas/<dia>.json`, `src/social/pauta.ts`), faz o rascunho com a voz grátis e o post em `phase: "roteiro"`. O tech lead aprova o roteiro e as imagens no `/admin`, com o botão novo e o cartão "Roteiro da voz" com as fontes, pela ação `roteiro` do `aprovar-social.yml`. O vigia vê o `roteiro-ok` e o Claude grava a voz do Gemini; `social final` confere o `scriptHash` e já aprova. Desenho em [docs/desenho-reels-automaticos.md](desenho-reels-automaticos.md).
+- **O que é:** às 9h, o vigia acorda a sessão de automações para os horários vagos de amanhã (11h45 e 17h45, desde 26/12/2026). O Claude levanta as pautas (`docs/marketing/pautas/<dia>.json`, `src/social/pauta.ts`), faz o rascunho com a voz grátis e o post em `phase: "roteiro"`. O tech lead aprova o roteiro e as imagens no `/admin`, com o botão novo e o cartão "Roteiro da voz" com as fontes, pela ação `roteiro` do `aprovar-social.yml`. O vigia vê o `roteiro-ok` e o Claude grava a voz do Gemini; `social final` confere o `scriptHash` e já aprova. Desenho em [docs/desenho-reels-automaticos.md](desenho-reels-automaticos.md).
 - **Para valer:** commit, push e deploy do painel e do workflow. A fábrica de cenas, para gastar menos tokens por reel, é a próxima etapa.
 - **Testes:** schema, fases, travas do painel e do vigia; 1.366 passando.
 - **Primeiro uso (reel 16 v2, 24/12):** rascunho com voz grátis → "Aprovar roteiro" no painel → render Gemini → `social final` aprovou sozinho (commit 33b6820). O 1º comentário agora exige `@roteiro_sc` (a41dae6).
@@ -1436,7 +1469,7 @@ Pedidos do tech lead numa rodada longa; revisores sobre o resultado (prints). Pu
     - ~2,1 s (550 ms por linha + 420 ms do pin), ~1,4 s com o destino em cache, e nunca sai antes de os dados baixarem (`Building.tsx`). Um status sr-only anuncia a linha atual; o cartão fica centrado na tela, sem rodapé visível;
     - `TripArt.tsx` e a cena saíram. O fallback do servidor tem as mesmas caixas, com o mapa vazio;
     - **pendente dos revisores, para decidir:** a linha 1 afirma "de avião" mesmo quando a rota aérea é de confiança baixa (o roteiro diz "conexão a confirmar"), e para Urubici o km é até a cidade, embora o voo vá até Floripa. Vale usar a confiança da rota na frase.
-  - **/planejar sem "travada" no 1º acesso:** o `PlanFallback` ganhou skeleton com a forma dos cartões (H1 e texto ficam, pelo SEO). A home pré-carrega `/planejar` em idle e o índice de origens no foco do texto. O botão mostra spinner ("Lendo…"/"Abrindo…"), e o link em espanhol usa `LinkPending` (`useLinkStatus`).
+  - **/planejar sem "travada" no 1º acesso:** o `PlanFallback` ganhou skeleton com a forma dos cartões (H1 e texto ficam, pelo SEO). A home pré-carrega `/planejar` em idle e o índice de origens no foco do texto. O botão mostra spinner ("Lendo…"/"Abrindo…"), e o link em espanhol usava `LinkPending` (removido em 27/12, sem uso).
   - **Tour no celular:** no passo "Trocar ou editar", o menu da parada (camada acima do escurecido) passava por cima da coruja. Agora o tour mede e limita a altura do menu até a cabeça da coruja (o menu rola por dentro), e devolve o `max-height` ao fechar.
 - **Revisores sobre o resultado:** `ux-critic` (aplicado: dica do Personalizar abaixo do botão, atalhos de baratear como chips com ícone de alerta, chance de chuva escondida no dia só de chegada, nota "Horário estimado, não é passagem."; recusado: menos etiquetas e sem brilho, que foram pedidos do tech lead). `travel-critic` (aplicado: voo/ônibus "Me recomende" com saída entre 5h e 8h conforme o porta a porta, serra à noite pelo pôr do sol e geada só de junho a agosto, texto de trânsito só em data movimentada: temporada, feriado, saída sex/sáb, volta no domingo). **Perguntas em aberto para o tech lead:** o porta a porta do voo inclui o tempo de aeroporto?; chegada depois da meia-noite deveria somar uma diária?; oferecer ônibus noturno como opção?
 

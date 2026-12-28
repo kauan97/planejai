@@ -3,7 +3,7 @@ export const RUNTIME_ASSETS = {
   "florianopolis": "/dados/florianopolis-51aa985982.json",
   "urubici": "/dados/urubici-d549b8a5ea.json",
   "bombinhas": "/dados/bombinhas-a15dd7334a.json",
-  "balneario-camboriu": "/dados/balneario-camboriu-5c21397ba9.json",
+  "balneario-camboriu": "/dados/balneario-camboriu-ac16ee2944.json",
   "blumenau": "/dados/blumenau-e864c452aa.json",
   "garopaba": "/dados/garopaba-c7fdf1d922.json"
 } as const;

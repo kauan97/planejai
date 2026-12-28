@@ -1,0 +1,46 @@
+[
+  {
+    "id": "fg-big-wheel",
+    "place": "Balneário Camboriú",
+    "title": "Roda-gigante FG",
+    "tip": "Suba perto do pôr do sol: ainda claro, com as primeiras luzes acendendo.",
+    "photo": {
+      "file": "foto-roda-fg.jpg",
+      "position": "50% 40%",
+      "credit": "Luiz Eduardo Vitesse / Unsplash"
+    },
+    "coupon": "ROTEIROSC",
+    "art": "fg-big-wheel-8db26c1017.jpg"
+  },
+  {
+    "id": "parque-unipraias",
+    "place": "Balneário Camboriú",
+    "title": "Bondinho do Unipraias",
+    "tip": "Vá de manhã, desça na praia de Laranjeiras e volte com o mesmo bilhete.",
+    "photo": {
+      "file": "foto-unipraias.jpg",
+      "position": "50% 30%",
+      "credit": "janilson furtado / Unsplash"
+    },
+    "coupon": "ROTEIROSC",
+    "art": "parque-unipraias-4e50ea80f1.jpg"
+  },
+  {
+    "id": "oceanic-aquarium",
+    "place": "Balneário Camboriú",
+    "title": "Oceanic Aquarium",
+    "tip": "É coberto e fica na Barra Sul: bom plano para umas horas de chuva.",
+    "drawing": "sea",
+    "coupon": "ROTEIROSC",
+    "art": "oceanic-aquarium-8c20b8ce68.jpg"
+  },
+  {
+    "id": "zoo-balneario-camboriu",
+    "place": "Balneário Camboriú",
+    "title": "Zoo Balneário Camboriú",
+    "tip": "Muitos bichos ali foram resgatados. É ao ar livre: vá de tênis e com repelente.",
+    "drawing": "paws",
+    "coupon": "ROTEIROSC",
+    "art": "zoo-balneario-camboriu-9573cc846a.jpg"
+  }
+]

@@ -133,6 +133,7 @@ import {
   ticketLink,
   type BookingLink,
 } from "@/prototype/booking";
+import { placeTicket } from "@/prototype/tickets";
 import { destinationData, extrasLoaded } from "@/prototype/registry";
 import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination, DestinationId } from "@/data/destinations";
@@ -158,7 +159,7 @@ import {
 } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
-import { track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
+import { isInternal, track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
 import { journey } from "../_ui/journey";
 import { INSTAGRAM, SITE } from "@/app/site";
 
@@ -4226,7 +4227,10 @@ function StopView({
   const { lang, t, T } = useI18n();
   const X = t.stop;
   const site = websiteOf(place);
-  const ticket = ticketLink(place.tags["roteirosc:book"]);
+  const ticketed = placeTicket(place.tags);
+  const ticket: BookingLink | null = ticketed
+    ? { id: ticketed.seller, label: ticketed.label, url: ticketed.url, affiliate: true }
+    : ticketLink(place.tags["roteirosc:book"]);
   /** Restaurants, bars and attractions: "Avaliações" (Google Maps) is the place page; the others get "Google Maps". */
   const hasReviews =
     place.kind === "restaurant" ||
@@ -4317,7 +4321,13 @@ function StopView({
             <NewTab />
           </a>
           {ticket && (
-            <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={X.ticket} star />
+            <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={X.ticket} star
+              onTap={ticketed ? () => countTicket(place.id, ticketed.seller) : undefined} />
+          )}
+          {ticket && ticketed && (
+            <span className={`${s.small} ${s.muted} ${s.noPrint}`} style={{ flexBasis: "100%" }}>
+              {X.ticketAd(ticketed.coupon)}
+            </span>
           )}
         </div>
         {(moreWhy.length > 0 || image || quietHours || moreWarnings.length > 0) && (
@@ -5401,6 +5411,14 @@ function Offers({
   );
 }
 
+/** Which sight's ticket was tapped (ticket_clicks): a daily count, nothing about the person. */
+function countTicket(place: string, seller: string) {
+  if (isInternal()) return;
+  try {
+    navigator.sendBeacon?.("/api/ingresso", new Blob([JSON.stringify({ place, seller, source: "roteiro" })], { type: "text/plain" }));
+  } catch {}
+}
+
 /**
  * `star`: reservation buttons mark a partner link with ★ (tech lead, 05/12/2026); the plain "Reservar no X" links
  * in "Antes de ir" do not.
@@ -5412,6 +5430,7 @@ function OfferLink({
   text,
   star,
   where,
+  onTap,
 }: {
   link: BookingLink;
   kind: OfferKind;
@@ -5419,6 +5438,7 @@ function OfferLink({
   text?: (label: string) => string;
   star?: boolean;
   where?: "lista";
+  onTap?: (() => void) | undefined;
 }) {
   const { t } = useI18n();
   const partner = star && l.affiliate;
@@ -5432,15 +5452,16 @@ function OfferLink({
           ? "sponsored nofollow noopener"
           : "nofollow noopener noreferrer"
       }
-      onClick={() =>
+      onClick={() => {
+        onTap?.();
         track(
           "reserva",
           new URLSearchParams(window.location.search).get("destino") ??
             undefined,
           undefined,
           `${kind}-${l.id}${l.affiliate ? "" : "-sem"}${where ? `-${where}` : ""}`,
-        )
-      }
+        );
+      }}
     >
       {partner && (
         <span

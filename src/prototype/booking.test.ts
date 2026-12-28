@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { carLinks, carPickupCity, citySlug, DEONIBUS_DESTINATIONS, esimLinks, insuranceLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, tripLinks, withPartners } from "./booking";
-import { AFFILIATES, AWIN_PUBLISHER, PAGE_LINKS, TRAVELPAYOUTS_MARKER } from "./affiliates";
+import { carLinks, carPickupCity, citySlug, DEONIBUS_DESTINATIONS, esimLinks, insuranceLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, ticketLink, tripLinks, withPartners } from "./booking";
+import { AFFILIATES, AWIN_PUBLISHER, PAGE_LINKS, TRAVELPAYOUTS_MARKER, type ProgramId } from "./affiliates";
 import { DEONIBUS_FILE, DeonibusFile } from "../data/schemas";
 import { DESTINATIONS, DESTINATION_IDS } from "../data/destinations";
 
@@ -18,8 +18,8 @@ describe("Reservar: search links already filled in", () => {
     expect(Object.fromEntries(a.searchParams)).toMatchObject({ adults: "3", children: "1", infants: "1", pets: "1" });
   });
 
-  it("Booking first; Hostelworld takes the second place only for budget trips where we know the city id", () => {
-    expect(stayLinks({ ...stay, budgetTravel: true, hostelworldCity: { id: 2796, name: "Florianópolis" } }).map((l) => l.id)).toEqual(["booking", "hostelworld"]);
+  it("Booking first; Hostelworld comes next only for budget trips where we know the city id", () => {
+    expect(stayLinks({ ...stay, budgetTravel: true, hostelworldCity: { id: 2796, name: "Florianópolis" } }).map((l) => l.id)).toEqual(["booking", "hostelworld", "airbnb"]);
     expect(stayLinks(stay).map((l) => l.id)).toEqual(["booking", "airbnb"]);
     expect(stayLinks({ ...stay, budgetTravel: true }).some((l) => l.id === "hostelworld")).toBe(false);
   });
@@ -48,7 +48,7 @@ describe("monetization rules (03/12/2026)", () => {
     expect(b.get("nflt")).toBe(`review_score=${MIN_REVIEW_SCORE * 10}`);
   });
 
-  it("same buttons with or without a partner: order never depends on the commission, max 2", () => {
+  it("order never depends on the commission, max 2", () => {
     const plain = withPartners(stayLinks(stay));
     expect(plain.map((l) => l.id)).toEqual(["booking", "airbnb"]);
     AFFILIATES.airbnb = { wrap: (url) => `https://tp.example/r?u=${encodeURIComponent(url)}` };
@@ -60,6 +60,27 @@ describe("monetization rules (03/12/2026)", () => {
       expect(mixed[1]!.url.startsWith("https://tp.example/r?u=")).toBe(true);
     } finally {
       delete AFFILIATES.airbnb;
+    }
+  });
+
+  it("hides who does not pay us, except Booking, Airbnb and Rentcars (28/12/2026)", () => {
+    const plain = (ids: ProgramId[]) => withPartners(ids.map((id) => ({ id, label: id, url: "https://example.com/" }))).map((l) => l.id);
+    for (const id of ["civitatis", "google-voos", "skyscanner", "clickbus", "buser", "hostelworld", "hoteis"] as const) expect(plain([id]), id).toEqual([]);
+    for (const id of ["booking", "airbnb", "rentcars"] as const) expect(plain([id]), id).toEqual([id]);
+    // The filter runs before the cut to 2: a hidden program never takes a place.
+    const budget = stayLinks({ ...stay, budgetTravel: true, hostelworldCity: { id: 2796, name: "Florianópolis" } });
+    expect(withPartners(budget).map((l) => l.id)).toEqual(["booking", "airbnb"]);
+    expect(withPartners(tripLinks({ mode: "flight", from: "GRU", to: "FLN", depart: "2027-01-22", back: "2027-01-25", adults: 2, kidAges: [] }))).toEqual([]);
+  });
+
+  it("the Civitatis ticket button is hidden and comes back by itself once the program approves us", () => {
+    const url = "https://www.civitatis.com/br/balneario-camboriu/";
+    expect(ticketLink(url)).toBeNull();
+    AFFILIATES.civitatis = { wrap: (u) => `${u}?aid=1` };
+    try {
+      expect(ticketLink(url)).toMatchObject({ id: "civitatis", affiliate: true, url: `${url}?aid=1` });
+    } finally {
+      delete AFFILIATES.civitatis;
     }
   });
 
@@ -97,10 +118,8 @@ describe("car rental at the arrival airport (04/12/2026)", () => {
     }
   });
 
-  it("a partner page without a tracked link stays plain (never a broken or unmarked partner link)", () => {
-    const odd = withPartners([{ id: "qeeq", label: "QEEQ", url: "https://www.qeeq.com/outra-pagina" }]);
-    expect(odd[0]!.affiliate).toBeUndefined();
-    expect(odd[0]!.url).toBe("https://www.qeeq.com/outra-pagina");
+  it("a partner page without a tracked link is hidden (never a broken or unmarked partner link)", () => {
+    expect(withPartners([{ id: "qeeq", label: "QEEQ", url: "https://www.qeeq.com/outra-pagina" }])).toEqual([]);
     expect(Object.keys(PAGE_LINKS).every((u) => u.startsWith("https://"))).toBe(true);
     expect(TRAVELPAYOUTS_MARKER).toMatch(/^\d+$/);
   });
@@ -143,16 +162,17 @@ describe("Awin partners (12/12/2026)", () => {
   };
 
   it("DeÔnibus takes the marketplace place only with both checked slugs, as our Awin deep link", () => {
-    const [first, second] = withPartners(tripLinks({ ...bus, deonibus: { from: "curitiba-pr-todos", to: "florianopolis-sc-todos" } }));
-    expect(first!.id).toBe("deonibus");
+    const shown = withPartners(tripLinks({ ...bus, deonibus: { from: "curitiba-pr-todos", to: "florianopolis-sc-todos" } }));
+    expect(shown.map((l) => l.id)).toEqual(["deonibus"]);
+    const [first] = shown;
     expect(first!.affiliate).toBe(true);
     const { mid, ued } = awinTarget(first!.url);
     expect(mid).toBe("65292");
     expect(ued).toBe("https://deonibus.com/passagens-de-onibus/curitiba-pr-todos-para-florianopolis-sc-todos?departureDate=24%2F12%2F2026&returnDate=31%2F12%2F2026");
-    expect(second!.id).toBe("buser");
-    // A slug missing on either side: ClickBus, never a guessed DeÔnibus URL (their wrong form is a 404).
+    // A slug missing on either side: ClickBus (hidden while it does not pay us), never a guessed DeÔnibus URL (a 404).
     for (const deonibus of [{ from: undefined, to: "florianopolis-sc-todos" }, { from: "curitiba-pr-todos", to: undefined }, undefined]) {
       expect(tripLinks({ ...bus, deonibus })[0]!.id).toBe("clickbus");
+      expect(withPartners(tripLinks({ ...bus, deonibus }))).toEqual([]);
     }
   });
 

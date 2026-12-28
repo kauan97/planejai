@@ -134,6 +134,16 @@ console.log("\nNegócios cadastrados, por origem (28 dias):");
 if (businesses.length === 0) console.log("  nenhum ainda");
 else for (const r of businesses) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
 
+// Ticket links (migrations/0034_ticket_clicks.sql): taps by sight and where they came from. The sale is only in the seller's panel.
+try {
+  const taps = run(`SELECT place, source, SUM(n) AS n FROM ticket_clicks WHERE day >= date('now','-28 day') GROUP BY place, source ORDER BY n DESC`);
+  console.log("\nCliques em ingressos (28 dias):");
+  if (!taps.length) console.log("  nenhum clique ainda");
+  for (const r of taps) console.log(`  ${r.place.padEnd(34)} ${r.source.padEnd(8)} ${r.n}`);
+} catch {
+  console.log("\n(cliques em ingressos: tabela ainda não criada neste banco)");
+}
+
 // Registered lodgings' cards (event "cadastrada", 24/12/2026, docs/desenho-hospedagem-cadastrada.md): how often each card
 // was shown (once per tab and trip) and which button was tapped. The number to tell the owner.
 const stays = run(`SELECT detail, SUM(n) AS n FROM clicks WHERE detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar' GROUP BY detail`).filter((r) => !/^(hospedagem|voo|onibus|passeio|carro|esim|seguro|guia)-/.test(r.detail));

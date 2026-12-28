@@ -16,6 +16,9 @@ export const TOOL_DISALLOW: readonly string[] = ["/planejar/", "/planejar?", "/r
 /** Admin panel (17/12/2026): behind a login, noindex by header too; never linked from the site. */
 export const ADMIN_DISALLOW: readonly string[] = ["/admin"];
 
+/** Affiliate short links (28/12/2026): redirects to the ticket seller, nothing to crawl. `/ig` stays open (its noindex must be read). */
+export const TICKET_DISALLOW: readonly string[] = ["/i/"];
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: [...TOOL_DISALLOW, ...ADMIN_DISALLOW] }], sitemap: `${SITE.url}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: [...TOOL_DISALLOW, ...ADMIN_DISALLOW, ...TICKET_DISALLOW] }], sitemap: `${SITE.url}/sitemap.xml` };
 }

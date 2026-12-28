@@ -123,9 +123,9 @@ const SCREENS = [
       if (await b.count()) await b.click();
     },
   },
-  // A paid program on the card, with price, route and booking link on one line, and the offer in the Resumo (14/12/2026).
+  // A paid program on the card, with price and route on one line (the booking link is hidden until a ticket partner approves us), and the offer in the Resumo (14/12/2026).
   ...["", "/es"].flatMap((lang) => [
-    { name: `roteiro-passeio${lang ? "-es" : ""}`, path: `${lang}/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2&inclui=boat`, ready: "a[href*='civitatis.com']", timeout: 30000 },
+    { name: `roteiro-passeio${lang ? "-es" : ""}`, path: `${lang}/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2&inclui=boat`, ready: "[id^=parada-]", timeout: 30000 },
     { name: `roteiro-passeio-oferta${lang ? "-es" : ""}`, path: `${lang}/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2`, ready: "[id^=parada-]", timeout: 30000, act: async (p) => {
       // On the phone the Resumo starts folded.
       const peek = p.locator("#resumo button[aria-expanded='false']").first();
@@ -214,6 +214,9 @@ const SCREENS = [
   { name: "hub-bc", path: "/destinos/balneario-camboriu" },
   { name: "guia-o-que-fazer", path: "/destinos/florianopolis/o-que-fazer" },
   { name: "guia-3-dias", path: "/destinos/balneario-camboriu/3-dias" },
+  // Ticket buttons (28/12/2026): inside the place cards of a guide and the list on /ig.
+  { name: "guia-ingressos", path: "/destinos/balneario-camboriu/com-criancas" },
+  { name: "ig-ingressos", path: "/ig" },
   { name: "guia-feriados", path: "/destinos/santa-catarina/feriados-2027" },
   { name: "guia-onde-ficar", path: "/destinos/urubici/onde-ficar" },
   { name: "lugar-praia", path: "/destinos/florianopolis/praia-da-joaquina" },

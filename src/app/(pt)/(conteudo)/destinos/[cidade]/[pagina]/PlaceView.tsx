@@ -11,10 +11,12 @@ import { localFactsOf } from "@/prototype/local-facts";
 import { TRIP_RULES } from "@/prototype/notices";
 import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
+import { placeTicket } from "@/prototype/tickets";
 import { destinationData } from "@/prototype/registry";
 import { CardSlider, GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
 import { GuideReads } from "../../GuideReads";
+import { TicketButton } from "../../TicketButton";
 import s from "../../../../(app)/prototipo.module.css";
 
 /** Kinds that get a place page and can appear in "Perto daqui". */
@@ -46,11 +48,12 @@ const longDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numer
 /**
  * A place page (design of 02/12/2026, docs/desenho-paginas-lugar.md): the copywriter's text, and what the data
  * already knows: region, photo and credit, local rules ("Bom saber"), nearby places and the guides citing it.
- * Server Component, no client JS; the map is a link to OpenStreetMap (no MapLibre on an SEO page).
+ * Server Component, no client JS but small islands (ticket, actions); the map is a link to OpenStreetMap (no MapLibre on an SEO page).
  */
 export function PlaceView({ page }: { page: PlacePage }) {
   const destino = page.destino as DestinationId;
   const place = placeById(destino, page.id)!;
+  const ticket = placeTicket(place.tags);
   const data = destinationData(destino);
   const draft = data.drafts.get(page.id);
   const facts = localFactsOf(destino);
@@ -193,6 +196,7 @@ export function PlaceView({ page }: { page: PlacePage }) {
       )}
       <div className={s.contentText}>
         <Markdown md={page.intro} />
+        {ticket && <TicketButton place={page.id} name={place.name} offer={ticket} />}
       </div>
 
       {notes.length > 0 && (

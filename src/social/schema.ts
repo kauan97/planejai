@@ -160,6 +160,8 @@ const common = {
    * `label` is the button text ("TPA de Bombinhas"). The path must be a guide live by publishAt (social.test.ts).
    */
   link: z.object({ path: z.string().regex(/^\/destinos\/[a-z0-9-]+(\/[a-z0-9-]+)?$/), label: z.string().trim().min(3).max(48) }).strict().optional(),
+  /** Why a post that names a sight with our coupon leaves it out (two coupon reels a week at most). See ticket-gate.ts. */
+  couponSkip: z.string().trim().min(10).max(160).optional(),
   phase: z.enum(REEL_PHASES).optional(),
   script: Script.optional(),
   /** The first review: scriptHash() of what he approved, the revision he saw and when. */

@@ -532,10 +532,10 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await b.go("/roteiro?de=3509502&dias=4&mes=3&destino=florianopolis&chegada=flight");
   await b.ev(`document.querySelector("[class*=offerRow]")?.closest("[class*=card]")?.scrollIntoView({ block: "center" })`);
   await wait(500);
-  await check(b, "Reservar: hospedagem e passagens com busca preenchida", async () => {
+  await check(b, "Reservar: hospedagem com busca preenchida e nada de link sem parceria (28/12/2026)", async () => {
     const labels = await b.ev(`[...document.querySelectorAll("[class*=offerBtn]")].map((a) => a.textContent.trim()).join(", ")`);
     const booking = await b.ev(`[...document.querySelectorAll("[class*=offerBtn]")].find((a) => a.textContent.includes("Booking"))?.href ?? ""`);
-    return { ok: /Booking/.test(labels) && /Google Voos/.test(labels) && booking.includes("checkin="), detail: labels };
+    return { ok: /Booking/.test(labels) && !/Google Voos|Skyscanner|ClickBus|Buser|Hostelworld|Civitatis/.test(labels) && booking.includes("checkin="), detail: labels };
   });
   // The Resumo starts closed on phones (07/12/2026): open it, as the traveler would, before "Informar".
   await b.ev(`document.querySelector("#resumo [class*=sectionPeek][aria-expanded=false]")?.click()`);
@@ -801,10 +801,11 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await b.until(`/inclui=boat/.test(location.search) && [...document.querySelectorAll("[id^=parada-]")].some((x) => /Barco pirata/.test(x.textContent))`, 15000);
   await b.ev(`[...document.querySelectorAll("[id^=parada-]")].find((x) => /Barco pirata/.test(x.textContent))?.scrollIntoView({ block: "center" })`);
   await wait(300);
-  await check(b, "Passeio pago: Pôr no roteiro traz o barco, com link de reserva, e o cartão some", async () => {
+  await check(b, "Passeio pago: Pôr no roteiro traz o barco, sem link da Civitatis (não é parceira), e o cartão some", async () => {
     const link = await b.ev(`[...document.querySelectorAll("[id^=parada-]")].find((x) => /Barco pirata/.test(x.textContent))?.querySelector("a[href*='civitatis.com']")?.textContent ?? ""`);
+    const stop = await b.ev(`[...document.querySelectorAll("[id^=parada-]")].some((x) => /Barco pirata/.test(x.textContent))`);
     const card = await b.ev(`!!document.getElementById("passeio-titulo")`);
-    return { ok: /Reservar/.test(link) && !card, detail: `"${link}" · cartão ${card}` };
+    return { ok: stop && !link && !card, detail: `"${link}" · cartão ${card}` };
   });
   await b.go(ITINERARY, 12000);
   await b.until(`[...document.querySelectorAll("summary")].some((x) => /Por que essas datas/.test(x.textContent))`, 20000);
@@ -901,6 +902,19 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const photos = await b.ev(`document.querySelectorAll("article img").length`);
     return { ok: photos >= 4 && (await b.ev(overflow)) <= 0, detail: `${photos} fotos` };
   });
+  // 28/12/2026: tickets with our coupon. Every seller link is ours, marked as an ad, and never on a page without one.
+  for (const [path, min] of [["/destinos/balneario-camboriu/com-criancas", 1], ["/destinos/balneario-camboriu/parque-unipraias", 1], ["/ig", 4]]) {
+    await b.go(path);
+    await check(b, `Ingressos: ${path} com link nosso, cupom e aviso de publicidade`, async () => {
+      const sel = `a[href*="parksnet.com.br"], a[href^="/i/"]`;
+      const links = await b.ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((a) => ({ href: a.getAttribute("href"), rel: a.rel }))`);
+      const ours = links.every((l) => /bookingAgency=8017|^\/i\/[a-z0-9-]+\?de=ig(&interno=1)?$/.test(l.href) && /sponsored/.test(l.rel) && /nofollow/.test(l.rel));
+      const text = await b.ev(`document.querySelector("main").innerText`);
+      await b.ev(`document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({ block: "center" })`);
+      await wait(300);
+      return { ok: links.length >= min && ours && /ROTEIROSC/.test(text) && /Publicidade/.test(text) && (await b.ev(overflow)) <= 0, detail: `${links.length} links · todos nossos ${ours}` };
+    });
+  }
   await b.go("/destinos/balneario-camboriu/praia-de-taquarinhas");
   await check(b, "Lugar: Taquarinhas com foto, Bom saber (mar agitado), perto daqui e guias", async () => {
     const photo = await b.ev(`!!document.querySelector("article img")`);

@@ -165,15 +165,16 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 
 - **Receita:** montar o roteiro é sempre grátis. A receita vem de reservas (afiliados) e de parcerias identificadas. AdSense só quando o gatilho das Pendências do `docs/CONTEXTO.md` for atingido.
 - **Afiliados:**
-  - os mesmos botões com ou sem parceiro, no máximo 2, em ordem fixa (`affiliates.ts` só troca o link);
+  - **só link com afiliado nosso (28/12/2026)**, mais Booking, Airbnb e Rentcars mesmo sem parceiro; o resto fica oculto e volta sozinho ao entrar em `affiliates.ts` (`PLAIN_ALLOWED` em `booking.ts`). No máximo 2 botões, em ordem fixa;
   - ★ nos botões com link de afiliado, com o texto "parceiro do Roteiro SC" para leitor de tela;
   - `rel="sponsored"`;
   - a linha "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis" é a identificação exigida pelo CDC/CONAR: não remover sem nova decisão;
-  - nada de afiliado no PDF, nos guias nem nas páginas de lugar;
+  - nada de afiliado no PDF. Nos guias e páginas de lugar, só ingresso de atração, onde fizer sentido (28/12/2026, [docs/desenho-ingressos-afiliados.md](docs/desenho-ingressos-afiliados.md));
+  - reel que fala de atração com cupom ou link nosso diz isso no vídeo, no comentário fixado e na legenda, identificado como publicidade; no vídeo, a dica vem primeiro, o cupom entra breve e suave logo depois dela, e o recorte do site fica perto do final; o cupom pode ser citado no gancho, e o reel nunca pode parecer propaganda; a cena do cupom é sempre animada, com a atração e um ingresso em movimento; a arte de cada story de cupom é nossa (28/12/2026);
   - o motor nunca importa `booking.ts` ou `affiliates.ts` (teste);
   - estado dos programas em `docs/plano-monetizacao.md`.
 - **Grátis:** "montar o roteiro é grátis" pode aparecer no selo e no title da home e no cartão dos guias; nunca no título de guia nem no H1. Nunca prometer "sem anúncios".
-- **Nome: Roteiro SC** (`roteirosc.com.br`). Escrever "Roteiro **SC**", nunca "roteirosc", em texto.
+- **Nome: Roteiro SC** (`roteirosc.com.br`). Escrever "Roteiro **SC**", nunca "roteirosc", em texto; a exceção é o código do cupom, ROTEIROSC (28/12/2026).
   - Não temos `planejai.com.br`: nada de redirect nem menção.
   - Os identificadores internos continuam `planejai` (pasta, `package.json`, chaves do `localStorage`): não renomear.
 - **Identidade:** azul-mar `#0b6fa4`, acento laranja, Inter. O logo é a coruja com a mala sobre o mapa de SC (22/12/2026, `docs/marca/logo-coruja-1080.png`). No site, sem o fundo azul e com o mapa contornado (23/12/2026, `scripts/brand-cutout.mjs` → `Logo.tsx`); o favicon é a coruja com a mala, sem mapa nem fundo; o ícone do iPhone e a imagem de compartilhamento mantêm o fundo. `node scripts/brand-assets.mjs` regera o favicon, os ícones e a imagem de compartilhamento.

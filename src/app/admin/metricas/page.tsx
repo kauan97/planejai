@@ -1,7 +1,9 @@
-import { bookingClicks, GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, stepFunnel, topPlaces, type BookingSegment, type Delta, type Dist, type Kpi, type StepRow } from "@/admin/metrics";
+import { bookingClicks, GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, stepFunnel, ticketClicks, topPlaces, type BookingSegment, type Delta, type Dist, type Kpi, type StepRow, type TicketRow } from "@/admin/metrics";
 import { isHourly, isLive, parsePeriod, periodLabel, periodParams, previousLabel } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
 import { DESTINATION_IDS } from "@/data/destinations";
+import { TICKET_SIGHTS } from "@/prototype/ticket-list";
+import { TICKET_SOURCES, type TicketSource } from "@/prototype/tickets";
 import { AdminHeader } from "../AdminHeader";
 import { AutoRefresh } from "../AutoRefresh";
 import { brHour, dayWithWeekday, TRIP_SERIES, trafficPoints, tripPoints } from "../chart-points";
@@ -155,6 +157,45 @@ function StepFunnel({ rows, label, filtered }: { rows: StepRow[]; label: string;
   );
 }
 
+const TICKET_SOURCE_LABEL: Record<TicketSource, string> = { roteiro: "roteiro", guia: "guias", ig: "/ig", story: "stories", reel: "reels" };
+
+/** Taps on ticket links by sight and origin (28/12/2026): what each story, reel and guide brought. */
+function TicketCard({ rows, label }: { rows: TicketRow[]; label: string }) {
+  const max = Math.max(1, ...rows.map((r) => r.cliques));
+  return (
+    <section className="adm-card" id="ingressos">
+      <H2 icon="ticket">
+        Cliques em ingressos<span className="adm-h2-note">{label} · {num(rows.reduce((t, r) => t + r.cliques, 0))} cliques</span>
+      </H2>
+      {!rows.length ? (
+        <p className="adm-empty">Nenhum clique em ingresso no período.</p>
+      ) : (
+        <>
+          <p className="adm-meta">Cliques no nosso link de cada atração e de onde vieram. Venda e comissão aparecem só no painel do parceiro.</p>
+          <div className="adm-dist">
+            <ul>
+              {rows.map((r) => (
+                <li key={r.place}>
+                  <span className="adm-dist-k">
+                    {TICKET_SIGHTS.find((x) => x.id === r.place)?.name ?? placeLabel(r.place)}
+                    <span className="adm-meta" style={{ display: "block" }}>
+                      {TICKET_SOURCES.filter((x) => r.bySource[x]).map((x) => `${TICKET_SOURCE_LABEL[x]} ${num(r.bySource[x]!)}`).join(" · ")}
+                    </span>
+                  </span>
+                  <span className="adm-dist-bar" aria-hidden>
+                    <span style={{ width: `${(r.cliques / max) * 100}%` }} />
+                  </span>
+                  <span className="adm-dist-n">{num(r.cliques)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 /** Booking clicks by segment and company (23/12/2026): one scale for every bar; ★ = through our partner link. */
 function BookingCard({ segments, label }: { segments: BookingSegment[]; label: string }) {
   const total = segments.reduce((t, s) => t + s.cliques, 0);
@@ -255,12 +296,13 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   }
   const period = parsePeriod(q, now);
   const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
-  const [o, places, guides, steps, bookings] = await Promise.all([
+  const [o, places, guides, steps, bookings, tickets] = await Promise.all([
     overview(env.DB, now, period, { ...(destino ? { destino } : {}), destName }),
     topPlaces(env.DB, period, destino ? { destino } : {}),
     guideStats(env.DB, period, destino ? { destino } : {}),
     stepFunnel(env.DB, period),
     bookingClicks(env.DB, period, destino ? { destino } : {}),
+    ticketClicks(env.DB, period),
   ]);
   const params = { ...periodParams(period), destino };
   const against = previousLabel(period);
@@ -434,6 +476,8 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
         <StepFunnel rows={steps} label={periodLabel(period)} filtered={!!destino} />
 
         <BookingCard segments={bookings} label={periodLabel(period)} />
+
+        <TicketCard rows={tickets} label={periodLabel(period)} />
 
         {period.days >= 3 && (
           <section className="adm-card">

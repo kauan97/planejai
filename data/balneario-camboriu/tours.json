@@ -39,9 +39,30 @@
      "type": "osm",
      "ref": "way/545753529",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/barco-pirata-balneario-camboriu",
+     "fetched_at": "2026-12-28"
     }
    ],
-   "first_departure": "10:00"
+   "first_departure": "10:00",
+   "ticket": {
+    "name": "Barco Pirata",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/barco-pirata-balneario-camboriu",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   }
  ],
  "links": [
@@ -53,8 +74,33 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/roda-gigante-fg-big-wheel/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/roda-fg",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Roda-gigante FG",
+    "mentions": [
+     "roda-gigante",
+     "roda gigante",
+     "FG Big Wheel"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/roda-fg",
+      "checkedAt": "2026-12-28",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "complexo-turistico-cristo-luz",
@@ -64,8 +110,29 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-cristo-luz/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/cristo-luz",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Cristo Luz",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/cristo-luz",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "oceanic-aquarium",
@@ -75,8 +142,32 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-oceanic-aquarium/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/oceanic-aquario",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Oceanic Aquarium",
+    "mentions": [
+     "Oceanic",
+     "aquário de Balneário"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/oceanic-aquario",
+      "checkedAt": "2026-12-28",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "space-adventure",
@@ -86,8 +177,29 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-space-adventure-balneario-camboriu/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/space-adventure-bc",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Space Adventure",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/space-adventure-bc",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "parque-aventura-jurassica",
@@ -97,8 +209,29 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-jurassica/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/aventura-jurassica",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Aventura Jurássica",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/aventura-jurassica",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "classic-car-show",
@@ -108,8 +241,29 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-classic-car-show/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/classic-car-show",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Classic Car Show",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/classic-car-show",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "aventura-pirata",
@@ -119,8 +273,29 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-pirata/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/aventura-pirata",
+     "fetched_at": "2026-12-28"
     }
-   ]
+   ],
+   "ticket": {
+    "name": "Aventura Pirata",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/aventura-pirata",
+      "checkedAt": null,
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   }
   },
   {
    "id": "beto-carrero-world",
@@ -130,6 +305,82 @@
      "type": "manual",
      "ref": "https://www.civitatis.com/br/penha/ingresso-beto-carrero-world/",
      "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/beto-carrero-world",
+     "fetched_at": "2026-12-28"
+    }
+   ],
+   "ticket": {
+    "name": "Beto Carrero World",
+    "mentions": [
+     "Beto Carrero"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/beto-carrero-world",
+      "checkedAt": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "parque-unipraias",
+   "ticket": {
+    "name": "Bondinho do Unipraias",
+    "mentions": [
+     "Unipraias",
+     "bondinho"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/bondinhos-unipraias",
+      "checkedAt": "2026-12-28",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/bondinhos-unipraias",
+     "fetched_at": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "zoo-balneario-camboriu",
+   "ticket": {
+    "name": "Zoo Balneário Camboriú",
+    "mentions": [
+     "zoológico de Balneário",
+     "zoo de Balneário"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/zoologico-de-balneario-camboriu",
+      "checkedAt": "2026-12-28",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/zoologico-de-balneario-camboriu",
+     "fetched_at": "2026-12-28"
     }
    ]
   }

@@ -924,6 +924,32 @@ export const TOUR_TYPES = ["boat", "adventure", "guided_tour"] as const;
 export const TourType = z.enum(TOUR_TYPES);
 export type TourType = z.infer<typeof TourType>;
 const TourSources = z.array(Source).min(1);
+/**
+ * Tickets we sell as an affiliate (docs/desenho-ingressos-afiliados.md, 28/12/2026). `sellers` in order, cheapest for the
+ * traveler first. `checkedAt`: the day the price with us was compared with the official box office and was not higher;
+ * null = not compared yet, and nothing shows. A coupon shows only while tested. Both expire by themselves (tickets.ts).
+ */
+export const Ticket = z
+  .object({
+    /** The sight as the traveler says it ("Roda FG"): story, coupon scene and /ig. */
+    name: z.string().min(3).max(40),
+    /** Other ways a script or caption names it, for the reel gate. */
+    mentions: z.array(z.string().min(3)).default([]),
+    sellers: z
+      .array(
+        z
+          .object({
+            seller: z.enum(["parksnet", "civitatis"]),
+            url: z.url(),
+            checkedAt: IsoDate.nullable(),
+            coupon: z.object({ code: z.string().regex(/^[A-Z0-9]{3,20}$/), testedAt: IsoDate, validUntil: IsoDate.nullable() }).strict().optional(),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict();
+export type Ticket = z.infer<typeof Ticket>;
 export const TourProgram = z
   .object({
     id: Slug,
@@ -948,13 +974,14 @@ export const TourProgram = z
     why: z.string().min(10).max(160).regex(/^[^\d$]*$/, "sem preço, horário nem número"),
     website: z.url().optional(),
     book: z.url().optional(),
+    ticket: Ticket.optional(),
     sources: TourSources,
   })
   .strict();
 export const TourLink = z
-  .object({ id: Slug, type: TourType.optional(), book: z.url().optional(), sources: TourSources })
+  .object({ id: Slug, type: TourType.optional(), book: z.url().optional(), ticket: Ticket.optional(), sources: TourSources })
   .strict()
-  .refine((l) => l.type !== undefined || l.book !== undefined, { message: "link sem tipo nem página de reserva" });
+  .refine((l) => l.type !== undefined || l.book !== undefined || l.ticket !== undefined, { message: "link sem tipo, página de reserva nem ingresso" });
 export const ToursFile = z.object({ checked_at: IsoDate, programs: z.array(TourProgram), links: z.array(TourLink) }).strict();
 export type ToursFile = z.infer<typeof ToursFile>;
 export const TOURS_FILE = "tours.json";

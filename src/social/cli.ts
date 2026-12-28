@@ -1,6 +1,7 @@
 /**
  * npm run social -- list            → the queue: id, status, publishAt, type
  * npm run social -- check <id>      → checks the local media against the API limits (no upload)
+ * npm run social -- cupom <id>      → the coupon text for the caption and the first comment, per sight the post names
  * npm run social -- stage <id> [--nota "o que mudou"]
  *                                   → check, fit the video for the API, upload to the `social-media` release; stays
  *                                     pendente (preview in /admin). Then commit and push only that post.json.
@@ -51,6 +52,9 @@ import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, 
 import { diffPost, isAssetOf } from "./revision";
 import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, openTargets, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
 import { nextTargetSlot, withTargetTime } from "./target-queue";
+import { couponPacing, couponTexts, sightsIn, ticketProblem } from "./ticket-gate";
+import { validTickets } from "../prototype/ticket-list";
+import { ticketDay } from "../prototype/tickets";
 import { shortsUrl, YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
@@ -143,11 +147,13 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
     uploads.push({ file: path, slot, ...(index === undefined ? {} : { index }) });
   }
   if (entry.post.aiLabel === false && entry.post.type === "reel") console.log("  aviso  aiLabel false: a voz sintética pede o rótulo de IA");
-  for (const problem of [firstCommentProblem(entry.post), targetProblem(entry.post)]) {
+  for (const problem of [firstCommentProblem(entry.post), targetProblem(entry.post), ticketProblem(entry.post)]) {
     if (!problem) continue;
     console.log(`  ERRO   post.json: ${problem}`);
     ok = false;
   }
+  const pacing = couponPacing(entry.post, readQueue(QUEUE_ROOT).map((e) => e.post));
+  if (pacing) console.log(`  aviso  ${pacing}`);
   return { uploads, ok };
 }
 
@@ -771,6 +777,14 @@ async function main(): Promise<number> {
     case "check": {
       if (!arg) throw new Error("uso: social check <id>");
       return check(findPost(arg, QUEUE_ROOT), { fit: false }).ok ? 0 : 1;
+    }
+    case "cupom": {
+      if (!arg) throw new Error("uso: social cupom <id>");
+      const { post } = findPost(arg, QUEUE_ROOT);
+      const named = sightsIn(post, validTickets(ticketDay(new Date(post.publishAt)))).flatMap((s) => couponTexts(s) ?? []);
+      if (named.length === 0) console.log("Nenhuma atração citada tem cupom conferido e válido na data do post.");
+      for (const t of named) console.log(`Legenda:\n${t.caption}\n\n1º comentário (depois da linha da /ig):\n${t.comment}\n`);
+      return 0;
     }
     case "stage":
       if (!arg) throw new Error("uso: social stage <id>");

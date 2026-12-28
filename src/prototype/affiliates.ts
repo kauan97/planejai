@@ -1,8 +1,7 @@
 /**
- * Our affiliate programs. Same buttons with or without a partner (decision of 04/12/2026, product + UX):
- * a program listed here only swaps the plain link for our tracked one (no badge per button since
- * 04/12/2026; the disclosure is the "Reserve pelos links do Roteiro SC" line in "Antes de ir")
- * (withPartners in booking.ts). A program not listed keeps its plain link.
+ * Our affiliate programs. A program listed here swaps the plain link for our tracked one, marked with ★ (the
+ * disclosure is the "Reserve pelos links do Roteiro SC" line). A program not listed is hidden since 28/12/2026,
+ * except Booking, Airbnb and Rentcars (withPartners in booking.ts).
  *
  * These ids are public by nature (they travel in the link), so they live in the code. Never read by the
  * engine: the recommendation (neighborhood, arrival mode, places) cannot depend on a commission
@@ -19,6 +18,7 @@ export type ProgramId =
   | "buser"
   | "deonibus"
   | "civitatis"
+  | "parksnet"
   | "rentcars"
   | "qeeq"
   | "airalo"
@@ -36,7 +36,7 @@ export const TRAVELPAYOUTS_MARKER = "816518";
 /**
  * Travelpayouts programs that give one short link per page (generated in the dashboard; the click adds
  * our marker) instead of a deep-link format: each page we link to is mapped to its short link. A page
- * not mapped stays a plain link (wrap → null). Resolved on 04/12/2026: each lands on the intended page.
+ * not mapped has no tracked link (wrap → null) and is hidden. Resolved on 04/12/2026: each lands on the intended page.
  * - QEEQ (5–10%, 30-day cookie): airport pages, in Portuguese and reais.
  * - Airalo (12%, 30 days) and Saily (15%, 30 days): the Brazil eSIM page, for travelers from abroad.
  */
@@ -59,6 +59,19 @@ const awin = (mid: number) => (url: string) =>
   `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${AWIN_PUBLISHER}&ued=${encodeURIComponent(url)}`;
 
 /**
+ * Parksnet (BC, Penha, Pomerode), Creators plan, approved 28/12/2026. Our short link redirects to the home page with
+ * `bookingAgency=<id>`; their site reads the same parameter on any page and keeps it for the visit, so a sight's own
+ * page carries our id too. Do not add their `cupom` parameter: next to `bookingAgency` it is dropped, the person types it.
+ */
+export const PARKSNET_AGENCY = "8017";
+function parksnet(url: string): string | null {
+  const u = new URL(url);
+  if (u.protocol !== "https:" || u.hostname !== "parksnet.com.br") return null;
+  u.searchParams.set("bookingAgency", PARKSNET_AGENCY);
+  return u.toString();
+}
+
+/**
  * Approved programs. Example, once Travelpayouts approves Booking:
  *   booking: { wrap: (url) => `https://tp.media/r?marker=${TRAVELPAYOUTS_MARKER}&trs=<TRS>&p=<P>&u=${encodeURIComponent(url)}` },
  * (exact format from the program's dashboard; test the deep link on a phone before turning it on).
@@ -71,4 +84,5 @@ export const AFFILIATES: Partial<Record<ProgramId, Affiliate>> = {
   // eCPC zero in the Awin panel, 11/12/2026): do not add it without a new decision (docs/plano-monetizacao.md).
   deonibus: { wrap: awin(65292) },
   "melhor-seguro": { wrap: awin(120992) },
+  parksnet: { wrap: parksnet },
 };

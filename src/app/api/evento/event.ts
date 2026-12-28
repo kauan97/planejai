@@ -12,7 +12,8 @@ export const MAX_STEP_SECS = 6 * 3600;
 
 export const UPSERT = "INSERT INTO events (day, event, destino, via, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (day, event, destino, via) DO UPDATE SET n = n + 1";
 
-const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp/i;
+/** Also used by /i/<sight>, which counts on the server. */
+export const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp/i;
 
 /** The event as stored, or null when the request is not a counted step from this site. */
 /** Booking clicks by type and program ("hospedagem-booking"): which offers people use. */

@@ -11,6 +11,7 @@ import { PlaceView } from "./PlaceView";
 import { GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
 import { GuideReads } from "../../GuideReads";
+import { TicketButton } from "../../TicketButton";
 import { exampleTrip, type ExampleTrip } from "@/content/guide-minutes";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
@@ -23,6 +24,7 @@ import type { TripParams } from "@/prototype/params";
 import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { localFactsOf } from "@/prototype/local-facts";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
+import { placeTicket } from "@/prototype/tickets";
 import s from "../../../../(app)/prototipo.module.css";
 
 /** Only the published pages exist: any other URL is a 404, never a thin fallback. */
@@ -248,6 +250,9 @@ export default async function ContentPageView({ params }: { params: Params }) {
           trip={block.tipo === "roteiro" ? trips[page.blocos.slice(0, i).filter((b) => b.tipo === "roteiro").length] : undefined}
           first={!cover && i === page.blocos.findIndex((b) => b.tipo === "lugares")}
           cover={cover ? page.capa : undefined}
+          // Where-to-stay pages answer about lodging: a ticket button there would only distract (seo-critic, 28/12/2026).
+          tickets={page.tipo !== "onde-ficar"}
+          ticketNotice={i === page.blocos.findIndex((b) => b.tipo === "lugares" && b.ids.some((x) => ticketFor(b.destino ?? destino, x)))}
         />
       ))}
       <GuideReads path={contentPath(page)} />
@@ -347,7 +352,9 @@ const SLOT_LABEL: Record<string, string> = { morning: "Manhã", lunch: "Almoço"
 /** Titles of text blocks that only point to other guides of the city (merged into "Mais guias"). */
 const RELATED_TITLE = /^outros guias de |\bnos guias de /i;
 
-function Block({ id, block, destino, city, first, trip, cover }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string }) {
+const ticketFor = (destino: DestinationId | null, id: string) => (destino ? placeTicket(placeById(destino, id)?.tags ?? {}) : null);
+
+function Block({ id, block, destino, city, first, trip, cover, tickets, ticketNotice }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string; tickets: boolean; ticketNotice: boolean }) {
   if (block.tipo === "texto")
     return (
       <section className={s.contentText}>
@@ -442,6 +449,11 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
         {block.titulo}
       </h2>
       {block.intro && <Markdown md={block.intro} />}
+      {tickets && ticketNotice && (
+        <p className={`${s.small} ${s.muted}`} data-nosnippet="">
+          Os botões de ingresso são publicidade: links de parceiro, que ajudam a manter o Roteiro SC grátis. O cupom é digitado no carrinho.
+        </p>
+      )}
       <ul className={s.contentPlaces}>
         {block.ids.map((id, i) => {
           const place = placeById(placesOf, id);
@@ -451,6 +463,7 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
           const photo = id === cover ? null : photoOf(placesOf, id);
           const reason = guideReason(draft?.description ?? draft?.why_templates[0]);
           const access = facts.beachAccess[id];
+          const ticket = tickets ? ticketFor(placesOf, id) : null;
           return (
             // No good photo: the text takes the whole row (decided 01/12/2026: no photo beats a weak one, and no empty box).
             <li key={id} className={`${s.contentPlace} ${!photo ? s.contentPlaceNoPhoto : i > 0 ? s.contentPlaceThumb : ""}`}>
@@ -479,6 +492,7 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
                   {access ? ` · ${access.note}` : ""}
                 </p>
                 {reason && <p>{reason}</p>}
+                {ticket && <TicketButton place={id} name={place.name} offer={ticket} short />}
               </div>
             </li>
           );

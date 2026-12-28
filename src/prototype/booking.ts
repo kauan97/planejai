@@ -1,8 +1,7 @@
 /**
- * "Reservar": search links already filled in (dates, people, place) for the big channels. Plain search
- * links for now; when the affiliate programs approve us, the same builders take the affiliate id
- * and the screen says "podemos ganhar comissão; o preço não muda". The engine's recommendation
- * (neighborhood, arrival mode) never depends on these links.
+ * "Reservar": search links already filled in (dates, people, place). The builders list every channel we know;
+ * `withPartners` decides what the screen shows: since 28/12/2026 only links that pay us, plus the few in
+ * PLAIN_ALLOWED. The engine's recommendation (neighborhood, arrival mode) never depends on these links.
  *
  * Formats checked on 30/11/2026: Airbnb, Hostelworld, Google Voos and the ClickBus route confirmed
  * live; Booking, Hoteis.com and Skyscanner inferred from third-party docs (their sites block robots).
@@ -14,19 +13,25 @@ import { normalizeName } from "./origins";
 /** `affiliate`: the link carries our affiliate id (only then the screen mentions a commission). */
 export type BookingLink = { id: ProgramId; label: string; url: string; affiliate?: boolean };
 
+/** Shown even without a commission (tech lead, 28/12/2026): lodging and car rental would be left without a real option. */
+const PLAIN_ALLOWED: ReadonlySet<ProgramId> = new Set<ProgramId>(["booking", "airbnb", "rentcars"]);
+
 /**
- * The same buttons with or without a partner (decision of 04/12/2026, product + UX): a program that
- * approved us only swaps the link for our tracked one and marks it. Order = the builders' fixed order,
- * never the commission; at most 2 per block.
+ * What the screen shows (tech lead, 28/12/2026; replaces "same buttons with or without a partner"): links with
+ * our tracked id, marked, plus PLAIN_ALLOWED. The others stay hidden and come back by themselves once the
+ * program enters AFFILIATES. Order = the builders' fixed order, never the commission; at most 2 per block.
  */
 export function withPartners(links: BookingLink[]): BookingLink[] {
-  return links.slice(0, 2).map((l) => {
-    const tracked = AFFILIATES[l.id]?.wrap(l.url) ?? null;
-    return tracked ? { ...l, url: tracked, affiliate: true } : l;
-  });
+  return links
+    .flatMap((l): BookingLink[] => {
+      const tracked = AFFILIATES[l.id]?.wrap(l.url) ?? null;
+      if (tracked) return [{ ...l, url: tracked, affiliate: true }];
+      return PLAIN_ALLOWED.has(l.id) ? [l] : [];
+    })
+    .slice(0, 2);
 }
 
-/** Booking page of a paid program or a ticketed sight (tours.json `book`): the place's own page, plain until the program approves us. */
+/** Booking page of a paid program or a ticketed sight (tours.json `book`): the place's own page, hidden until the program approves us. */
 export function ticketLink(url: string | undefined): BookingLink | null {
   if (!url || !/^https:\/\/www\.civitatis\.com\//.test(url)) return null;
   return withPartners([{ id: "civitatis", label: "Civitatis", url }])[0] ?? null;
@@ -74,17 +79,21 @@ export function stayLinks(q: StayQuery): BookingLink[] {
     infants: String(q.kidAges.filter((a) => a < 2).length),
     pets: q.pets ? "1" : "0",
   });
-  // Fixed order: Booking (rooms and the 7+ filter), then Airbnb (whole homes); Hostelworld takes the
-  // second place for budget trips where we know its city id. Hoteis.com left on 04/12/2026 (max 2 buttons).
-  const second: BookingLink =
+  // Fixed order: Booking (rooms and the 7+ filter), Hostelworld on budget trips where we know its city id,
+  // then Airbnb (whole homes). withPartners keeps the first two it can show: with Hostelworld hidden, Airbnb.
+  const hostel: BookingLink[] =
     q.budgetTravel && q.hostelworldCity
-      ? {
+      ? [{
           id: "hostelworld",
           label: "Hostelworld",
           url: `https://www.hostelworld.com/pt/pwa/s?${new URLSearchParams({ q: `${q.hostelworldCity.name}, Brasil`, country: "Brasil", city: q.hostelworldCity.name, type: "city", id: String(q.hostelworldCity.id), from: q.checkin, to: q.checkout, guests: String(q.adults + q.kidAges.length), page: "1" })}`,
-        }
-      : { id: "airbnb", label: "Airbnb", url: `https://www.airbnb.com.br/s/${encodeURIComponent(`${q.city}--${q.uf}`)}/homes?${airbnb}` };
-  return [{ id: "booking", label: "Booking", url: `https://www.booking.com/searchresults.pt-br.html?${booking}` }, second];
+        }]
+      : [];
+  return [
+    { id: "booking", label: "Booking", url: `https://www.booking.com/searchresults.pt-br.html?${booking}` },
+    ...hostel,
+    { id: "airbnb", label: "Airbnb", url: `https://www.airbnb.com.br/s/${encodeURIComponent(`${q.city}--${q.uf}`)}/homes?${airbnb}` },
+  ];
 }
 
 export type TripQuery =

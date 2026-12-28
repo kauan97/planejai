@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IG_OPEN_SCRIPT } from "./open-script";
+import { IG_INTERNAL_LINKS_SCRIPT, IG_OPEN_SCRIPT } from "./open-script";
 
 function run(store: Map<string, string>, internal = false) {
   const beacons: Record<string, unknown>[] = [];
@@ -26,5 +26,18 @@ describe("IG_OPEN_SCRIPT: /ig openings (24/12/2026)", () => {
 
   it("sends nothing from the tech lead's devices (?interno=1)", () => {
     expect(run(new Map(), true)).toEqual([]);
+  });
+});
+
+describe("IG_INTERNAL_LINKS_SCRIPT: our own taps on /ig tickets", () => {
+  const href = (internal: boolean) => {
+    const a = { href: "https://roteirosc.com.br/i/fg-big-wheel?de=ig" };
+    const localStorage = { getItem: (k: string) => (internal && k === "planejai:interno" ? "1" : null) };
+    new Function("localStorage", "document", IG_INTERNAL_LINKS_SCRIPT)(localStorage, { querySelectorAll: () => [a] });
+    return a.href;
+  };
+  it("marks the link only on an internal device", () => {
+    expect(href(true)).toBe("https://roteirosc.com.br/i/fg-big-wheel?de=ig&interno=1");
+    expect(href(false)).toBe("https://roteirosc.com.br/i/fg-big-wheel?de=ig");
   });
 });

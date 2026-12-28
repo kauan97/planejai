@@ -76,6 +76,7 @@ const PROGRAM_LABEL: Record<string, string> = {
   buser: "Buser",
   deonibus: "DeÔnibus",
   civitatis: "Civitatis",
+  parksnet: "Parksnet",
   rentcars: "Rentcars",
   qeeq: "QEEQ",
   airalo: "Airalo",

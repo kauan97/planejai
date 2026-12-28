@@ -677,3 +677,12 @@ a.adm-reel-title:hover { text-decoration: underline; }
 @keyframes adm-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 [aria-busy="true"].adm-btn { opacity: .7; cursor: progress; }
 @media (prefers-reduced-motion: reduce) { .adm-navbar { animation: none; transform: scaleX(.6); } .adm-sk { animation: none; } }
+
+/* Ticket stories (/admin/stories) */
+.adm-stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.adm-stories > li { display: grid; grid-template-columns: minmax(112px, 34%) 1fr; gap: 16px; align-items: start; }
+.adm-stories img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.adm-stories li > div { display: grid; gap: 8px; min-width: 0; }
+.adm-stories h3, .adm-stories p { margin: 0; }
+.adm-stories-link { overflow-wrap: anywhere; user-select: all; }
+@media (min-width: 760px) { .adm-stories { grid-template-columns: 1fr 1fr; } }

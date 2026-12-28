@@ -7,6 +7,7 @@ import { CONTENT_PAGES, contentPath } from "@/content/pages";
 import { POST as avaliacao } from "./avaliacao/route";
 import { POST as evento } from "./evento/route";
 import { POST as guia } from "./guia/route";
+import { POST as ingresso } from "./ingresso/route";
 import { POST as link } from "./link/route";
 import { POST as negocio } from "./negocio/route";
 import { POST as reporte } from "./reporte/route";
@@ -24,6 +25,7 @@ const ROUTES: [string, "BEACON_LIMIT" | "FORM_LIMIT", (r: Request) => Promise<Re
   ["vitais", "BEACON_LIMIT", vitais, { m: "LCP", v: 2140, p: "/", d: "celular" }],
   ["guia", "BEACON_LIMIT", guia, { path, kind: "like" }],
   ["guia", "BEACON_LIMIT", guia, { path, read: "fim" }],
+  ["ingresso", "BEACON_LIMIT", ingresso, { place: "fg-big-wheel", seller: "parksnet", source: "guia" }],
   ["link", "FORM_LIMIT", link, { path: "/r", query: "destino=bombinhas&dias=4" }],
   ["avaliacao", "FORM_LIMIT", avaliacao, { nota: 5, via: "tela", destino: "bombinhas" }],
   ["negocio", "FORM_LIMIT", negocio, business],

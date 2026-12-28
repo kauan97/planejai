@@ -713,6 +713,8 @@ export const ui = {
     until: (time: string) => `até ${time}`,
     route: "Rota",
     ticket: (site: string) => `Reservar (${site})`,
+    /** Under the ticket link: the ad notice and the partner's coupon, typed in the seller's cart. */
+    ticketAd: (code?: string | null) => (code ? `Publicidade · cupom ${code}` : "Publicidade"),
     whyHere: "Por que aqui?",
     moreWarnings: (n: number) => (n === 1 ? "Mais 1 aviso" : `Mais ${n} avisos`),
     photo: "Ver foto",
