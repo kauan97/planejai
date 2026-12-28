@@ -4,13 +4,14 @@
   "publishAt": "2026-12-28T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Garopaba e região: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê atravessa de barco ou encara a pé na maré baixa? 🛶",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "86822d48dde1eb66",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-df559814-video-25-guarda-do-embau.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-67902561-video-25-guarda-do-embau-capa.jpg"
   },
+  "approvedAt": "2026-12-27T21:09:56-03:00",
   "link": {
     "path": "/destinos/garopaba",
     "label": "Garopaba e região"
@@ -138,5 +139,7 @@
       "publishAt": "2026-12-30T17:45:00-03:00"
     }
   },
-  "approvedAt": "2026-12-27T21:09:56-03:00"
+  "mediaId": "18133016791924861",
+  "publishedAt": "2026-12-28T11:46:14-03:00",
+  "permalink": "https://www.instagram.com/reel/DhfwZT_ppol/"
 }
