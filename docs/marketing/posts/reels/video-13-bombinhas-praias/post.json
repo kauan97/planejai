@@ -8,8 +8,9 @@
   "revision": 2,
   "contentHash": "981383cbd24eb045",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-31915309-video-13-bombinhas-praias.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-3b886285-video-13-bombinhas-praias-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-2672f29b-video-13-bombinhas-praias-neutro.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-eee740ee-video-13-bombinhas-praias-capa.jpg",
+    "neutral": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-2672f29b-video-13-bombinhas-praias-neutro.mp4"
   },
   "approvedAt": "2026-12-22T12:06:38-03:00",
   "publishedAt": "2026-12-22T12:07:13-03:00",
@@ -23,5 +24,22 @@
   "video": "video-13-bombinhas-praias.mp4",
   "cover": "video-13-bombinhas-praias-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-22T12:08:23-03:00"
+  "neutralVideo": "video-13-bombinhas-praias-neutro.mp4",
+  "targets": {
+    "youtube": {
+      "title": "Bombinhas: qual praia escolher pelo vento e pela idade",
+      "description": "Qual a melhor praia de Bombinhas para criança, para onda ou para snorkel?\n\nPara nadar e com criança: as praias de baía (Bombas, Zimbros, Morrinhos e Mar de Dentro do Canto Grande).\nPara onda: mar aberto (Mariscal, Quatro Ilhas e Mar de Fora). Tem correnteza: entre perto do guarda-vidas.\nVento sul ou sudoeste: Bombas e o centro. Norte ou nordeste: Zimbros, Morrinhos ou Mar de Dentro.\nSnorkel na piscina natural da Sepultura só com mar calmo. Em dia de ressaca, deixe para outro dia.\nNa temporada, Bombas e Mariscal lotam: chegue cedo.\n\nQuem vai com você para Bombinhas?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #praiascomcriancas #santacatarina",
+      "publishAt": "2026-12-29T17:45:00-03:00"
+    },
+    "facebook": {
+      "title": "Bombinhas: qual praia escolher pelo vento e pela idade",
+      "description": "Qual a melhor praia de Bombinhas para criança, para onda ou para snorkel?\n\nPara nadar e com criança: as praias de baía (Bombas, Zimbros, Morrinhos e Mar de Dentro do Canto Grande).\nPara onda: mar aberto (Mariscal, Quatro Ilhas e Mar de Fora). Tem correnteza: entre perto do guarda-vidas.\nVento sul ou sudoeste: Bombas e o centro. Norte ou nordeste: Zimbros, Morrinhos ou Mar de Dentro.\nSnorkel na piscina natural da Sepultura só com mar calmo. Em dia de ressaca, deixe para outro dia.\nNa temporada, Bombas e Mariscal lotam: chegue cedo.\n\nQuem vai com você para Bombinhas?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #praiascomcriancas #santacatarina",
+      "publishAt": "2026-12-29T17:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "Bombinhas: qual praia escolher pelo vento e pela idade",
+      "description": "Qual a melhor praia de Bombinhas para criança, para onda ou para snorkel?\n\nPara nadar e com criança: as praias de baía (Bombas, Zimbros, Morrinhos e Mar de Dentro do Canto Grande).\nPara onda: mar aberto (Mariscal, Quatro Ilhas e Mar de Fora). Tem correnteza: entre perto do guarda-vidas.\nVento sul ou sudoeste: Bombas e o centro. Norte ou nordeste: Zimbros, Morrinhos ou Mar de Dentro.\nSnorkel na piscina natural da Sepultura só com mar calmo. Em dia de ressaca, deixe para outro dia.\nNa temporada, Bombas e Mariscal lotam: chegue cedo.\n\nQuem vai com você para Bombinhas?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#bombinhas #praiascomcriancas #santacatarina",
+      "publishAt": "2026-12-29T17:45:00-03:00"
+    }
+  }
 }
