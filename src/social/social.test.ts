@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GraphClient, GraphError, type FetchLike } from "./graph";
 import { checkImage, checkReel, checkStory, parseProbe } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, sameCaption, toIsoOffset } from "./publish";
-import { ALL_CONTENT_PAGES } from "@/content/pages";
+import { ALL_CONTENT_PAGES, PLACE_PAGES } from "@/content/pages";
 import { igLinks, igVia } from "./ig-links";
 import { parsePostFile, readQueue, staleLocal } from "./queue";
 import { backToScriptReview, BIO_LINK, PROFILE_HANDLE, firstCommentProblem, reviewHash, scriptHash, SocialPostSchema, type ReelScript, type SocialPost } from "./schema";
@@ -387,14 +387,14 @@ describe("/ig, o link fixo da bio", () => {
     expect(igVia("x".repeat(60))).toHaveLength(40);
   });
 
-  it("cada post da fila aponta para um guia que existe e já está no ar no dia do post", () => {
+  it("cada post da fila aponta para um guia ou página de lugar que existe e já está no ar no dia do post", () => {
     for (const { file, post } of readQueue()) {
       if (!post.link) continue;
       const [, , destino, pagina] = post.link.path.split("/");
       const day = post.publishAt.slice(0, 10);
-      const page = ALL_CONTENT_PAGES.find((p) => p.destino === destino && p.pagina === pagina);
+      const page = ALL_CONTENT_PAGES.find((p) => p.destino === destino && p.pagina === pagina) ?? PLACE_PAGES.find((p) => p.destino === destino && p.id === pagina);
       if (pagina) {
-        expect(page, `${file}: ${post.link.path} não é um guia`).toBeDefined();
+        expect(page, `${file}: ${post.link.path} não é um guia nem página de lugar`).toBeDefined();
         expect(page!.publicadoEm <= day, `${file}: ${post.link.path} só entra no ar em ${page!.publicadoEm}`).toBe(true);
       } else {
         expect(ALL_CONTENT_PAGES.some((p) => p.destino === destino), `${file}: ${post.link.path}`).toBe(true);
