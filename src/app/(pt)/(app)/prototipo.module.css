@@ -2724,6 +2724,10 @@
   padding: 12px;
 }
 
+.ticketTitle {
+  flex-basis: 100%;
+}
+
 .ticketCard .ticketNote {
   margin: 0;
   flex-basis: 100%;
@@ -2743,12 +2747,11 @@
 /* Two classes: the article's own link color must not win. */
 .ticketCard .ticketBuy {
   color: #241400;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 6px 14px;
   border-radius: 999px;
   text-decoration: none;
 }

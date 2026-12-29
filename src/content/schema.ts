@@ -24,7 +24,8 @@ const Fonte = z.object({ nome: z.string(), url: z.string().url(), consultadoEm: 
 const Markdown = z.string().min(1);
 
 export const ContentBlock = z.discriminatedUnion("tipo", [
-  z.object({ tipo: z.literal("texto"), titulo: z.string().optional(), md: Markdown }),
+  /** `ingressos`: sights this text talks about; their ticket buttons go below it, while the offer is valid (tickets.ts). */
+  z.object({ tipo: z.literal("texto"), titulo: z.string().optional(), md: Markdown, ingressos: z.array(Slug).min(1).max(4).optional() }),
   /** Places from our data (runtime): photo, region, the reviewed reason, rain and access badges. */
   z.object({ tipo: z.literal("lugares"), titulo: z.string(), intro: Markdown.optional(), ids: z.array(Slug).min(2).max(12), destino: Destino.optional() }),
   /** A checklist: short items, each a fact or an action. */

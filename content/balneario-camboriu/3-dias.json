@@ -82,12 +82,14 @@
     {
       "tipo": "texto",
       "titulo": "O dia do Beto Carrero: no meio, nunca na chegada ou na volta",
-      "md": "O parque fica em Penha, a 37 km de BC pela estrada, segundo o site oficial, e ocupa **um dia inteiro**: chegada perto da abertura, almoço lá dentro e jantar de volta perto da base. O planejador segue três regras:\n\n- nunca no dia da chegada nem no da volta, que já têm estrada;\n- entre os dias do meio, o de menor chance de chuva no histórico do mês;\n- sem pôr do sol nem programa extra nesse dia.\n\nMarço, fora de feriado, costuma ter menos fila que o verão e as férias de julho, segundo o guia do Melhores Destinos. O calendário do parque muda ao longo do ano: confira no site oficial se ele abre no dia escolhido antes de comprar o ingresso. Ida, lotação e o que levar estão em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero).\n\nO último dia é curto e perto da base: praia de manhã, almoço e a volta, que depende de onde vocês saem."
+      "md": "O parque fica em Penha, a 37 km de BC pela estrada, segundo o site oficial, e ocupa **um dia inteiro**: chegada perto da abertura, almoço lá dentro e jantar de volta perto da base. O planejador segue três regras:\n\n- nunca no dia da chegada nem no da volta, que já têm estrada;\n- entre os dias do meio, o de menor chance de chuva no histórico do mês;\n- sem pôr do sol nem programa extra nesse dia.\n\nMarço, fora de feriado, costuma ter menos fila que o verão e as férias de julho, segundo o guia do Melhores Destinos. O calendário do parque muda ao longo do ano: confira no site oficial se ele abre no dia escolhido antes de comprar o ingresso. Ida, lotação e o que levar estão em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero).\n\nO último dia é curto e perto da base: praia de manhã, almoço e a volta, que depende de onde vocês saem.",
+      "ingressos": ["beto-carrero-world"]
     },
     {
       "tipo": "texto",
       "titulo": "Plano B de chuva",
-      "md": "Cada dia traz um programa coberto perto da região do dia, quase sempre na Barra Sul, onde ficam o Oceanic Aquarium e o museu de carros antigos. Em março chove em muitos dias, segundo o nosso histórico: deixe a praia para a janela seca e guarde bondinho e roda-gigante para o céu limpo. Se a previsão mostrar tempestade no dia do parque, troque a ordem dos dias. Mais ideias estão em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer)."
+      "md": "Cada dia traz um programa coberto perto da região do dia, quase sempre na Barra Sul, onde ficam o Oceanic Aquarium e o museu de carros antigos. Em março chove em muitos dias, segundo o nosso histórico: deixe a praia para a janela seca e guarde bondinho e roda-gigante para o céu limpo. Se a previsão mostrar tempestade no dia do parque, troque a ordem dos dias. Mais ideias estão em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer).",
+      "ingressos": ["oceanic-aquarium", "classic-car-show"]
     },
     {
       "tipo": "dicas",

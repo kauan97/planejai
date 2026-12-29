@@ -136,6 +136,13 @@ describe("content pages: quality gate", () => {
         expect(all).not.toMatch(OPENING);
       });
 
+      it("only puts ticket buttons for sights of the city that have a seller", () => {
+        for (const id of page.blocos.flatMap((b) => (b.tipo === "texto" ? (b.ingressos ?? []) : []))) {
+          expect(page.destino, "ingressos só em página de cidade").not.toBe(STATE_ID);
+          expect(placeById(page.destino as DestinationId, id)?.tags["roteirosc:tickets"], id).toBeTruthy();
+        }
+      });
+
       it("only lists places we have, visible and reviewed, without hours or prices in their reason", () => {
         for (const [dest, id] of page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids.map((id) => [(b.destino ?? page.destino) as DestinationId, id] as const) : []))) {
           expect(dest, `${id}: página de estado precisa do destino no bloco`).not.toBe(STATE_ID);

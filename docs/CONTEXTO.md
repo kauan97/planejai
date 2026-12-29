@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 29/12/2026 (3): ingressos nos guias "BC em 3 dias" e "Verão com crianças"
+
+Pedido do tech lead, com publicação autorizada. O bloco `texto` dos guias aceita `ingressos` (ids de atrações com oferta nossa; um teste barra atração sem vendedor) e mostra um cartão no fim da seção (`TicketList`).
+- **BC em 3 dias:** Beto Carrero; no plano B de chuva, Oceanic Aquarium e Classic Car Show.
+- **Verão com crianças:** Unipraias e Beto Carrero, além dos três que já tinha.
+- URL, title, H1 e texto iguais. O que olhar no Search Console por volta de 05/01/2027: posição e cliques dos dois guias, antes de levar os botões a Pomerode.
+
 ### 29/12/2026 (2): ingressos por cidade em abas na home (no ar em 29/12)
 
 Pedido do tech lead, com publicação autorizada.

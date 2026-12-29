@@ -11,7 +11,7 @@ import { PlaceView } from "./PlaceView";
 import { GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
 import { GuideReads } from "../../GuideReads";
-import { TicketButton } from "../../TicketButton";
+import { TicketButton, TicketList } from "../../TicketButton";
 import { exampleTrip, type ExampleTrip } from "@/content/guide-minutes";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
@@ -355,7 +355,11 @@ const RELATED_TITLE = /^outros guias de |\bnos guias de /i;
 const ticketFor = (destino: DestinationId | null, id: string) => (destino ? guideTicket(destino, placeById(destino, id)?.tags ?? {}) : null);
 
 function Block({ id, block, destino, city, first, trip, cover, tickets, ticketNotice }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string; tickets: boolean; ticketNotice: boolean }) {
-  if (block.tipo === "texto")
+  if (block.tipo === "texto") {
+    const offers = (tickets ? (block.ingressos ?? []) : []).flatMap((place) => {
+      const offer = ticketFor(destino, place);
+      return offer && destino ? [{ place, name: placeById(destino, place)!.name, offer }] : [];
+    });
     return (
       <section className={s.contentText}>
         {block.titulo && (
@@ -364,8 +368,10 @@ function Block({ id, block, destino, city, first, trip, cover, tickets, ticketNo
           </h2>
         )}
         <Markdown md={block.md} />
+        {offers.length > 0 && <TicketList tickets={offers} />}
       </section>
     );
+  }
   if (block.tipo === "dicas")
     return (
       <section className={s.contentText}>
