@@ -70,6 +70,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 29/12/2026: artes de story para as 9 atrações, Beto Carrero e link da bio
+
+- **Stories:** `/admin/stories` com 9 artes. Novas: Beto Carrero e Cristo Luz (foto do Commons, crédito na arte), Barco Pirata, Classic Car Show e Aventura Jurássica (desenho nosso em `scripts/story-art.mjs`, porque não há foto livre).
+- **Ofertas novas:** Beto Carrero, Barco Pirata, Classic Car Show e Aventura Jurássica, com o preço oficial conferido em 28/12 e igual ao da Parksnet. Aparecem na home, na `/ig` e nos guias que citam a atração. Beto Carrero mostra "em Penha" (`city` no ingresso).
+- **De fora:** Space Adventure (sem o cupom, R$ 20 mais caro que a bilheteria oficial), Aventura Pirata e Multiparque (preço oficial não conferido).
+- **Bio do Instagram:** aponta para `roteirosc.com.br/#ingressos`, que abre a home no bloco de ingressos (decisão do tech lead).
+- **Publicador:** `publicar-social.yml` roda a cada 15 minutos e `esperar-post.yml` segura a hora exata, sem depender do PC.
+
 ### 28/12/2026 (6): ingressos na home, link com `/roteirosc` e Cristo Luz (no ar em 28/12)
 
 - **Bloco de ingressos na home, no ar** (`HomeTickets.tsx`): links diretos à Parksnet, botão de copiar o cupom, linha no hero que leva ao bloco, origem `home` na medição. Só em português; title e H1 iguais. Suíte 1.690/1.690, `qa:layout` da home 48/48, CLS 0. O ux-critic pediu a linha no hero, o botão de copiar, o aviso antes dos links e a lista mais baixa (478 → 413 px).
