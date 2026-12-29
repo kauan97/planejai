@@ -3,15 +3,16 @@
  * `withPartners` decides what the screen shows: since 28/12/2026 only links that pay us, plus the few in
  * PLAIN_ALLOWED. The engine's recommendation (neighborhood, arrival mode) never depends on these links.
  *
- * Formats checked on 30/11/2026: Airbnb, Hostelworld, Google Voos and the ClickBus route confirmed
- * live; Booking, Hoteis.com and Skyscanner inferred from third-party docs (their sites block robots).
+ * Formats checked on 30/11/2026: Airbnb, Hostelworld and Google Voos confirmed
+ * live; DeÔnibus on 28/12/2026 (only stretches in `data/br/deonibus.json`, see import/deonibus-run.ts); Booking, Hoteis.com and Skyscanner inferred from third-party docs (their sites block robots).
  * They change without notice: recheck them periodically (docs/CONTEXTO.md, pendências).
  */
 import { AFFILIATES, type ProgramId } from "./affiliates";
-import { normalizeName } from "./origins";
+import { normalizeName, type BusLeg, type BusPlan } from "./origins";
 
 /** `affiliate`: the link carries our affiliate id (only then the screen mentions a commission). */
-export type BookingLink = { id: ProgramId; label: string; url: string; affiliate?: boolean };
+/** `route`: one ticket of a bus trip that needs more than the direct one ("Caraguatatuba → São Paulo"). */
+export type BookingLink = { id: ProgramId; label: string; url: string; affiliate?: boolean; route?: string };
 
 /** Shown even without a commission (tech lead, 28/12/2026): lodging and car rental would be left without a real option. */
 const PLAIN_ALLOWED: ReadonlySet<ProgramId> = new Set<ProgramId>(["booking", "airbnb", "rentcars"]);
@@ -106,26 +107,19 @@ export type TripQuery =
       toUf: string;
       depart: string;
       back: string;
-      /** DeÔnibus slugs checked by `npm run data:deonibus`; without both, the block keeps ClickBus. */
-      deonibus?: { from: string | undefined; to: string | undefined };
+      /** Tickets checked by `npm run data:deonibus` (sitemap + buses on sale). Without them, no link. */
+      plan: BusPlan | undefined;
     };
 
 const yymmdd = (iso: string) => iso.slice(2).replace(/-/g, "");
 const ddmmyyyy = (iso: string) => iso.split("-").reverse().join("/");
 
-/**
- * DeÔnibus slug of each destination's bus arrival (`npm run data:deonibus`, 12/12/2026; a test keeps it in
- * step with data/br/deonibus.json). Florianópolis needs "-todos"; Balneário Camboriú and Bombinhas reject it.
- */
-export const DEONIBUS_DESTINATIONS: Record<string, string> = {
-  florianopolis: "florianopolis-sc-todos",
-  urubici: "urubici-sc-todos",
-  bombinhas: "bombinhas-sc",
-  "balneario-camboriu": "balneario-camboriu-sc",
-  blumenau: "blumenau-sc-todos",
-  garopaba: "garopaba-sc-todos",
-};
-/** "São José dos Pinhais", "PR" → "sao-jose-dos-pinhais-pr" (ClickBus and Buser city slugs). */
+/** The page of one checked ticket. The return date goes only when the way back has a page too. */
+const deonibusUrl = (l: BusLeg, depart: string, back: string) =>
+  `https://deonibus.com/passagens-de-onibus/${l.from}/${l.to}?${new URLSearchParams({ departureDate: ddmmyyyy(depart), ...(l.back ? { returnDate: ddmmyyyy(back) } : {}) })}`;
+/** One ticket, from the traveler's city to the destination: the only case any marketplace covers with one link. */
+export const isDirectBus = (plan: BusPlan, toCity: string) => !plan.start && plan.legs.length === 1 && plan.legs[0]!.arrives === toCity;
+/** "São José dos Pinhais", "PR" → "sao-jose-dos-pinhais-pr" (Buser city slugs). */
 export const citySlug = (city: string, uf: string) => `${normalizeName(city).replace(/ /g, "-")}-${uf.toLowerCase()}`;
 
 export function tripLinks(q: TripQuery): BookingLink[] {
@@ -138,16 +132,17 @@ export function tripLinks(q: TripQuery): BookingLink[] {
       { id: "skyscanner", label: "Skyscanner", url: `https://www.skyscanner.com.br/transporte/passagens-aereas/${q.from.toLowerCase()}/${q.to.toLowerCase()}/${yymmdd(q.depart)}/${yymmdd(q.back)}/?${sky}` },
     ];
   }
-  const from = citySlug(q.fromCity, q.fromUf);
-  const to = citySlug(q.toCity, q.toUf);
-  // Fixed order: a ticket marketplace, then Buser (another model: charter by app). DeÔnibus (Awin partner,
-  // 12/12/2026) takes the marketplace place only where both slugs were checked, so nobody lands on a 404.
-  const d = q.deonibus;
-  const marketplace: BookingLink =
-    d?.from && d.to
-      ? { id: "deonibus", label: "DeÔnibus", url: `https://deonibus.com/passagens-de-onibus/${d.from}-para-${d.to}?${new URLSearchParams({ departureDate: ddmmyyyy(q.depart), returnDate: ddmmyyyy(q.back) })}` }
-      : { id: "clickbus", label: "ClickBus", url: `https://www.clickbus.com.br/onibus/${from}/${to}?departureDate=${q.depart}` };
-  return [marketplace, { id: "buser", label: "Buser", url: `https://www.buser.com.br/onibus/${from}/${to}?ida=${q.depart}` }];
+  // Never a guessed URL (28/12/2026: Caraguatatuba → Balneário Camboriú was a 404): only routes that were on sale.
+  const plan = q.plan;
+  if (!plan) return [];
+  // A direct route: DeÔnibus (Awin partner), then Buser, another model (charter by app), whose page always opens.
+  if (isDirectBus(plan, q.toCity))
+    return [
+      { id: "deonibus", label: "DeÔnibus", url: deonibusUrl(plan.legs[0]!, q.depart, q.back) },
+      { id: "buser", label: "Buser", url: `https://www.buser.com.br/onibus/${citySlug(q.fromCity, q.fromUf)}/${citySlug(q.toCity, q.toUf)}?ida=${q.depart}` },
+    ];
+  // One button per ticket.
+  return plan.legs.map((l) => ({ id: "deonibus" as const, label: "DeÔnibus", route: `${l.leaves} → ${l.arrives}`, url: deonibusUrl(l, q.depart, q.back) }));
 }
 
 /**

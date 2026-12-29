@@ -211,7 +211,9 @@ describe("itinerary", () => {
     const swapped = before.days[1]!.stops[0]!.place.id;
     const after = buildItinerary(t, version, { skip: new Set([swapped]) });
     expect(after.days.flatMap((d) => d.stops.map((s) => s.place.id))).not.toContain(swapped);
-    expect(after.days[1]!.stops.length).toBe(before.days[1]!.stops.length);
+    // The slots stay filled; the short afternoon program may come or go with what is left near the lunch.
+    const planned = (i: typeof before) => i.days[1]!.stops.map((x) => x.slot).filter((x) => x !== "afternoon");
+    expect(planned(after)).toEqual(planned(before));
   });
 
   it("explains the wind with real climate data", () => {

@@ -64,6 +64,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
   - [ ] o teste `booking.test.ts` falha enquanto faltar.
 - [ ] Hospedagem: `hostelworldCity` no destino, se houver hostels.
 - [ ] Ônibus: conferir se o slug da cidade abre na ClickBus e na Buser.
+  - [ ] DeÔnibus: `npm run data:deonibus` e depois `npm run data:deonibus:check`. O botão só aparece em trecho que existe no site; sem linha direta, a viagem vira duas passagens.
 - [ ] Passeios: ver o que a Civitatis vende na cidade.
 
 ## 4. Conteúdo e SEO

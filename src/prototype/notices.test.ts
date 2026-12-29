@@ -46,4 +46,11 @@ describe("season and place notices (data plan, step 4)", () => {
     expect(it.notices.map((n) => n.id)).toContain("tpa-bombinhas");
     expect(it.notices[0]!.source.url).toMatch(/^https:/);
   });
+
+  it("does not offer the Morro da Igreja to a trip that already goes there", () => {
+    const at = (ids: string[]) => placeNotes("serra-corvo-branco", { month: 1, pet: false, start: "2027-01-10", tripPlaces: new Set(ids) }, "pt").join();
+    expect(at([])).toContain("Quer ver também o Morro da Igreja");
+    expect(at(["morro-da-igreja"])).not.toContain("Morro da Igreja");
+    expect(at(["morro-da-igreja"])).toContain("SC-370");
+  });
 });

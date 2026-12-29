@@ -1,0 +1,25 @@
+# Weekly check that every bus ticket we link still exists on DeÔnibus (28/12/2026: a button opened a 404).
+# Reads their public sitemap only (src/data/import/deonibus-check.ts). When a route is gone the job fails and
+# GitHub e-mails it: rerun `npm run data:deonibus` and publish. No secrets.
+name: Links de ônibus (semanal)
+
+on:
+  schedule:
+    - cron: "0 12 * * 2" # Tuesday 09:00 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run data:deonibus:check

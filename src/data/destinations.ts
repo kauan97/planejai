@@ -167,6 +167,11 @@ export type Destination = {
     /** At most one highlight of a group per trip (one island by boat, not two). */
     group?: string;
   }[];
+  /**
+   * Places seen in one visit (28/12/2026): the falls of one trail, or stops of one park. Only one of a group is
+   * suggested per trip; the others still go in when the person asks for them or pins them.
+   */
+  sameVisit?: readonly (readonly string[])[];
   /** Local knowledge in this entry that still needs review by someone who lives there. */
   review?: string;
   /**
@@ -279,6 +284,12 @@ export const DESTINATIONS = {
     extraSelectors: {
       attraction: ['nwr["waterway"="waterfall"]["name"]', 'node["natural"~"^(peak|cave_entrance)$"]["name"]'],
     },
+    // viagensecaminhos.com/urubici-sc/, 28/12/2026: seven falls on one trail, two groups that share the entrance.
+    sameVisit: [
+      ["cachoeira-do-peixinho", "cachoeira-arco-iris", "cachoeira-da-paixao", "cachoeira-pe-de-cortica", "cachoeira-surpresa", "cachoeira-da-saudade", "cachoeira-da-vitoria"],
+      ["cascata-veu-de-noiva", "cachoeira-dos-namorados", "cachoeira-tres-irmas"],
+      ["cascata-do-avencal", "cascata-mundo-novo"],
+    ],
     // The Corvo Branco cut: morning, by car, once per trip (travel-critic, 02/12/2026).
     highlights: [
       {

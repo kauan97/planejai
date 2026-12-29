@@ -170,7 +170,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cachoeira na região do centro de Urubici."
+      "A segunda das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -185,9 +185,14 @@
         "type": "osm",
         "ref": "node/3940862501",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -366,7 +371,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -383,7 +388,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -432,7 +437,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "Queda de 85 m com uma gruta atrás da água. São ~25 min de caminhada no Sítio Arroio do Engenho, a 4,5 km do centro."
     ],
     "description": null,
     "facts": {
@@ -453,9 +458,14 @@
         "type": "manual",
         "ref": "https://www.mochileiros.com/topic/67431-o-que-fazer-em-urubici-%E2%80%93-a-terra-das-cachoeiras/",
         "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -504,7 +514,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A terceira das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -519,9 +529,14 @@
         "type": "osm",
         "ref": "node/4655002094",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -570,7 +585,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A sexta das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -585,9 +600,14 @@
         "type": "osm",
         "ref": "node/8285502531",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -636,7 +656,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -653,7 +673,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -702,7 +722,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A última das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -717,9 +737,14 @@
         "type": "osm",
         "ref": "node/8285502427",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -768,7 +793,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -785,7 +810,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -834,7 +859,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -851,7 +876,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -900,7 +925,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "Passarelas de 300 m terminam num mirante de vidro sobre um penhasco de 120 m, de frente para as quedas."
     ],
     "description": null,
     "facts": {
@@ -916,9 +941,14 @@
         "type": "osm",
         "ref": "node/2903616645",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -967,7 +997,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A primeira das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -982,9 +1012,14 @@
         "type": "osm",
         "ref": "node/4655002095",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1033,7 +1068,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -1050,7 +1085,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1099,7 +1134,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -1117,7 +1152,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1166,7 +1201,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região de Vacas Gordas e Mundo Novo, para um passeio de natureza em meio período."
+      "Cachoeira no Parque Nacional de São Joaquim, com acesso pelo Núcleo Santa Bárbara, a 22 km do centro."
     ],
     "description": null,
     "facts": {
@@ -1181,9 +1216,14 @@
         "type": "osm",
         "ref": "node/8765748967",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1232,7 +1272,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "No parque da Véu de Noiva: passarela de 300 m entre xaxins gigantes e uma escadaria longa até a base da queda."
     ],
     "description": null,
     "facts": {
@@ -1247,9 +1287,14 @@
         "type": "osm",
         "ref": "node/5771055618",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1299,7 +1344,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "Queda de 40 m entre dois paredões alaranjados. São ~45 min de caminhada, com pedras e travessias no rio."
     ],
     "description": null,
     "facts": {
@@ -1315,9 +1360,14 @@
         "type": "osm",
         "ref": "node/3940862741",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1435,7 +1485,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A quarta das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -1450,9 +1500,14 @@
         "type": "osm",
         "ref": "node/3940862508",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1502,7 +1557,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "A queda mais alta de Urubici, com 220 m, vista de frente do mirante do Abrigo 1500, a 28 km do centro."
     ],
     "description": null,
     "facts": {
@@ -1518,9 +1573,14 @@
         "type": "osm",
         "ref": "node/4315743953",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1569,7 +1629,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "A quinta das sete quedas da trilha do Rio Sete Quedas (~1,8 km), num sítio a 7 km do centro. Dá para tomar banho num dia quente."
     ],
     "description": null,
     "facts": {
@@ -1584,9 +1644,14 @@
         "type": "osm",
         "ref": "node/3940862511",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -1635,7 +1700,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "No parque da Véu de Noiva: vista de cima, com um cânion ao lado, depois de uma passarela entre xaxins gigantes."
     ],
     "description": null,
     "facts": {
@@ -1650,9 +1715,14 @@
         "type": "osm",
         "ref": "node/2903616714",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -2024,7 +2094,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "Queda d'água na serra leste de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {
@@ -2042,7 +2112,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -2092,7 +2162,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água perto do centro de Urubici, para um passeio de natureza em meio período."
+      "Cascata de 100 m de queda livre, com mirantes dos dois lados, um deles de vidro. O carro chega bem perto da parte de cima."
     ],
     "description": null,
     "facts": {
@@ -2109,9 +2179,14 @@
         "type": "osm",
         "ref": "node/2903612767",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -2160,7 +2235,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+      "Queda de ~50 m dentro do parque da Cascata do Avencal; a trilha até ela passa por uma mata de xaxins enormes."
     ],
     "description": null,
     "facts": {
@@ -2182,9 +2257,14 @@
         "type": "manual",
         "ref": "https://www.viagensecaminhos.com/cascata-do-avencal-urubici/",
         "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -2234,7 +2314,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+      "A água escorre pela pedra como um véu. No mesmo parque, uma passarela de madeira leva a outras duas cachoeiras."
     ],
     "description": null,
     "facts": {
@@ -2250,9 +2330,14 @@
         "type": "osm",
         "ref": "node/1010835106",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -2633,7 +2718,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Sítio arqueológico com inscrições rupestres, no bairro Brasília, perto do centro de Urubici."
+      "Desenhos deixados na rocha há pelo menos 4 mil anos, num paredão de arenito à beira da rodovia, a 3 km do centro."
     ],
     "description": null,
     "facts": {
@@ -2650,9 +2735,14 @@
         "type": "osm",
         "ref": "node/2680720949",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
@@ -5044,7 +5134,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Morro perto do centro de Urubici, aberto todos os dias das 6h às 18h (a confirmar)."
+      "Vista aberta de Urubici, com balanços virados para o vale e decks para piquenique. Fica ao lado da cidade."
     ],
     "description": null,
     "facts": {
@@ -5063,9 +5153,14 @@
         "type": "osm",
         "ref": "node/11963634269",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+        "fetched_at": "2026-12-28"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",

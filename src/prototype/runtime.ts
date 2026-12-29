@@ -20,7 +20,7 @@ import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, 
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
-import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
+import { emptyBusTable, originShardKey, packBuses, unpackBuses, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
 /** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts), "curated" when from cuisine-curated.json, whose reason is `roteirosc:why`; `roteirosc:hours` when the hours come from HOURS_OVERRIDES, not OSM. */
@@ -910,8 +910,8 @@ export const ORIGINS_RUNTIME_PATH = "src/prototype/runtime/origins.json";
 /**
  * Tuples instead of objects (5.5k rows: field names would double the file).
  * airport: [iata, city, lat, lng, size, curated route or null];
- * origin: [id, name, region, lat, lng, [[airport index, km], ...] nearest first, DeÔnibus slug?] (the slug only
- * where data/br/deonibus.json has one).
+ * origin: [id, name, region, lat, lng, [[airport index, km], ...] nearest first, bus plans?] (the bus plan
+ * of each destination in `buses`, only where data/br/deonibus.json has one; layout in origins.ts).
  * Origins come sorted by population, largest first: the search ranks by position.
  */
 const RuntimeRoute = z
@@ -930,11 +930,20 @@ const RuntimeAbroad = z
 export const RuntimeOrigins = z
   .object({
     abroad: RuntimeAbroad.optional(),
+    buses: z
+      .object({
+        to: z.array(z.string()),
+        stops: z.array(z.tuple([z.string(), z.string()])),
+        legs: z.array(z.tuple([z.number().int(), z.number().int(), z.union([z.literal(0), z.literal(1)])])),
+        plans: z.array(z.object({ start: z.string().optional(), legs: z.array(z.number().int()).min(1).max(2) }).strict()),
+      })
+      .strict()
+      .optional(),
     airports: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.enum(["large", "medium", "small"]), RuntimeRoute.nullable()])),
     origins: z.array(
       z.union([
         z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()]))]),
-        z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()])), z.string()]),
+        z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()])), z.array(z.number().int())]),
       ]),
     ),
   })
@@ -947,7 +956,8 @@ export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
   const { origins } = OriginsFile.parse(readJson(join(dir, "origins.json")));
   const { airports } = AirportsFile.parse(readJson(join(dir, "airports.json")));
   const deonibusPath = join(dir, "deonibus.json");
-  const deonibus = existsSync(deonibusPath) ? DeonibusFile.parse(readJson(deonibusPath)).origins : {};
+  const deonibus = existsSync(deonibusPath) ? DeonibusFile.parse(readJson(deonibusPath)).plans : {};
+  const buses = emptyBusTable([...new Set(Object.values(deonibus).flatMap((p) => Object.keys(p)))].sort());
   const routesPath = join(dir, "airport-routes.json");
   const routes = new Map((existsSync(routesPath) ? AirportRoutesFile.parse(readJson(routesPath)).routes : []).map((r) => [r.iata, r]));
   const index = new Map(airports.map((a, i) => [a.iata, i]));
@@ -968,16 +978,19 @@ export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
         notices: Object.fromEntries(Object.entries(notices as BorderNoticesFile).map(([country, lines]) => [country, (lines ?? []).map((l): [string, string, string, boolean, boolean] => [l.texto, l.url, l.verificadoEm, l.soAuto ?? false, l.soMenores ?? false])])),
       }
     : undefined;
+  const rows = [...origins]
+    .sort((a, b) => (b.population ?? 0) - (a.population ?? 0) || a.name.localeCompare(b.name, "pt") || a.id.localeCompare(b.id))
+    .map((o): RuntimeOrigins["origins"][number] => {
+      const near = o.airports.map((a): [number, number] => [index.get(a.iata)!, a.km]);
+      const plans = deonibus[o.id];
+      const row: [string, string, string, number, number, [number, number][]] = [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), near];
+      return plans ? [...row, packBuses(buses, plans)] : row;
+    });
   return {
     ...(abroad ? { abroad } : {}),
+    ...(buses.to.length ? { buses } : {}),
     airports: airports.map((a) => [a.iata, a.city, round3(a.geo.lat), round3(a.geo.lng), a.size, routeOf(a.iata)]),
-    origins: [...origins]
-      .sort((a, b) => (b.population ?? 0) - (a.population ?? 0) || a.name.localeCompare(b.name, "pt") || a.id.localeCompare(b.id))
-      .map((o): RuntimeOrigins["origins"][number] => {
-        const near = o.airports.map((a): [number, number] => [index.get(a.iata)!, a.km]);
-        const slug = deonibus[o.id];
-        return slug ? [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), near, slug] : [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), near];
-      }),
+    origins: rows,
   };
 }
 
@@ -999,7 +1012,8 @@ export function shardOrigins(full: RuntimeOrigins): Record<string, OriginShard> 
       if (local < 0) local = shard.airports.push(a) - 1;
       return [local, km];
     });
-    shard.origins.push(row[6] ? [row[0], row[1], row[2], row[3], row[4], near, row[6]] : [row[0], row[1], row[2], row[3], row[4], near]);
+    const plans = row[6] && full.buses ? packBuses((shard.buses ??= emptyBusTable(full.buses.to)), unpackBuses(full.buses, row[6])) : null;
+    shard.origins.push(plans ? [row[0], row[1], row[2], row[3], row[4], near, plans] : [row[0], row[1], row[2], row[3], row[4], near]);
   }
   if (full.abroad && out.ext) out.ext = { abroad: full.abroad, ...out.ext };
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));

@@ -72,13 +72,22 @@ export function PersonalizeTip({
       setShow(true);
       track("dica", destino, "personalizar");
     };
+    // On a slow phone one frame of the glide takes longer than SETTLED_MS: only two frames without a scroll event mean
+    // the page stopped (28/12/2026: the tip fired on the way to the top and was spent).
+    let frame = 0;
     const onScroll = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(check, SETTLED_MS);
+      window.cancelAnimationFrame(frame);
+      timer = window.setTimeout(() => {
+        frame = window.requestAnimationFrame(() => {
+          frame = window.requestAnimationFrame(check);
+        });
+      }, SETTLED_MS);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
   }, [open, busy, destino]);

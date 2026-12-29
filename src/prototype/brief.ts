@@ -7,6 +7,7 @@ import { DESTINATIONS } from "../data/destinations";
 import { nationalHolidays } from "./dates";
 import type { Itinerary, Stop } from "./engine";
 import type { TripParams } from "./params";
+import { asked } from "./asked";
 import { cityReason } from "./choose-destination";
 import { recommendDestination } from "./recommend";
 import { textOf } from "./text";
@@ -19,7 +20,7 @@ const isNature = (s: Stop) =>
 /** "Natureza" as the quiz means it: trails, waterfalls, peaks and viewpoints, and also beaches and parks. */
 const isOutdoors = (s: Stop) => isNature(s) || s.place.kind === "beach" || s.place.tags.leisure === "park" || s.place.tags.leisure === "nature_reserve";
 
-export function tripBrief(t: TripParams, it: Itinerary): TripBrief {
+export function tripBrief(t: TripParams, it: Itinerary, options: { edited?: boolean } = {}): TripBrief {
   const T = textOf(t.lang);
   const B = T.brief;
   const days = it.days;
@@ -55,13 +56,13 @@ export function tripBrief(t: TripParams, it: Itinerary): TripBrief {
     ask(B.labels.nature, wild.length ? wild : daysWith(isOutdoors));
   }
   if (t.lugares.includes("culture")) ask(B.labels.culture, daysWith((s) => s.role === "culture" && !isNature(s)));
-  if (t.noite.includes("party")) ask(B.labels.party, daysWith((s) => s.place.tags["roteirosc:experience"] === "nightclub"));
-  if (t.noite.includes("sunset_drinks")) ask(B.labels.sunset_drinks, daysWith((s) => s.role === "sunset"));
   if (t.noite.includes("live_music")) asks.push({ text: B.liveMusic, ok: false });
-  if (t.ocasiao === "proposal") ask(B.labels.proposal, daysWith((s) => s.role === "sunset" && s.why.some((w) => w === T.why.proposal)));
-  const experience = { brewery: "brewery", colonial_cafe: "teatime", winery: "winery" } as const;
-  for (const kind of t.inclui)
-    ask(B.labels[kind], daysWith((s) => (kind === "boat" || kind === "adventure" || kind === "guided_tour" ? s.place.tags["roteirosc:tour"] === kind : s.role === experience[kind])));
+  for (const a of asked(t, it, options))
+    asks.push(
+      a.days.length
+        ? { text: B.covered(a.label, a.everyDay ? B.everyDay : B.days(list(a.days.map((d) => d.n)))), ok: true }
+        : { text: B.covered(a.label, a.reason!), ok: false },
+    );
   if (t.mobilidade) asks.push({ text: B.mobility, ok: true });
   if (t.gest) asks.push({ text: B.gest, ok: true });
   return { why, asks };

@@ -9,6 +9,7 @@ import { DESTINATIONS, FULL_DAY_IDS, LISTED_IDS, townId } from "../data/destinat
 import type { RuntimePlace as Candidate, RuntimeStay } from "./runtime";
 import { haversineKm } from "./cities";
 import { isFastFoodChain } from "./quality";
+import { pickHighlight } from "./highlight";
 import { isBeerPlace, isMeatHouse, isRawHouse, isSimpleHouse, isWheatKitchen } from "./restrictions";
 import { borderRoute, DEFAULT_ORIGIN, holidayCountryOf, localOriginName, normalizeName, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
 import { configOnly, destinationData, isLoaded, isStroll, STROLL_PREFIX, type DestinationData } from "./registry";
@@ -124,7 +125,12 @@ const FAR_DINNER_KM = 8;
 const NEAR_CLUB_KM = 6;
 /** From this gap between lunch and the next stop, the day says the afternoon is free and what is near. */
 const FREE_AFTERNOON_MINUTES = 150;
+/** How far from the lunch an idea for the empty afternoon can be: a program, and an ice cream or a coffee. */
+const IDEA_KM = 8;
+const IDEA_TREAT_KM = 2;
 const FREE_AFTERNOON_KM = 10;
+/** Longest program put in an afternoon nobody planned. */
+const EASY_PROGRAM_MINUTES = 150;
 /** Straight line from the lodging to the center of a day's region, for a trip without a car. */
 const NO_CAR_DAY_KM = 22;
 /** A town the traveler named weighs like two strong tastes when choosing where to sleep. */
@@ -352,6 +358,12 @@ const withBorder = (leg: ArrivalLeg, road: ReturnType<typeof roadFrom>): Arrival
   road.crossings.length ? { ...leg, label: `${leg.label}${X.legs.customs(road.crossings.join(X.and), fmtHours(road.customsHours))}`, minutes: leg.minutes + roundTo5(road.customsHours * 60) } : leg;
 const fmtHours = (h: number) => `${Math.floor(h)} h${h % 1 ? ` ${String(Math.round((h % 1) * 60)).padStart(2, "0")}` : ""}`;
 
+/** Waiting between two buses, when the way there takes two tickets (`data/br/deonibus.json`). An estimate, shown as such. */
+const BUS_CHANGE_MINUTES = 120;
+const busChanges = (origin: Origin): number => Math.max(0, (origin.buses?.[D.destination.id]?.legs.length ?? 1) - 1);
+const busChangeLegs = (origin: Origin): ArrivalLeg[] =>
+  busChanges(origin) ? [{ label: X.legs.busChange(origin.buses![D.destination.id]!.legs[0]!.arrives), minutes: BUS_CHANGE_MINUTES * busChanges(origin), km: null, kind: "wait" }] : [];
+
 export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   use(t);
   const origin = originOf(t);
@@ -362,7 +374,7 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   const road = roadFrom(origin, center, t.mes);
   const km = road.km;
   const carHours = km / road.kmh + road.customsHours;
-  const busHours = km / (road.kmh * BUS_SPEED) + road.customsHours;
+  const busHours = km / (road.kmh * BUS_SPEED) + road.customsHours + (busChanges(origin) * BUS_CHANGE_MINUTES) / 60;
   const { plan: flight, why } = flightFrom(origin, t.mes, km);
   const flightHours = flight ? flightHoursOf(flight) : Infinity;
   const asked = t.chegada === "flight" || t.chegada === "bus" || t.chegada === "own_car" ? t.chegada : null;
@@ -907,6 +919,8 @@ export type Stop = {
   notes: string[];
   /** Asked for in "Não quero perder" (`quero`): the day was built around it. */
   requested?: boolean;
+  /** The trip's high point (highlight.ts): one stop per trip, one per city in a combined trip; the text says why. */
+  highlight?: string;
   /** A whole day in a theme park (destinations.ts `fullDay`): one stop from 9h30 to 17h. */
   fullDay?: true;
 };
@@ -931,7 +945,13 @@ export type Day = {
   /** Historical chance of rain on this calendar day (not a forecast). */
   rainChance: number | null;
   sunset: string;
+  /** By priority: what can spoil the day first, what is only pleasant last. */
   tips: string[];
+  /** How many of the first `tips` must never hide behind a tap. */
+  mustRead: number;
+  /** A free afternoon kept free on purpose, with one program near lunch for who wants it (docs/desenho-satisfacao-roteiro.md). */
+  /** `note`: what is not verified there for this trip (pet, access). */
+  idea: { id: string; name: string; kind: string; km: number; note: string | null } | null;
   /** "Dia mais leve" (lightDays): shown as a tag on the day, with the reason behind a tap. */
   light?: boolean;
 };
@@ -1049,6 +1069,20 @@ export function setSlotPins(itinerary: Itinerary, ref: SlotRef, value: typeof FR
   setPin(pins, itinerary, ref, value);
   return pins;
 }
+
+/** "Incluir" on the day's idea: the afternoon opens with it and every other stop stays put. */
+export function ideaPins(itinerary: Itinerary, day: number): Pins {
+  const pins = pinsOf(itinerary).map((d) => ({ ...d, stops: d.stops.map((id) => id ?? GAP_SLOT) }));
+  const { idea, slots } = itinerary.days[day]!;
+  const at = slots.indexOf("afternoon");
+  if (idea) pins[day]!.stops.splice(at >= 0 ? at : afternoonAt(slots), at >= 0 ? 1 : 0, idea.id);
+  return pins;
+}
+/** Where an afternoon goes in a day that has none: before the sunset, the dinner or the night. */
+const afternoonAt = (slots: Slot[]): number => {
+  const at = slots.findIndex((x) => x === "sunset" || x === "dinner" || x === "night");
+  return at < 0 ? slots.length : at;
+};
 
 /**
  * "Mover para…": the two slots exchange what they hold (reorder within a day or change days).
@@ -1399,6 +1433,7 @@ export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; 
     const transfer = hop(bus.geo);
     const legs: ArrivalLeg[] = [
       withBorder({ label: X.legs.bus(localOriginName(origin.name, L), station), minutes: roundTo5((km / (road.kmh * BUS_SPEED)) * 60), km, kind: "bus" }, road),
+      ...busChangeLegs(origin),
       { label: X.legs.stationTo(station, baseName, transferBy), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
     ];
     return legs.filter((leg) => leg.km === null || leg.km >= 1); // the bus already stops at the base
@@ -1438,6 +1473,7 @@ export function departureLegs(t: TripParams, arrival: Arrival, from: LatLng, fro
       ...(transfer.km >= 1 ? [{ label: X.legs.toStation(fromName, station, by), minutes: transfer.minutes, km: transfer.km, kind: "transfer" as const }] : []),
       { label: X.legs.busEarly, minutes: 30, km: null, kind: "wait" },
       withBorder({ label: X.legs.bus(station, localOriginName(origin.name, L)), minutes: roundTo5((km / (road.kmh * BUS_SPEED)) * 60), km, kind: "bus" }, road),
+      ...busChangeLegs(origin),
     ];
   }
   const road = roadFrom(origin, from, month);
@@ -1847,6 +1883,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const taken = (id: string) => used.has(id) || pinned.has(id) || anchored.has(id);
   // Out of season (a summer fair in July): never picked by the engine; a pin or a request still places it.
   for (const id of offSeasonIds(dates[0]!)) if (!pinned.has(id) && !t.quero.includes(id)) used.add(id);
+  /** The other places of the same visit (one trail, one park): out, unless asked for or pinned. */
+  const closeVisit = (id: string) => {
+    for (const group of D.destination.sameVisit ?? [])
+      if (group.includes(id)) for (const other of group) if (other !== id && !pinned.has(other) && !t.quero.includes(other)) used.add(other);
+  };
+  for (const id of [...pinned, ...t.quero]) closeVisit(id);
   const regions = [...dayRegions(t, baseRegion, windFrom)];
   const lightSet = lightDays(t, regions.length);
   // The last day too, when nothing fixed it elsewhere: its region was far from the lodging on some lengths of trip.
@@ -2122,6 +2164,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
    * or a bakery for dinner, a place reviewed for lunch only at night, two units of the same chain in one trip. It is
    * a weight, not a filter: in a town with nothing else open, it still beats an empty meal.
    */
+  const romanticTrip = t.ocasiao === "honeymoon" || t.ocasiao === "proposal";
   const misfit = (slot: Slot, p: Candidate): number => {
     const best = D.drafts.get(p.id)?.best_slots ?? [];
     const snack = isSnackHouse(p);
@@ -2131,7 +2174,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const other = id === p.id ? undefined : byId.get(id);
       return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
     });
-    return (sweet || (snack && (slot === "dinner" || version.category === "luxo" || version.category === "conforto")) ? 8 : 0) + (isSimpleHouse(p) && !t.comida.length && !t.cozinha.includes("burger") && (version.category === "luxo" || (version.category === "conforto" && slot === "dinner" && !hasKids(t))) ? 6 : 0) + (slot === "dinner" && (best.length > 0 ? !best.includes("dinner") : isCoffeeHouse(p)) ? 8 : 0) + (slot === "lunch" && nightPizzeria(p) ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
+    return (sweet || (snack && (slot === "dinner" || version.category === "luxo" || version.category === "conforto")) ? 8 : 0) + (isSimpleHouse(p) && !t.comida.length && !t.cozinha.includes("burger") && (romanticTrip || version.category === "luxo" || (version.category === "conforto" && slot === "dinner" && !hasKids(t))) ? (romanticTrip && slot === "dinner" ? 10 : 6) : 0) + (slot === "dinner" && (best.length > 0 ? !best.includes("dinner") : isCoffeeHouse(p)) ? 8 : 0) + (slot === "lunch" && nightPizzeria(p) ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
   };
 
   /**
@@ -2206,7 +2249,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         if (place.tags.natural === "peak") return [W.peak];
         if (isViewpoint(place)) return [W.viewpoint];
         if (place.tags.tourism === "museum" || place.tags.historic) return [isClassic(place) ? W.classicCity : W.history];
-        return isClassic(place) ? [W.classicCity] : [];
+        if (isClassic(place)) return [W.classicCity];
+        return slot === "afternoon" && themeOf(dayNow) === "easy" ? [W.easyAfternoon] : [];
       case "beach":
         return beachWhy(t, place, ctx.region, windFrom, ctx.date);
       case "sunset":
@@ -2297,27 +2341,36 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** The park day (index) and the park placed in it; -1 / null when the trip has none. */
   let parkDay = -1;
   const afternoonsTipped = new Set<string>();
+  // Tips by priority (review, 28/12/2026: "split the drive in two days" was behind "Mais 5 avisos", under the sunset time).
+  const urgentTips = new Set<string>();
+  const pleasantTips = new Set<string>();
+  const urgent = (tip: string) => (urgentTips.add(tip), tip);
+  const pleasant = (tip: string) => (pleasantTips.add(tip), tip);
   let rainlessSaid = false;
   let anchoredPark: string | null = null;
   /** An afternoon opened on a regular day for a request ("Não quero perder") that fit nowhere else. */
   const opened = new Map<number, Slot[]>();
   const withAfternoon = (slots: Slot[]): Slot[] => {
     if (slots.includes("afternoon")) return slots;
-    const at = slots.findIndex((x) => x === "sunset" || x === "dinner" || x === "night");
-    return at < 0 ? [...slots, "afternoon"] : [...slots.slice(0, at), "afternoon", ...slots.slice(at)];
+    const at = afternoonAt(slots);
+    return [...slots.slice(0, at), "afternoon", ...slots.slice(at)];
   };
   /** Slots of a day: arrival and return days lose what does not fit around the tickets. */
   /**
    * What the traveler came for shows on the days, not only in the ranking (simulated users, 27/12/2026: "história e
    * cultura" got the same beach trip as everyone else). A balanced middle day gets an afternoon of the theme; a
    * relaxed trip, with no afternoon, gets it on every other morning.
+   * "easy" (28/12/2026: 51 of 163 days had an empty afternoon): nobody asked for a theme and nobody needs the rest, so
+   * the afternoon gets a short program by the lunch. Small kids, older or pregnant travelers keep it free, with an idea.
    */
-  const themeOf = (index: number): "culture" | "treat" | null => {
+  const needsRest = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest;
+  const themeOf = (index: number): "culture" | "treat" | "easy" | null => {
     if (index === 0 || index >= dates.length - 1 || lightDays(t, dates.length).has(index)) return null;
     const culture = has(t.lugares, "culture");
     const food = has(t.lugares, "gastronomy");
     if (culture && (!food || index % 2 === 1)) return "culture";
-    return food && (culture || index % 3 !== 0) ? "treat" : null;
+    if (food && (culture || index % 3 !== 0)) return "treat";
+    return t.ritmo !== "relaxed" && t.ritmo !== "intense" && !needsRest ? "easy" : null;
   };
   const daySlots = (index: number, sunsetMin: number): Slot[] => {
     let slots = slotsFor(t, index, dates.length, version.arrival, dates[0]);
@@ -2544,10 +2597,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     anchorUnplaced.push(...plan.unplaced);
   }
   // Towns named in the text ("Blumenau e Pomerode", 27/12/2026): each gets a day in the middle, after the requests are
-  // placed. Our own classics give way; without a car, only within the usual reach. What does not fit is said, not dropped.
+  // placed. Our own classics give way; without a car, only within the usual reach. What does not fit is said by asked.ts.
   const townDays = new Set<number>();
   if (!pins.length) {
-    const farTowns: string[] = [];
     for (const town of t.cidades) {
       const known = town === D.destination.id ? D.destination.shortName : Object.values(D.destination.regions).find((r) => r.town && townId(r.town) === town)?.town;
       if (!known || regions.some((id) => townOfRegion(id) === town)) continue;
@@ -2567,9 +2619,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         for (const [key] of placed(day)) anchorAt.delete(key);
         regions[day] = region;
         townDays.add(day);
-      } else farTowns.push(known);
+      }
     }
-    if (farTowns.length) warnings.push(X.warnings.farTown(farTowns.join(", ")));
   }
   /** Requests are reserved for their own slot, so no other slot takes them first. */
   const anchored = new Set(anchorAt.values());
@@ -2589,12 +2640,25 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   let beachStops = 0;
   // Cold sea: one beach day, unless the beach is what they came for (a surfer in June got a single beach in five days; simulated users, 27/12/2026).
   const coldBeachCap = (has(t.lugares, "beach_lively") || has(t.lugares, "beach_quiet")) && !hasSmallKids(t) && t.idosos === 0 ? Math.ceil(dates.length / 2) : 1;
+  let easyTreat = false;
+  /** Short programs by the lunch for an afternoon nobody planned; free ones only when money is short. */
+  const easySpecs = (role: "culture" | "treat", ctx: DayCtx, lunch: LatLng): Spec[] =>
+    specFor(role, "afternoon", ctx, lunch).map((sp) => ({
+      ...sp,
+      near: lunch,
+      maxKm: Math.min(sp.maxKm, FREE_AFTERNOON_KM),
+      score: (p: Candidate) => {
+        if (haversineKm(lunch, p.geo) > FREE_AFTERNOON_KM || isSunsetSpot(p) || p.id === "rampa-parapente" || draftDuration(D.drafts.get(p.id), 90) > EASY_PROGRAM_MINUTES) return null;
+        if (role === "culture" && (tightBudget || t.gratis === "free" || version.category === "mochileiro") && placePrice(p, version.category).kind !== "free") return null;
+        return sp.score(p);
+      },
+    }));
   const days: Day[] = dates.map((date, index) => {
     dayNow = index;
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
-    const slots = daySlots(index, toMinutes(sunset));
+    let slots = daySlots(index, toMinutes(sunset));
     const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, date, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index), town: townDays.has(index) };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
@@ -2608,6 +2672,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const add = (slot: Slot, role: Role, place: Candidate | null, notes: string[] = [], pinned = false) => {
       if (!place) return;
       used.add(place.id);
+      closeVisit(place.id);
       const family = slot === "lunch" || slot === "dinner" ? cuisineFamily(place.tags.cuisine) : null;
       if ((slot === "lunch" || slot === "dinner") && localFactsOf(D.destination.id as DestinationId).signatureCuisine?.test(place.tags.cuisine ?? "")) signatureMeals++;
       if (family) cuisineUses.set(family, (cuisineUses.get(family) ?? 0) + 1);
@@ -2715,7 +2780,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (theme && slot === "afternoon" && t.ritmo !== "relaxed") {
         // A program of half a day or more in the morning (Anhatomirim) already fills it.
         if (stops.some((s) => s.slot === "morning" && draftDuration(D.drafts.get(s.place.id), 0) >= 240)) return;
-        return add(slot, theme, pick(specFor(theme, slot, ctx, here), taken));
+        if (theme !== "easy") return add(slot, theme, pick(specFor(theme, slot, ctx, here), taken));
+        const lunchAt = stops.find((s) => s.slot === "lunch")?.place.geo;
+        const sight = lunchAt ? pick(easySpecs("culture", ctx, lunchAt), taken) : null;
+        if (sight) return add(slot, "culture", sight);
+        // One coffee or ice cream stop per trip is a treat; every afternoon it would be filler.
+        const treat = lunchAt && !easyTreat ? pick(easySpecs("treat", ctx, lunchAt), taken) : null;
+        if (treat) easyTreat = true;
+        return add(slot, "treat", treat);
       }
       if (theme === "culture" && slot === "morning" && t.ritmo === "relaxed" && index % 2 === 1) {
         const sight = pick(specFor("culture", slot, ctx, here), taken);
@@ -2763,8 +2835,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       // Asked for the sunset: from the 2nd day on, one of them is on the sand of a beach facing west, not only viewpoints.
       const westBeach = role === "sunset" && index > 0 && !westBeachDone && t.noite.includes("sunset_drinks") ? pick(specFor(role, slot, ctx, here).slice(1), taken) : null;
       if (westBeach) westBeachDone = true;
-      add(slot, role, westBeach ?? widening(role, () => pick(specFor(role, slot, ctx, here), taken, beforeAfternoon), (p) => p === null));
+      // The short program of the afternoon never costs the sunset: what is not near it may still be near the lunch.
+      const lunchGeo = role === "sunset" && theme === "easy" ? stops.find((s) => s.slot === "lunch")?.place.geo : undefined;
+      add(slot, role, westBeach ?? widening(role, () => pick(specFor(role, slot, ctx, here), taken, beforeAfternoon), (p) => p === null) ?? (lunchGeo ? pick(specFor(role, slot, ctx, lunchGeo), taken) : null));
     });
+
+    // Nothing good by the lunch: the afternoon stays free, as it was, instead of an empty slot.
+    if (!dayPins && themeOf(index) === "easy" && !free.includes("afternoon") && !stops.some((s) => s.slot === "afternoon")) slots = slots.filter((x) => x !== "afternoon");
 
     // Suggested schedule: each stop starts at its anchor or when the traveler gets there, whichever is later.
     let clockMin: number | null = null;
@@ -2836,27 +2913,19 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         ? pinnedRain
         : (pick(rainSpec(ctx, stops, false), taken) ?? pick(rainDrive(ctx), taken) ?? pick(rainCafeSpec(ctx, stops), taken) ?? pick(rainSpec(ctx, stops, false), repeated) ?? pick(rainSpec(ctx, stops, true), taken) ?? pick(rainSpec(ctx, stops, true), repeated));
     const rainFarKm = rainPlan && rainNear(stops).every((from) => haversineKm(from, rainPlan.geo) > RAIN_KM) ? Math.round(haversineKm(base.geo, rainPlan.geo) * 1.3) : null;
-    if (rainPlan) used.add(rainPlan.id);
+    if (rainPlan) {
+      used.add(rainPlan.id);
+      closeVisit(rainPlan.id);
+    }
     lastRain = rainPlan?.id ?? null;
     const tips: string[] = [];
-    // The empty afternoon of a balanced day is on purpose: say so, with one program nearby for who wants more.
-    const lunch = stops.find((s) => s.slot === "lunch");
-    const after = lunch && stops[stops.indexOf(lunch) + 1];
-    if (lunch && after && !ctx.light && toMinutes(after.start) - toMinutes(lunch.end) >= FREE_AFTERNOON_MINUTES) {
-      const extra = pick(specFor("culture", "afternoon", ctx, lunch.place.geo), (id) => taken(id) || id === rainPlan?.id || id === "rampa-parapente" || afternoonsTipped.has(id) || D.drafts.has(id) && draftDuration(D.drafts.get(id), 90) > 150);
-      const km = extra ? haversineKm(lunch.place.geo, extra.geo) : 0;
-      if (extra && km <= FREE_AFTERNOON_KM) {
-        afternoonsTipped.add(extra.id);
-        tips.push(X.tips.freeAfternoon(localName(extra).name, roadBetween(lunch.place.geo, extra.geo)));
-      }
-    }
     if (outdoorDay && !rainPlan && !rainlessSaid) {
       rainlessSaid = true;
       tips.push(X.tips.noRainPlan);
     }
     // "Evitar" a kind of food: the tag is missing on most restaurants, so said once and never as a promise.
     if (index === 0 && t.semcozinha.length) tips.push(X.tips.checkMenu);
-    if (index === 0 && t.gest) tips.push(X.tips.pregnantFood);
+    if (index === 0 && t.gest) tips.push(urgent(X.tips.pregnantFood));
     // SC-401 is the road to the north of the island (spec: ~60k vehicles/day, up to 90k in season).
     // Said once, on the first day it applies: repeated every day it pushed each day's stops down.
     // Only on a day out (a beach or a tour in the north): an arrival with dinner only is not a beach rush hour.
@@ -2864,7 +2933,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       tips.push(X.tips.sc401);
       roadTipShown = true;
     }
-    if (stops.some((s) => s.slot === "sunset")) tips.push(X.tips.sunset(sunset));
+    if (stops.some((s) => s.slot === "sunset")) tips.push(pleasant(X.tips.sunset(sunset)));
     const proposalSpot = t.ocasiao === "proposal" && index === proposalDay(dates.length) ? stops.find((s) => s.slot === "sunset") : undefined;
     if (proposalSpot) {
       proposalSpot.why = [W.proposal, ...proposalSpot.why].slice(0, 4);
@@ -2885,30 +2954,31 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       tips.push(X.tips.kidsSun);
     }
     if (!seaTipShown && t.criancas.some((age) => age < 13) && stops.some((s) => s.place.kind === "beach")) {
-      tips.push(X.tips.kidsSea);
+      tips.push(urgent(X.tips.kidsSea));
       seaTipShown = true;
     }
     if (isHighSeason(month) && D.destination.kind === "beach" && stops.some((s) => s.role === "trail")) tips.push(X.tips.trailSummer);
-    if (D.destination.kind === "mountain" && [6, 7, 8].includes(month)) tips.push(X.tips.mountainCold);
+    if (D.destination.kind === "mountain" && [6, 7, 8].includes(month)) tips.push(urgent(X.tips.mountainCold));
     if (ctx.last && roadHome && stops.length) {
       // Leaving after lunch, they get home late at night: say when, and how to change it (travel-critic, 13/12/2026).
       const home = toMinutes(stops.at(-1)!.end) + 45 + doorToDoor;
-      tips.push(X.tips.roadDay(Math.round(doorToDoor / 60)) + (home >= 21 * 60 && t.volta === "any" ? X.tips.roadLate(home >= 24 * 60) : ""));
+      tips.push(urgent(X.tips.roadDay(Math.round(doorToDoor / 60)) + (home >= 21 * 60 && t.volta === "any" ? X.tips.roadLate(home >= 24 * 60) : "")));
     }
+    if (ctx.last && version.arrival.mode === "bus" && !ticket.parte && doorToDoor >= DRIVING_DAY_HOURS * 60) tips.push(X.tips.busDay(Math.round(doorToDoor / 60)));
     const wantsNight = !noAlcohol && (t.noite.includes("live_music") || t.noite.includes("party"));
     const dinner = stops.find((s) => s.slot === "dinner");
     if (wantsNight && t.ritmo !== "intense" && dinner) {
       const bar = pick(specFor("night", "night", ctx, dinner.place.geo), (id) => taken(id) || barsTipped.has(id));
       if (bar) barsTipped.add(bar.id);
-      if (bar) tips.push(X.tips.nightOut(bar.name, roadBetween(dinner.place.geo, bar.geo)));
+      if (bar) tips.push(pleasant(X.tips.nightOut(bar.name, roadBetween(dinner.place.geo, bar.geo))));
     }
 
     // "Pôr do sol com drink" asked: the sunset alone is half of it (simulated users, 27/12/2026). The bar nearest to the viewpoint, once each.
-    const dusk = !noAlcohol && t.noite.includes("sunset_drinks") ? stops.find((s) => s.slot === "sunset") : undefined;
+    const dusk = !noAlcohol && !t.gest && t.noite.includes("sunset_drinks") ? stops.find((s) => s.slot === "sunset") : undefined;
     const drinks = dusk && pick(specFor("night", "night", ctx, dusk.place.geo), (id) => taken(id) || barsTipped.has(id) || haversineKm(dusk.place.geo, byId.get(id)?.geo ?? dusk.place.geo) > DRINKS_KM);
     if (dusk && drinks) {
       barsTipped.add(drinks.id);
-      tips.push(X.tips.sunsetDrinks(drinks.name, haversineKm(dusk.place.geo, drinks.geo)));
+      tips.push(pleasant(X.tips.sunsetDrinks(drinks.name, haversineKm(dusk.place.geo, drinks.geo))));
     }
 
     const mainStop = stops.find((st) => st.place.kind !== "restaurant" && st.place.kind !== "bar") ?? stops[0];
@@ -2924,7 +2994,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       date,
       weekday: X.weekdays[weekdayIndex]!,
       region: shownRegion,
-      title: index === 0 && version.arrival.mode !== "local" ? X.day.arrival(regionLabel(shownRegion)) : titleStop ? `${titleStop.place.name}` : regionLabel(shownRegion),
+      title: index === 0 && version.arrival.mode !== "local" ? X.day.arrival(regionLabel(shownRegion)) : ctx.last && !stops.length && !free.length && version.arrival.mode !== "local" ? X.day.back : titleStop ? `${titleStop.place.name}` : regionLabel(shownRegion),
       slots,
       free,
       stops,
@@ -2935,7 +3005,35 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       rainChance: dayClimate?.rain_chance_by_day[Number(date.slice(8, 10)) - 1] ?? null,
       sunset,
       tips,
+      mustRead: 0,
+      idea: null,
       ...(lightDays(t, dates.length).has(index) && index !== parkDay ? { light: true } : {}),
+    };
+  });
+
+  // The empty afternoon is on purpose (rest, a slow pace): one program nearby, a tap away, for who wants more. Chosen
+  // with every day ready: before, an idea could be the next day's waterfall (review, 28/12/2026).
+  days.forEach((day, index) => {
+    const lunch = day.stops.find((s) => s.slot === "lunch");
+    const after = lunch && day.stops[day.stops.indexOf(lunch) + 1];
+    if (!lunch || !after || after.slot === "afternoon" || day.free.includes("afternoon") || toMinutes(after.start) - toMinutes(lunch.end) < FREE_AFTERNOON_MINUTES) return;
+    const ctx = ctxs[index]!;
+    const skip = (id: string) => taken(id) || afternoonsTipped.has(id);
+    // Ice cream four afternoons running, one of them 6 km away, is not a program (simulated users, 28/12/2026).
+    const farther = (km: number) => (id: string) => roadBetween(lunch.place.geo, byId.get(id)!.geo) > km;
+    const [tooFar, notWorthIt] = [farther(IDEA_KM), farther(IDEA_TREAT_KM)];
+    const extra =
+      pick(easySpecs("culture", ctx, lunch.place.geo), (id) => skip(id) || tooFar(id)) ??
+      pick(easySpecs("treat", ctx, lunch.place.geo), (id) => skip(id) || notWorthIt(id) || afternoonsTipped.has(byId.get(id)!.kind));
+    if (!extra) return;
+    afternoonsTipped.add(extra.id);
+    afternoonsTipped.add(extra.kind);
+    day.idea = {
+      id: extra.id,
+      name: localName(extra).name,
+      kind: kindLabelOf(extra, L).toLowerCase(),
+      km: roadBetween(lunch.place.geo, extra.geo),
+      note: t.mobilidade ? X.notes.checkAccess : t.pet ? X.notes.checkPet : null,
     };
   });
 
@@ -3075,7 +3173,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const weigh = (n: string) => minor.indexOf(n) + 1;
   for (const d of days)
     for (const st of d.stops) {
-      const curated = placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]! }, L);
+      const curated = placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]!, tripPlaces: stopIds }, L);
       if (!curated.length) {
         st.notes = [...st.notes].sort((a, b) => weigh(a) - weigh(b));
         continue;
@@ -3095,15 +3193,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     .sort((a, b) => a.km - b.km)[0];
   // On the first day with a morning (an evening arrival has no time for it: persona eval, 07/12/2026).
   const cafeDay = days.find((d) => d.stops[0]?.start && d.stops[0].start < "12:00") ?? days[1] ?? days[0];
-  if (cafeNear && cafeDay) cafeDay.tips.push(X.tips.cafeNearby(cafeNear.p.name, Math.max(50, Math.round((cafeNear.km * 1000) / 50) * 50)));
+  if (cafeNear && cafeDay) cafeDay.tips.push(pleasant(X.tips.cafeNearby(cafeNear.p.name, Math.max(50, Math.round((cafeNear.km * 1000) / 50) * 50))));
   // The theme park next door, for a long stay with kids and a car (simulated users, 27/12/2026: five kids, a week, not a word about it).
   const park = DESTINATIONS["balneario-camboriu"].regions.penha;
   if (park && D.destination.id !== "balneario-camboriu" && !t.com && days.length >= 5 && t.criancas.some((age) => age >= 3) && (version.local === "rental_car" || version.local === "own_car")) {
     const parkKm = haversineKm(base.geo, park.center) * D.destination.roadFactor;
-    if (parkKm <= PARK_NEXT_DOOR_KM) days[Math.floor(days.length / 2)]!.tips.push(X.tips.parkNextDoor(Math.round(parkKm / 5) * 5));
+    if (parkKm <= PARK_NEXT_DOOR_KM) days[Math.floor(days.length / 2)]!.tips.push(pleasant(X.tips.parkNextDoor(Math.round(parkKm / 5) * 5)));
   }
   // A colonial café is a meal of its own: the day's dinner can be light.
-  for (const day of days) if (day.stops.some((s) => s.role === "teatime")) day.tips.push(X.tips.colonialLight);
+  for (const day of days) if (day.stops.some((s) => s.role === "teatime")) day.tips.push(pleasant(X.tips.colonialLight));
   // "Sorvete por perto" (05/12/2026, tech lead): summer beach days get the nearest ice cream or açaí with two
   // sources (Overture + Foursquare) within a short walk of the beach; a different one each day.
   if (strongSun(month) && D.destination.kind === "beach" && D.sweets.length) {
@@ -3118,36 +3216,41 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         .sort((a, b) => a.km - b.km)[0];
       if (!near) continue;
       offered.add(near.x.id);
-      day.tips.push(X.tips.sweets(near.x.name, Math.max(50, Math.round((near.km * 1000) / 50) * 50), beach.place.name));
+      day.tips.push(pleasant(X.tips.sweets(near.x.name, Math.max(50, Math.round((near.km * 1000) / 50) * 50), beach.place.name)));
     }
   }
   const longDrive = version.arrival.mode === "own_car" && doorToDoor >= LONG_ROAD_MINUTES;
   if (!t.chega && days[0]) {
-    if (longDrive) days[0].tips.unshift(X.travelTimes.splitRoad(Math.round(doorToDoor / 60), roadNights(doorToDoor)));
-    else if (version.arrival.mode !== "local" && doorToDoor >= LONG_ROAD_MINUTES) days[0].tips.unshift(X.travelTimes.eveBefore);
+    if (longDrive) days[0].tips.unshift(urgent(X.travelTimes.splitRoad(Math.round(doorToDoor / 60), roadNights(doorToDoor))));
+    else if (version.arrival.mode !== "local" && doorToDoor >= LONG_ROAD_MINUTES) days[0].tips.unshift(urgent(X.travelTimes.eveBefore));
   }
   const out = timed.travel.outbound;
   // Lunchtime spent on the road: nobody had said it (simulated users, 27/12/2026).
   if (out && days[0] && version.arrival.mode !== "flight" && !out.afterMidnight && out.leaveHome < "11:00" && out.arrive > "14:30") days[0].tips.push(X.travelTimes.roadLunch);
   const groupSize = travelerCount(t);
   const behind = HOURS_BEHIND[originOf(t).region];
-  if (days[0] && behind) days[0].tips.push(X.tips.timeZone(behind));
+  if (days[0] && behind) days[0].tips.push(urgent(X.tips.timeZone(behind)));
   if (days[0] && groupSize === 1 && version.arrival.mode !== "local" && version.local !== "rental_car" && version.local !== "own_car" && days[0].stops.some((s) => s.slot === "dinner")) days[0].tips.push(X.tips.solo);
   if (groupSize === 2 && !t.criancas.length) for (const d of days) if (d.date.endsWith("-06-12") && d.stops.some((s) => s.slot === "dinner")) d.tips.unshift(X.tips.valentinesDinner);
   if (days[0] && ["rental_car", "own_car", "ride_hailing"].includes(version.local) && carsFor(version.local, groupSize) > 1) days[0].tips.push(X.tips.bigGroup(groupSize, version.local as "rental_car" | "own_car" | "ride_hailing"));
   // Rental rules (age, license time, credit card) differ by company: said to groups of adults, where the driver may be young.
-  if (days[0] && version.local === "rental_car" && !t.criancas.length && !t.idosos) days[0].tips.push(X.tips.rentalRules);
+  if (days[0] && version.local === "rental_car" && !t.criancas.length && !t.idosos) days[0].tips.push(pleasant(X.tips.rentalRules));
   // Day 1 by the clock: arriving early (check-in is usually mid-afternoon) or after dark in the mountains.
   if (t.chega && days[0] && version.arrival.mode !== "local") {
     const at = toMinutes(t.chega);
     const late = timed.travel.outbound?.afterMidnight ?? false;
     // After dark by the day's own sunset (travel-critic: 18h is still daylight in a Urubici December).
-    if (D.destination.kind === "mountain" && (late || at >= toMinutes(days[0].sunset) + 20)) days[0].tips.unshift([6, 7, 8].includes(month) ? X.travelTimes.mountainNightWinter : X.travelTimes.mountainNight);
-    if (longDrive) days[0].tips.unshift(X.travelTimes.splitRoad(Math.round(doorToDoor / 60), roadNights(doorToDoor)));
-    else if (timed.travel.outbound?.nextDay) days[0].tips.unshift(X.travelTimes.eveBefore);
-    else if (late) days[0].tips.unshift(version.arrival.mode === "own_car" ? `${X.travelTimes.lateNight} ${X.travelTimes.restStop}` : X.travelTimes.lateNight);
+    if (D.destination.kind === "mountain" && (late || at >= toMinutes(days[0].sunset) + 20)) days[0].tips.unshift(urgent([6, 7, 8].includes(month) ? X.travelTimes.mountainNightWinter : X.travelTimes.mountainNight));
+    if (longDrive) days[0].tips.unshift(urgent(X.travelTimes.splitRoad(Math.round(doorToDoor / 60), roadNights(doorToDoor))));
+    else if (timed.travel.outbound?.nextDay) days[0].tips.unshift(urgent(X.travelTimes.eveBefore));
+    else if (late) days[0].tips.unshift(urgent(version.arrival.mode === "own_car" ? `${X.travelTimes.lateNight} ${X.travelTimes.restStop}` : X.travelTimes.lateNight));
     else if (at >= 21 * 60) days[0].tips.unshift(X.travelTimes.lateCheckIn);
     if (at < 11 * 60) days[0].tips.unshift(X.travelTimes.earlyCheckIn);
+  }
+  const weight = (tip: string) => (urgentTips.has(tip) ? 0 : pleasantTips.has(tip) ? 2 : 1);
+  for (const day of days) {
+    day.tips.sort((a, b) => weight(a) - weight(b));
+    day.mustRead = day.tips.filter((tip) => urgentTips.has(tip)).length;
   }
   // Whoever lives here and sleeps at home has no lodging to be near (simulated users, 27/12/2026). A guide's example
   // (`noDraw`) starts in the city only to skip the way there: it still speaks of the reader's lodging.
@@ -3158,6 +3261,30 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       for (const stop of day.stops) stop.why = stop.why.map(own);
     }
   }
+  // The mountain dinner far from the lodging is one warning per trip, on the first night it happens.
+  let farSaid = false;
+  for (const st of days.flatMap((d) => d.stops)) {
+    if (!st.notes.includes(X.notes.farDinner)) continue;
+    if (farSaid) st.notes = st.notes.filter((n) => n !== X.notes.farDinner);
+    farSaid = true;
+  }
+  const best = pickHighlight({
+    days,
+    romantic: romanticTrip,
+    curated: new Set((D.destination.highlights ?? []).map((h) => h.place)),
+    isClassic,
+    filler: W.easyAfternoon,
+    // Never sold as the best of the trip: a beach too cold to swim, too rough for the kids or closed to the dog, or a mountain dirt road with children.
+    // A city square is a stroll between two programs, not what the trip will be remembered for.
+    skip: (st) =>
+      /^praca-/.test(st.place.id) ||
+      (st.role === "beach" && (D.climate.find((c) => c.region === st.place.region && c.month === month)?.sea_temp_c ?? 99) < 20) ||
+      st.notes.includes(X.notes.noDogsOnSand) ||
+      (hasSmallKids(t) && isSurf(st.place)) ||
+      (t.criancas.length > 0 && st.place.id === "serra-corvo-branco"),
+    kmFromBase: (st) => haversineKm(base.geo, st.place.geo),
+  });
+  if (best) best.stop.highlight = X.highlight[best.reason];
   return { version, days, lodging, registered: cards, arrivalLegs: arrival, departure, travel: timed.travel, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
 }
 

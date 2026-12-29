@@ -260,7 +260,7 @@ function understandPt(input: string, today: string): Understood {
     // One chip for when and how long ("De 11 de maio a 15 de maio (5 dias)") instead of two.
     const daysChip = chips.findIndex((c) => /^\d+ dias?\b/.test(c));
     if (end && daysChip >= 0) chips.splice(daysChip, 1);
-    chips.push(end ? `De ${label(exact.start)} a ${label(end)} (${trip.dias} dia${trip.dias! > 1 ? "s" : ""})` : `A partir de ${label(exact.start)}`);
+    chips.push(end ? `De ${label(exact.start)} a ${label(end)} (${trip.dias} dia${trip.dias! > 1 ? "s" : ""})${exact.capped ? " (máximo por enquanto)" : ""}` : `A partir de ${label(exact.start)}`);
   } else if (month >= 0) {
     trip.mes = month + 1;
     chips.push(`Em ${MONTH_LABEL[month]}`);
@@ -565,48 +565,117 @@ function nextDate(day: number, month: number, today: string): string | null {
 }
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
 
+/** A return said for more days than the longest trip we build still starts on the right day, with the maximum. */
+const MAX_DAYS = 15;
+const FARTHEST_RETURN = 45;
+const DATE_ABBREVIATIONS: Record<string, string> = {
+  jan: "janeiro", fev: "fevereiro", feb: "fevereiro", mar: "marco", abr: "abril", mai: "maio", may: "maio", jun: "junho", jul: "julho",
+  ago: "agosto", set: "setembro", sep: "setembro", out: "outubro", oct: "outubro", nov: "novembro", dez: "dezembro", dic: "dezembro", ene: "janeiro",
+};
+const GOES = /\b(ida|indo|ir|vou|vamos|iremos|cheg\w+|comec\w+|inicio|embarc?\w*|a partir|check ?-?in)\b/;
+// "Saída" is not here: it is the way out from home or from the hotel, and the calendar order tells which.
+const COMES_BACK = /\b(volt(?:a|o|amos|ando|ar|aremos|arei)(?! (?:a|para|pra|pro) (?!casa|dia\b|o dia\b|\d))|retorn\w+|regress\w+|ate|embora|termin\w+|check ?-?out)\b/;
+type DateMention = { day: number; month: number | null; role: "go" | "back" | null; gap: string };
+
+/** Every date in the text, in order: "11 de maio", "11/05", "dia 11", "ida 11", and the first half of "11 a 15 de maio". */
+function dateMentions(raw: string): DateMention[] {
+  const text = raw
+    .replace(/\b(primeiro|1[oº°]) de (?=[a-z])/g, "1 de ")
+    .replace(/\b(\d{1,2})[ /-](?:de )?(jan|fev|feb|mar|abr|mai|may|jun|jul|ago|set|sep|out|oct|nov|dez|dic|ene)\b\.?/g, (_, d: string, m: string) => `${d} de ${DATE_ABBREVIATIONS[m]}`)
+    .replace(/\bdia (\d{1,2}) do (\d{1,2})\b/g, "dia $1/$2")
+    .replace(/\bida e volta\b/g, " ");
+  const out: DateMention[] = [];
+  let last = 0;
+  const token = new RegExp(`(?<![\\d.,/$])(\\d{1,2})(?: de (${MONTH_RE})\\b|/(\\d{1,2})(?:/\\d{2,4})?(?![\\d/]))?`, "g");
+  for (const m of text.matchAll(token)) {
+    const after = text.slice(m.index + m[0].length);
+    const gap = text.slice(last, m.index);
+    const month = m[2] ? MONTHS.indexOf(m[2]) + 1 : m[3] ? Number(m[3]) : null;
+    const near = gap.split(/[;.!?]/).at(-1)!.trim().split(/ +/).slice(-6).join(" ");
+    const role = lastRole(near);
+    if (month === null) {
+      if (/^\d|^[.,]\d|^ ?(h\b|hs\b|:|hora|dia|noite|diaria|semana|ano|mes|km|mil\b|k\b|reais|pessoa|adulto|crianca|filh|amig|casa|quarto|%)/.test(after)) continue;
+      const said = /\bdias? (?:o )?$/.test(gap) || /\b(?:ida|volta|volto|voltamos|voltando|retorno|chego|chegamos|chegada|saida):? (?:no |em |o )?$/.test(gap);
+      const halfOfRange = new RegExp(`^ ?(?:a|ao|ate|e|-|–) (?:o |ao )?(?:dia )?\\d{1,2}(?: de (?:${MONTH_RE})\\b|/\\d{1,2}\\b)`).test(after) || /^ ?[-–] ?\d{1,2}\/\d/.test(after);
+      const secondOfRange = out.length > 0 && /^ ?(?:a|ao|ate|-|–) ?(?:o |ao )?(?:dia )?$/.test(gap);
+      if (!said && !halfOfRange && !secondOfRange) continue;
+    }
+    const day = Number(m[1]);
+    if (day < 1 || day > 31 || (month !== null && (month < 1 || month > 12))) continue;
+    out.push({ day, month, role, gap });
+    last = m.index + m[0].length;
+  }
+  return out;
+}
+/** The word that names the date: the last one before it ("ida dia 10 e volta dia 15"). */
+function lastRole(before: string): DateMention["role"] {
+  const at = (re: RegExp) => Math.max(-1, ...[...before.matchAll(new RegExp(re.source, "g"))].map((m) => m.index));
+  const [go, back] = [at(GOES), at(COMES_BACK)];
+  return go < 0 && back < 0 ? null : go > back ? "go" : "back";
+}
+/** "10 a 15", "10 e 15", "10/01, 15/01": nothing between the two but the link. */
+const LINKED = /^[\s,]*(?:(?:a|ao|ate|e|ou|-|–)\s*)?(?:o |ao )?(?:no )?(?:dia )?$/;
+
 /**
- * Exact dates in the text: a range gives the start and the days; one date is the start, or the end when said
- * as "até/voltando/volta dia"; the end with known days gives the start. Null when there is no date.
+ * Exact dates in the text. The two ends come from a range ("de 11 a 15 de maio") or from the way there and the way back
+ * said apart ("vou dia 10 de janeiro e volto dia 15", 28/12/2026: the return used to be dropped). One date is the start,
+ * or the end when said as "até/volta"; the end with known days gives the start. Null when there is no date.
  */
-export function exactDates(text: string, today: string, days: number | null): { start: string; days: number | null } | null {
-  const month = (name: string) => MONTHS.indexOf(name) + 1;
-  // Ranges: "de 11 a 15 de maio", "11 de maio a 2 de junho", "11/05 a 15/05".
-  const range =
-    new RegExp(`\\b(\\d{1,2})(?: de (${MONTH_RE}))? (?:a|ate|-) (?:o dia |dia )?(\\d{1,2}) de (${MONTH_RE})\\b`).exec(text) ??
-    null;
-  const numRange = /\b(\d{1,2})\/(\d{1,2}) (?:a|ate|-) (\d{1,2})\/(\d{1,2})\b/.exec(text);
-  let from: [number, number] | null = null;
-  let to: [number, number] | null = null;
-  if (range) {
-    const endMonth = month(range[4]!);
-    from = [Number(range[1]), range[2] ? month(range[2]) : endMonth];
-    to = [Number(range[3]), endMonth];
-  } else if (numRange) {
-    from = [Number(numRange[1]), Number(numRange[2])];
-    to = [Number(numRange[3]), Number(numRange[4])];
+export function exactDates(text: string, today: string, days: number | null): { start: string; days: number | null; capped?: boolean } | null {
+  const found = dateMentions(text);
+  if (!found.length) return null;
+  const named = MONTHS.findIndex((m) => new RegExp(`\\b${m}\\b`).test(text)) + 1 || null;
+
+  let pair: [DateMention, DateMention] | null = null;
+  const back = found.findLast((d) => d.role === "back");
+  if (back) {
+    const at = found.indexOf(back);
+    // The way there may come after ("volto dia 15 de janeiro, chego dia 10"); an unnamed date only counts before.
+    const go = found.findLast((d) => d.role === "go") ?? found.slice(0, at).findLast((d) => d.role !== "back");
+    if (go) pair = [go, back];
   }
-  if (from && to) {
-    const start = nextDate(from[0], from[1], today);
-    if (!start) return null;
-    const end = nextDate(to[0], to[1], start);
-    if (!end) return null;
-    const n = daysBetween(start, end) + 1;
-    return n >= 1 && n <= 15 ? { start, days: n } : { start, days: null };
+  if (!pair) {
+    const i = found.findIndex((d, k) => k > 0 && (LINKED.test(d.gap) || /\bsa(?:ida|io|imos|indo)\b/.test(d.gap)));
+    if (i > 0) pair = [found[i - 1]!, found[i]!];
   }
-  // One date: "11 de maio", "dia 11/05". The end when said as "até", "voltando", "volta".
-  const one = new RegExp(`\\b(ate |voltando |volta |retorno |retornando )?(?:o |no )?(?:dia )?(\\d{1,2}) de (${MONTH_RE})\\b`).exec(text);
-  const oneNum = /\b(ate |voltando |volta |retorno |retornando )?(?:o |no )?(?:dia )?(\d{1,2})\/(\d{1,2})\b(?!\/|\d)/.exec(text);
-  const hit = one ? { end: Boolean(one[1]), day: Number(one[2]), month: month(one[3]!) } : oneNum ? { end: Boolean(oneNum[1]), day: Number(oneNum[2]), month: Number(oneNum[3]) } : null;
-  if (!hit) return null;
-  const date = nextDate(hit.day, hit.month, today);
+
+  if (pair) {
+    const range = rangeOf(pair, named, today);
+    if (range) {
+      const n = daysBetween(range.start, range.end) + 1;
+      // "5 dias entre 10 e 25 de janeiro" is a window: the days they said stay.
+      const window = /\bentre\b/.test(text) && /^ e (?:o )?(?:dia )?$/.test(pair[1].gap);
+      if (window && (n > MAX_DAYS || (days !== null && days < n))) return { start: range.start, days: null };
+      if (n <= MAX_DAYS) return { start: range.start, days: n };
+      return n <= FARTHEST_RETURN ? { start: range.start, days: MAX_DAYS, capped: true } : { start: range.start, days: null };
+    }
+  }
+
+  const one = found.find((d) => d.month !== null) ?? found.find((d) => d.role === "go" && named !== null);
+  if (!one) return null;
+  const date = nextDate(one.day, one.month ?? named!, today);
   if (!date) return null;
-  if (hit.end) {
+  if (one.role === "back") {
     if (!days) return null; // only the way back, without how long: the form asks
     const start = addDaysIso(date, -(days - 1));
     return start >= today ? { start, days } : null;
   }
   return { start: date, days: null };
+}
+
+/** Both ends as dates. A day without its month borrows it: from the other end, from a month in the text, or the next one. */
+function rangeOf([a, b]: [DateMention, DateMention], named: number | null, today: string): { start: string; end: string } | null {
+  const before = (month: number) => (month === 1 ? 12 : month - 1);
+  const after = (month: number) => (month === 12 ? 1 : month + 1);
+  let startMonth = a.month ?? (b.month !== null ? (a.day <= b.day ? b.month : before(b.month)) : named);
+  if (startMonth === null) {
+    const month = Number(today.slice(5, 7));
+    startMonth = a.day >= Number(today.slice(8, 10)) ? month : after(month);
+  }
+  const start = nextDate(a.day, startMonth, today);
+  if (!start) return null;
+  const end = nextDate(b.day, b.month ?? (b.day >= a.day ? startMonth : after(startMonth)), start);
+  return end ? { start, end } : null;
 }
 
 /**
@@ -629,7 +698,8 @@ const ES_TO_PT: [RegExp, string | ((...m: string[]) => string)][] = [
   [/\b(perr[oa]s?|perrit[oa]s?|mascotas?)\b/g, "cachorro"], [/\bembarazada\b/g, "gravida"], [/\bsilla de ruedas\b/g, "cadeira de rodas"], [/\bmovilidad reducida\b/g, "mobilidade reduzida"], [/\bbaston\b/g, "bengala"],
   [/\btiene\b/g, "tem"], [/\btienen\b/g, "tem"], [/\bmeses\b/g, "meses"],
   // When and how long.
-  [/\bdel (\d{1,2}) al (\d{1,2})\b/g, "de $1 a $2"], [/\bfin de semana largo\b/g, "feriadao"], [/\bfinde largo\b/g, "feriadao"], [/\bfinde\b/g, "fim de semana"], [/\bferiado largo\b/g, "feriado prolongado"],
+  [/\bdel (\d{1,2}) al (\d{1,2})\b/g, "de $1 a $2"], [/\bal (?:dia )?(\d{1,2})\b/g, "a $1"], [/\bel (?:dia )?(\d{1,2})\b/g, "dia $1"],
+  [/\b(vuelta|regreso)\b/g, "volta"], [/\b(vuelvo|volvemos|volviendo|regresamos)\b/g, "voltamos"], [/\b(llego|llegamos|llegada|llegando)\b/g, "chegamos"], [/\bfin de semana largo\b/g, "feriadao"], [/\bfinde largo\b/g, "feriadao"], [/\bfinde\b/g, "fim de semana"], [/\bferiado largo\b/g, "feriado prolongado"],
   [/\bnoches?\b/g, "noites"], [/\benero\b/g, "janeiro"], [/\bfebrero\b/g, "fevereiro"], [/\bmarzo\b/g, "marco"], [/\bmayo\b/g, "maio"], [/\bjunio\b/g, "junho"], [/\bjulio\b/g, "julho"],
   [/\bs[e]?tiembre\b/g, "setembro"], [/\bseptiembre\b/g, "setembro"], [/\boctubre\b/g, "outubro"], [/\bnoviembre\b/g, "novembro"], [/\bdiciembre\b/g, "dezembro"],
   [/\bverano\b/g, "verao"], [/\binvierno\b/g, "inverno"], [/\bprimer\b/g, "primeiro"], [/\bsin lluvia\b/g, "sem chuva"], [/\bpoca lluvia\b/g, "pouca chuva"], [/\bbuen tiempo\b/g, "tempo bom"],
@@ -716,7 +786,7 @@ function chipEs(c: string): string {
   if ((m = /^Incluir (.*)$/.exec(c))) return `Incluir ${m[1]!.replace(/ e /g, " y ")}`;
   if ((m = /^Destino: me ajude a escolher \((.*)\)$/.exec(c))) return `Destino: ayudame a elegir (${m[1]!.replace(/ ou /g, " o ")})`;
   if ((m = /^(\d+) dias?( \(máximo por enquanto\))?$/.exec(c))) return plural(m[1]!, "día", "días") + (m[2] ? " (máximo por ahora)" : "");
-  if ((m = /^De (\d+) de (\S+) a (\d+) de (\S+) \((\d+) dias?\)$/.exec(c))) return `Del ${m[1]} de ${ES_MONTH[m[2]!]} al ${m[3]} de ${ES_MONTH[m[4]!]} (${plural(m[5]!, "día", "días")})`;
+  if ((m = /^De (\d+) de (\S+) a (\d+) de (\S+) \((\d+) dias?\)( \(máximo por enquanto\))?$/.exec(c))) return `Del ${m[1]} de ${ES_MONTH[m[2]!]} al ${m[3]} de ${ES_MONTH[m[4]!]} (${plural(m[5]!, "día", "días")})${m[6] ? " (máximo por ahora)" : ""}`;
   if ((m = /^A partir de (\d+) de (\S+)$/.exec(c))) return `Desde el ${m[1]} de ${ES_MONTH[m[2]!]}`;
   if ((m = /^Em (\S+)$/.exec(c)) && ES_MONTH[m[1]!]) return `En ${ES_MONTH[m[1]!]}`;
   if ((m = /^(\d+) crianças?(?: \((.*) anos\))?$/.exec(c))) return plural(m[1]!, "niño", "niños") + (m[2] ? ` (${m[2].replace(/ e /g, " y ")} años)` : "");

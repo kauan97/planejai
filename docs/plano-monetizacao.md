@@ -26,7 +26,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 | 1 | Hospedagem | **Travelpayouts → Booking: recusado em 05/12/2026** (tráfego insuficiente; Booking, Trip.com, Viator, Agoda e outros 16 bloqueados; reenvio após 3 meses de tráfego estável). Caminho agora: Awin (Booking/Expedia) ou Stay22 | sim, "qualquer pessoa com canal público" | 4–5%, só a sessão (Agoda 6%, 1 dia) |
 | 1 | Ônibus | ClickBus + Buser como links simples; **Quero Passagem (Awin): não usar** mesmo se aprovar (conversão de 0,01%) | sim (PF listada) | 5%, 30 dias |
 | 1 | Passeios | **Civitatis direto** (GetYourGuide pela Travelpayouts como segunda opção) | a confirmar por e-mail | 8–10%, 30 dias |
-| 2 | Ônibus | **DeÔnibus (Awin), ligada em 12/12/2026** no lugar da ClickBus, só onde o endereço da origem foi conferido (`data/br/deonibus.json`) | sim | 5%, 1 dia |
+| 2 | Ônibus | **DeÔnibus (Awin), ligada em 12/12/2026** no lugar da ClickBus, só em trecho conferido, com até duas passagens (`data/br/deonibus.json`) | sim | 5%, 1 dia |
 | 2 | Carro | **QEEQ (Travelpayouts), ligada em 04/12/2026**; Rentcars (Awin) como primeiro botão, simples até aprovar. Rentalcars saiu do catálogo da Travelpayouts | sim (mesma conta) | 5–10%, 30 dias |
 | — | Fora por exigir CNPJ | Decolar, Buser; Booking BR na Awin está fechado | não | — |
 | — | Voo | Nenhum programa para PF com comissão relevante. **Aviasales descartada em 12/12/2026** (só inglês e USD; pior para o usuário que o Skyscanner) | — | Google Voos + Skyscanner como links simples |

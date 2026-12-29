@@ -1,88 +1,107 @@
 /**
- * DeÔnibus route slugs (Awin partner, 12/12/2026): `npm run data:deonibus` writes data/br/deonibus.json.
+ * DeÔnibus tickets per city and destination (Awin partner): `npm run data:deonibus` writes data/br/deonibus.json.
  *
- * Their search URL is /passagens-de-onibus/<from>-para-<to>?departureDate=DD/MM/YYYY, where each city is
- * "<name>-<uf>" or "<name>-<uf>-todos" (all terminals) and only some cities accept each form; the wrong one
- * is a 404. There is no public city list, so this checks once, offline, every Brazilian municipality within
- * MAX_KM (straight line) of a destination: "-todos" first (covers every terminal), then the plain form,
- * against a counterpart known to work. A 404 depends on the slug, never on the route (checked 12/12/2026:
- * "urubici-sc-todos-para-bombinhas-sc" is a 200). Cities with neither form stay out: the bus block keeps
- * ClickBus for them, so we never send anyone to a 404.
+ * 1. Reads their public sitemap (every route page that exists; anything else is a 404, 44 of 44 sampled on 28/12/2026).
+ * 2. Plans the tickets (deonibus-plan.ts): direct, one change, up to the big station nearby, or from a neighbor city.
+ * 3. Opens each page the plans need, on up to two dates, and keeps only routes with buses on sale.
  *
- * One request a second (their rate limit answers 202 after ~1,400 quick ones: wait a minute and retry); answers cached in .cache/deonibus.json (resumable). Any status other
- * than 200/404 stops the run instead of being read as "absent". Rerun each quarter.
+ * Answers cached in .cache/deonibus-sold.json (resumable; delete it to recheck). Their rate limit answers 202:
+ * wait a minute and retry. Any status other than 200/404 stops the run. Rerun each quarter, or when the weekly
+ * check (deonibus-check.ts) finds a route that left the air.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DESTINATIONS } from "../destinations";
 import { haversineKm } from "../../prototype/cities";
-import { normalizeName } from "../../prototype/origins";
 import { DEONIBUS_FILE, DeonibusFile, OriginsFile } from "../schemas";
+import { borrowFromNeighbor, cityBase, indexRoutes, planTrip, type City, type Planner } from "./deonibus-plan";
+import { BASE, SITEMAP, get, publishedRoutes } from "./deonibus-site";
+import type { BusPlan } from "../../prototype/origins";
 
 const MAX_KM = 700;
-const PAUSE_MS = 1000;
-const CACHE = ".cache/deonibus.json";
-const BASE = "https://deonibus.com/passagens-de-onibus/";
-/** Counterparts that accept a known form (checked by hand on 12/12/2026). */
-const PROBE_TO = "florianopolis-sc-todos";
-const PROBE_TO_FLN = "blumenau-sc";
-const PROBE_FROM = "sao-paulo-sp-todos";
+/** Bigger cities count from anywhere (Rio, Belo Horizonte, Brasília...). */
+const BIG_CITY = 300_000;
+const PARALLEL = 4;
+const CACHE = ".cache/deonibus-sold.json";
 
-const plain = (name: string, uf: string) => `${normalizeName(name).replace(/ /g, "-")}-${uf.toLowerCase()}`;
-
-const cache: Record<string, number> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function status(path: string): Promise<number> {
-  if (cache[path] !== undefined) return cache[path]!;
-  let res: Response | null = null;
-  // 202 = their rate limit (a challenge page, seen on 12/12/2026 after ~1,400 requests): wait and retry.
-  for (let attempt = 0; attempt < 4; attempt++) {
-    await sleep(attempt ? 60_000 : PAUSE_MS);
-    res = await fetch(`${BASE}${path}?departureDate=24/12/2026`, { headers: { "User-Agent": "Mozilla/5.0 (compatible; RoteiroSC-data/1.0)" }, redirect: "manual" });
-    if (res.status !== 202) break;
-  }
-  if (!res) throw new Error(path);
-  if (res.status !== 200 && res.status !== 404) throw new Error(`${path}: HTTP ${res.status}; parei sem gravar (rode de novo depois)`);
-  cache[path] = res.status;
-  mkdirSync(".cache", { recursive: true });
-  writeFileSync(CACHE, JSON.stringify(cache));
-  return res.status;
-}
-
-/** The first form that answers 200, "-todos" first. */
-async function slugOf(base: string, probe: (slug: string) => string): Promise<string | null> {
-  for (const slug of [`${base}-todos`, base]) if ((await status(probe(slug))) === 200) return slug;
-  return null;
-}
+// 1. Routes that exist.
+const pairs = await publishedRoutes();
 
 const { origins } = OriginsFile.parse(JSON.parse(readFileSync("data/br/origins.json", "utf8")));
-const dests = Object.values(DESTINATIONS);
+const brazil = origins.filter((o) => o.country === "BR");
+const cities = new Map<string, City>(brazil.map((o) => [cityBase(o), o]));
+const routes = indexRoutes(pairs, new Set(cities.keys()));
 
-const destinations: Record<string, string> = {};
+// 2 and 3. Plans, asking the site only about the routes they need.
+const cache: Record<string, number> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
+mkdirSync(".cache", { recursive: true });
+/** A Friday at least a week ahead, and the Tuesday after it: some lines run only on some days. */
+const friday = new Date();
+friday.setUTCDate(friday.getUTCDate() + 7 + ((5 - friday.getUTCDay() + 7) % 7));
+const DATES = [0, 4].map((d) => new Date(friday.getTime() + d * 86_400_000).toISOString().slice(0, 10).split("-").reverse().join("/"));
+async function busesOnSale([from, to]: [string, string]): Promise<number> {
+  const key = `${from}/${to}`;
+  if (cache[key] !== undefined) return cache[key]!;
+  let buses = 0;
+  for (const date of DATES) {
+    const { status, body } = await get(`${BASE}${key}?departureDate=${encodeURIComponent(date)}`);
+    buses = status === 404 ? 0 : (body.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").match(/Por Pessoa/g)?.length ?? 0);
+    if (buses > 0 || status === 404) break;
+  }
+  cache[key] = buses;
+  if (Object.keys(cache).length % 20 === 0) writeFileSync(CACHE, JSON.stringify(cache));
+  return buses;
+}
+const asked = new Map<string, Promise<[string, string] | null>>();
+const planner: Planner = {
+  cities,
+  routes,
+  sold: (key) => {
+    const known = asked.get(key);
+    if (known) return known;
+    const answer = (async () => {
+      for (const pair of (routes.get(key) ?? []).slice(0, 2)) if ((await busesOnSale(pair)) > 0) return pair;
+      return null;
+    })();
+    asked.set(key, answer);
+    return answer;
+  },
+};
+
+const dests = Object.values(DESTINATIONS).map((d) => ({ id: d.id, base: cityBase({ name: d.name, region: "SC" }), geo: d.hubs.bus.geo }));
+const near = brazil.filter((o) => (o.population ?? 0) >= BIG_CITY || Math.min(...dests.map((d) => haversineKm(o.geo, d.geo))) <= MAX_KM);
+const plans = new Map<string, Record<string, BusPlan>>();
+const queue = near.flatMap((o) => dests.map((d) => ({ o, d })));
+const total = queue.length;
+await Promise.all(
+  Array.from({ length: PARALLEL }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const plan = await planTrip(planner, cityBase(job.o), job.d);
+      if (plan) plans.set(job.o.id, { ...plans.get(job.o.id), [job.d.id]: plan });
+      if (queue.length % 500 === 0) console.log(`${total - queue.length}/${total} pares, ${Object.keys(cache).length} páginas conferidas`);
+    }
+  }),
+);
+writeFileSync(CACHE, JSON.stringify(cache));
+
+const byId = new Map(near.map((o) => [o.id, o]));
+const borrowed: [string, string, BusPlan][] = [];
 for (const d of dests) {
-  const slug = await slugOf(plain(d.name, "SC"), (s) => `${PROBE_FROM}-para-${s}`);
-  if (!slug) throw new Error(`${d.id}: nenhuma forma do endereço funciona na DeÔnibus`);
-  destinations[d.id] = slug;
+  const planned = [...plans].flatMap(([id, p]) => (p[d.id] ? [{ city: byId.get(id)!, plan: p[d.id]! }] : []));
+  for (const o of near) {
+    if (plans.get(o.id)?.[d.id] || cityBase(o) === d.base) continue;
+    const plan = borrowFromNeighbor(o, planned, d.geo);
+    if (plan) borrowed.push([o.id, d.id, plan]);
+  }
 }
+for (const [id, dest, plan] of borrowed) plans.set(id, { ...plans.get(id), [dest]: plan });
 
-const near = origins
-  .filter((o) => o.country === "BR" && Math.min(...dests.map((d) => haversineKm(o.geo, d.hubs.bus.geo))) <= MAX_KM)
-  .sort((a, b) => (b.population ?? 0) - (a.population ?? 0));
-const found: Record<string, string> = {};
-let i = 0;
-for (const o of near) {
-  const base = plain(o.name, o.region);
-  const to = base === "florianopolis-sc" ? PROBE_TO_FLN : PROBE_TO;
-  const slug = await slugOf(base, (s) => `${s}-para-${to}`);
-  if (slug) found[o.id] = slug;
-  if (++i % 100 === 0) console.log(`${i}/${near.length} conferidas, ${Object.keys(found).length} na DeÔnibus`);
-}
-
-const today = new Date().toISOString().slice(0, 10);
 const file = DeonibusFile.parse({
-  sources: [{ type: "affiliate", ref: `${BASE} (endereço conferido por HTTP, ${near.length} municípios a até ${MAX_KM} km)`, fetched_at: today }],
-  destinations,
-  origins: Object.fromEntries(Object.entries(found).sort(([a], [b]) => a.localeCompare(b))),
+  sources: [{ type: "affiliate", ref: `${SITEMAP} (trechos publicados, com ônibus à venda em ${DATES.join(" ou ")})`, fetched_at: new Date().toISOString().slice(0, 10) }],
+  plans: Object.fromEntries([...plans].sort(([a], [b]) => a.localeCompare(b)).map(([id, p]) => [id, Object.fromEntries(Object.entries(p).sort(([a], [b]) => a.localeCompare(b)))])),
 });
-writeFileSync(DEONIBUS_FILE, `${JSON.stringify(file, null, 2)}\n`);
-console.log(`${Object.keys(found).length} de ${near.length} municípios na DeÔnibus; destinos: ${JSON.stringify(destinations)}`);
+writeFileSync(DEONIBUS_FILE, `${JSON.stringify(file)}\n`);
+for (const d of dests) {
+  const all = [...plans.values()].flatMap((p) => p[d.id] ?? []);
+  const own = all.filter((p) => !p.start);
+  console.log(`${d.id}: ${own.filter((p) => p.legs.length === 1).length} com 1 passagem, ${own.filter((p) => p.legs.length === 2).length} com 2, ${all.length - own.length} pela cidade vizinha, ${near.length - all.length} sem botão`);
+}

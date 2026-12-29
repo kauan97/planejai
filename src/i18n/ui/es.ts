@@ -2,6 +2,7 @@
  * Interface text in rioplatense Spanish (vos), for Argentina and Uruguay. Same shape as pt.ts.
  * Long-distance bus = "micro", car = "auto", sunset = "atardecer". Prices stay in R$.
  */
+import type { BusPlan } from "../../prototype/origins";
 import type { UiText } from "./pt";
 
 const s = (n: number) => (n === 1 ? "" : "s");
@@ -533,6 +534,7 @@ export const ui: UiText = {
     leaveHomeAt: (time: string) => `Salida de casa a las ${time}`,
     leaveLodging: (time: string) => `Salida del alojamiento a las ${time}`,
     lightDay: "Día más tranquilo",
+    moreTips: (n: number) => `${n} consejos más`,
     lightDayWhy: "Un solo programa a la mañana, cerca del alojamiento, para descansar en el medio del viaje. ¿Querés algo más ese día? Usá el ＋ Agregar.",
     lightDayOff: "Prefiero un día completo",
     rainChance: (pct: number) => `${pct}% de probabilidad histórica de lluvia`,
@@ -543,6 +545,10 @@ export const ui: UiText = {
     alertsSource: "Avisos meteorológicos oficiales de Brasil para la ciudad (en portugués). Ante riesgo, seguí a Defensa Civil (199). Fuente:",
     freeTime: "Tiempo libre",
     suggest: "Sugerir algo",
+    ideaAfternoon: "Tarde libre",
+    ideaLine: (place: string, kind: string, km: string | null) => `Si quieren un programa más: ${place} (${kind}), ${km === null ? "al lado del almuerzo" : `a ${km} km del almuerzo`}`,
+    ideaAdd: "Sumar",
+    ideaAddLabel: (place: string) => `Sumar ${place} a la tarde`,
     idle: (time: string, dinner: boolean) => `~${time} ${dinner ? "para volver, bañarse y descansar" : "libres"}`,
     freeNote: (day: number, slot: string) => `Día ${day} · ${slot} quedó libre`,
     ideaNote: (place: string) => `${place} pasó a las ideas`,
@@ -567,15 +573,19 @@ export const ui: UiText = {
     vehicle: { flight: "vuelo", bus: "micro", other: "horario" },
     assumedLeave: (time: string, vehicle: string, rideFrom?: string) =>
       rideFrom
-        ? `Saliendo de la última actividad a las ${time}, con el trayecto y la anticipación, podés tomar un ${vehicle} a partir de las ${rideFrom}. Si el tuyo sale antes, sacá el último ítem o cargá el horario en “Ya tengo reserva”.`
-        : `Suponemos que salís de la última actividad alrededor de las ${time}. Si necesitás salir antes, sacá el último ítem o cargá el horario en “Ya tengo reserva”.`,
+        ? `Horario supuesto: saliendo de la última actividad a las ${time}, podés tomar un ${vehicle} a partir de las ${rideFrom}. Si el tuyo sale antes, cargá el horario y el día se ajusta.`
+        : `Horario supuesto: salida de la última actividad alrededor de las ${time}. Si necesitás salir antes, cargá el horario y el día se ajusta.`,
+    setTime: "Cargar horario",
     leaveAt: ["Salí a las ", " para tu ", " de las ", "."],
     ifRain: "Si llueve:",
     covered: (region: string, farKm: number | null) => ` · lugar techado, ${region}${farKm === null ? "" : `, a ~${farKm} km del alojamiento`}`,
     swap: "Cambiar",
     ideasTitle: "Ideas para sumar",
-    unplaced: (names: string, n: number) => `No entró en el itinerario: ${names}. ${n === 1 ? "Quedó" : "Quedaron"} en Ideas, para ponerlo en un día cuando quieras.`,
     seeIdeas: "Ver Ideas",
+    asked: "Pediste:",
+    askedDay: (n: number) => `día ${n}`,
+    askedMore: (n: number) => `${n} más`,
+    askedMissing: "Quedó afuera:",
     openDay: "Ver el día completo",
     book: {
       title: "Reservar tu viaje",
@@ -609,6 +619,16 @@ export const ui: UiText = {
     noClimate: "Sin datos de clima para este mes.",
     searchFlights: "Buscar pasajes",
     searchBus: "Buscar micros",
+    busNotOnline: (from: string) => `No encontramos pasajes de micro a la venta online desde ${from}. Consultá en la terminal de tu ciudad.`,
+    busHint: (plan: BusPlan, from: string, to: string) => {
+      const last = plan.legs.at(-1)!.arrives;
+      return [
+        plan.start ? `No encontramos micros a la venta online desde ${from}: la búsqueda empieza en ${plan.start}, la ciudad más cercana que tiene.` : "",
+        plan.legs.length > 1 ? `Son dos pasajes, con cambio de micro en ${plan.legs[0]!.arrives}. Dejá al menos 2 h entre uno y otro y fijate si es la misma terminal.` : "",
+        last !== to ? `El pasaje online llega hasta ${last}. De ahí a ${to}, consultá el colectivo local en la terminal o seguí en taxi o auto por app.` : "",
+        plan.legs.some((l) => !l.back) ? "La vuelta se compra aparte." : "",
+      ].filter(Boolean).join(" ");
+    },
     searchCar: (iata: string) => `Alquilar auto en el aeropuerto (${iata})`,
     searchCarCity: (city: string, stay: string) => (city === stay ? `Alquilar auto en ${city} (retiro en la ciudad o en el aeropuerto)` : `Alquilar auto (la búsqueda abre en ${city}: fijate si hay agencia en ${stay}, cerca de tu llegada)`),
     esimTitle: "Internet en Brasil (eSIM)",
@@ -697,6 +717,7 @@ export const ui: UiText = {
   },
   stop: {
     requested: "Lo pediste",
+    highlight: "Lo más destacado",
     ownerInfo: "Información del establecimiento",
     ownerInfoLong: (date: string) => `Datos informados por el propio establecimiento el ${date} y revisados por Roteiro SC.`,
     confirmSwap: "Esto lo pediste vos. ¿Cambiarlo igual?",
@@ -847,6 +868,7 @@ export const ui: UiText = {
     partnerShort: "★ Socio: pagás lo mismo y la app sigue gratis.",
     quoteAt: (site: string) => `Cotizar en ${site}`,
     reserveAt: (site: string) => `Reservar en ${site}`,
+    ticket: (n: number, total: number, route: string) => (total > 1 ? `Pasaje ${n}: ${route}` : route),
     partner: "socio de Roteiro SC",
   },
   actions: {
@@ -963,11 +985,12 @@ export const ui: UiText = {
   },
   feedback: {
     title: "¿Te sirvió este itinerario?",
-    hint: "Un toque en la nota ya ayuda. Sin registrarte.",
+    hint: "El toque en la nota ya cuenta. Guardamos solo la nota y el link del itinerario, sin nombre ni e-mail.",
+    close: "Ahora no",
     scale: ["No me sirvió", "Me sirvió poco", "Me sirvió", "Me sirvió bastante", "Me sirvió mucho"],
     star: (n: number) => `Nota ${n} de 5`,
-    textLabel: "¿Querés contar más? (opcional)",
-    textPlaceholder: "Qué te sirvió o qué faltó",
+    textLabel: "¿Qué faltó? (opcional)",
+    textPlaceholder: "Qué cambiarías de este itinerario",
     publish: "Pueden mostrar mi comentario en el sitio, sin mi nombre",
     send: "Enviar",
     sending: "Enviando…",

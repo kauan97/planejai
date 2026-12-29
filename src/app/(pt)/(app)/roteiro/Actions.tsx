@@ -5,7 +5,7 @@ import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "@/i18n/context";
 import s from "../toolStyles";
 import { arrivedWithPass, consumePass, dropPass, makePass, track, VIA_KEY } from "../_ui/track";
-import { signalEngaged } from "./FeedbackBox";
+import { alreadyRated, FeedbackBox, signalEngaged } from "./FeedbackBox";
 import {
   prepareShortLink,
   requestShortCode,
@@ -84,6 +84,8 @@ export function Actions({
   // nothing is downloaded: those are "pdf-app" now). beforeprint counts only Ctrl+P / the browser menu, so the
   // button's own dialog is not counted twice.
   const fromButton = useRef(false);
+  const asked = useRef(false);
+  const [ask, setAsk] = useState(false);
   useEffect(() => {
     const onPrint = () => {
       if (fromButton.current) fromButton.current = false;
@@ -116,6 +118,11 @@ export function Actions({
     setPreparing(false);
     track("pdf", destinoNow());
     window.print();
+    // Back from the print dialog, with the itinerary just read: the moment to ask (28/12/2026). Once per page.
+    if (!asked.current && !alreadyRated() && new URLSearchParams(window.location.search).get("ver") !== "1") {
+      asked.current = true;
+      setAsk(true);
+    }
   };
   const printRef = useRef(printPdf);
   useEffect(() => {
@@ -249,6 +256,17 @@ export function Actions({
           {A.printHint}
         </p>
       )}
+      {ask &&
+        createPortal(
+          <FeedbackBox
+            destino={destinoNow()}
+            dias={Number(new URLSearchParams(window.location.search).get("dias")) || undefined}
+            via="tela"
+            sinal="pdf"
+            onClose={() => setAsk(false)}
+          />,
+          document.querySelector(`.${s.shell}`) ?? document.body,
+        )}
       {ready &&
         createPortal(
           <div className={`${s.pdfReady} ${s.noPrint}`} role="region" aria-label={A.ready}>

@@ -92,7 +92,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       title: "Família na serra",
       base: "centro",
       maxKmFromBase: 12,
-      pitch: "Passeios curtos a até 12 km do centro, sem estrada de serra à noite",
+      pitch: "Base no centro e passeios curtos, quase todos perto dali",
       signature: ["cascata-do-avencal"],
       score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 3) + pts(t.ritmo === "relaxed", 1),
     },

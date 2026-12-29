@@ -27,7 +27,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 | Mobile e desempenho | 56 | 4,5/8 | Salto de layout do tour, "Trocar" em celular fraco e teste no iPhone |
 | Marketing | 56 | 4,5/8 | Canais ativos e o primeiro negócio parceiro |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
-| Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
+| Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; nenhuma avaliação gravada até 28/12/2026 |
 | Espanhol | 71 | 5/7 | Guias e revisão de nativo |
 
 ## Critérios

@@ -20,9 +20,13 @@ export const isWheatKitchen = (p: Place) => WHEAT.test(`${p.tags.cuisine ?? ""} 
 const RAW = /japanese|sushi|temaki|ostra|oyster|poke\b/;
 export const isRawHouse = (p: Place) => RAW.test(`${p.tags.cuisine ?? ""} ${plain(p.name)}`);
 
-/** A plain burger, buffet or "por quilo": fine on the road, not the dinner of a comfort or luxury trip. */
-const SIMPLE = /burg(u?er|ue?r)|\bbuffet|por quilo|\bquilo\b|\bmarmit|\bself.?service/;
-export const isSimpleHouse = (p: Place) => SIMPLE.test(`${p.tags.cuisine ?? ""} ${plain(p.name)}`);
+/**
+ * A plain burger, buffet or "por quilo": fine on the road, not the dinner of a comfort or luxury trip. Our own review
+ * of the house counts too (`roteirosc:why`, always in Portuguese): an anniversary got "Buffet de comida caseira num
+ * ambiente simples" because the name said nothing (simulated users, 28/12/2026).
+ */
+const SIMPLE = /burg(u?er|ue?r)|\bbuffet|por quilo|\bquilo\b|\bmarmit|\bself.?service|comida caseira|ambiente simples/;
+export const isSimpleHouse = (p: Place) => SIMPLE.test(`${p.tags.cuisine ?? ""} ${plain(p.name)} ${plain(p.tags["roteirosc:why"] ?? "")}`);
 
 /** Steak and seafood houses: the last choice for whoever eats no meat (a side dish is not a dinner). */
 const MEAT = /churrasc|steak|grill|barbecue|barbeque|\bbbq|seafood|frutos do mar|peixaria|\bpeixe|parrilla|costelaria|costela/;

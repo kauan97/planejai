@@ -7,6 +7,7 @@ import type { DomainText } from "./pt";
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 const km = (value: number) => value.toString().replace(".", ",");
+const nearLunch = (distance: number) => (distance < 0.15 ? "al lado del almuerzo" : `a ${distance.toFixed(1).replace(".", ",")} km del almuerzo`);
 
 export const es: DomainText = {
   months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
@@ -174,6 +175,7 @@ export const es: DomainText = {
     airportHome: (city: string, origin: string) => `Aeropuerto de ${city} → ${origin}, en auto o traslado`,
     toStation: (from: string, station: string, by: string) => `${from} → ${station} (${by})`,
     busEarly: "Llegá 30 min antes del micro",
+    busChange: (city: string) => `Cambio de micro en ${city} (espera estimada)`,
     customs: (crossing: string, time: string) => `, por la frontera en ${crossing} (espera en la aduana ~${time}, estimado)`,
   },
   hours: {
@@ -192,18 +194,27 @@ export const es: DomainText = {
     range: (from: string, to: string) => `de ${from} a ${to}`,
     pair: (a: string, b: string) => `${a} y ${b}`,
   },
+  highlight: {
+    sunset: "El momento del viaje para parar y ver la puesta del sol",
+    wholeDay: "El programa que vale el día entero",
+    requested: "Lo pediste, y el día se armó alrededor",
+    program: "El programa distinto de este viaje",
+    curated: "Uno de los lugares más impactantes de la región",
+    classic: "El lugar más conocido de este itinerario",
+  },
   why: {
     treat: "Pausa para algo dulce o un café a media tarde",
     colonialCafe: "Café colonial: la mesa abundante de tortas, panes, cucas y fiambres de la tradición de los inmigrantes",
     breweryVisit: "Cervecería de la zona con visita o degustación",
     breweryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
     brewery: "Cervecería de la zona",
-    winery: "Bodega de la zona con visita o degustación",
+    winery: "Para conocer los vinos de la zona, con visita o degustación",
     wineryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
     tour: { boat: "Paseo en barco entre los que revisamos", adventure: "Actividad de aventura entre las que revisamos", guided_tour: "Recorrido con guía por la ciudad" },
     nightclub: "El boliche que pidieron, cerca del alojamiento",
     nightclubFar: (km: number) => `El boliche que pidieron, a ~${km} km del alojamiento: arreglen la vuelta antes de salir`,
     nightclubAge: "La agenda cambia según la temporada: fijate la fiesta de la noche, la entrada y la edad mínima en el sitio o en Instagram, y llevá documento con foto",
+    easyAfternoon: "Programa corto para la tarde, cerca del almuerzo",
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
     tourDay: "Paseo de día entero: ocupa todo el día, y la cena queda cerca del alojamiento",
     dayTrip: (town: string, minutes: number) => `Excursión de un día a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de auto por trayecto (estimación), día entero`,
@@ -212,7 +223,7 @@ export const es: DomainText = {
     waterfall: "Cascada de la zona",
     peak: "Punto alto, con vista de la zona",
     viewpoint: "Mirador con vista",
-    classicCity: "Un clásico de la ciudad (tiene página en Wikipedia)",
+    classicCity: "Uno de los lugares más conocidos de la ciudad",
     history: "Para conocer la historia del lugar",
     sunset: "Mirador para ver el atardecer",
     sunsetBeach: "Playa orientada al atardecer, en el mar calmo de la bahía",
@@ -280,7 +291,7 @@ export const es: DomainText = {
     solo: "Viajás solo o sola: después de cenar, mejor volvé en auto de aplicación y mandale el itinerario a alguien de confianza.",
     valentinesDinner: "Es el Día de los Enamorados en Brasil: reservá la cena con anticipación, los restaurantes se llenan",
     rentalRules: "Auto alquilado: la edad mínima, la antigüedad de la licencia y la tarjeta de crédito cambian de una empresa a otra. Verificá antes de pagar.",
-    freeAfternoon: (place: string, distance: number) => `Tarde libre para descansar o volver al lugar que más te gustó. ¿Querés un programa más? ${place} queda ${distance < 0.15 ? "al lado del almuerzo" : `a ${distance.toFixed(1).replace(".", ",")} km del almuerzo`} (opcional)`,
+    freeAfternoon: (place: string, kind: string, distance: number) => `Tarde libre. Si quieren un programa más: ${place} (${kind}), ${nearLunch(distance)}`,
     noRainPlan: "No tenemos un programa bajo techo cerca para cambiar en un día de lluvia. Si el pronóstico es malo, invertí el orden de los días",
     pregnantFood: "En el embarazo, evitá pescado, ostras y carne crudos y pedí todo bien cocido. Ante la duda, seguí a tu médico",
     checkMenu: "Revisá la carta: no todos los restaurantes informan lo que sirven, así que no podemos garantizar que quede afuera",
@@ -298,6 +309,7 @@ export const es: DomainText = {
     parkNoCar: "Sin auto: confirmá antes cómo llegar al parque y volver (traslado o excursión desde la ciudad)",
     kidsSun: "Sol fuerte de 10 a 15 h: playa temprano y a la tarde, almuerzo y descanso a la sombra al mediodía",
     roadDay: (hours: number) => `Día de ruta (~${hours} h hasta casa): solo un paseo corto cerca del alojamiento y almuerzo más temprano`,
+    busDay: (hours: number) => `Son ~${hours} h de viaje hasta casa: fijate en los micros nocturnos, para dormir en la ruta y no perder el día`,
     roadLate: (pastMidnight: boolean) => `. Saliendo después del almuerzo, llegan ${pastMidnight ? "después de medianoche" : "tarde de noche"} a casa: para evitarlo, elegí la vuelta a la mañana en Personalizar`,
     trailSummer: "Sendero en verano: empezá temprano, llevá agua, protector y gorro",
     mountainCold: "Frío de sierra: mañanas con helada y niebla; llevá campera, gorro y guantes, y revisá la ruta antes de subir a los miradores",
@@ -305,9 +317,8 @@ export const es: DomainText = {
     nightOut: (bar: string, distance: number) => `¿Querés estirar la noche? ${bar} ${distance < 0.15 ? "queda al lado de la cena" : `queda a ${distance.toFixed(1).replace(".", ",")} km de la cena`} (opcional)`,
     coldSea: (temp: number, kids: boolean) => `Mar frío en esta época (~${temp}°): playa para caminar y mirar el paisaje${kids ? "; llevá abrigo para los chicos" : ""}`,
   },
-  day: { arrival: (region: string) => `Llegada · ${region}` },
+  day: { arrival: (region: string) => `Llegada · ${region}`, back: "Día de la vuelta" },
   warnings: {
-    farTown: (town: string) => `Nombraron ${town}, pero un día por allá no entró en este itinerario. Con auto y al menos 3 días, o con la base más cerca, entra.`,
     noCar: (city: string) => `En ${city} casi no hay colectivos ni Uber: las cascadas, los miradores y las posadas están en caminos de tierra, lejos del centro. Sin auto, quedate en el centro y contratá paseos con una agencia local (o un chofer de la ciudad) para los miradores.`,
     mobility: "Itinerario para quien usa silla de ruedas: sacamos senderos, playas de mar fuerte y lugares con acceso solo por sendero o barco. El acceso de cada lugar todavía no se revisó uno por uno: confirmá rampa y baño adaptado antes de ir.",
     busNeedsCar: (city: string) => `Llegás en micro, y en ${city} no hay Uber ni colectivo urbano: este itinerario supone un auto alquilado en la ciudad (confirmá si hay rentadora). ¿No manejás? En Personalizar elegí otra forma de moverte y el itinerario queda cerca del centro.`,
@@ -399,6 +410,21 @@ export const es: DomainText = {
     and: " y ",
     covered: (label: string, days: string) => `${label}: ${days}`,
     missing: (label: string) => `${label}: no entró en este itinerario (todavía no tenemos una opción confiable cerca de la base)`,
+    everyDay: "todos los días",
+    whyNot: {
+      none: "todavía no tenemos una opción confiable cerca de la base",
+      noRoom: "no entró en los días de este itinerario",
+      edited: "no está en este itinerario",
+      season: "suele funcionar en otra época del año",
+      short: "el viaje es corto para incluirlo",
+      noCar: "queda lejos de la base para ir sin auto",
+      kids: "las degustaciones quedan afuera con chicos en el grupo",
+      gest: "queda afuera durante el embarazo",
+      alcohol: "quedó afuera porque evitan el alcohol",
+      sunset: "no entró en los atardeceres de este itinerario",
+      townShort: "un día por allá pide un viaje de al menos 3 días",
+      townNoCar: "un día por allá pide auto o una base más cerca",
+    },
     liveMusic: "Música en vivo: todavía no sabemos qué bares tienen música; sugerimos bares para alargar la noche",
     mobility: "Silla de ruedas: sin senderos ni playas de mar fuerte; el acceso de cada lugar todavía es a confirmar",
     gest: "Embarazo: ritmo tranquilo, mar calmo y sin degustaciones",
@@ -465,7 +491,7 @@ export const es: DomainText = {
     urubici: {
       mirantes: { title: "Miradores y cascadas", pitch: "Base en el centro, cerca de las cascadas y de la ruta a los miradores de la sierra" },
       refugio: { title: "Refugio en el campo", pitch: "Posadas rurales, chimenea, silencio y cielo estrellado lejos del centro" },
-      familia: { title: "En familia en la sierra", pitch: "Paseos cortos a hasta 12 km del centro, sin ruta de sierra de noche" },
+      familia: { title: "En familia en la sierra", pitch: "Base en el centro y paseos cortos, casi todos cerca de ahí" },
       vinhos: { title: "Vinos y frío", pitch: "Base en São Joaquim, cerca de las bodegas de altura y del frío más famoso de la sierra" },
     },
     bombinhas: {

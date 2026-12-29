@@ -1886,6 +1886,25 @@
   color: #ff8fa8;
 }
 
+.highlightBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #f2a100 20%, transparent);
+  color: #7a4b00;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+:global(html[data-theme="dark"]) .highlightBadge {
+  color: #ffcb66;
+}
+
 .confirmSwap {
   grid-column: 1 / -1;
   display: flex;
@@ -2577,7 +2596,8 @@
     margin: -4px 0 0;
   }
 
-  .stopBody .requestedBadge {
+  .stopBody .requestedBadge,
+  .stopBody .highlightBadge {
     margin-left: 0;
   }
 }
@@ -2819,6 +2839,9 @@
   border-radius: 14px;
   color: var(--muted);
   font-size: 14px;
+}
+.freeSlot .linkBtn {
+  min-height: 44px;
 }
 
 .moveMenu summary {
@@ -5217,6 +5240,35 @@
   margin-top: 6px;
 }
 
+/* "Mais N dicas" (28/12/2026): the third tip on, behind a tap. */
+.moreTips {
+  flex-basis: 100%;
+}
+.moreTips summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+.moreTips summary::-webkit-details-marker {
+  display: none;
+}
+.moreTips > div {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.moreTips > div > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
 /* ---- "Esse roteiro ajudou?" (06/12/2026): rating in one tap, text only after it ---- */
 .feedback {
   display: grid;
@@ -5258,6 +5310,40 @@
 
 .feedback {
   position: relative;
+}
+
+/* After the PDF (28/12/2026): the same question over the bottom of the screen, easy to close. */
+.feedbackBar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  max-width: 520px;
+  max-height: 85dvh;
+  margin: 0 auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 -6px 24px rgb(0 0 0 / 0.18);
+}
+.feedbackBar.feedback {
+  position: fixed;
+}
+.feedbackBar .feedbackTitle {
+  padding-right: 44px;
+}
+.feedbackClose {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 24px;
+  cursor: pointer;
 }
 
 .feedbackStar {
@@ -5914,10 +6000,23 @@
   }
 }
 
+/* One ticket of a trip with two buses: the route is long, so it takes the line and may wrap (28/12/2026). */
+.bookList .bookTicket {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding-block: 6px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
 .bookHead svg {
   flex-shrink: 0;
   margin-top: 2px;
   color: var(--brand);
+}
+
+.bookHint {
+  margin: 0;
 }
 
 .bookActions {
@@ -6538,4 +6637,32 @@
   to {
     background-position: -200% 0;
   }
+}
+
+/* "Você pediu" (28/12/2026): one quiet line on top of the days, the rest behind a tap. */
+.asked {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.asked p {
+  margin: 0;
+}
+.asked a {
+  display: inline-block;
+  padding: 4px 2px;
+}
+.asked summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand, #0b6fa4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* .linkBtn inherits the font size: without this, "Fora da conta" was bigger than the price notes around it (28/12/2026). */
+.linkBtnTiny {
+  font-size: 12px;
 }

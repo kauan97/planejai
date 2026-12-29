@@ -70,6 +70,22 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026 (5): satisfação do roteiro (5 pontos), ônibus com duas passagens e datas de ida e volta
+
+Pedido do tech lead. Desenho em `docs/desenho-satisfacao-roteiro.md`. No ar em 28/12/2026, com o ok do tech lead.
+
+- **Link quebrado da DeÔnibus:** cada botão agora só existe se o trecho estiver no sitemap público deles. Sem linha direta, o motor procura uma troca de ônibus e a tela mostra duas passagens, na ordem (Caraguatatuba → São Paulo → Balneário Camboriú). Sem trecho nenhum, não há botão. `data/br/deonibus.json` guarda 1.940 cidades com plano e 1.330 trechos; `npm run data:deonibus` regera, `npm run data:deonibus:check` confere, e o workflow `conferir-onibus.yml` roda a conferência toda terça às 9h.
+- **Datas no texto inicial:** "ida 12/02 e volta 17/02" vira 6 dias, com as duas datas.
+- **Tarde vazia:** vira sugestão com nome e motivo perto da última parada, com "Incluir". Só fica livre quando não há nada curado por perto.
+- **Ponto alto:** uma parada por viagem (uma por cidade na viagem combinada) ganha o selo, de acordo com a categoria.
+- **"Você pediu":** linha no topo com o dia de cada pedido; o que não coube diz o motivo conhecido.
+- **Chegada e volta:** a troca de ônibus soma 2 h de espera estimada; volta de 9 h ou mais vira dia de estrada.
+- **Avisos:** no máximo 2 por dia, o resto em "Mais N dicas" (no PDF saem todos). 27 textos genéricos de Urubici reescritos com fonte. Segurança e estrada vêm primeiro e nunca ficam escondidas (`Day.mustRead`).
+- **Nota:** aparece depois de baixar o PDF; "O que faltou?" só depois da nota.
+- **Revisão (product, ux e travel):** a ideia da tarde repetia lugar de outro dia (agora é escolhida com todos os dias prontos) e não dizia que pet ou acesso não foram conferidos; o ponto alto caía em praia fria; a troca de ônibus não aparecia na lista "Reservar"; gestante recebia bar no pôr do sol; o aviso do Morro da Igreja saía em quem já ia lá. Tudo corrigido, com teste.
+- **Dica do Personalizar:** em celular lento, ela disparava no meio do deslize de volta ao topo (depois de fechar o tour) e se gastava. Agora só conta quando a página para mesmo (`PersonalizeTip.tsx`).
+- **32 perfis simulados de novo, antes das correções da revisão:** média 4,6 e 10 de 32 baixariam o PDF (rodada anterior: 4,5 e 10). Sem melhora mensurável. O que segura a nota: preço de restaurante pela categoria da viagem e não da casa; o motivo da viagem (Oktoberfest, surfe, história) não molda os dias; datas automáticas em feriado ou janeiro chuvoso; orçamento que "cabe" com ingresso caro de fora.
+
 ### 28/12/2026 (4): só links de afiliado no roteiro e ingressos com cupom, fases 1 e 2 (no ar em 28/12)
 
 - **Decisão do tech lead:** o roteiro mostra só link com afiliado nosso, mais Booking, Airbnb e Rentcars. Revoga "os mesmos botões com ou sem parceiro" (04/12). Motivo: ter receita para impulsionar os reels.
@@ -1267,7 +1283,7 @@ Pedido do tech lead: trabalhar os resultados do Search Console sem exportação 
 
 - **Aprovados na Awin (11/12/2026):** Quero Passagem, DeÔnibus e Melhor Seguro. Publisher 3177575; deep link `cread.php?awinmid=<mid>&awinaffid=3177575&ued=<url>` (DeÔnibus 65292, Melhor Seguro 120992). Redirect conferido em 12/12: mantém caminho e query e soma `awc=`, que é o que paga.
 - **Quero Passagem:** aprovado, mas fica desligado (conversão de 0,01%, eCPC zero).
-- **DeÔnibus no lugar da ClickBus** no bloco de ônibus (as duas são marketplace de rodoviária; Buser segue como 2º, outro modelo). O endereço `/passagens-de-onibus/<origem>-para-<destino>` aceita `-todos` só em algumas cidades e dá 404 na forma errada, sem regra e sem lista pública. `npm run data:deonibus` confere uma vez por HTTP os municípios a até 700 km dos destinos e grava `data/br/deonibus.json`; o slug vai no shard da origem (7º campo). Origem sem slug conferido continua com ClickBus. Refazer por trimestre.
+- **DeÔnibus no lugar da ClickBus** no bloco de ônibus (as duas são marketplace de rodoviária; Buser segue como 2º, outro modelo). O endereço `/passagens-de-onibus/<origem>-para-<destino>` aceita `-todos` só em algumas cidades e dá 404 na forma errada, sem regra e sem lista pública. `npm run data:deonibus` confere uma vez por HTTP os municípios a até 700 km dos destinos e grava `data/br/deonibus.json`; o slug vai no shard da origem (7º campo). Origem sem slug conferido continua com ClickBus. Refazer por trimestre. **Trocado em 28/12/2026:** a conferência é por trecho, pelo sitemap público, e aceita uma troca de ônibus (ver o histórico dessa data).
 - **Melhor Seguro:** uma linha só no "Antes de ir", só para origem no Brasil e só na tela (nunca no PDF): "Seguro viagem: opcional… · ★ Cotar no Melhor Seguro", com a nota de parceiro logo abaixo. Busca `/search/2/<ida>/<volta>/<idades>/false/ALL` (2 = Brasil; uma idade por pessoa). Crianças com a idade real; adultos 30 e idosos 60 porque não perguntamos idade de adulto, e o texto pede para conferir as idades lá. Nunca vira item de "Reservar sua viagem".
 - **Revisão sobre o resultado (ux-critic e product-critic, 12/12/2026):** o texto do seguro passou a dizer a idade suposta ("Na cotação, ajuste as idades: usamos 30 anos para adultos e 60 para idosos"), porque o Melhor Seguro conta as pessoas pela lista de idades e não aceita adulto sem idade; o link foi para uma linha própria, com área de toque maior. A DeÔnibus fica no lugar da ClickBus (mesmo papel de marketplace; a ordem "marketplace, depois Buser" não mudou), mas a dúvida de confiança (marca menos conhecida) se decide pelo clique: comparar `reserva onibus-deonibus` × `onibus-buser` em `npm run metrics` por 2 semanas de tráfego e, se a DeÔnibus perder por larga margem, voltar a ClickBus ou inverter. `data:deonibus` é trimestral, junto com o Foursquare.
 - **Conferido pelo tech lead (12/12/2026):** no celular, São Paulo → Florianópolis de ônibus abriu a busca da DeÔnibus com origem, destino e datas corretas.

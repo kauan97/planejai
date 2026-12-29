@@ -51,6 +51,8 @@ type PlaceRule = {
   pet?: boolean;
   /** With `pet`: the source says no animals at all (not "ask first"). */
   banned?: true;
+  /** Silent when one of these places is already in the trip ("want to see it too?" about a stop of the same trip). */
+  unlessInTrip?: string[];
   /** Months (1-12) when the extra sentence applies. */
   months?: number[];
   /**
@@ -211,6 +213,7 @@ export const PLACE_RULES: PlaceRule[] = [
     // The same day of the "Serra leste": people expect the Morro da Igreja and must know why it is not a stop.
     id: "corvo-branco-morro-da-igreja",
     places: ["serra-corvo-branco"],
+    unlessInTrip: ["morro-da-igreja", "morro-da-igreja-1010835049"],
     text: {
       pt: "Quer ver também o Morro da Igreja, com a Pedra Furada? Ele fica nesta região e precisa de agendamento por veículo com o Parque Nacional de São Joaquim: confirme com o parque uma semana antes.",
       es: "¿Querés ver también el Morro da Igreja, con la Pedra Furada? Queda en esta zona y requiere reserva por vehículo con el Parque Nacional de São Joaquim: confirmá con el parque una semana antes.",
@@ -417,9 +420,9 @@ export function tripNotices(ctx: TripNoticeContext, lang: Lang): TripNotice[] {
 export const petBanned = (placeId: string): boolean => PLACE_RULES.some((r) => r.banned && r.places.includes(placeId));
 
 /** Notes for one stop (joined in order: the road, then the winter sentence). */
-export function placeNotes(placeId: string, opts: { month: number; pet: boolean; start: string }, lang: Lang): string[] {
+export function placeNotes(placeId: string, opts: { month: number; pet: boolean; start: string; tripPlaces?: ReadonlySet<string> }, lang: Lang): string[] {
   const rules = PLACE_RULES.filter(
-    (r) => r.places.includes(placeId) && (!r.pet || opts.pet) && (!r.months || r.months.includes(opts.month)) && (!r.season || !inSeason(r.season, opts.start)) && (!r.validUntil || opts.start <= r.validUntil),
+    (r) => r.places.includes(placeId) && (!r.pet || opts.pet) && !r.unlessInTrip?.some((id) => opts.tripPlaces?.has(id)) && (!r.months || r.months.includes(opts.month)) && (!r.season || !inSeason(r.season, opts.start)) && (!r.validUntil || opts.start <= r.validUntil),
   );
   return rules.length ? [rules.map((r) => r.text[lang]).join(" ")] : [];
 }

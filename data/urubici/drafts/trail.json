@@ -507,7 +507,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Trilha perto do centro de Urubici, boa para uma caminhada de meio período."
+      "Trilha perto do centro de Urubici. Confirme o acesso antes de ir."
     ],
     "description": null,
     "facts": {},
@@ -533,7 +533,7 @@
         "fetched_at": "2026-11-09"
       }
     ],
-    "updated_at": "2026-11-09",
+    "updated_at": "2026-12-28",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",

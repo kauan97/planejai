@@ -418,9 +418,9 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const opened = await b.until(`!document.querySelector("#dia-2")?.className.includes("dayCollapsed") && !document.querySelector("#dia-2 [inert]")`);
     return { ok: opened, detail: opened ? "aberto" : "continua recolhido" };
   });
-  await check(b, "Celular: Resumo e Orçamento fechados com uma linha", async () => ({
-    ok: (await b.ev(`document.querySelector("#resumo")?.className.includes("sectionCollapsed") && document.querySelector("#orcamento")?.className.includes("sectionCollapsed")`)) === true,
-    detail: await b.ev(`document.querySelector("#orcamento [class*=sectionPeek]")?.innerText.replace(/\n/g, " ") ?? ""`),
+  // Since 28/12/2026 both sections are open on phones too: only the weather and the split stay behind a tap.
+  await check(b, "Celular: Resumo e Orçamento já abertos", async () => ({
+    ok: (await b.ev(`["resumo", "orcamento"].every((id) => { const e = document.getElementById(id); return e && e.offsetHeight > 100 && !e.className.includes("Collapsed") && !e.querySelector("[class*=sectionPeek][aria-expanded=false]"); })`)) === true,
   }));
   const beforeSwap = await names();
   await b.until(`!!${day2}?.querySelector("a[title^=Trocar]")`, 15000);
@@ -540,7 +540,8 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   // The Resumo starts closed on phones (07/12/2026): open it, as the traveler would, before "Informar".
   await b.ev(`document.querySelector("#resumo [class*=sectionPeek][aria-expanded=false]")?.click()`);
   await wait(300);
-  await b.ev(click("Informar"));
+  // Exact text: "Informar horário" (hidden in each stop menu) comes first on the page.
+  await b.ev(`[...document.querySelectorAll("button, a")].find((x) => x.textContent.trim() === "Informar" && x.offsetWidth)?.click()`);
   await wait(400);
   await b.ev(`document.querySelector("form details")?.setAttribute("open", "")`);
   await b.ev(setField("form details textarea", "Seu voo está confirmado!\nIda - 22/03/2027\nAD 4567 Campinas (VCP) → Florianópolis (FLN)\nPartida 10:15  Chegada 11:35\nVolta - 25/03/2027\nAD 4568 Florianópolis (FLN) → Campinas (VCP)\nPartida 18:40  Chegada 20:00"));
@@ -668,7 +669,7 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     // Forward: never the trip from before the changes.
     await b.ev("history.forward()");
     await wait(1500);
-    const kept = (await b.ev("location.search")) === marked && !(await b.ev(open));
+    const kept = await b.until(`location.search === ${JSON.stringify(marked)} && !(${open})`, 8000);
     return { ok: applied && closed && kept && hidden && back, detail: JSON.stringify({ applied, closed, kept, hidden, back, entradas: (await b.ev("history.length")) - depth }) };
   });
   // 07/12: Personalizar has "Quanto gastar" with a live verdict.
@@ -824,10 +825,10 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: a === "_blank", detail: `target ${a}` };
   });
   await check(b, "Roteiro: Esse roteiro ajudou? sempre no fim, e abre o comentário depois da nota", async () => {
-    const shown = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`, 5000);
+    const shown = await b.until(`!!document.querySelector("[data-qa-feedback=page]")`, 5000);
     if (!shown) return { ok: false, detail: "a caixa de avaliação não está no fim do roteiro" };
-    await b.ev(`(() => { const s = document.querySelector("[aria-labelledby=avaliar-titulo]"); s?.scrollIntoView({ block: "center" }); s?.querySelector("button[aria-label='Nota 4 de 5']")?.click(); })()`);
-    const ok = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo] textarea")`, 5000);
+    await b.ev(`(() => { const s = document.querySelector("[data-qa-feedback=page]"); s?.scrollIntoView({ block: "center" }); s?.querySelector("button[aria-label='Nota 4 de 5']")?.click(); })()`);
+    const ok = await b.until(`!!document.querySelector("[data-qa-feedback=page] textarea")`, 5000);
     await b.shot("roteiro-avaliar");
     return { ok, detail: ok ? "nota 4, comentário aberto" : "sem o campo de comentário" };
   });

@@ -121,9 +121,12 @@ describe("Urubici: no car, older travelers, rural lodging", () => {
     }
   });
 
-  it("says when the dinner is far from a rural lodging", () => {
-    const stops = days(trip({ dias: 5, categoria: "luxo", ocasiao: "honeymoon" }), "refugio").flatMap((d) => d.stops.filter((s) => s.slot === "dinner"));
-    expect(stops.length).toBeGreaterThan(0);
-    for (const s of stops) if (["manali-bistro", "semola"].includes(s.place.id)) expect(s.notes.join(" ")).toMatch(/pousada serve jantar/);
+  // Once per trip (28/12/2026): the same warning on every night read as "everything is far".
+  it("says once when the dinner is far from a rural lodging", () => {
+    const dinners = days(trip({ dias: 5, categoria: "luxo", ocasiao: "honeymoon" }), "refugio").flatMap((d) => d.stops.filter((s) => s.slot === "dinner"));
+    expect(dinners.length).toBeGreaterThan(0);
+    const far = dinners.filter((s) => ["manali-bistro", "semola"].includes(s.place.id));
+    const warned = dinners.filter((s) => /pousada serve jantar/.test(s.notes.join(" ")));
+    expect(warned).toHaveLength(far.length ? 1 : 0);
   });
 });

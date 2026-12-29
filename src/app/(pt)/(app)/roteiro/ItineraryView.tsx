@@ -40,6 +40,7 @@ import {
   pinsOf,
   roleFor,
   setSlotPins,
+  ideaPins,
   buildVersions,
   categoryLabel,
   dayRouteUrl,
@@ -105,6 +106,7 @@ import { tripQuery } from "@/prototype/query";
 import { byTunePriority, toggleOption, tunePriority, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
 import type { TripParams } from "@/prototype/params";
 import { destinoOf } from "@/prototype/recommend";
+import { asked, type Asked } from "@/prototype/asked";
 import { tripBrief } from "@/prototype/brief";
 import { Icon, type IconName } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
@@ -125,7 +127,6 @@ import {
   carPickupCity,
   esimLinks,
   insuranceLinks,
-  DEONIBUS_DESTINATIONS,
   roomsFor,
   stayLinks,
   tripLinks,
@@ -226,6 +227,8 @@ const TUNE_ENTRY = "roteiroTune";
 type BookItem = {
   text: string;
   links: BookingLink[];
+  /** What the buttons cannot say (two tickets, another starting city). */
+  hint?: string;
   /** Insurance is never a booking item: optional, one line in "Antes de ir". */
   kind: Exclude<OfferKind, "seguro" | "passeio">;
   booked: boolean;
@@ -362,16 +365,18 @@ function BookChecklist({
                   )}
                 </span>
               </div>
+              {item.hint && !isDone && <p className={`${s.tiny} ${s.muted} ${s.bookHint}`}>{item.hint}</p>}
               <div className={s.bookActions}>
                 {!isDone &&
                   item.links
                     .slice(0, 2)
-                    .map((l) => (
+                    .map((l, i, shown) => (
                       <OfferLink
-                        key={l.id}
+                        key={l.url}
                         link={l}
                         kind={item.kind}
-                        className={s.offerBtn}
+                        className={l.route ? `${s.offerBtn} ${s.bookTicket}` : s.offerBtn}
+                        text={l.route ? () => t.offers.ticket(i + 1, shown.length, l.route!) : undefined}
                         star
                         where="lista"
                       />
@@ -943,6 +948,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       ]
     : catalogOf(destino);
   // Requests that did not fit show in Ideias too, marked, ready to go into a day.
+  // A marriage proposal is a surprise: only the stop itself says it, never the top of the screen.
+  const edited = Boolean(one("fixo") || one("pular"));
+  const asks = asked(trip, itinerary, { edited }).filter((a) => a.key !== "proposal");
   const unplacedIds = itinerary.unplaced.map((u) => u.id);
   const ideaPlaces = [...new Set([...ideias, ...unplacedIds])]
     .map((id) => catalog.find((c) => c.id === id))
@@ -1177,6 +1185,14 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     const q = stayQuery(`${name}, ${town}`);
     return q ? (withPartners(stayLinks(q).slice(0, 1))[0] ?? null) : null;
   };
+  const busPlan = origin.buses?.[destino];
+  /** What the bus buttons cannot say: two tickets, another starting city, or a last stretch not sold online. */
+  const busHint =
+    version.arrival.mode !== "bus" || !/^[A-Z]{2}$/.test(origin.region)
+      ? null
+      : busPlan
+        ? I.busHint(busPlan, localOriginName(origin.name, lang), destination.name)
+        : I.busNotOnline(localOriginName(origin.name, lang));
   // Ticket already booked ("Já tenho reserva": arrival/departure times known): no ticket search.
   const arrivalOffers: BookingLink[] =
     !first || !last || trip.chega || trip.parte
@@ -1204,7 +1220,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                   toUf: "SC",
                   depart: first.date,
                   back: last.date,
-                  deonibus: { from: origin.deonibus, to: DEONIBUS_DESTINATIONS[destino] },
+                  plan: busPlan,
                 })
               : [],
         );
@@ -1561,6 +1577,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           {
             text: I.checkBus(hubName(lang, destino, "bus")),
             links: arrivalOffers,
+            // The buttons are here too: whoever buys from the list must know about the change of bus (ux-critic, 28/12/2026).
+            hint: trip.chega || trip.parte ? undefined : (busHint ?? undefined),
             kind: "onibus" as const,
             booked: Boolean(trip.chega),
           },
@@ -1819,7 +1837,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
             </span>
             {/* Which stops they are is in the budget: one tap away. */}
             {(costs.unpriced?.length ?? 0) > 0 && (
-              <a href="#orcamento" className={`${s.linkBtn} ${s.tiny}`} >
+              <a href="#orcamento" className={`${s.linkBtn} ${s.linkBtnTiny}`}>
                 {t.suggestions.unpriced(costs.unpriced!.length)}
               </a>
             )}
@@ -1928,26 +1946,10 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           {wide && modeRow}
           {/* After any edit, one quiet line to go back (the toast with the same link leaves after a few seconds). */}
 
-          {/* "Não quero perder" that did not fit: said once, with the way to put them in a day. */}
-          {itinerary.unplaced.length > 0 &&
-            !viewOnly &&
-            daysReady &&
-            !(!wide && view === "map") && (
-              <p
-                className={`${s.small} ${s.noteText} ${s.noPrint}`}
-                role="status"
-                style={{ margin: 0 }}
-              >
-                <Icon name="alert" size={14} />{" "}
-                {I.unplaced(
-                  itinerary.unplaced.map((u) => u.name).join(", "),
-                  itinerary.unplaced.length,
-                )}{" "}
-                <a href="#ideias" className={s.linkBtn}>
-                  {I.seeIdeas}
-                </a>
-              </p>
-            )}
+          {/* What they asked for, first thing: the day of each ask, or why it is out (28/12/2026). */}
+          {!viewOnly && daysReady && !(!wide && view === "map") && (
+            <AskedLines items={asks} ideas={itinerary.unplaced.length > 0} />
+          )}
 
           {/* Phones: days 2+ start as a preview; one switch opens them all (remembered for the visit). */}
           {itinerary.days.length > 1 && view === "list" && !tuneOpen && (
@@ -2086,19 +2088,28 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                             {I.rainChance(Math.round(day.rainChance * 100))}
                           </span>
                         ) : null}
-                        {day.tips.map((tip) => (
-                          <span key={tip}>
-                            <Icon
-                              name={
-                                tip === T.tips.sunset(day.sunset)
-                                  ? "sunset"
-                                  : "lightbulb"
-                              }
-                              size={15}
-                            />
-                            {tip}
-                          </span>
-                        ))}
+                        {(() => {
+                          // Two at a glance, the rest behind a tap (28/12/2026: up to five per day read as noise). The PDF prints all.
+                          const line = (tip: string) => (
+                            <span key={tip}>
+                              <Icon name={tip === T.tips.sunset(day.sunset) ? "sunset" : "lightbulb"} size={15} />
+                              {tip}
+                            </span>
+                          );
+                          const glance = Math.max(TIPS_SHOWN, day.mustRead);
+                          const shown = day.tips.length > glance + 1 ? glance : day.tips.length;
+                          return (
+                            <>
+                              {day.tips.slice(0, shown).map(line)}
+                              {day.tips.length > shown && (
+                                <details className={s.moreTips} data-qa-more-tips="">
+                                  <summary>{I.moreTips(day.tips.length - shown)}</summary>
+                                  <div>{day.tips.slice(shown).map(line)}</div>
+                                </details>
+                              )}
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
 
@@ -2439,6 +2450,41 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                           </div>
                         );
                       })}
+                      {day.idea && (
+                        // Same order as the lunch: after it in the DOM, so it sits between the lunch and the next stop.
+                        <div
+                          className={s.freeSlot}
+                          style={{ order: day.slots.indexOf("lunch") }}
+                          data-qa-idea
+                        >
+                          <span>
+                            <strong>{I.ideaAfternoon}</strong>
+                            <br />
+                            {I.ideaLine(
+                              day.idea.name,
+                              day.idea.kind,
+                              day.idea.km < 0.15
+                                ? null
+                                : day.idea.km.toFixed(1).replace(".", ","),
+                            )}
+                            {day.idea.note && (
+                              <>
+                                <br />
+                                {day.idea.note}
+                              </>
+                            )}
+                          </span>
+                          {!viewOnly && (
+                            <StateLink
+                              className={`${s.linkBtn} ${s.noPrint}`}
+                              href={editHref(ideaPins(itinerary, dayIndex))}
+                              aria-label={I.ideaAddLabel(day.idea.name)}
+                            >
+                              {I.ideaAdd}
+                            </StateLink>
+                          )}
+                        </div>
+                      )}
                       {!day.stops.length && !day.free.length && (
                         <p className={s.muted}>
                           {dayIndex === 0 && itinerary.travel.outbound
@@ -2602,6 +2648,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                               itinerary.departure.leaveAt,
                               vehicle,
                               itinerary.departure.rideFrom,
+                            )}{" "}
+                            {!viewOnly && (
+                              <button
+                                type="button"
+                                className={`${s.linkBtn} ${s.noPrint}`}
+                                onClick={editTravel}
+                              >
+                                {I.setTime}
+                              </button>
                             )}
                           </p>
                         ) : (
@@ -3052,9 +3107,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       ? I.searchFlights
                       : I.searchBus
                   }
+                  hint={busHint || undefined}
                   links={arrivalOffers}
                   kind={version.arrival.mode === "flight" ? "voo" : "onibus"}
                 />
+              )}
+              {busHint && !arrivalOffers.length && !trip.chega && !trip.parte && (
+                <p className={`${s.small} ${s.muted} ${s.noPrint}`} style={{ margin: 0 }}>
+                  {busHint}
+                </p>
               )}
               {carOffers.length > 0 && (
                 <Offers
@@ -3421,16 +3482,21 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       {item.kind && item.links.length > 0 && !viewOnly && (
                         // One discreet shortcut after the item: our partner when the item has one, else the first option.
                         <span className={`${s.noPrint} ${s.offerShortcutWrap}`}>
-                          {" · "}
-                          <OfferLink
-                            link={
-                              item.links.find((l) => l.affiliate) ??
-                              item.links[0]!
-                            }
-                            kind={item.kind}
-                            className={s.offerShortcut}
-                            text={t.offers.reserveAt}
-                          />
+                          {/* A trip with a change of bus needs every ticket, not one of them. */}
+                          {(item.links[0]!.route
+                            ? item.links
+                            : [item.links.find((l) => l.affiliate) ?? item.links[0]!]
+                          ).map((l, i) => (
+                            <Fragment key={l.url}>
+                              {" · "}
+                              <OfferLink
+                                link={l}
+                                kind={item.kind!}
+                                className={s.offerShortcut}
+                                text={l.route ? () => t.offers.ticket(i + 1, item.links.length, l.route!) : t.offers.reserveAt}
+                              />
+                            </Fragment>
+                          ))}
                         </span>
                       )}
                     </span>
@@ -3561,10 +3627,11 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
         }
         doorToDoor={doorToDoor}
         checklist={checklist}
-        regionLabel={(id, dayIndex = 0) =>
-          regionLabelOf(dayDest(dayIndex), id, lang)
+        regionLabel={(id, dayIndex = 0, placeId) =>
+          regionLabelOf(placeId ? destOf(placeId) : dayDest(dayIndex), id, lang)
         }
         detailed={detailed}
+        edited={edited}
       />
     </div>
   );
@@ -3582,6 +3649,65 @@ const priceText = (tag: PriceTag, T: DomainText) =>
  * the budget and the checklist. No photos (they lazy-load and do not help offline), no edit controls.
  */
 /** The seats the kids need by age (bebê-conforto, cadeirinha, assento de elevação), joined with " / ". */
+const ASKED_SHOWN = 3;
+/** Tips of a day that stay in sight; one more alone never hides behind a tap. */
+const TIPS_SHOWN = 2;
+/** "Você pediu": each ask with a link to its day; what did not fit says why. Nothing asked, nothing shown. */
+function AskedLines({ items, ideas }: { items: Asked[]; ideas: boolean }) {
+  const { t, lang } = useI18n();
+  const I = t.itinerary;
+  const B = textOf(lang).brief;
+  if (!items.length) return null;
+  const found = items.filter((a) => a.days.length);
+  const missing = items.filter((a) => !a.days.length);
+  const row = (list: Asked[]) =>
+    list.map((a, i) => (
+      <Fragment key={a.key}>
+        {i > 0 && " · "}
+        {a.label} (
+        {a.everyDay
+          ? B.everyDay
+          : a.days.map((d, j) => (
+              <Fragment key={d.n}>
+                {j > 0 && ", "}
+                <a href={`#parada-${d.n}-${d.slot}`} className={s.linkBtn}>
+                  {I.askedDay(d.n)}
+                </a>
+              </Fragment>
+            ))}
+        )
+      </Fragment>
+    ));
+  return (
+    <div className={`${s.asked} ${s.noPrint}`} data-qa-asked="">
+      {found.length > 0 && (
+        <p>
+          <strong>{I.asked}</strong> {row(found.slice(0, ASKED_SHOWN))}
+        </p>
+      )}
+      {found.length > ASKED_SHOWN && (
+        <details>
+          <summary>{I.askedMore(found.length - ASKED_SHOWN)}</summary>
+          <p>{row(found.slice(ASKED_SHOWN))}</p>
+        </details>
+      )}
+      {missing.length > 0 && (
+        <p className={s.noteText} role="status">
+          <strong>{I.askedMissing}</strong> {missing.map((a) => `${a.label} (${a.reason})`).join(" · ")}
+          {ideas && (
+            <>
+              {" "}
+              <a href="#ideias" className={s.linkBtn}>
+                {I.seeIdeas}
+              </a>
+            </>
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function carSeats(
   ages: readonly number[],
   S: UiText["itinerary"]["seats"],
@@ -3656,6 +3782,7 @@ function PrintView({
   checklist,
   regionLabel,
   detailed,
+  edited,
 }: {
   trip: TripParams;
   itinerary: Itinerary;
@@ -3668,8 +3795,10 @@ function PrintView({
   arrivalText: string | null;
   doorToDoor: number;
   checklist: string[];
-  regionLabel: (id: string, dayIndex?: number) => string;
+  /** With a place, the city is the place's own (the moving day of a combined trip has two). */
+  regionLabel: (id: string, dayIndex?: number, placeId?: string) => string;
   detailed: boolean;
+  edited: boolean;
 }) {
   const pCombo =
     "combo" in itinerary ? (itinerary as ComboItinerary).combo : null;
@@ -3735,7 +3864,7 @@ function PrintView({
     : longQr && onlineUrl
       ? { svg: longQr, url: onlineUrl, label: P.openOnline }
       : null;
-  const brief = tripBrief(trip, itinerary);
+  const brief = tripBrief(trip, itinerary, { edited });
   // A generic reason ("Perto da sua hospedagem…", "Mirante para ver o sol se pôr") is printed once, not on every day.
   const seenWhy = new Set<string>();
   return (
@@ -3937,6 +4066,7 @@ function PrintView({
           detailed && day.leaveAt && !(dayIndex === 0 && arrivalPlan)
             ? (sleepsHome ? t.itinerary.leaveHomeAt : t.itinerary.leaveLodging)(day.leaveAt)
             : null,
+          day.idea ? [T.tips.freeAfternoon(day.idea.name, day.idea.kind, day.idea.km), day.idea.note].filter(Boolean).join(". ") : null,
           ...day.tips,
         ].filter((x): x is string => Boolean(x));
         return (
@@ -4006,6 +4136,7 @@ function PrintView({
                         <span className={s.pKind}>
                           {detailed ? `${T.slot[row.stop.slot]} · ` : ""}
                           {kindLabelOf(row.stop.place, lang)}
+                          {row.stop.highlight ? ` · ${t.stop.highlight}` : ""}
                           {row.stop.travel
                             ? P.travel(row.stop.travel.minutes)
                             : ""}
@@ -4065,7 +4196,7 @@ function PrintView({
             {day.rainPlan && (
               <p className={s.pRain}>
                 <strong>{P.ifRain}</strong> {day.rainPlan.name} ·{" "}
-                {own(P.covered(regionLabel(day.rainPlan.region ?? day.region), day.rainFarKm))}
+                {own(P.covered(regionLabel(day.rainPlan.region ?? day.region, dayIndex, day.rainPlan.id), day.rainFarKm))}
               </p>
             )}
             {dayIndex === itinerary.days.length - 1 && itinerary.departure && (
@@ -4295,6 +4426,11 @@ function StopView({
           {stop.requested && (
             <span className={s.requestedBadge}>
               <span aria-hidden>♥</span> {X.requested}
+            </span>
+          )}
+          {stop.highlight && (
+            <span className={s.highlightBadge} title={stop.highlight} data-qa-highlight>
+              <Icon name="sparkles" size={12} /> {X.highlight}
             </span>
           )}
           {place.tags["roteirosc:owner"] && (
@@ -5397,12 +5533,13 @@ function Offers({
       </span>
       {hint && <span className={`${s.small} ${s.muted}`}>{hint}</span>}
       <div className={s.offerRow}>
-        {links.map((l) => (
+        {links.map((l, i) => (
           <OfferLink
-            key={l.id}
+            key={l.url}
             link={l}
             kind={kind}
             className={s.offerBtn}
+            text={l.route ? () => t.offers.ticket(i + 1, links.length, l.route!) : undefined}
             star
           />
         ))}
@@ -5435,7 +5572,7 @@ function OfferLink({
   link: BookingLink;
   kind: OfferKind;
   className: string | undefined;
-  text?: (label: string) => string;
+  text?: ((label: string) => string) | undefined;
   star?: boolean;
   where?: "lista";
   onTap?: (() => void) | undefined;

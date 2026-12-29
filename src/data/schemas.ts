@@ -1130,16 +1130,22 @@ export type OriginsFile = z.infer<typeof OriginsFile>;
 export const AirportsFile = z.object({ sources: z.array(Source).min(1), airports: z.array(Airport).min(1) }).strict();
 export type AirportsFile = z.infer<typeof AirportsFile>;
 /**
- * DeÔnibus search slugs (npm run data:deonibus): the form of each city's URL that their site accepts
- * ("curitiba-pr-todos" or "chapeco-sc"), checked by HTTP. Destinations by our id, origins by IBGE code.
+ * DeÔnibus tickets (npm run data:deonibus): for each city (IBGE code) and destination, the one or two
+ * route pages that exist on their site and had buses on sale when checked. No entry = no button.
  */
 export const DEONIBUS_FILE = "data/br/deonibus.json";
-const DeonibusSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}(?:-todos)?$/);
+const DeonibusSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}(?:-(?:todos|(?:rodoviaria|terminal)[a-z0-9-]*))?$/);
+export const DeonibusPlan = z
+  .object({
+    /** Neighbor city where the trip starts, when the traveler's own sells nothing. */
+    start: z.string().min(2).optional(),
+    legs: z.array(z.object({ from: DeonibusSlug, to: DeonibusSlug, leaves: z.string().min(2), arrives: z.string().min(2), back: z.boolean() }).strict()).min(1).max(2),
+  })
+  .strict();
 export const DeonibusFile = z
   .object({
     sources: z.array(Source).min(1),
-    destinations: z.record(z.string(), DeonibusSlug),
-    origins: z.record(z.string().regex(/^\d{7}$/), DeonibusSlug),
+    plans: z.record(z.string().regex(/^\d{7}$/), z.record(z.string(), DeonibusPlan)),
   })
   .strict();
 export type DeonibusFile = z.infer<typeof DeonibusFile>;

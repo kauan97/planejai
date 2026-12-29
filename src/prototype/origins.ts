@@ -22,9 +22,51 @@ export type Origin = {
   lng: number;
   /** Airports with scheduled flights in the same country within 300 km (straight line), nearest first. */
   airports: { airport: Airport; km: number }[];
-  /** DeÔnibus search slug ("curitiba-pr-todos"), only where data/br/deonibus.json checked one. */
-  deonibus?: string;
+  /** Bus tickets by destination, only where data/br/deonibus.json found buses on sale. */
+  buses?: Record<string, BusPlan>;
 };
+
+/** One bus ticket: the two slugs of its DeÔnibus page, the cities, and whether the way back has a page too. */
+export type BusLeg = { from: string; to: string; leaves: string; arrives: string; back: boolean };
+/** One or two tickets. `start`: the neighbor city where the trip begins, when the traveler's own sells nothing. */
+export type BusPlan = { start?: string; legs: BusLeg[] };
+/** Bus plans packed for the browser: each origin row points into `plans`, plans into `legs`, legs into `stops`. */
+export type BusTable = {
+  to: string[];
+  stops: [slug: string, city: string][];
+  legs: [from: number, to: number, back: 0 | 1][];
+  plans: { start?: string; legs: number[] }[];
+};
+export const emptyBusTable = (to: string[]): BusTable => ({ to, stops: [], legs: [], plans: [] });
+
+/** Adds the plans of one origin to the table and returns its row: the plan of each destination, -1 = none. */
+export function packBuses(table: BusTable, buses: Record<string, BusPlan>): number[] {
+  const put = <T>(list: T[], item: T) => {
+    const key = JSON.stringify(item);
+    const at = list.findIndex((x) => JSON.stringify(x) === key);
+    return at >= 0 ? at : list.push(item) - 1;
+  };
+  return table.to.map((dest) => {
+    const plan = buses[dest];
+    if (!plan) return -1;
+    const legs = plan.legs.map((l) => put(table.legs, [put(table.stops, [l.from, l.leaves]), put(table.stops, [l.to, l.arrives]), l.back ? 1 : 0]));
+    return put(table.plans, plan.start ? { start: plan.start, legs } : { legs });
+  });
+}
+
+export function unpackBuses(table: BusTable, row: number[]): Record<string, BusPlan> {
+  const out: Record<string, BusPlan> = {};
+  row.forEach((at, i) => {
+    const plan = table.plans[at];
+    if (!plan) return;
+    const legs = plan.legs.map((l): BusLeg => {
+      const [from, to, back] = table.legs[l]!;
+      return { from: table.stops[from]![0], to: table.stops[to]![0], leaves: table.stops[from]![1], arrives: table.stops[to]![1], back: back === 1 };
+    });
+    out[table.to[i]!] = plan.start ? { start: plan.start, legs } : { legs };
+  });
+  return out;
+}
 
 /** Same layout as RuntimeOrigins in runtime.ts (tuples keep 5.5k rows small). */
 /** Abroad (E3, data/br/border-routes.json and border-notices.json): only the "ext" shard carries it. */
@@ -40,10 +82,11 @@ export type Abroad = {
 };
 export type OriginShard = {
   abroad?: Abroad;
+  buses?: BusTable;
   airports: [iata: string, city: string, lat: number, lng: number, size: Airport["size"], route: AirportRoute | null][];
   origins: (
     | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][]]
-    | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][], deonibus: string]
+    | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][], buses: number[]]
   )[];
 };
 export type OriginIndex = {
@@ -122,9 +165,9 @@ export function registerOriginShard(key: string, raw: OriginShard): void {
   shards.set(
     key,
     new Map(
-      raw.origins.map(([id, name, region, lat, lng, near, deonibus]) => [
+      raw.origins.map(([id, name, region, lat, lng, near, buses]) => [
         id,
-        { id, name, region, lat, lng, airports: near.map(([i, km]) => ({ airport: airports[i]!, km })), ...(deonibus ? { deonibus } : {}) },
+        { id, name, region, lat, lng, airports: near.map(([i, km]) => ({ airport: airports[i]!, km })), ...(buses && raw.buses ? { buses: unpackBuses(raw.buses, buses) } : {}) },
       ]),
     ),
   );

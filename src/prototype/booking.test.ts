@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { carLinks, carPickupCity, citySlug, DEONIBUS_DESTINATIONS, esimLinks, insuranceLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, ticketLink, tripLinks, withPartners } from "./booking";
+import { carLinks, carPickupCity, citySlug, esimLinks, insuranceLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, ticketLink, tripLinks, withPartners } from "./booking";
 import { AFFILIATES, AWIN_PUBLISHER, PAGE_LINKS, TRAVELPAYOUTS_MARKER, type ProgramId } from "./affiliates";
 import { DEONIBUS_FILE, DeonibusFile } from "../data/schemas";
-import { DESTINATIONS, DESTINATION_IDS } from "../data/destinations";
+import { DESTINATIONS, DESTINATION_IDS, type DestinationId } from "../data/destinations";
+import { cityBase, GATEWAYS } from "../data/import/deonibus-plan";
+import type { BusPlan } from "./origins";
 
 const stay = { place: "Lagoa da Conceição, Florianópolis", city: "Florianópolis", uf: "SC", checkin: "2027-01-22", checkout: "2027-01-25", adults: 2, kidAges: [5, 1, 14], pets: true, rooms: 1 };
 
@@ -24,12 +26,10 @@ describe("Reservar: search links already filled in", () => {
     expect(stayLinks({ ...stay, budgetTravel: true }).some((l) => l.id === "hostelworld")).toBe(false);
   });
 
-  it("builds flight and bus searches", () => {
+  it("builds flight searches", () => {
     const flights = tripLinks({ mode: "flight", from: "GRU", to: "FLN", depart: "2027-01-22", back: "2027-01-25", adults: 2, kidAges: [5] });
     expect(flights[1]!.url).toBe("https://www.skyscanner.com.br/transporte/passagens-aereas/gru/fln/270122/270125/?adultsv2=2&cabinclass=economy&rtn=1&childrenv2=5");
     expect(decodeURIComponent(flights[0]!.url)).toContain("Flights to FLN from GRU on 2027-01-22 through 2027-01-25");
-    const bus = tripLinks({ mode: "bus", fromCity: "São José dos Pinhais", fromUf: "PR", toCity: "Florianópolis", toUf: "SC", depart: "2027-01-22", back: "2027-01-25" });
-    expect(bus[0]!.url).toBe("https://www.clickbus.com.br/onibus/sao-jose-dos-pinhais-pr/florianopolis-sc?departureDate=2027-01-22");
     expect(citySlug("Balneário Camboriú", "SC")).toBe("balneario-camboriu-sc");
   });
 });
@@ -161,25 +161,49 @@ describe("Awin partners (12/12/2026)", () => {
     return { mid: u.searchParams.get("awinmid"), ued: u.searchParams.get("ued")! };
   };
 
-  it("DeÔnibus takes the marketplace place only with both checked slugs, as our Awin deep link", () => {
-    const shown = withPartners(tripLinks({ ...bus, deonibus: { from: "curitiba-pr-todos", to: "florianopolis-sc-todos" } }));
+  const direct: BusPlan = { legs: [{ from: "curitiba-pr-todos", to: "florianopolis-sc-todos", leaves: "Curitiba", arrives: "Florianópolis", back: true }] };
+  const twoTickets: BusPlan = {
+    legs: [
+      { from: "caraguatatuba-sp", to: "sao-paulo-sp-todos", leaves: "Caraguatatuba", arrives: "São Paulo", back: false },
+      { from: "sao-paulo-sp-todos", to: "balneario-camboriu-sc", leaves: "São Paulo", arrives: "Balneário Camboriú", back: true },
+    ],
+  };
+
+  it("a direct route: DeÔnibus as our Awin deep link; Buser waits hidden until it pays us", () => {
+    const shown = withPartners(tripLinks({ ...bus, plan: direct }));
     expect(shown.map((l) => l.id)).toEqual(["deonibus"]);
     const [first] = shown;
+    expect(first!.id).toBe("deonibus");
     expect(first!.affiliate).toBe(true);
     const { mid, ued } = awinTarget(first!.url);
     expect(mid).toBe("65292");
-    expect(ued).toBe("https://deonibus.com/passagens-de-onibus/curitiba-pr-todos-para-florianopolis-sc-todos?departureDate=24%2F12%2F2026&returnDate=31%2F12%2F2026");
-    // A slug missing on either side: ClickBus (hidden while it does not pay us), never a guessed DeÔnibus URL (a 404).
-    for (const deonibus of [{ from: undefined, to: "florianopolis-sc-todos" }, { from: "curitiba-pr-todos", to: undefined }, undefined]) {
-      expect(tripLinks({ ...bus, deonibus })[0]!.id).toBe("clickbus");
-      expect(withPartners(tripLinks({ ...bus, deonibus }))).toEqual([]);
-    }
+    expect(ued).toBe("https://deonibus.com/passagens-de-onibus/curitiba-pr-todos/florianopolis-sc-todos?departureDate=24%2F12%2F2026&returnDate=31%2F12%2F2026");
+    expect(tripLinks({ ...bus, plan: direct })[1]!.id).toBe("buser");
   });
 
-  it("every destination has its checked DeÔnibus slug, the same as data/br/deonibus.json", () => {
-    const file = DeonibusFile.parse(JSON.parse(readFileSync(DEONIBUS_FILE, "utf8")));
-    expect(DEONIBUS_DESTINATIONS).toEqual(file.destinations);
-    for (const id of DESTINATION_IDS) expect(DEONIBUS_DESTINATIONS[id], id).toBeTruthy();
+  it("no direct bus: one button per ticket, and no link at all without a checked plan (Caraguatatuba, 28/12/2026)", () => {
+    const links = withPartners(tripLinks({ ...bus, fromCity: "Caraguatatuba", fromUf: "SP", toCity: "Balneário Camboriú", plan: twoTickets }));
+    expect(links.map((l) => [l.id, l.route])).toEqual([["deonibus", "Caraguatatuba → São Paulo"], ["deonibus", "São Paulo → Balneário Camboriú"]]);
+    expect(awinTarget(links[0]!.url).ued).toBe("https://deonibus.com/passagens-de-onibus/caraguatatuba-sp/sao-paulo-sp-todos?departureDate=24%2F12%2F2026");
+    expect(awinTarget(links[1]!.url).ued).toContain("/sao-paulo-sp-todos/balneario-camboriu-sc?");
+    expect(tripLinks({ ...bus, plan: undefined })).toEqual([]);
+  });
+
+  it("a ticket up to the big station nearby, or from the neighbor city, is not sold as the direct one", () => {
+    expect(tripLinks({ ...bus, toCity: "Bombinhas", plan: direct }).map((l) => l.route)).toEqual(["Curitiba → Florianópolis"]);
+    expect(tripLinks({ ...bus, plan: { start: "Curitiba", ...direct } }).map((l) => l.route)).toEqual(["Curitiba → Florianópolis"]);
+  });
+
+  it("the real data: Caraguatatuba reaches Balneário Camboriú with two tickets; every plan ends at the destination or its gateway", () => {
+    const { plans } = DeonibusFile.parse(JSON.parse(readFileSync(DEONIBUS_FILE, "utf8")));
+    const caragua = plans["3510500"]!["balneario-camboriu"]!;
+    expect(caragua.legs.map((l) => l.arrives)).toEqual(["São Paulo", "Balneário Camboriú"]);
+    for (const [id, byDest] of Object.entries(plans))
+      for (const [dest, plan] of Object.entries(byDest)) {
+        const ends = [cityBase({ name: DESTINATIONS[dest as DestinationId].name, region: "SC" }), ...(GATEWAYS[dest] ?? [])];
+        expect(ends.some((e) => plan.legs.at(-1)!.to.startsWith(e)), `${id} ${dest}`).toBe(true);
+        if (plan.legs.length === 2) expect(plan.legs[0]!.arrives).toBe(plan.legs[1]!.leaves);
+      }
   });
 
   it("Melhor Seguro: Brasil, the trip's dates and one age per traveler (real ages for children)", () => {
