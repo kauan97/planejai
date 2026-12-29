@@ -1,5 +1,35 @@
 [
   {
+    "id": "ingressos-bc",
+    "place": "Balneário Camboriú e Penha",
+    "title": "Vai pra BC nas férias?",
+    "tip": "Um cupom só para várias atrações. Toque no link e escolha a sua.",
+    "sights": [
+      {
+        "id": "parque-unipraias",
+        "title": "Bondinho",
+        "tile": "50% 40%"
+      },
+      {
+        "id": "beto-carrero-world",
+        "title": "Beto Carrero",
+        "tile": "50% 50%"
+      },
+      {
+        "id": "complexo-turistico-cristo-luz",
+        "title": "Cristo Luz",
+        "tile": "50% 0%"
+      },
+      {
+        "id": "barco-pirata-de-balneario-camboriu",
+        "title": "Barco Pirata",
+        "tile": "130 420 760 560"
+      }
+    ],
+    "coupon": "ROTEIROSC",
+    "art": "ingressos-bc-0127e2dce8.jpg"
+  },
+  {
     "id": "fg-big-wheel",
     "place": "Balneário Camboriú",
     "title": "Roda-gigante FG",

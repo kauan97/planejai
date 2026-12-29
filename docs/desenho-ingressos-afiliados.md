@@ -81,6 +81,8 @@ Oferta vencida some da tela pelo aparelho, mas fica no HTML estático até o pr�
 
 **Arte:** feita por nós para cada story. O modelo está em [marketing/posts/stories/ingressos-modelo](marketing/posts/stories/ingressos-modelo): foto real, uma dica útil, o cupom, a etiqueta de publicidade e o espaço livre para a figurinha.
 
+**Arte geral (29/12/2026):** "Vai pra BC nas férias?" mostra quatro atrações e leva a `/ig?via=story-ingressos-bc#ingressos`. Serve para fechar o dia depois de um ou dois stories de atração, sem repetir panfleto. Some do admin se uma das quatro perder o cupom.
+
 **Limite:** a API do Instagram publica story, mas não aceita figurinha de link. Há dois caminhos:
 
 | | Quem publica | Quando usar |

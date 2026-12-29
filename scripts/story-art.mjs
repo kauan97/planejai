@@ -2,6 +2,7 @@
 // sight's data (tours.json), never typed here: no coupon, no art. Writes public/stories/<id>-<hash>.jpg and records the
 // file name and the coupon in the JSON; /admin/stories only shows an art whose coupon is still valid.
 // A sight without a free photo of itself gets a drawing in brand colors, never a photo of another place.
+// An entry with `sights` is a general art: a grid with one tile per sight, all of them under the same coupon.
 // Usage: node scripts/story-art.mjs   (needs Playwright's Chromium; run after changing the JSON or a coupon)
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -47,6 +48,16 @@ const DRAWINGS = {
   },
 };
 
+/** One tile of a general art: the sight's own photo, or its drawing cut around the subject. */
+const tile = (t) =>
+  `<div class="tile" style="background:${t.photo ? `url(${b64(`docs/marketing/stories/${t.photo.file}`, "image/jpeg")}) ${t.tile}/cover no-repeat #000` : DRAWINGS[t.drawing].background}">${t.photo ? "" : `<svg viewBox="${t.tile}" preserveAspectRatio="xMidYMid slice">${DRAWINGS[t.drawing].svg}</svg>`}<b>${esc(t.title)}</b></div>`;
+const backdrop = (s) => {
+  if (s.sights) return `<div class="tiles">${s.sights.map(tile).join("")}</div>`;
+  const fill = s.photo ? `url(${b64(`docs/marketing/stories/${s.photo.file}`, "image/jpeg")}) ${s.photo.position}/cover no-repeat #000` : DRAWINGS[s.drawing].background;
+  return `<div class="bg" style="background:${fill}">${s.photo ? "" : `<svg viewBox="0 0 1080 1920">${DRAWINGS[s.drawing].svg}</svg>`}</div>`;
+};
+const creditOf = (s) => (s.sights ? s.sights.flatMap((t) => (t.photo ? [`${t.title}: ${t.photo.credit}`] : [])).join(" · ") : s.photo?.credit);
+
 const html = (s, coupon) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Inter;font-weight:100 900;src:url(${FONT})}
 *{box-sizing:border-box;margin:0}
@@ -62,14 +73,19 @@ h1{font-size:92px;line-height:1.02;font-weight:900;letter-spacing:-3px;margin:24
 p{font-size:42px;line-height:1.28;font-weight:500;text-wrap:pretty}
 .coupon{margin-top:34px;display:flex;align-items:center;gap:26px;border:5px dashed #ffc861;border-radius:26px;padding:22px 32px;background:#063a59cc}
 .coupon small{font-size:34px;font-weight:600;line-height:1.15}.coupon b{font-size:64px;font-weight:900;color:#ffc861;letter-spacing:2px;margin-left:auto}
-.credit{position:absolute;left:72px;top:372px;font-size:22px;opacity:.85}
+.credit{position:absolute;left:72px;right:72px;top:372px;font-size:22px;opacity:.85}
+.tiles{position:absolute;left:72px;right:72px;top:392px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{position:relative;height:250px;border-radius:26px;overflow:hidden}.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,40,62,0) 45%,rgba(5,40,62,.88))}
+.tile b{position:absolute;left:22px;right:22px;bottom:16px;z-index:1;font-size:35px;font-weight:800;line-height:1.1}
+.tiles~.credit{top:922px;font-size:18px;line-height:1.3}
 </style>
-<div class="bg" style="background:${s.photo ? `url(${b64(`docs/marketing/stories/${s.photo.file}`, "image/jpeg")}) ${s.photo.position}/cover no-repeat #000` : DRAWINGS[s.drawing].background}">${s.photo ? "" : `<svg viewBox="0 0 1080 1920">${DRAWINGS[s.drawing].svg}</svg>`}</div>
+${backdrop(s)}
 ${s.photo ? '<div class="shade"></div>' : ""}
 <div class="top"><span><img src="${OWL}">@roteiro_sc</span><span class="ad">Publicidade · link de afiliado</span></div>
 <div class="main"><span class="kicker">${esc(s.place)}</span><h1>${esc(s.title)}</h1><p>${esc(s.tip)}</p>
 <div class="coupon"><small>Desconto no ingresso<br>com o cupom</small><b>${esc(coupon)}</b></div></div>
-${s.photo ? `<div class="credit">Foto: ${esc(s.photo.credit)}</div>` : ""}`;
+${creditOf(s) ? `<div class="credit">${s.sights ? "Fotos" : "Foto"}: ${esc(creditOf(s))}</div>` : ""}`;
 
 const couponOf = new Map(
   TOURS.flatMap((f) => {
@@ -84,13 +100,16 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const s of stories) {
-    const coupon = couponOf.get(s.id);
-    if (!coupon) throw new Error(`${s.id}: sem cupom em tours.json`);
-    await page.setContent(html(s, coupon), { waitUntil: "load" });
+    const coupons = new Set((s.sights?.map((t) => t.id) ?? [s.id]).map((id) => couponOf.get(id)));
+    const [coupon] = coupons;
+    if (!coupon || coupons.size > 1) throw new Error(`${s.id}: sem cupom único em tours.json`);
+    const sights = s.sights?.map((t) => ({ ...stories.find((x) => x.id === t.id), ...t }));
+    await page.setContent(html({ ...s, sights }, coupon), { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     const box = await page.evaluate(() => {
       const r = (q) => document.querySelector(q).getBoundingClientRect();
-      return { top: r(".main").top, brand: r(".top").bottom, inner: document.querySelector(".coupon").scrollWidth - document.querySelector(".coupon").clientWidth };
+      const above = document.querySelector(".tiles") ? r(".credit").bottom - 20 : r(".top").bottom;
+      return { top: r(".main").top, brand: above, inner: document.querySelector(".coupon").scrollWidth - document.querySelector(".coupon").clientWidth };
     });
     if (box.top < box.brand + 40 || box.inner > 0) throw new Error(`${s.id}: o texto não cabe na arte`);
     const jpg = await page.screenshot({ type: "jpeg", quality: 88 });
