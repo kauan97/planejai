@@ -5,7 +5,9 @@ import {
   addTransitionType,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   useTransition,
 } from "react";
@@ -83,6 +85,21 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
         : needsExtras
           ? "loading"
           : "ready";
+
+  // The itinerary always opens at the top (tech lead, 29/12/2026): a reload, a Back or a long screen before it left the
+  // page down at the footer. Once per opening, so a swap never moves the page; a link to a stop (#parada-…) still jumps to it.
+  useLayoutEffect(() => {
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = "auto";
+    };
+  }, []);
+  const opened = useRef(false);
+  useLayoutEffect(() => {
+    if (state !== "ready" || opened.current) return;
+    opened.current = true;
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [state]);
 
   useEffect(() => {
     document.title = `${itineraryTitle(raw, t)} | Roteiro SC`;

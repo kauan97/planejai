@@ -1,0 +1,70 @@
+[
+  {
+    "id": "artesano-pizza-bar-santa-monica",
+    "range": {
+      "min": 68,
+      "max": 82,
+      "currency": "BRL"
+    },
+    "basis": "main_dish",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://artesanopizzabar.com.br/cardapio/",
+        "fetched_at": "2026-12-29"
+      }
+    ],
+    "measured_at": "2026-12-29"
+  },
+  {
+    "id": "caprese-floripa",
+    "range": {
+      "min": 99,
+      "max": 146,
+      "currency": "BRL"
+    },
+    "basis": "main_dish",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.caprese.com.br/",
+        "fetched_at": "2026-12-29"
+      }
+    ],
+    "measured_at": "2026-12-29"
+  },
+  {
+    "id": "galeto-da-mamma",
+    "range": {
+      "min": 99,
+      "max": 109,
+      "currency": "BRL"
+    },
+    "basis": "fixed_price",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://galetodamamma.com.br/cardapio",
+        "fetched_at": "2026-12-29"
+      }
+    ],
+    "measured_at": "2026-12-29"
+  },
+  {
+    "id": "restaurante-il-caravaggio",
+    "range": {
+      "min": 97,
+      "max": 153,
+      "currency": "BRL"
+    },
+    "basis": "main_dish",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://ilcaravaggio.com.br/wp-content/uploads/2026/05/cardapio-online.pdf",
+        "fetched_at": "2026-12-29"
+      }
+    ],
+    "measured_at": "2026-09-04"
+  }
+]

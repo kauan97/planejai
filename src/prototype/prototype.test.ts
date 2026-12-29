@@ -331,22 +331,23 @@ describe("per-item prices", () => {
   const version = buildVersions(t)[0]!;
   const stops = buildItinerary(t, version, { today: "2026-11-06" }).days.flatMap((d) => d.stops);
 
-  it("states facts as free and flags every range as an example estimate", () => {
+  it("states facts as free and flags every range without a source as an estimate", () => {
     for (const stop of stops) {
       const tag = placePrice(stop.place, version.category);
       if (stop.place.kind === "beach") expect(tag.kind).toBe("free");
       if (tag.kind === "range") {
-        expect(tag.example).toBe(true);
+        expect(tag.example).toBe(!tag.source);
         expect(tag.max).toBeGreaterThanOrEqual(tag.min);
       }
     }
   });
 
-  it("prices restaurants by category and the flight per person", () => {
+  it("prices a restaurant the same in any category and the flight per person", () => {
     const restaurant = stops.find((s) => s.place.kind === "restaurant")!.place;
     const eco = placePrice(restaurant, "economico");
     const lux = placePrice(restaurant, "luxo");
-    expect(eco.kind === "range" && lux.kind === "range" && lux.min > eco.max).toBe(true);
+    expect(eco.kind).toBe("range");
+    expect(lux).toEqual(eco);
     const flight = arrivalPrice(t, version);
     expect(flight).toMatchObject({ kind: "range", unit: "ida e volta, por pessoa" });
     expect(lodgingPrice("conforto")).toMatchObject({ kind: "range", unit: "por noite" });

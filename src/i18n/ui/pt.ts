@@ -742,6 +742,7 @@ export const ui = {
     moreWarnings: (n: number) => (n === 1 ? "Mais 1 aviso" : `Mais ${n} avisos`),
     photo: "Ver foto",
     hoursOnly: "Horário",
+    priceOnly: "Sobre o preço",
     photoCredit: "Crédito da foto",
     photoBy: (author: string) => `Foto: ${author} ·`,
     option: (n: number, total: number) => `opção ${n} de ${total}`,

@@ -50,6 +50,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 29/12/2026 | Sem mudança de nota | Preço do restaurante passou a ser da casa (0% das refeições mudam de preço com a categoria; antes, 95%), com fonte em 8 casas; evitar cozinha vale em toda refeição; preferências guardadas por 3 h; roteiro abre no topo. No Motor, "80 perfis dentro do orçamento" segue 0,5: agora 4 passam do teto (p11, p25, p29, p43) |
 | 28/12/2026 | Sem mudança de nota | 32 usuários simulados em 3 rodadas (média 3,7 → 4,5; baixariam o PDF 4 → 10), limpeza do código e Lighthouse das páginas. Perfil simulado não conta no critério de teste com pessoas |
 | 27/12/2026 | Sem mudança de nota | Tour do roteiro com 3 passos na 1ª visita (trocar, personalizar, PDF); o completo fica no Ajuda |
 | 27/12/2026 | Sem mudança de nota | 1º reel (21) público no YouTube, no Facebook e no TikTok; reel novo usa um vídeo só para as quatro redes |

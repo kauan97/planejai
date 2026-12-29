@@ -49,6 +49,9 @@ export default function PrivacyPage() {
           <li>
             <strong>Sua localização</strong>, se você tocar em “usar minha localização”, serve só para achar a sua cidade de origem: o ponto (arredondado) vai ao serviço de endereços do OpenStreetMap (Nominatim), que responde o município. Não guardamos.
           </li>
+          <li>
+            <strong>Preferências do Personalizar</strong> (comida, horários, o que evitar) ficam neste navegador por 3 horas depois da última mudança, para não se perderem se você voltar às perguntas.
+          </li>
           <li>Tema claro ou escuro, o aviso de idioma e o código do aparelho da contagem de uso (veja abaixo) também ficam no navegador.</li>
         </ul>
         <p>Para apagar tudo, use “Remover” em Minhas viagens ou limpe os dados do site no seu navegador.</p>

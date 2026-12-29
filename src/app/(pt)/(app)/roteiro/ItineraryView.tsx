@@ -103,6 +103,7 @@ import { useI18n } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
 import type { UiText } from "@/i18n/ui/pt";
 import { tripQuery } from "@/prototype/query";
+import { rememberTune, tuneSignature } from "@/prototype/tune-memory";
 import { byTunePriority, toggleOption, tunePriority, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
 import type { TripParams } from "@/prototype/params";
 import { destinoOf } from "@/prototype/recommend";
@@ -1023,6 +1024,14 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       setTuneRebuilt((n) => n + 1);
     }
   }, [tripKey]);
+  // What Personalizar changed (or "Desfazer" undid) stays for the next itinerary; a link only opened keeps nothing.
+  const tuneKept = useRef(tuneSignature(trip));
+  useEffect(() => {
+    const now = tuneSignature(trip);
+    if (viewOnly || now === tuneKept.current) return;
+    tuneKept.current = now;
+    rememberTune(trip);
+  }, [tripKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const draftTrip = tuneDraft
     ? withLang(decodeTrip(new URL(tuneDraft, "http://x").searchParams), trip.lang)
     : trip;
@@ -1034,8 +1043,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   const tuneEntry = useRef<"none" | "open" | "leaving">("none");
   const openTune = () => {
     if (tuneEntry.current === "none") {
-      // Going back over the entry must not jump to where the page was: the days turn right where the card is.
-      window.history.scrollRestoration = "manual";
+      // Going back over the entry does not jump: the page restores no scroll (RoteiroClient).
       window.history.pushState({ [TUNE_ENTRY]: true }, "", window.location.href);
       tuneEntry.current = "open";
     }
@@ -1047,8 +1055,12 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   };
   const turnToDays = () => {
     tuneEntry.current = "none";
-    window.history.scrollRestoration = "auto";
     applyOnTurn.current = budgetFlush.current?.() ?? tuneDraft;
+    // Kept at the tap too: on a slow phone the person may leave before the new itinerary renders (29/12/2026).
+    if (applyOnTurn.current && !viewOnly) {
+      const next = decodeTrip(new URL(applyOnTurn.current, "http://x").searchParams);
+      if (tuneSignature(next) !== tuneSignature(trip)) rememberTune(next);
+    }
     setTuneOpen(false);
   };
   const closeTune = () => {
@@ -1065,10 +1077,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   useEffect(() => {
     const listen = (e: PopStateEvent) => onBack(e);
     window.addEventListener("popstate", listen);
-    return () => {
-      window.removeEventListener("popstate", listen);
-      window.history.scrollRestoration = "auto";
-    };
+    return () => window.removeEventListener("popstate", listen);
   }, []);
   const [tourOpen, setTourOpen] = useFirstTour(!viewOnly);
   /** Opened from "Ajuda": the whole tour, not the first visit's three steps. */
@@ -3640,7 +3649,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
 /** A price tag as plain text (the PDF has no icons or chips). */
 const priceText = (tag: PriceTag, T: DomainText) =>
   tag.kind === "range"
-    ? `${tag.min === 0 ? T.price.upTo(fmt(tag.max)) : rangeLabel([tag.min, tag.max])} ${tag.unit}`.trim()
+    ? `${tag.min === 0 ? T.price.upTo(fmt(tag.max)) : rangeLabel([tag.min, tag.max])} ${tag.unit}${tag.source ? ` ${T.price.sourceShort(tag.source)}` : ""}`.trim()
     : tag.label;
 
 /**
@@ -4373,6 +4382,8 @@ function StopView({
   const image = photo;
   // Inline sources ("segundo o OSM") read badly on screen; they are listed in /creditos.
   const [mainWhy, ...moreWhy] = stop.why.map(stripSource);
+  const price = placePrice(place, category, lang);
+  const priceNote = price.kind === "range" && price.source ? T.price.source(price.source) : null;
   const [confirmSwap, setConfirmSwap] = useState(false);
   const swapButton = useRef<HTMLButtonElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -4446,7 +4457,7 @@ function StopView({
           {warning && warningLine(warning)}
         </ul>
         <div className={s.priceLine}>
-          <Price tag={placePrice(place, category, lang)} />
+          <Price tag={price} />
           <a
             className={`${s.routeLink} ${s.noPrint}`}
             href={directionsUrl(stop.from, place.geo)}
@@ -4466,10 +4477,10 @@ function StopView({
             </span>
           )}
         </div>
-        {(moreWhy.length > 0 || image || quietHours || moreWarnings.length > 0) && (
+        {(moreWhy.length > 0 || image || quietHours || priceNote || moreWarnings.length > 0) && (
           <details className={s.stopMore}>
             <summary>
-              {moreWhy.length > 0 || moreWarnings.length > 0 ? X.whyHere : quietHours ? X.hoursOnly : X.photo}
+              {moreWhy.length > 0 || moreWarnings.length > 0 ? X.whyHere : quietHours ? X.hoursOnly : image ? X.photo : X.priceOnly}
               {moreWarnings.length > 0 && ` ${X.moreWarnings(moreWarnings.length)}`}
             </summary>
             {moreWarnings.length > 0 && <ul className={s.reasons}>{moreWarnings.map(warningLine)}</ul>}
@@ -4479,6 +4490,7 @@ function StopView({
                 {joinSentences([...moreWhy, ...(quietHours && stop.hoursNote ? [stop.hoursNote] : [])])}
               </p>
             )}
+            {priceNote && <p className={s.reasonsText}>{priceNote}</p>}
             {image && (
               <figure className={s.photoFigure}>
                 <img

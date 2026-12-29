@@ -1317,6 +1317,28 @@ export const CUISINE_MATCH: Record<Cuisine, RegExp> = {
 };
 export const cuisineIs = (p: Candidate, kind: Cuisine) => CUISINE_MATCH[kind].test(p.tags.cuisine ?? "");
 
+/**
+ * Most houses carry no `cuisine` tag, but the name often says what they serve ("Rancho do Camarão", "Temakeria"). Read
+ * only to skip a kind, never to promise one (tech lead, 29/12/2026). Tested on the plain name (no accents, lowercase).
+ */
+const SKIP_NAME: Partial<Record<Cuisine, RegExp>> = {
+  japanese: /\bsush|\btemak|\bpokes?\b|\bizakaya|\bnikkei\b|\bsashimi|\bjapa(n|s|\b)|\boriental\b|\brobata\b/,
+  seafood: /\bcamar(ao|oes)\b|\bostra|\bpeix|\bpescad|\btainha|\bmarisc(o|os|aria)\b|\blagosta|\bgaroupa|\banchova|\bmexilh|\bsiri\b|\blula\b|\bcalamar|\bbacalh|\btrut|\b(frutos?|sabor(es)?|delicias) do mar\b/,
+  pizza_pasta: /\bpizz|\bcantina\b(?! d[oa]\b)|\btrattoria|\bmassas\b|\bspaghett/,
+  steak_house: /\bchurrasc|\bsteak|\bparrill|\bespet/,
+  burger: /burger|\bhamburg/,
+};
+/** A trout house counts as fish only when trout is what it is about: "fondue;trout" and "steak_house;trout" have other mains. */
+const SKIP_TAG: Partial<Record<Cuisine, RegExp>> = { japanese: /hawaiian|poke/, seafood: /^trout/ };
+/** The name is a guess: "Cantina Santa Maria Parrilla", tagged as a steak house, is not an Italian one. */
+const namedAs = (p: Candidate, kind: Cuisine) =>
+  Boolean(SKIP_NAME[kind]?.test(plainName(p.name))) && !(kind === "pizza_pasta" && p.tags.cuisine && !/\bpizz/.test(plainName(p.name)));
+export const skipsCuisine = (p: Candidate, kind: Cuisine) =>
+  cuisineIs(p, kind) || Boolean(SKIP_TAG[kind]?.test(p.tags.cuisine ?? "")) || namedAs(p, kind) ||
+  (kind === "seafood" && Boolean(localFactsOf(D.destination.id as DestinationId).seafoodHouses?.has(p.id)));
+/** A house of a kind the traveler asked to skip. */
+export const isSkipped = (t: { semcozinha: Cuisine[] }, p: Candidate) => t.semcozinha.some((kind) => skipsCuisine(p, kind));
+
 /** Kinds of food with enough places in the loaded destination (3+) to be worth offering in "Personalizar". */
 export function cuisineOptions(t: TripParams): Cuisine[] {
   use(t);
@@ -1354,7 +1376,7 @@ const isVegFriendly = (p: Candidate) =>
 /** Nowhere near a road (Costa da Lagoa): reached by boat or on foot, whatever the straight line says. */
 const isBoatOnly = (geo: LatLng) => Boolean(localFactsOf(D.destination.id as DestinationId).boatOnly?.some((a) => haversineKm(a, geo) <= a.km));
 
-function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false, signatureFull = false): number | null {
+function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false, signatureFull = false, cheap = tight): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal; a fast-food chain is never the engine's pick (searchable, see quality.ts).
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
@@ -1370,13 +1392,13 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false,
   }
   if (hasKids(t) && /pizza/.test(cuisine) && !t.cozinha.length) s += 1;
   // With small kids it weighs less (the kids may not eat it), and on a tight budget it never pulls a pricier kind.
-  if (liked && t.cozinha.some((kind) => cuisineIs(p, kind)) && !(tight && cuisineFactor(cuisine, false) > 1)) s += hasSmallKids(t) ? 4 : 8;
-  if (t.semcozinha.some((kind) => cuisineIs(p, kind))) s -= 12;
+  if (liked && t.cozinha.some((kind) => cuisineIs(p, kind)) && !(tight && mealMid(p) > MIDDLE_MEAL)) s += hasSmallKids(t) ? 4 : 8;
   // Tight budget: the signature bonus never pulls the default meal to a pricier kind of place (seafood, 05/12/2026).
   const facts = localFactsOf(D.destination.id as DestinationId);
   const signature = facts.signatureCuisine?.test(cuisine);
   if (facts.plainMeal?.has(p.id)) s -= 5;
-  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += (facts.signatureWeight ?? 5) - (signatureFull ? 5 : 0);
+  if (cheap) s += cheapHouse(p);
+  if (signature && !(cheap && mealMid(p) > MIDDLE_MEAL)) s += (facts.signatureWeight ?? 5) - (signatureFull ? 5 : 0);
   return s;
 }
 
@@ -1878,6 +1900,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const likedOpen = (slot: Slot) => slot === "dinner" && t.cozinha.length > 0 && !likedDays.has(dayNow) && likedDays.size < likedCap;
   let cuisineMissNoted = false;
   const tightBudget = t.orcamento != null && version.costs.total > t.orcamento * 0.9;
+  const cheapTrip = tightBudget || version.category === "mochileiro" || version.category === "economico";
   const pinned = new Set(pins.flatMap((d) => [...d.stops, d.rain]).filter((id): id is string => id !== null));
   /** Pinned places are reserved for their own slot, so no other slot takes them first. */
   const taken = (id: string) => used.has(id) || pinned.has(id) || anchored.has(id);
@@ -1999,7 +2022,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** A club on a weekday only when the stay has no Friday or Saturday night, and then with a warning. */
   const weekendStay = dates.slice(0, -1).some((d) => isClubNight(d));
   const clubNight = (ctx: DayCtx) => !weekendStay || isClubNight(ctx.date);
-  type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null; draw?: (ranked: Pick[], near: LatLng | null) => Pick[] };
+  type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null; lastResort?: boolean; draw?: (ranked: Pick[], near: LatLng | null) => Pick[] };
 
   /** Candidate pool and scoring for a role; `near` is where the traveler is coming from. */
   /** Not a calm morning: trails, boat tours, places reached by trail or boat, day trips (Ilha do Campeche on the "leve" day). */
@@ -2095,7 +2118,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const bar = (p: Candidate) => {
           const exp = p.tags["roteirosc:experience"];
           if (exp === "nightclub" && !clubNight(ctx)) return null;
-          if (exp === "winery_visit" || (exp === "nightclub" && (!party || !inMonths(p, month))) || isBoatOnly(p.geo) || !open(p)) return null;
+          if (exp === "winery_visit" || (exp === "nightclub" && (!party || !inMonths(p, month))) || isBoatOnly(p.geo) || !open(p) || isSkipped(t, p)) return null;
           return completeness(p) + (exp === "nightclub" ? 3 : exp ? 1.5 : 0);
         };
         const club = (p: Candidate) => (p.tags["roteirosc:experience"] === "nightclub" ? bar(p) : null);
@@ -2135,10 +2158,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const mealRegions = nearBase ? [base.region!, ...neighborsOf(base.region!)] : ctx.nearby;
         // Variety: each earlier meal of the same cuisine costs 2 points (three pizzerias in a row, Blumenau, 05/12/2026).
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
-        const score = (p: Candidate) => {
-          const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot), signatureFull()) : null;
+        const anyHouse = (p: Candidate) => {
+          const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot), signatureFull(), cheapTrip) : null;
           return withBase(slot, p, s === null ? null : s - repeat(p) - misfit(slot, p));
         };
+        // A kind to skip is a rule, not a taste: it was 12 points off and still came nearby (tech lead, 29/12/2026).
+        const score = (p: Candidate) => (isSkipped(t, p) ? null : anyHouse(p));
+        // Only when nothing else is around does it come back, rather than an empty meal; "Trocar" never offers it.
+        const lastResort = (maxKm: number, from: LatLng): Spec[] =>
+          t.semcozinha.length ? [{ pool: D.places.restaurant, regions: mealRegions, score: anyHouse, maxKm, kmWeight: 1.2, near: from, lastResort: true }] : [];
         const draw = !options.noDraw ? drawMeals(slot) : undefined;
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {
@@ -2147,6 +2175,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
             { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 8, kmWeight: 1.2, near: base.geo, draw },
             // A rural base (Urubici "refúgio", ~12 km from the town) had empty dinners: the town is the last resort.
             { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: base.geo, draw },
+            ...lastResort(15, base.geo),
           ];
         }
         return [
@@ -2154,6 +2183,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
           { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: homeForDinner && nearBase ? base.geo : from, draw },
           // Last resort for lunch: a waterfall with no restaurant around (Xaxim, Urubici) sends them back toward the town.
           ...(mealReach > 0 && slot === "lunch" ? [{ pool: D.places.restaurant, regions: [base.region!, ...neighborsOf(base.region!)], score, maxKm: 22, kmWeight: 1.2, near: from, draw }] : []),
+          // Skipping a kind in a fishing village: a longer drive to another kitchen beats the kind they asked to skip.
+          ...(t.semcozinha.length ? [{ pool: D.places.restaurant, regions: [...new Set([...mealRegions, base.region!, ...neighborsOf(base.region!)])], score, maxKm: noNightDrive && slot === "dinner" ? 15 : 22, kmWeight: 1.2, near: homeForDinner && nearBase ? base.geo : from, draw }] : []),
+          ...lastResort(15, homeForDinner && nearBase ? base.geo : from),
         ];
       }
     }
@@ -2206,8 +2238,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       return best.every((yes, i) => !yes || own[i]);
     };
     const km = (p: Candidate) => (near ? haversineKm(near, p.geo) : 0);
-    const price = (p: Candidate) => cuisineFactor(p.tags.cuisine ?? "", false);
-    const close = ranked.filter((o) => top.score - o.score <= (signatureFull() ? DRAW_MARGIN_FREE : DRAW_MARGIN) && asGood(o.place) && km(o.place) <= km(top.place) + DRAW_EXTRA_KM && (!tightBudget || price(o.place) <= price(top.place)));
+    const close = ranked.filter((o) => top.score - o.score <= (signatureFull() ? DRAW_MARGIN_FREE : DRAW_MARGIN) && asGood(o.place) && km(o.place) <= km(top.place) + DRAW_EXTRA_KM && (!cheapTrip || mealMid(o.place) <= mealMid(top.place)));
     const order = new Map(close.map((o) => [o.place.id, hashOf(`${seed}|${o.place.id}`)]));
     const first = close.reduce((a, b) => (order.get(b.place.id)! > order.get(a.place.id)! ? b : a));
     return [first, ...ranked.filter((o) => o !== first)];
@@ -2223,6 +2254,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const rank = (specs: Spec[], exclude: (id: string) => boolean, next: LatLng | null, n: number): Candidate[] => {
     const out: Candidate[] = [];
     for (const sp of specs) {
+      if (sp.lastResort && out.length) break;
       for (const o of rankSpec(sp, exclude, next)) {
         if (!out.some((p) => p.id === o.place.id)) out.push(o.place);
         if (out.length >= n) return out;
@@ -3373,7 +3405,7 @@ export const websiteOf = (p: Candidate) => p.tags.website ?? p.tags["contact:web
 
 export type PriceTag =
   | { kind: "free"; label: string }
-  | { kind: "range"; min: number; max: number; unit: string; example: true }
+  | { kind: "range"; min: number; max: number; unit: string; /** Ours, without a source. */ example: boolean; source?: PriceSource }
   /** No price in our data. `usuallyFree`: trails and churches, not something to set money aside for. */
   | { kind: "check"; label: string; usuallyFree?: true };
 
@@ -3393,25 +3425,53 @@ function cuisineFactor(cuisine: string, cafe: boolean): number {
 const isSnackHouse = (p: Candidate) => SNACK_NAME.test(plainName(p.name)) || /fast_food|hot_dog/.test(p.tags.cuisine ?? "");
 
 const PRICE_ORDER: Category[] = ["mochileiro", "economico", "conforto", "luxo"];
-/**
- * The price range follows the house, not only the trip (travel-critic, 13/12/2026: a small-town steakhouse at
- * R$ 190–350 in a luxury trip). The luxury range needs a reviewed draft that says so; a snack bar stays cheap.
- */
-function mealCategory(p: Candidate, trip: Category): Category {
+/** Our range for the level of the house, from its reviewed draft; without one, the middle. Never the trip's category. */
+function houseRange(p: Candidate): readonly [number, number] {
+  const H = EXAMPLE_ITEM_PRICES.house;
+  if (isSnackHouse(p)) return H.cheap;
   const reviewed = (D.drafts.get(p.id)?.categories ?? []).map((c) => PRICE_ORDER.indexOf(c));
-  const top = isSnackHouse(p) ? 1 : reviewed.length ? Math.max(...reviewed) : 2;
-  const low = isSnackHouse(p) || !reviewed.length ? 0 : Math.min(...reviewed);
-  // "Econômico" covers the backpacker too: only a place that starts at conforto raises the range.
-  const floor = low <= 1 ? 0 : low;
-  return PRICE_ORDER[Math.min(top, Math.max(floor, PRICE_ORDER.indexOf(trip)))]!;
+  if (!reviewed.length) return H.middle;
+  const [low, top] = [Math.min(...reviewed), Math.max(...reviewed)];
+  if (top <= 1) return H.cheap;
+  if (low <= 1) return top === 3 ? H.wide : H.middle;
+  if (low === 3) return H.luxury;
+  return top === 3 ? H.upscale : H.comfort;
 }
+
+export type PriceSource = { basis: "main_dish" | "fixed_price"; origin: "menu" | "owner"; date: string };
+const isoToday = () => new Date().toISOString().slice(0, 10);
+/** `roteirosc:price` (meal-prices.json), while it is valid: 12 months from the day it was measured. */
+function sourcedPrice(p: Candidate, today: string): { min: number; max: number; source: PriceSource } | null {
+  const m = /^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\|(main_dish|fixed_price)\|(menu|owner)\|(\d{4})(-\d{2}-\d{2})$/.exec(p.tags["roteirosc:price"] ?? "");
+  if (!m || today >= `${Number(m[5]) + 1}${m[6]}`) return null;
+  return { min: Number(m[1]), max: Number(m[2]), source: { basis: m[3] as PriceSource["basis"], origin: m[4] as PriceSource["origin"], date: `${m[5]}${m[6]}` } };
+}
+
+/** What a meal costs at this house, per person: its own menu when we have it, or our estimate. The same in any trip. */
+export function mealRange(p: Candidate, today = isoToday()): { min: number; max: number; source?: PriceSource } {
+  const own = sourcedPrice(p, today);
+  if (own) return own;
+  const [min, max] = houseRange(p);
+  const f = cuisineFactor(p.tags.cuisine ?? "", p.tags.amenity === "cafe");
+  const r5 = (v: number) => Math.round(v / 5) * 5;
+  return { min: r5(min * f), max: r5(max * f) };
+}
+const mealMid = (p: Candidate) => {
+  const { min, max } = mealRange(p);
+  return (min + max) / 2;
+};
+/** The middle of a house we know nothing about: above it, a tight trip does not go for a taste alone. */
+const MIDDLE_MEAL = 70;
+/** Cheap trips lean to the cheaper house (up to 8 points for, 10 against): as strong as a cuisine asked for, never a filter. */
+const cheapHouse = (p: Candidate) => Math.max(-10, Math.min(8, (MIDDLE_MEAL - mealMid(p)) / 3));
 
 /** Open public places with no gate: a square, the public market, a bridge, a street, dunes. "Preço a confirmar" there read as a mistake (27/12/2026). */
 const OPEN_PUBLIC_IDS = new Set(["primeira-calcada-pavimentada-de-santa-catarina", "velha-figueira", "trilha-dunas-da-joaquina", "dunas-da-ribanceira", "centrinho-do-rosa", "ponte-hercilio-luz", "ponte-de-ferro", "portal-da-vila-germanica", "piscina-natural-da-sepultura"]);
 const isOpenPublic = (p: Candidate) =>
   OPEN_PUBLIC_IDS.has(p.id) || (p.kind === "attraction" && p.tags.fee !== "yes" && (p.tags.amenity === "marketplace" || (p.tags.leisure === "park" && /^pra[cç]a /i.test(p.name))));
 
-export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"): PriceTag {
+/** `category` only prices the lodging: a meal, a drink or a ticket costs the same in any trip. */
+export function placePrice(p: Candidate, category: Category, lang: Lang = "pt", today = isoToday()): PriceTag {
   const P = textOf(lang).price;
   if (isStroll(p)) return { kind: "free", label: P.stroll };
   if (p.tags["roteirosc:experience"] === "colonial_cafe") return range(...EXAMPLE_ITEM_PRICES.colonialCafe, P.perPerson);
@@ -3428,15 +3488,11 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (isViewpoint(p)) return p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "free", label: P.free };
   if (p.kind === "trail") return { kind: "check", label: P.trail, usuallyFree: true };
   if (p.kind === "restaurant") {
-    const [min, max] = EXAMPLE_ITEM_PRICES.meal[mealCategory(p, category)];
-    const f = cuisineFactor(p.tags.cuisine ?? "", p.tags.amenity === "cafe");
-    const r10 = (v: number) => Math.round(v / 5) * 5;
-    return range(r10(min * f), r10(max * f), P.perPersonGuess);
+    // No rounding here: a menu's price is shown as it is.
+    const { min, max, source } = mealRange(p, today);
+    return { kind: "range", min, max, unit: source ? P.perPerson : P.perPersonGuess, example: !source, ...(source ? { source } : {}) };
   }
-  if (p.kind === "bar") {
-    const [min, max] = EXAMPLE_ITEM_PRICES.bar[category];
-    return range(min, max, P.perPersonGuess);
-  }
+  if (p.kind === "bar") return range(...EXAMPLE_ITEM_PRICES.bar, P.perPersonGuess);
   // Public monuments, memorials and street art: no ticket (50-profile eval: "Monumento à Rendeira R$ 0–40").
   if (p.kind === "attraction" && (/^(monument|memorial)$/.test(p.tags.historic ?? "") || p.tags.tourism === "artwork")) return { kind: "free", label: P.free };
   // Attraction without a known fee: "a confirmar" (50-profile eval: "R$ 0–40" told the traveler nothing and

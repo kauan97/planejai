@@ -859,6 +859,36 @@ export type BusinessInfoFile = z.infer<typeof BusinessInfoFile>;
 export const BUSINESS_INFO_FILE = "business-info.json";
 
 /**
+ * What a meal costs at one house, per person (docs/desenho-preco-restaurantes.md, 29/12/2026), read on the house's own menu
+ * or informed by its owner. From the cheapest to the dearest main dish without the 10% at each end, a dish for two halved;
+ * no drinks, starters or dessert. Never from review sites, blogs or festival menus. Past MEAL_PRICE_VALID_MONTHS the
+ * screens go back to our estimate by themselves.
+ */
+export const MEAL_PRICE_VALID_MONTHS = 12;
+export const OWNER_INFORMED = "informado pelo estabelecimento";
+export const MealPrice = z
+  .object({
+    id: Slug,
+    range: MoneyRange.refine((r) => r.min > 0, "preço precisa ser maior que zero"),
+    /** `fixed_price`: all you can eat, buffet or a set sequence. */
+    basis: z.enum(["main_dish", "fixed_price"]),
+    sources: z
+      .array(
+        z.union([
+          Source.extend({ type: z.literal("manual"), ref: z.url() }).strict(),
+          Source.extend({ type: z.literal("owner"), ref: z.literal(OWNER_INFORMED) }).strict(),
+        ]),
+      )
+      .min(1, "preço sem fonte"),
+    /** The menu's own date when it has one; otherwise the day it was read. */
+    measured_at: IsoDate,
+  })
+  .strict();
+export const MealPriceFile = z.array(MealPrice);
+export type MealPriceFile = z.infer<typeof MealPriceFile>;
+export const MEAL_PRICES_FILE = "meal-prices.json";
+
+/**
  * Well received houses the engine could not reach (14/12/2026): they are in our Overture or Foursquare files, but only one
  * of them lists the house, so it was search-only. The second source is our own check: every pick needs an `ok` in
  * reputation.json. The place and its position always come from the open data (`fsq_id` = from foursquare.json's

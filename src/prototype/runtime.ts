@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, BUSINESS_INFO_FILE, BusinessInfoFile, PICKS_FILE, PicksFile, pickKind, OWNER_OFFERS, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, type Ticket, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, BUSINESS_INFO_FILE, BusinessInfoFile, MEAL_PRICES_FILE, MealPriceFile, PICKS_FILE, PicksFile, pickKind, OWNER_OFFERS, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, type Ticket, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -38,6 +38,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:from",
   "roteirosc:covers",
   "roteirosc:owner",
+  "roteirosc:price",
   "roteirosc:sunset",
   "roteirosc:lifeguard",
   "roteirosc:rep",
@@ -432,6 +433,15 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   if (owners.size)
     for (const kind of Object.keys(places))
       places[kind] = (places[kind] ?? []).map((p) => (owners.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:owner": owners.get(p.id)! } } : p));
+
+  // The house's own price (meal-prices.json): `min-max|basis|origin|date`. Expiry is checked on screen, never here, or
+  // the generated file would change by itself with the calendar.
+  const mealPath = join(dir, MEAL_PRICES_FILE);
+  const mealPrices = new Map(
+    (existsSync(mealPath) ? MealPriceFile.parse(readJson(mealPath)) : []).map((m) => [m.id, `${m.range.min}-${m.range.max}|${m.basis}|${m.sources.some((o) => o.type === "manual") ? "menu" : "owner"}|${m.measured_at}`]),
+  );
+  if (mealPrices.size)
+    places.restaurant = (places.restaurant ?? []).map((p) => (mealPrices.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:price": mealPrices.get(p.id)! } } : p));
 
   // "Name | What it serves | Where": only the name on screen (the cuisine was already read from the whole of it).
   for (const kind of ["restaurant", "bar"]) places[kind] = (places[kind] ?? []).map((p) => (p.name.includes(" | ") ? { ...p, name: p.name.split(" | ")[0]!.trim() || p.name } : p));

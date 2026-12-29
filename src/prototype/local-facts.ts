@@ -98,9 +98,20 @@ export type LocalFacts = {
    */
   boatOnly?: { lat: number; lng: number; km: number }[];
   seasonSpots?: { ids: Set<string>; from: string; to: string };
+  /**
+   * Seafood houses whose tag and name do not say so (29/12/2026, found by a page that names the kitchen). Read only when
+   * the traveler skips seafood; never shown as a fact about the house.
+   */
+  seafoodHouses?: Set<string>;
 };
 const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set(), noSunset: new Set() };
 const SEAFOOD = /seafood|fish|oyster/;
+/** guiafloripa.com.br ("specializing in seafood since 1961"); wanderlog.com 1240632 (fish and seafood). Read 29/12/2026. */
+const FLORIPA_SEAFOOD_HOUSES = new Set(["oliveira", "restaurante-lula"]);
+/** cardapio.menu/restaurants/bombinhas/franciele-2 (seafood); instahop.com, Restaurante Âncora (fresh seafood). Read 29/12/2026. */
+const BOMBINHAS_SEAFOOD_HOUSES = new Set(["restaurante-francielle", "restaurante-ancora"]);
+/** cardapio.menu/restaurants/penha/petisqueira-alirio and wanderlog.com 1181149; Wanderlog, Das Antigas (fresh fish). Read 29/12/2026. */
+const BC_SEAFOOD_HOUSES = new Set(["petisqueira-alirio", "das-antiga-taquaras"]);
 
 /**
  * Morro da Igreja: access controlled by the ICMBio (Parque Nacional de São Joaquim), with booking and visiting
@@ -126,10 +137,10 @@ const GAROPABA_BEACH_ACCESS: Record<string, BeachAccess> = {
 };
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: FLORIPA_NO_SUNSET, signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: FLORIPA_NO_SUNSET, signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY, seafoodHouses: FLORIPA_SEAFOOD_HOUSES },
   urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET, signatureCuisine: /trout|fondue|regional/ },
-  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, wetRocks: new Set(["piscina-natural-da-sepultura"]), signatureCuisine: SEAFOOD },
-  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
+  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, wetRocks: new Set(["piscina-natural-da-sepultura"]), signatureCuisine: SEAFOOD, seafoodHouses: BOMBINHAS_SEAFOOD_HOUSES },
+  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD, seafoodHouses: BC_SEAFOOD_HOUSES },
   // 05/12/2026: no curated access, naturism or rough-sea list yet (to fill during curation).
   // German food is the point of a Blumenau trip; with +5 the itineraries fell to pizza, poke and Chinese (11/12/2026).
   blumenau: { ...NONE, noSunset: BLUMENAU_NO_SUNSET, plainMeal: new Set(["restaurante-chines"]), signatureCuisine: /german/, signatureWeight: 10 },

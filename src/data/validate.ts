@@ -48,6 +48,9 @@ import {
   ReputationFile,
   BUSINESS_INFO_FILE,
   BusinessInfoFile,
+  MEAL_PRICES_FILE,
+  MealPriceFile,
+  MEAL_PRICE_VALID_MONTHS,
   PICKS_FILE,
   PicksFile,
   DEAD_SITES_FILE,
@@ -401,6 +404,16 @@ function validateReputation(dir: string, candidateIds: Set<string> | null, issue
     const file = check(BUSINESS_INFO_FILE, BusinessInfoFile, readJson(ownerPath), issues) ?? [];
     for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: BUSINESS_INFO_FILE, message: `id duplicado: ${id}` });
     for (const { id } of file) if (!known(id)) issues.push({ file: BUSINESS_INFO_FILE, message: `${id}: não existe nos dados` });
+  }
+  const mealPath = join(dir, MEAL_PRICES_FILE);
+  if (existsSync(mealPath)) {
+    const file = check(MEAL_PRICES_FILE, MealPriceFile, readJson(mealPath), issues) ?? [];
+    for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: MEAL_PRICES_FILE, message: `id duplicado: ${id}` });
+    for (const { id } of file) if (!known(id)) issues.push({ file: MEAL_PRICES_FILE, message: `${id}: não existe nos dados` });
+    // Not an error: an expired price goes back to the estimate on its own.
+    const soon = new Date(Date.now() + 90 * 864e5);
+    soon.setUTCMonth(soon.getUTCMonth() - MEAL_PRICE_VALID_MONTHS);
+    for (const e of file) if (e.measured_at <= soon.toISOString().slice(0, 10)) console.log(`  aviso ${MEAL_PRICES_FILE}: ${e.id} medido em ${e.measured_at}, vence em até 90 dias ou já venceu`);
   }
   const deadPath = join(dir, DEAD_SITES_FILE);
   if (existsSync(deadPath)) for (const { id } of check(DEAD_SITES_FILE, DeadSitesFile, readJson(deadPath), issues)?.sites ?? []) if (!known(id)) issues.push({ file: DEAD_SITES_FILE, message: `${id}: não existe nos dados` });

@@ -70,6 +70,16 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 29/12/2026 (4): preço do restaurante é da casa, preferências guardadas e três correções
+
+Desenho e números em [desenho-preco-restaurantes.md](desenho-preco-restaurantes.md) (etapa 1 de 3).
+- **Preço por casa:** `mealRange` (`engine.ts`) não olha mais a categoria da viagem. Com fonte, vem de `data/<destino>/meal-prices.json` (8 casas, 12 meses de validade); sem fonte, faixa fixa pelo nível da casa, marcada como estimativa. A categoria pesa só na escolha da casa.
+- **Base diária de comida** recalibrada para o cartão da sugestão bater com o roteiro (teste em `meal-price.test.ts`).
+- **Evitar cozinha:** "japonesa" e "frutos do mar" barram a casa pela tag, pelo nome e por uma lista curada (`seafoodHouses` em `local-facts.ts`, com fonte: LuLa, Oliveira, Francielle, Âncora, Petisqueira Alirio, Das Antiga Taquaras), em toda refeição e no Trocar (`skip-cuisine.test.ts`). Casa "regional" ou sem tag, sem fonte sobre a cozinha, ainda pode entrar.
+- **O roteiro abre no topo:** ao abrir, recarregar e voltar (`RoteiroClient.tsx`); link para uma parada (`#parada-…`) continua indo até ela.
+- **Personalizar fica 3 h no aparelho** (`tune-memory.ts`) e volta no próximo roteiro. A URL sempre vence; "Desfazer" também apaga da memória; link de "só ver" não grava. Gestante, orçamento e campos do formulário ficam fora; nada vai ao servidor. A página de privacidade diz isso.
+- **`eval:trips` estrito:** 4 perfis passam do teto (p11, p25, p29, p43), porque o preço das casas baratas ficou mais realista.
+
 ### 29/12/2026 (3): ingressos nos guias "BC em 3 dias" e "Verão com crianças"
 
 Pedido do tech lead, com publicação autorizada. O bloco `texto` dos guias aceita `ingressos` (ids de atrações com oferta nossa; um teste barra atração sem vendedor) e mostra um cartão no fim da seção (`TicketList`).

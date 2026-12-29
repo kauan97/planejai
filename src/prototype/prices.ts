@@ -9,8 +9,11 @@ export const EXAMPLE_PRICES = {
   /** Mochileiro: hostel dorm or camping for two (sources consulted 09/11/2026 suggest R$ 75–120 per person in a dorm, low season). */
   lodgingNight: { mochileiro: 150, economico: 220, conforto: 480, luxo: 1300 },
   /** Per person per day (3 meals). Children under 12 count as half. */
-  /** Mochileiro: cooking at the hostel plus one meal out. */
-  mealsPerPersonDay: { mochileiro: 50, economico: 90, conforto: 180, luxo: 420 },
+  /**
+   * Calibrated on 29/12/2026 with what the engine's own meals cost by the level of the house (`house` below), so the
+   * suggestion card and the opened itinerary agree. Recalibrate when the house ranges or their weights change.
+   */
+  mealsPerPersonDay: { mochileiro: 100, economico: 120, conforto: 170, luxo: 240 },
   /** Paid activities per person per day. */
   activitiesPerPersonDay: { mochileiro: 5, economico: 15, conforto: 70, luxo: 260 },
   /** Round trip. */
@@ -37,10 +40,15 @@ export const EXAMPLE_PRICES = {
  * Same caveat as above: fictitious until affiliates and PriceReference provide real values.
  */
 export const EXAMPLE_ITEM_PRICES = {
-  /** Per person, one meal with a drink. */
-  meal: { mochileiro: [20, 40], economico: [35, 60], conforto: [70, 120], luxo: [150, 280] },
-  /** Per person, drinks and a snack. */
-  bar: { mochileiro: [20, 40], economico: [30, 60], conforto: [50, 100], luxo: [100, 200] },
+  /** One meal of the daily base above: what a planned meal replaces in the total (its midpoint). Never shown. */
+  meal: { mochileiro: [45, 65], economico: [50, 70], conforto: [60, 95], luxo: [70, 100] },
+  /**
+   * Per person, one meal, by the level of the HOUSE (docs/desenho-preco-restaurantes.md, 29/12/2026): the same in any trip.
+   * Ours, without a source: always shown as an estimate.
+   */
+  house: { cheap: [35, 60], middle: [50, 90], wide: [50, 120], comfort: [70, 120], upscale: [100, 180], luxury: [150, 280] },
+  /** Per person, drinks and a snack: one range, the same in every category. */
+  bar: [40, 80],
   /** Per person: museums, forts and other paid attractions. */
   attraction: [0, 40],
   /** Per person: a colonial café (one fixed price for the whole table, the same in every category). */
@@ -51,7 +59,8 @@ export const EXAMPLE_ITEM_PRICES = {
   transportSpread: [0.8, 1.3],
 } as const satisfies {
   meal: Record<Category, readonly [number, number]>;
-  bar: Record<Category, readonly [number, number]>;
+  house: Record<"cheap" | "middle" | "wide" | "comfort" | "upscale" | "luxury", readonly [number, number]>;
+  bar: readonly [number, number];
   attraction: readonly [number, number];
   colonialCafe: readonly [number, number];
   lodgingSpread: readonly [number, number];

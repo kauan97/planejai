@@ -9,6 +9,8 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 const km = (value: number) => value.toString().replace(".", ",");
 const nearLunch = (distance: number) => (distance < 0.15 ? "al lado del almuerzo" : `a ${distance.toFixed(1).replace(".", ",")} km del almuerzo`);
 
+const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
 export const es: DomainText = {
   months: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
   weekdays: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
@@ -353,6 +355,11 @@ export const es: DomainText = {
     perPerson: "por persona",
     /** Meals and bars: our range for the category, not the menu of that house. */
     perPersonGuess: "por persona (estimado)",
+    /** A price with a source: what it covers, where it comes from and when. The short one goes on paper. */
+    source: (o: { basis: "main_dish" | "fixed_price"; origin: "menu" | "owner"; date: string }) =>
+      `${o.basis === "main_dish" ? "Plato principal, sin bebida" : "Precio fijo por persona, sin bebida"}. ${o.origin === "menu" ? "Carta de la casa" : "Informado por el local"}, ${MONTHS_SHORT[Number(o.date.slice(5, 7)) - 1]}/${o.date.slice(0, 4)}.`,
+    sourceShort: (o: { origin: "menu" | "owner"; date: string }) =>
+      `(${o.origin === "menu" ? "carta de la casa" : "informado por el local"}, ${MONTHS_SHORT[Number(o.date.slice(5, 7)) - 1]}/${o.date.slice(0, 4)})`,
     perNight: "por noche",
     perNightUnits: (units: number) => `por noche, en ${units} alojamientos`,
     roundTripCar: "ida y vuelta, el auto",
