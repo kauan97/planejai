@@ -44,6 +44,11 @@
      "type": "manual",
      "ref": "https://parksnet.com.br/santa-catarina/barco-pirata-balneario-camboriu",
      "fetched_at": "2026-12-28"
+    },
+    {
+     "type": "manual",
+     "ref": "https://loja.unipraias.com.br/",
+     "fetched_at": "2026-12-28"
     }
    ],
    "first_departure": "10:00",
@@ -54,7 +59,7 @@
      {
       "seller": "parksnet",
       "url": "https://parksnet.com.br/santa-catarina/barco-pirata-balneario-camboriu",
-      "checkedAt": null,
+      "checkedAt": "2026-12-28",
       "coupon": {
        "code": "ROTEIROSC",
        "testedAt": "2026-12-28",
@@ -219,6 +224,11 @@
      "type": "manual",
      "ref": "https://parksnet.com.br/santa-catarina/aventura-jurassica",
      "fetched_at": "2026-12-28"
+    },
+    {
+     "type": "manual",
+     "ref": "https://ingresso.aventurajurassica.com.br/produto/vitrine/ingresso-verao-dez26",
+     "fetched_at": "2026-12-28"
     }
    ],
    "ticket": {
@@ -228,7 +238,7 @@
      {
       "seller": "parksnet",
       "url": "https://parksnet.com.br/santa-catarina/aventura-jurassica",
-      "checkedAt": null,
+      "checkedAt": "2026-12-28",
       "coupon": {
        "code": "ROTEIROSC",
        "testedAt": "2026-12-28",
@@ -251,6 +261,11 @@
      "type": "manual",
      "ref": "https://parksnet.com.br/santa-catarina/classic-car-show",
      "fetched_at": "2026-12-28"
+    },
+    {
+     "type": "manual",
+     "ref": "https://ingresso.classiccarshow.com.br/produto/vitrine/ingresso-verao-dez26",
+     "fetched_at": "2026-12-28"
     }
    ],
    "ticket": {
@@ -260,7 +275,7 @@
      {
       "seller": "parksnet",
       "url": "https://parksnet.com.br/santa-catarina/classic-car-show",
-      "checkedAt": null,
+      "checkedAt": "2026-12-28",
       "coupon": {
        "code": "ROTEIROSC",
        "testedAt": "2026-12-28",
@@ -315,10 +330,16 @@
      "type": "manual",
      "ref": "https://parksnet.com.br/santa-catarina/beto-carrero-world",
      "fetched_at": "2026-12-28"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.betocarrero.com.br/passaportes/01-dia/257979",
+     "fetched_at": "2026-12-28"
     }
    ],
    "ticket": {
     "name": "Beto Carrero World",
+    "city": "Penha",
     "mentions": [
      "Beto Carrero"
     ],
@@ -326,7 +347,12 @@
      {
       "seller": "parksnet",
       "url": "https://parksnet.com.br/santa-catarina/beto-carrero-world",
-      "checkedAt": null
+      "checkedAt": "2026-12-28",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-28",
+       "validUntil": null
+      }
      }
     ]
    }

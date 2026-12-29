@@ -25,7 +25,7 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   // Partner tickets with our coupon, for who comes from the Instagram bio (28/12/2026). Portuguese only, like /ig.
   const tickets = lang === "pt" ? validTickets() : [];
   const ticketArea = new Set(tickets.map((x) => x.destino)).size === 1 ? areaName(tickets[0]!.destino as Parameters<typeof areaName>[0]) : "Santa Catarina";
-  const homeTickets = tickets.map(({ id, name, offer }) => ({ id, name, offer }));
+  const homeTickets = tickets.map(({ id, name, city, offer }) => ({ id, name, city, offer }));
   // The site and its publisher (structured data only where it is real: no SearchAction, no ratings).
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", alternateName: ["roteirosc", "roteirosc.com.br"], url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },

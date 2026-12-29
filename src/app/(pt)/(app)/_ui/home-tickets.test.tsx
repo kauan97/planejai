@@ -32,6 +32,9 @@ describe("tickets on the home", () => {
     expect(mixed).toContain("cupom ROTEIROSC");
     expect(mixed).not.toContain("Copie o cupom");
   });
+  it("a ticket outside the block's city says where it is", () => {
+    expect(renderToStaticMarkup(<HomeTickets area="Balneário Camboriú" tickets={[{ id: "a", name: "Beto Carrero World", city: "Penha", offer: offer() }]} />)).toContain("em Penha");
+  });
   it("without a coupon nothing mentions one, and without tickets there is no section", () => {
     expect(html([offer({ coupon: null, couponUntil: null })])).not.toMatch(/cupom/i);
     expect(html([])).toBe("");

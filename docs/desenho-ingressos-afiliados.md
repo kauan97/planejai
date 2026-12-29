@@ -29,14 +29,16 @@
 | Zoo Balneário Camboriú | 60,00 | 57,00 | 5% | 60,00 |
 | Cristo Luz | 84,00 | 71,40 | 15% | 84,00 (90,00 na hora) |
 | Multiparque (31/12, 1 adulto) | 160,00 | 152,00 | 5% | não lido (site fora do ar) |
-| Space Adventure | 99,90 | 73,06 | ~27% | não lido |
-| Classic Car Show | 49,90 | 39,92 | 20% | não achado |
-| Aventura Jurássica | 69,90 | 59,42 | 15% | não achado |
-| Barco Pirata | 96,00 | 91,20 | 5% | não consultado |
+| Space Adventure | 99,90 | 73,06 | ~27% | 79,90 |
+| Classic Car Show | 49,90 | 39,92 | 20% | 49,90 (69,90 no dia) |
+| Aventura Jurássica | 69,90 | 59,42 | 15% | 69,90 |
+| Barco Pirata | 96,00 | 91,20 | 5% | 96,00 |
 | Aventura Pirata | 49,90 | 47,41 | 5% | não achado |
-| Beto Carrero World | 99,90 | não validado | | não lido |
+| Beto Carrero World (30/12, 1 dia, inteira) | 159,90 | 143,91 | 10% | 159,90 (29/12: 169,90; 31/12: 99,90; iguais nos dois sites) |
 
-- Só as cinco primeiras têm o preço oficial conferido, então **só elas aparecem** no site, na `/ig` e nos stories. As outras entram quando o oficial for conferido (`checkedAt`).
+- **Aparecem** no site, na `/ig` e nos stories as nove com o oficial conferido e igual ou maior: as cinco primeiras, Beto Carrero, Barco Pirata, Classic Car Show e Aventura Jurássica.
+- **Space Adventure fica de fora:** sem o cupom, a Parksnet cobra R$ 20 a mais que a bilheteria oficial. Aventura Pirata e Multiparque ficam de fora até o oficial ser conferido (`checkedAt`).
+- O cupom só vale digitado no carrinho; as promoções oficiais lidas em 28/12 valem até 31/01/2027.
 - O cupom público `PARKSNETEXTRA` dá o mesmo desconto em quase tudo e mais na Aventura Pirata (20%). Por isso, nunca prometer "melhor desconto" nem "desconto exclusivo".
 
 A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela em Florianópolis, Urubici, Bombinhas nem Garopaba. Há queixa no Reclame Aqui sobre retenção de 10% em cancelamento: o tech lead precisa ler a regra de reembolso antes de divulgarmos.

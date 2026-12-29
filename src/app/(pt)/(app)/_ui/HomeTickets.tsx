@@ -6,7 +6,7 @@ import { CopyCoupon } from "./CopyCoupon";
 import { isInternal } from "./track";
 import s from "../prototipo.module.css";
 
-export type HomeTicket = { id: string; name: string; offer: TicketOffer };
+export type HomeTicket = { id: string; name: string; city?: string | undefined; offer: TicketOffer };
 
 /** What is still on sale today, on this device. */
 function useValid(tickets: HomeTicket[]) {
@@ -71,7 +71,7 @@ export function HomeTickets({ tickets, area }: { tickets: HomeTicket[]; area: st
                     <span aria-hidden="true">★ </span>
                     {t.name}
                   </strong>
-                  {(!seller || own) && <span className={`${s.small} ${s.muted}`}>{[!seller && t.offer.label, own && `cupom ${own}`].filter(Boolean).join(" · ")}</span>}
+                  {(t.city || !seller || own) && <span className={`${s.small} ${s.muted}`}>{[t.city && `em ${t.city}`, !seller && t.offer.label, own && `cupom ${own}`].filter(Boolean).join(" · ")}</span>}
                   <span className={s.srOnly}>, parceiro do Roteiro SC, abre em nova aba</span>
                 </span>
                 <span className={s.homeTicketGo} aria-hidden="true">Ver ›</span>

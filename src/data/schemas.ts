@@ -934,6 +934,8 @@ export const Ticket = z
     /** The sight as the traveler says it ("Roda FG"): story, coupon scene and /ig. */
     name: z.string().min(3).max(40),
     /** Other ways a script or caption names it, for the reel gate. */
+    /** Its city, only when it is not the destination's own (shown on the home and /ig). */
+    city: z.string().min(3).max(40).optional(),
     mentions: z.array(z.string().min(3)).default([]),
     sellers: z
       .array(

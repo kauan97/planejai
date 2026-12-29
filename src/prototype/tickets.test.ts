@@ -40,7 +40,7 @@ describe("the ticketed sights", () => {
     expect(tagged.map((p) => p.id).filter((id) => !ids.has(id))).toEqual([]);
   });
   it("lists only what is valid on the day", () => {
-    expect(validTickets("2026-12-28").map((t) => t.id).sort()).toEqual(["complexo-turistico-cristo-luz", "fg-big-wheel", "oceanic-aquarium", "parque-unipraias", "zoo-balneario-camboriu"]);
+    expect(validTickets("2026-12-28").map((t) => t.id).sort()).toEqual(["barco-pirata-de-balneario-camboriu", "beto-carrero-world", "classic-car-show", "complexo-turistico-cristo-luz", "fg-big-wheel", "oceanic-aquarium", "parque-aventura-jurassica", "parque-unipraias", "zoo-balneario-camboriu"]);
     expect(validTickets("2027-06-01")).toEqual([]);
   });
 });

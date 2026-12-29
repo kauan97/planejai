@@ -73,9 +73,9 @@ export default async function IgLinksPage() {
                       {x.name}
                       <span className={s.srOnly}>, ingresso em parceiro do Roteiro SC</span>
                     </strong>
-                    {(!seller || (!coupon && x.offer.coupon)) && (
+                    {(x.city || !seller || (!coupon && x.offer.coupon)) && (
                       <span className={`${s.small} ${s.muted}`} style={{ display: "block" }}>
-                        {[!seller && x.offer.label, !coupon && x.offer.coupon && `cupom ${x.offer.coupon}`].filter(Boolean).join(" · ")}
+                        {[x.city && `em ${x.city}`, !seller && x.offer.label, !coupon && x.offer.coupon && `cupom ${x.offer.coupon}`].filter(Boolean).join(" · ")}
                       </span>
                     )}
                   </span>

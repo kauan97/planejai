@@ -42,5 +42,58 @@
     "drawing": "paws",
     "coupon": "ROTEIROSC",
     "art": "zoo-balneario-camboriu-9573cc846a.jpg"
+  },
+  {
+    "id": "beto-carrero-world",
+    "place": "Penha",
+    "title": "Beto Carrero World",
+    "tip": "Antes de ir, cadastre o ingresso no app BCW+: dá para agendar atrações e ver o horário dos shows.",
+    "photo": {
+      "file": "foto-beto-carrero.jpg",
+      "position": "36% 50%",
+      "credit": "HVL / Wikimedia Commons (CC BY 4.0), recortada"
+    },
+    "coupon": "ROTEIROSC",
+    "art": "beto-carrero-world-180762e2e5.jpg"
+  },
+  {
+    "id": "complexo-turistico-cristo-luz",
+    "place": "Balneário Camboriú",
+    "title": "Cristo Luz",
+    "tip": "Suba no fim da tarde: você vê a orla ainda de dia e, logo depois, os prédios acendendo.",
+    "photo": {
+      "file": "foto-cristo-luz.jpg",
+      "position": "45% 215px",
+      "credit": "Iure Góes / Wikimedia Commons (CC BY 2.0), recortada"
+    },
+    "coupon": "ROTEIROSC",
+    "art": "complexo-turistico-cristo-luz-2cb706b869.jpg"
+  },
+  {
+    "id": "barco-pirata-de-balneario-camboriu",
+    "place": "Balneário Camboriú",
+    "title": "Barco Pirata",
+    "tip": "Com o mesmo bilhete, você desce na praia de Laranjeiras e volta em um dos próximos barcos.",
+    "drawing": "ship",
+    "coupon": "ROTEIROSC",
+    "art": "barco-pirata-de-balneario-camboriu-ea51e71c4d.jpg"
+  },
+  {
+    "id": "parque-aventura-jurassica",
+    "place": "Balneário Camboriú",
+    "title": "Aventura Jurássica",
+    "tip": "Boa parte do parque é a céu aberto: vá logo que abrir, com protetor solar e calçado confortável.",
+    "drawing": "dino",
+    "coupon": "ROTEIROSC",
+    "art": "parque-aventura-jurassica-1dc08c27a0.jpg"
+  },
+  {
+    "id": "classic-car-show",
+    "place": "Balneário Camboriú",
+    "title": "Classic Car Show",
+    "tip": "Carros e motos raros de 1920 a 1980, em área coberta: bom plano para um dia de chuva na Barra Sul.",
+    "drawing": "car",
+    "coupon": "ROTEIROSC",
+    "art": "classic-car-show-739ea069f3.jpg"
   }
 ]
