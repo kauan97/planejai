@@ -2,7 +2,6 @@
 // sight's data (tours.json), never typed here: no coupon, no art. Writes public/stories/<id>-<hash>.jpg and records the
 // file name and the coupon in the JSON; /admin/stories only shows an art whose coupon is still valid.
 // A sight without a free photo of itself gets a drawing in brand colors, never a photo of another place.
-// `price` is optional: read in the seller's cart with the coupon on `checkedAt`, never computed. The date is printed.
 // Usage: node scripts/story-art.mjs   (needs Playwright's Chromium; run after changing the JSON or a coupon)
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -48,16 +47,6 @@ const DRAWINGS = {
   },
 };
 
-const brl = (n) => `R$ ${n.toFixed(2).replace(".", ",")}`;
-const brDay = (iso) => iso.split("-").reverse().join("/");
-/** Full price struck through, price with the coupon in evidence, and who it is for, where and when it was read. */
-const priced = (p, coupon) => `<style>
-.priced{justify-content:space-between}.priced div{display:grid;gap:4px}.priced div:last-child{text-align:right}
-.priced b{margin:0;font-size:54px}.priced s{font-size:38px;font-weight:600;opacity:.85}.priced strong{font-size:88px;line-height:1;font-weight:900;letter-spacing:-2px}
-.note{font-size:28px;font-weight:500;margin-top:18px}
-</style><div class="coupon priced"><div><small>Com o cupom</small><b>${esc(coupon)}</b></div><div><s>${brl(p.full)}</s><strong>${brl(p.withCoupon)}</strong></div></div>
-<p class="note">${esc(p.terms)}<br>Preço na Parksnet em ${brDay(p.checkedAt)}, sujeito a mudança.</p>`;
-
 const html = (s, coupon) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Inter;font-weight:100 900;src:url(${FONT})}
 *{box-sizing:border-box;margin:0}
@@ -79,7 +68,7 @@ p{font-size:42px;line-height:1.28;font-weight:500;text-wrap:pretty}
 ${s.photo ? '<div class="shade"></div>' : ""}
 <div class="top"><span><img src="${OWL}">@roteiro_sc</span><span class="ad">Publicidade · link de afiliado</span></div>
 <div class="main"><span class="kicker">${esc(s.place)}</span><h1>${esc(s.title)}</h1><p>${esc(s.tip)}</p>
-${s.price ? priced(s.price, coupon) : `<div class="coupon"><small>Desconto no ingresso<br>com o cupom</small><b>${esc(coupon)}</b></div>`}</div>
+<div class="coupon"><small>Desconto no ingresso<br>com o cupom</small><b>${esc(coupon)}</b></div></div>
 ${s.photo ? `<div class="credit">Foto: ${esc(s.photo.credit)}</div>` : ""}`;
 
 const couponOf = new Map(

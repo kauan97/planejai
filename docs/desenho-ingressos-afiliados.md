@@ -48,7 +48,7 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 - O botão só existe com link de afiliado nosso. Cupom só é anunciado depois de testado no carrinho, com a data da conferência.
 - Se o ingresso com cupom sair mais caro que na bilheteria oficial, não há botão nem divulgação.
 - Com dois vendedores, vence o mais barato para o viajante. A comissão nunca entra na conta, e o motor nunca sabe dela.
-- Não escrevemos preço nem percentual em guia, vídeo ou voz, porque mudam. Na arte do story, que dura 24 h, o preço com cupom entra quando foi lido no carrinho no dia (tech lead, 29/12/2026): campo `price` em `src/social/ticket-stories.json`, com a data impressa na arte e no `/admin/stories`. Para postar em outro dia, conferir e gerar de novo.
+- Não escrevemos preço nem percentual em guia, vídeo ou voz, porque mudam. A arte do story também sai sem preço, para não precisar ser refeita quando ele mudar (tech lead, 29/12/2026).
 - Toda peça se identifica como publicidade (CONAR e CDC). O PDF continua sem afiliado.
 
 ## Dado: uma fonte só

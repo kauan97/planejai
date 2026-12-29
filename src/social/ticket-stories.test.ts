@@ -33,13 +33,7 @@ describe("ticket stories", () => {
     expect(readdirSync("public/stories").sort()).toEqual(data.map((s) => s.art).sort());
   });
 
-  it("prints a price only from a dated reading, never in the title or the tip", () => {
+  it("never prints a percentage or a price", () => {
     for (const s of data) expect(`${s.title} ${s.tip}`).not.toMatch(/%|R\$/);
-    for (const { id, price } of data) {
-      if (!price) continue;
-      expect(price.withCoupon, id).toBeLessThan(price.full);
-      expect(price.checkedAt, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(price.terms.length, id).toBeGreaterThan(10);
-    }
   });
 });

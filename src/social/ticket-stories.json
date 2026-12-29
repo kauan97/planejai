@@ -10,13 +10,7 @@
       "credit": "Luiz Eduardo Vitesse / Unsplash"
     },
     "coupon": "ROTEIROSC",
-    "art": "fg-big-wheel-41c50b9246.jpg",
-    "price": {
-      "full": 69.9,
-      "withCoupon": 59.42,
-      "terms": "Ingresso adulto, para visitar a partir de 30/12.",
-      "checkedAt": "2026-12-29"
-    }
+    "art": "fg-big-wheel-8db26c1017.jpg"
   },
   {
     "id": "parque-unipraias",
@@ -29,13 +23,7 @@
       "credit": "janilson furtado / Unsplash"
     },
     "coupon": "ROTEIROSC",
-    "art": "parque-unipraias-2489c6c711.jpg",
-    "price": {
-      "full": 88,
-      "withCoupon": 83.6,
-      "terms": "Ingresso adulto (11 a 59 anos).",
-      "checkedAt": "2026-12-29"
-    }
+    "art": "parque-unipraias-4e50ea80f1.jpg"
   },
   {
     "id": "oceanic-aquarium",
@@ -44,13 +32,7 @@
     "tip": "É coberto e fica na Barra Sul: bom plano para umas horas de chuva.",
     "drawing": "sea",
     "coupon": "ROTEIROSC",
-    "art": "oceanic-aquarium-f17d1a3313.jpg",
-    "price": {
-      "full": 89.9,
-      "withCoupon": 76.42,
-      "terms": "Inteira (a partir de 5 anos), para visitar a partir de 30/12.",
-      "checkedAt": "2026-12-29"
-    }
+    "art": "oceanic-aquarium-8c20b8ce68.jpg"
   },
   {
     "id": "zoo-balneario-camboriu",
