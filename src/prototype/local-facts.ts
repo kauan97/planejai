@@ -103,13 +103,17 @@ export type LocalFacts = {
    * the traveler skips seafood; never shown as a fact about the house.
    */
   seafoodHouses?: Set<string>;
+  /** Coast houses with no tag and no telling name, whose menu we looked for and did not find. Same use, same silence. */
+  uncheckedMenu?: Set<string>;
 };
 const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set(), noSunset: new Set() };
 const SEAFOOD = /seafood|fish|oyster/;
-/** guiafloripa.com.br ("specializing in seafood since 1961"); wanderlog.com 1240632 (fish and seafood). Read 29/12/2026. */
-const FLORIPA_SEAFOOD_HOUSES = new Set(["oliveira", "restaurante-lula"]);
+/** guiafloripa.com.br ("specializing in seafood since 1961"); wanderlog.com 1240632 (fish and seafood); wanderlog.com 2137802 (Ilha Formosa, Av. das Rendeiras: fish and shrimp). Read 29/12/2026. */
+const FLORIPA_SEAFOOD_HOUSES = new Set(["oliveira", "restaurante-lula", "ilha-formosa"]);
 /** cardapio.menu/restaurants/bombinhas/franciele-2 (seafood); instahop.com, Restaurante Âncora (fresh seafood). Read 29/12/2026. */
 const BOMBINHAS_SEAFOOD_HOUSES = new Set(["restaurante-francielle", "restaurante-ancora"]);
+/** cardapio.menu/restaurants/imbituba/zequinha-2 (seafood, Barra de Ibiraquera). Read 29/12/2026. */
+const GAROPABA_SEAFOOD_HOUSES = new Set(["restaurante-zequinha"]);
 /** cardapio.menu/restaurants/penha/petisqueira-alirio and wanderlog.com 1181149; Wanderlog, Das Antigas (fresh fish). Read 29/12/2026. */
 const BC_SEAFOOD_HOUSES = new Set(["petisqueira-alirio", "das-antiga-taquaras"]);
 
@@ -139,7 +143,7 @@ const GAROPABA_BEACH_ACCESS: Record<string, BeachAccess> = {
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
   florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: FLORIPA_NO_SUNSET, signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY, seafoodHouses: FLORIPA_SEAFOOD_HOUSES },
   urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET, signatureCuisine: /trout|fondue|regional/ },
-  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, wetRocks: new Set(["piscina-natural-da-sepultura"]), signatureCuisine: SEAFOOD, seafoodHouses: BOMBINHAS_SEAFOOD_HOUSES },
+  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, wetRocks: new Set(["piscina-natural-da-sepultura"]), signatureCuisine: SEAFOOD, seafoodHouses: BOMBINHAS_SEAFOOD_HOUSES, uncheckedMenu: new Set(["araca-silvestre"]) },
   "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD, seafoodHouses: BC_SEAFOOD_HOUSES },
   // 05/12/2026: no curated access, naturism or rough-sea list yet (to fill during curation).
   // German food is the point of a Blumenau trip; with +5 the itineraries fell to pizza, poke and Chinese (11/12/2026).
@@ -150,6 +154,7 @@ export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
     rough: GAROPABA_ROUGH,
     noSunset: new Set(["barra-da-ferrugem"]),
     signatureCuisine: SEAFOOD,
+    seafoodHouses: GAROPABA_SEAFOOD_HOUSES,
     // Right whale season, seen from land, July to November, best in August and September (NSC Total ?p=7180209 and
     // ?p=7946321 of 16/06/2026, read 09/12/2026; it names Praia do Rosa and the deck of the Centro Nacional de Conservação da Baleia Franca).
     seasonSpots: {

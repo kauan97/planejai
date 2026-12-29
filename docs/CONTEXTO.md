@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 29/12/2026 (5): quem evita frutos do mar não recebe casa "regional" sem cardápio conferido
+- **Regra (só no litoral, `mayServeSeafood` em `engine.ts`):** com `semcozinha=seafood`, saem as casas cuja tag é só `regional`, `brazilian` ou `local`, e as sem tag com nome de petiscaria, rancho, "do mar" ou "sabor/tempero da ilha". Nome que já diz outra cozinha (Uai de Minas, Rosa Grill, Cozinha da Mamma) fica. Nada disso aparece na tela como fato.
+- **Conferidas na web:** Ilha Formosa (Florianópolis) e Zequinha (Barra de Ibiraquera) são de frutos do mar e entraram em `seafoodHouses`. Araçá Silvestre, sem cardápio encontrado, está em `uncheckedMenu`.
+- **Bug anterior corrigido:** no jantar de luxo, a última saída devolvia casa de frutos do mar. Agora ela só vale na releitura final (`mealReach === 2`), depois de aceitar casa sem avaliação nossa.
+- **Medição (6 cidades, 8 perfis, todas as versões):** nenhuma refeição perdida, nenhuma casa a evitar, cerca de 4 opções por "Trocar".
+- **Limite:** perto de 70% das casas do litoral não têm tag de cozinha; as de nome neutro continuam entrando, com o aviso "confira o cardápio".
+
 ### 29/12/2026 (4): preço do restaurante é da casa, preferências guardadas e três correções
 
 Desenho e números em [desenho-preco-restaurantes.md](desenho-preco-restaurantes.md) (etapa 1 de 3).

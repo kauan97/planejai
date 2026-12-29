@@ -1333,9 +1333,23 @@ const SKIP_TAG: Partial<Record<Cuisine, RegExp>> = { japanese: /hawaiian|poke/, 
 /** The name is a guess: "Cantina Santa Maria Parrilla", tagged as a steak house, is not an Italian one. */
 const namedAs = (p: Candidate, kind: Cuisine) =>
   Boolean(SKIP_NAME[kind]?.test(plainName(p.name))) && !(kind === "pizza_pasta" && p.tags.cuisine && !/\bpizz/.test(plainName(p.name)));
+/**
+ * On the coast a "regional" house usually serves fish, and so do a petiscaria or a rancho. Whoever skips seafood does not
+ * get one whose menu we have not checked (tech lead, 29/12/2026). Only used to leave a house out, never shown as a fact.
+ */
+const VAGUE_TAG = /^(regional|brazilian|local)(;(regional|brazilian|local))*$/;
+const COAST_NAME = /\bpetisc|\brancho\b(?! lanches)|\b(cozinha|tempero|sabor(es)?|delicias) da ilha\b|\bdo mar\b/;
+/** The name already says it is another kind of food. */
+const OTHER_FOOD_NAME = /\bminas\b|\bmineir|\bbauru\b|\bgrill\b|\bmamma\b|\bnordestin|\bpizz|\bburger|\bchurrasc/;
+const mayServeSeafood = (p: Candidate) => {
+  const facts = localFactsOf(D.destination.id as DestinationId);
+  if (facts.seafoodHouses?.has(p.id) || facts.uncheckedMenu?.has(p.id)) return true;
+  if (!facts.signatureCuisine?.test("seafood") || OTHER_FOOD_NAME.test(plainName(p.name))) return false;
+  return p.tags.cuisine ? VAGUE_TAG.test(p.tags.cuisine) : COAST_NAME.test(plainName(p.name));
+};
 export const skipsCuisine = (p: Candidate, kind: Cuisine) =>
   cuisineIs(p, kind) || Boolean(SKIP_TAG[kind]?.test(p.tags.cuisine ?? "")) || namedAs(p, kind) ||
-  (kind === "seafood" && Boolean(localFactsOf(D.destination.id as DestinationId).seafoodHouses?.has(p.id)));
+  (kind === "seafood" && mayServeSeafood(p));
 /** A house of a kind the traveler asked to skip. */
 export const isSkipped = (t: { semcozinha: Cuisine[] }, p: Candidate) => t.semcozinha.some((kind) => skipsCuisine(p, kind));
 
@@ -2165,8 +2179,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // A kind to skip is a rule, not a taste: it was 12 points off and still came nearby (tech lead, 29/12/2026).
         const score = (p: Candidate) => (isSkipped(t, p) ? null : anyHouse(p));
         // Only when nothing else is around does it come back, rather than an empty meal; "Trocar" never offers it.
+        // Last of all the looks: a luxury dinner first takes a house nobody reviewed (four seafood dinners came back, 29/12/2026).
         const lastResort = (maxKm: number, from: LatLng): Spec[] =>
-          t.semcozinha.length ? [{ pool: D.places.restaurant, regions: mealRegions, score: anyHouse, maxKm, kmWeight: 1.2, near: from, lastResort: true }] : [];
+          t.semcozinha.length && mealReach === 2 ? [{ pool: D.places.restaurant, regions: mealRegions, score: anyHouse, maxKm, kmWeight: 1.2, near: from, lastResort: true }] : [];
         const draw = !options.noDraw ? drawMeals(slot) : undefined;
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {

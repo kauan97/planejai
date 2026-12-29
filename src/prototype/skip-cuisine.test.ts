@@ -21,7 +21,7 @@ describe("a kind of food to skip", () => {
 
   it("knows the seafood houses whose tag and name do not say so", () => {
     for (const destino of DESTINATION_IDS) {
-      const houses = [...(LOCAL_FACTS[destino].seafoodHouses ?? [])];
+      const houses = [...(LOCAL_FACTS[destino].seafoodHouses ?? []), ...(LOCAL_FACTS[destino].uncheckedMenu ?? [])];
       buildVersions({ ...DEFAULTS, destino } as TripParams);
       for (const id of houses) {
         const place = placeById(destino, id);
@@ -29,6 +29,24 @@ describe("a kind of food to skip", () => {
         expect(skipsCuisine(place!, "seafood"), id).toBe(true);
         expect(skipsCuisine(place!, "japanese"), id).toBe(false);
       }
+    }
+  });
+
+  it("leaves out, on the coast, the regional houses whose menu was not checked", () => {
+    const seafood = (name: string, cuisine?: string) => skipsCuisine(house(name, cuisine), "seafood");
+    for (const destino of ["florianopolis", "bombinhas", "balneario-camboriu", "garopaba"] as const) {
+      buildVersions({ ...DEFAULTS, destino } as TripParams);
+      expect(seafood("Petiscão", "regional"), destino).toBe(true);
+      expect(seafood("Casa Verde", "brazilian;regional"), destino).toBe(true);
+      expect(seafood("Koncha Marinha Petiscaria"), destino).toBe(true);
+      expect(seafood("Uai de Minas", "regional"), destino).toBe(false);
+      expect(seafood("Ponto X", "regional;burger"), destino).toBe(false);
+      expect(seafood("Rancho Lanches"), destino).toBe(false);
+      expect(skipsCuisine(house("Petiscão", "regional"), "japanese"), destino).toBe(false);
+    }
+    for (const destino of ["urubici", "blumenau"] as const) {
+      buildVersions({ ...DEFAULTS, destino } as TripParams);
+      expect(seafood("Petiscão", "regional"), destino).toBe(false);
     }
   });
 
@@ -52,7 +70,7 @@ describe("a kind of food to skip", () => {
   });
 
   it.each(DESTINATION_IDS)("%s: skipped in every version, and no meal is lost", (destino) => {
-    for (const patch of [{ comida: ["local"] }, { dias: 6, chegada: "own_car", locomocao: "own_car" }, { criancas: [3], orcamento: 3000 }] as Partial<TripParams>[]) {
+    for (const patch of [{ comida: ["local"] }, { dias: 6, chegada: "own_car", locomocao: "own_car" }, { criancas: [3], orcamento: 3000 }, { categoria: "luxo" }] as Partial<TripParams>[]) {
       const base = { ...DEFAULTS, destino, dias: 4, mes: 3, ...patch } as TripParams;
       const t = { ...base, semcozinha: ["japanese", "seafood"] } as TripParams;
       expect(check(t, destino)).toEqual([]);
