@@ -2776,8 +2776,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
+  gap: 10px 20px;
 }
 
 .homeTicketsHead h2 {
@@ -2822,6 +2821,58 @@
 .homeCoupon > [aria-hidden] {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Home: copying the coupon is the first step, so it stands right by the title and outweighs the "Ver" pills. */
+.couponMain {
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 14px;
+  font-size: 17px;
+}
+
+.couponMain > svg {
+  flex: none;
+}
+
+.couponMain > [aria-hidden]:last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 124px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #241400;
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* The narrowest phones: the row must fit without scrolling the page sideways. */
+@media (max-width: 379px) {
+  .couponMain {
+    gap: 6px;
+    max-width: 100%;
+    padding-left: 8px;
+    font-size: 15px;
+  }
+
+  .couponMain strong {
+    letter-spacing: 0.02em;
+  }
+
+  .couponMain > [aria-hidden]:last-child {
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 14px;
+  }
+}
+
+.couponMain:hover > [aria-hidden]:last-child {
+  background: #3d2503;
 }
 
 .homeTicketList {

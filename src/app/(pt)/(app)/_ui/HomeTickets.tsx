@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ticketDay, type TicketOffer } from "@/prototype/tickets";
 import { CopyCoupon } from "./CopyCoupon";
+import { Icon } from "./Icon";
 import { isInternal } from "./track";
 import s from "../prototipo.module.css";
 
@@ -22,6 +23,7 @@ export function TicketJump({ tickets, area }: { tickets: HomeTicket[]; area: str
   const coupon = valid.some(({ offer }) => offer.coupon && offer.couponUntil && (!today || today <= offer.couponUntil));
   return (
     <a className={s.ticketJump} href="#ingressos">
+      {coupon && <Icon name="ticketPercent" size={20} />}
       {coupon && "Tem cupom? "}Ingressos em {area} <span aria-hidden="true">↓</span>
     </a>
   );
@@ -54,7 +56,7 @@ export function HomeTickets({ tickets, area }: { tickets: HomeTicket[]; area: st
         <h2 id="ingressos" className={s.h2}>
           Ingressos em {area}
         </h2>
-        {shared && <CopyCoupon code={shared} />}
+        {shared && <CopyCoupon code={shared} icon={<Icon name="ticketPercent" size={24} />} />}
       </div>
       <p className={`${s.small} ${s.muted}`}>
         {shared && "Copie o cupom e cole no carrinho. "}

@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import s from "../prototipo.module.css";
 
-/** The code as a button that copies it. Without clipboard access it asks to type it. */
-export function CopyCoupon({ code }: { code: string }) {
+/**
+ * The code as a button that copies it. Without clipboard access it asks to type it. With `icon` it is the main
+ * action of the block (home): bigger, with the action in a dark pill. The icon comes from the caller, so the content
+ * pages do not ship the icon set in their JS.
+ */
+export function CopyCoupon({ code, icon }: { code: string; icon?: ReactNode }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const copy = async () => {
     try {
@@ -16,12 +20,13 @@ export function CopyCoupon({ code }: { code: string }) {
   };
   return (
     <>
-      <button type="button" className={s.homeCoupon} onClick={copy}>
+      <button type="button" className={icon ? `${s.homeCoupon} ${s.couponMain}` : s.homeCoupon} onClick={copy}>
+        {icon}
         <span>
           <span className={s.srOnly}>Copiar o cupom </span>
           <strong>{code}</strong>
         </span>
-        <span aria-hidden="true">{state === "copied" ? "Copiado" : "Copiar"}</span>
+        <span aria-hidden="true">{state === "copied" ? "Copiado" : icon ? "Copiar cupom" : "Copiar"}</span>
       </button>
       <span role="status" className={state === "failed" ? s.small : s.srOnly}>
         {state === "copied" && "Cupom copiado"}

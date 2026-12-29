@@ -77,6 +77,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **De fora:** Space Adventure (sem o cupom, R$ 20 mais caro que a bilheteria oficial), Aventura Pirata e Multiparque (preço oficial não conferido).
 - **Bio do Instagram:** aponta para `roteirosc.com.br/#ingressos`, que abre a home no bloco de ingressos (decisão do tech lead).
 - **Publicador:** `publicar-social.yml` roda a cada 15 minutos e `esperar-post.yml` segura a hora exata, sem depender do PC.
+- **Cupom em evidência na home (29/12, ok do tech lead):** o botão de copiar fica junto do título "Ingressos em Balneário Camboriú", maior, com ícone de cupom e "Copiar cupom" (`CopyCoupon` com `icon`). Na `/ig` e nos guias o botão continua o menor. `qa:layout` da home 48/48.
 
 ### 28/12/2026 (6): ingressos na home, link com `/roteirosc` e Cristo Luz (no ar em 28/12)
 
