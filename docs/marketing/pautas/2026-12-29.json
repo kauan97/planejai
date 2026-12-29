@@ -32,7 +32,8 @@
         "gancho": 4,
         "variedade": 5,
         "imagem": 3
-      }
+      },
+      "descartada": "Tema congelado pelo tech lead em 28/12 (vídeo reprovado; só reels no modelo animado novo)."
     },
     {
       "id": "bc-um-dia-teleferico-roda",
@@ -72,7 +73,8 @@
         "gancho": 5,
         "variedade": 4,
         "imagem": 4
-      }
+      },
+      "descartada": "Excluído em 28/12: repetia o especial de BC das 7h59."
     },
     {
       "id": "pomerode-um-dia",
@@ -97,18 +99,61 @@
         "variedade": 5,
         "imagem": 4
       }
+    },
+    {
+      "id": "reveillon-bc-vizinhos",
+      "tema": "3 réveillons grátis na mesma noite perto de BC (BC, Itapema e Bombinhas)",
+      "gancho": "Vai virar o ano perto de BC? São três réveillons de graça na mesma noite.",
+      "porQueAgora": "Pedido do tech lead em 28/12, a partir da referência @transferemfloripa; véspera da virada, no modelo animado do especial de BC.",
+      "fatos": [
+        {
+          "texto": "BC: 20 minutos de fogos com 9 balsas e, nos minutos finais, também nos molhes da Barra Sul e do Pontal Norte.",
+          "fonte": {
+            "label": "Visor Notícias: Réveillon de BC com 20 minutos de fogos",
+            "url": "https://visornoticias.com.br/reveillon-balneario-camboriu-20-minutos-fogos-molhes-barra-sul-pontal-norte/",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "texto": "BC fecha trechos da Avenida Atlântica a partir das 20h no Réveillon.",
+          "fonte": {
+            "label": "Diarinho: BC fecha trechos da Avenida Atlântica a partir das 20h",
+            "url": "https://diarinho.net/materia/678083/BC-fecha-trechos-da-avenida-Atlantica-a-partir-das-20h-no-reveillon",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "texto": "Itapema: 12 minutos de fogos de baixo ruído em 6 balsas, 4 na Meia Praia e 2 no Centro.",
+          "fonte": {
+            "label": "Visor Notícias: balsas com fogos chegam a Itapema",
+            "url": "https://visornoticias.com.br/balsas-com-fogos-de-artificio-chegam-a-itapema-para-o-reveillon/",
+            "date": "2026-12-28"
+          }
+        },
+        {
+          "texto": "Bombinhas: shows gratuitos em Canto Grande, Bombas, Centro e Zimbros; fogos de baixo estampido só em Bombas, Centro e Zimbros.",
+          "fonte": {
+            "label": "Prefeitura de Bombinhas: Réveillon 2027 terá shows em quatro praias",
+            "url": "https://bombinhas.sc.gov.br/reveillon-2027-tera-shows-em-quatro-praias-e-queima-de-fogos-de-baixo-estampido-em-bombinhas/",
+            "date": "2026-12-23"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/o-que-fazer",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 4,
+        "variedade": 4,
+        "imagem": 4
+      }
     }
   ],
   "escolhidas": [
     {
-      "slot": "2026-12-29T11:45:00-03:00",
-      "candidata": "dunas-da-joaquina-sandboard",
-      "post": "video-27-dunas-joaquina"
-    },
-    {
-      "slot": "2026-12-29T17:45:00-03:00",
-      "candidata": "bc-um-dia-teleferico-roda",
-      "post": "video-28-bc-um-dia"
+      "slot": "2026-12-29T18:30:00-03:00",
+      "candidata": "reveillon-bc-vizinhos",
+      "post": "video-29-reveillon-bc-vizinhos"
     }
   ],
   "reserva": "pomerode-um-dia"

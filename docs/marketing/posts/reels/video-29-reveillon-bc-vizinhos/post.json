@@ -1,0 +1,108 @@
+{
+  "id": "video-29-reveillon-bc-vizinhos",
+  "caption": "Compartilhe com quem vai virar o ano perto de BC! 🎆\nSão 3 réveillons de graça perto de BC. Escolha o seu:\n\n1️⃣ Balneário Camboriú: 20 minutos de fogos, com 9 balsas na Praia Central e, nos minutos finais, também nos molhes da Barra Sul e do Pontal Norte. Dois trechos da Avenida Atlântica fecham pro trânsito às 20h (da Rua 3000 à 1001 e da 1901 ao Pontal Norte): ali, só a pé. Vai de carro? Chegue cedo: o acesso 137 da BR-101 pode fechar sem hora marcada.\n2️⃣ Itapema: 12 minutos de fogos de baixo ruído. Fique na Meia Praia: 4 das 6 balsas estão lá (as outras 2, no Centro).\n3️⃣ Bombinhas: show grátis em 4 praias (Canto Grande, Bombas, Centro e Zimbros).\n\n🧭 A mais importante: no Canto Grande tem show, mas não tem fogos. Pra ver os fogos, vá pra Bombas, Centro ou Zimbros.\n\nProgramação sujeita a alteração: confira os canais oficiais das prefeituras antes de sair.\n\nFontes: Prefeitura de Bombinhas (23/12), Visor Notícias (24 e 28/12), Diarinho (23/12) e NSC Total (20/12). Ilustração do Roteiro SC; mapa © colaboradores do OpenStreetMap.\n\nAmanhã: Pomerode em um dia. Siga o Roteiro SC para mais dicas.\n\n📍 O que fazer em BC: roteirosc.com.br/ig\n\n#balneariocamboriu #itapema #bombinhas #reveillon #santacatarina",
+  "publishAt": "2026-12-29T18:30:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 O que fazer em Balneário Camboriú: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê vai virar o ano em qual praia? 🎆",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/balneario-camboriu/o-que-fazer",
+    "label": "O que fazer em Balneário Camboriú"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Três réveillons de graça perto de BC: escolha o seu. E a dica mais importante tá no final."
+      },
+      {
+        "id": "bc",
+        "text": "Em Balneário Camboriú, vinte minutos de fogos e nove balsas. Mas trechos da Atlântica fecham às oito: ali, só a pé."
+      },
+      {
+        "id": "ita",
+        "text": "Quer menos barulho? Em Itapema, o fogo é de baixo ruído. Fique na Meia Praia: quatro das seis balsas estão lá."
+      },
+      {
+        "id": "site",
+        "text": "E se for com criança, no site do Roteiro SC você monta o roteiro grátis."
+      },
+      {
+        "id": "bomb",
+        "text": "Agora, a mais importante: em Bombinhas, tem show grátis em quatro praias, mas no Canto Grande não tem fogos. Pra ver os fogos, vá pra Bombas, Centro ou Zimbros."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Ilustração própria (cenas, mapa e personagens)",
+        "credit": "Roteiro SC; mapa © colaboradores do OpenStreetMap (ODbL)"
+      },
+      {
+        "label": "Telas do site no celular",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Prefeitura de Bombinhas: Réveillon 2027 terá shows em quatro praias e fogos de baixo estampido",
+        "url": "https://bombinhas.sc.gov.br/reveillon-2027-tera-shows-em-quatro-praias-e-queima-de-fogos-de-baixo-estampido-em-bombinhas/",
+        "date": "2026-12-23"
+      },
+      {
+        "label": "Prefeitura de Itapema: operação integrada para o Réveillon 2026/2027",
+        "url": "https://www.itapema.sc.gov.br/noticia/itapema-organiza-operacao-integrada-de-seguranca-e-limpeza-para-o-reveillon-2026-2027/",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Visor Notícias: balsas com fogos chegam a Itapema",
+        "url": "https://visornoticias.com.br/balsas-com-fogos-de-artificio-chegam-a-itapema-para-o-reveillon/",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Visor Notícias: Réveillon de BC com 20 minutos de fogos, molhes da Barra Sul e Pontal Norte",
+        "url": "https://visornoticias.com.br/reveillon-balneario-camboriu-20-minutos-fogos-molhes-barra-sul-pontal-norte/",
+        "date": "2026-12-24"
+      },
+      {
+        "label": "Diarinho: BC fecha trechos da Avenida Atlântica a partir das 20h",
+        "url": "https://diarinho.net/materia/678083/BC-fecha-trechos-da-avenida-Atlantica-a-partir-das-20h-no-reveillon",
+        "date": "2026-12-23"
+      },
+      {
+        "label": "NSC Total: sem Shakira, como ficam os shows do Réveillon de BC",
+        "url": "https://www.nsctotal.com.br/entretenimento/sem-shakira-balneario-camboriu-toma-decisao-sobre-como-ficarao-shows-no-reveillon-2027",
+        "date": "2026-12-20"
+      }
+    ],
+    "pauta": "2026-12-29"
+  },
+  "type": "reel",
+  "video": "video-29-reveillon-bc-vizinhos.mp4",
+  "cover": "video-29-reveillon-bc-vizinhos-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "3 réveillons grátis perto de BC: escolha o seu",
+      "description": "3 réveillons grátis perto de Balneário Camboriú (virada 2026/2027). Escolha o seu:\n\n1. Balneário Camboriú: 20 min de fogos, 9 balsas e, no fim, os molhes da Barra Sul e do Pontal Norte. Dois trechos da Avenida Atlântica fecham pro trânsito às 20h: ali, só a pé. De carro, chegue cedo: o acesso 137 da BR-101 pode fechar.\n2. Itapema: 12 min de fogos de baixo ruído; 4 das 6 balsas ficam na Meia Praia.\n3. Bombinhas: show grátis em 4 praias. No Canto Grande não tem fogos: pra ver, vá pra Bombas, Centro ou Zimbros.\n\nProgramação sujeita a alteração. Fontes: Prefeitura de Bombinhas, Visor Notícias, Diarinho e NSC Total.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "facebook": {
+      "title": "3 réveillons grátis perto de BC: escolha o seu",
+      "description": "3 réveillons grátis perto de Balneário Camboriú (virada 2026/2027). Escolha o seu:\n\n1. Balneário Camboriú: 20 min de fogos, 9 balsas e, no fim, os molhes da Barra Sul e do Pontal Norte. Dois trechos da Avenida Atlântica fecham pro trânsito às 20h: ali, só a pé. De carro, chegue cedo: o acesso 137 da BR-101 pode fechar.\n2. Itapema: 12 min de fogos de baixo ruído; 4 das 6 balsas ficam na Meia Praia.\n3. Bombinhas: show grátis em 4 praias. No Canto Grande não tem fogos: pra ver, vá pra Bombas, Centro ou Zimbros.\n\nProgramação sujeita a alteração. Fontes: Prefeitura de Bombinhas, Visor Notícias, Diarinho e NSC Total.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "tiktok": {
+      "title": "3 réveillons grátis perto de BC: escolha o seu",
+      "description": "3 réveillons grátis perto de Balneário Camboriú (virada 2026/2027). Escolha o seu:\n\n1. Balneário Camboriú: 20 min de fogos, 9 balsas e, no fim, os molhes da Barra Sul e do Pontal Norte. Dois trechos da Avenida Atlântica fecham pro trânsito às 20h: ali, só a pé. De carro, chegue cedo: o acesso 137 da BR-101 pode fechar.\n2. Itapema: 12 min de fogos de baixo ruído; 4 das 6 balsas ficam na Meia Praia.\n3. Bombinhas: show grátis em 4 praias. No Canto Grande não tem fogos: pra ver, vá pra Bombas, Centro ou Zimbros.\n\nProgramação sujeita a alteração. Fontes: Prefeitura de Bombinhas, Visor Notícias, Diarinho e NSC Total.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-29-reveillon-bc-vizinhos-24a8034a-video-29-reveillon-bc-vizinhos.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-29-reveillon-bc-vizinhos-4cd1d7dc-video-29-reveillon-bc-vizinhos-capa.jpg"
+  },
+  "contentHash": "68d35ceffe56b0d3"
+}
