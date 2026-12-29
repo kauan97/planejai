@@ -727,7 +727,7 @@ export const ui: UiText = {
     route: "Cómo llegar",
     ticket: (site: string) => `Reservar (${site})`,
     /** Under the ticket link: the ad notice and the partner's coupon, typed in the seller's cart. */
-    ticketAd: (code?: string | null) => (code ? `Publicidad · cupón ${code}` : "Publicidad"),
+    ticketAd: (code?: string | null) => (code ? `Cupón ${code} · enlace de socio` : "Enlace de socio"),
     whyHere: "¿Por qué acá?",
     moreWarnings: (n: number) => (n === 1 ? "1 aviso más" : `${n} avisos más`),
     photo: "Ver foto",

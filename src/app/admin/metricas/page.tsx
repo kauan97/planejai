@@ -157,7 +157,7 @@ function StepFunnel({ rows, label, filtered }: { rows: StepRow[]; label: string;
   );
 }
 
-const TICKET_SOURCE_LABEL: Record<TicketSource, string> = { roteiro: "roteiro", guia: "guias", ig: "/ig", story: "stories", reel: "reels" };
+const TICKET_SOURCE_LABEL: Record<TicketSource, string> = { roteiro: "roteiro", guia: "guias", home: "home", ig: "/ig", story: "stories", reel: "reels" };
 
 /** Taps on ticket links by sight and origin (28/12/2026): what each story, reel and guide brought. */
 function TicketCard({ rows, label }: { rows: TicketRow[]; label: string }) {

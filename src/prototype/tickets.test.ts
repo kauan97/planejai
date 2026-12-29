@@ -14,7 +14,7 @@ describe("ticket offers", () => {
     expect(ticketOffer([seller()], "2027-01-01")).toBeNull();
   });
   it("carries our agency in the link and skips a seller without a program", () => {
-    expect(ticketOffer([seller()], "2026-12-10")!.url).toBe(`${URL_}?bookingAgency=8017`);
+    expect(ticketOffer([seller()], "2026-12-10")!.url).toBe("https://link.parksnet.com.br/roteirosc/santa-catarina/roda-fg?bookingAgency=8017");
     expect(ticketOffer([seller({ seller: "civitatis", url: "https://www.civitatis.com/br/x/" }), seller()], "2026-12-10")!.seller).toBe("parksnet");
   });
   it("the coupon leaves by its own validity or 30 days after the test, the ticket stays", () => {
@@ -40,7 +40,7 @@ describe("the ticketed sights", () => {
     expect(tagged.map((p) => p.id).filter((id) => !ids.has(id))).toEqual([]);
   });
   it("lists only what is valid on the day", () => {
-    expect(validTickets("2026-12-28").map((t) => t.id).sort()).toEqual(["fg-big-wheel", "oceanic-aquarium", "parque-unipraias", "zoo-balneario-camboriu"]);
+    expect(validTickets("2026-12-28").map((t) => t.id).sort()).toEqual(["complexo-turistico-cristo-luz", "fg-big-wheel", "oceanic-aquarium", "parque-unipraias", "zoo-balneario-camboriu"]);
     expect(validTickets("2027-06-01")).toEqual([]);
   });
 });

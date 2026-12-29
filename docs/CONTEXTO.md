@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 28/12/2026 (6): ingressos na home, link com `/roteirosc` e Cristo Luz (no ar em 28/12)
+
+- **Bloco de ingressos na home, no ar** (`HomeTickets.tsx`): links diretos à Parksnet, botão de copiar o cupom, linha no hero que leva ao bloco, origem `home` na medição. Só em português; title e H1 iguais. Suíte 1.690/1.690, `qa:layout` da home 48/48, CLS 0. O ux-critic pediu a linha no hero, o botão de copiar, o aviso antes dos links e a lista mais baixa (478 → 413 px).
+- **Ingressos: link, destaque e Cristo Luz, no ar:** links pelo `link.parksnet.com.br/roteirosc/...`; cartão laranja com o cupom que copia no toque (`CopyCoupon.tsx`) na home, nos guias, nas páginas de lugar e na `/ig`; a palavra "Publicidade" saiu do site e ficou a ★ com "link de parceiro"; Cristo Luz entrou como 5ª atração, com o preço oficial conferido. Suíte 1.776/1.776, `qa:layout` 660/660.
+- **Reel especial de BC:** storyboard aprovado em 28/12 (especial-bc-verao/storyboard.md), para 29/12 às 12h. O rascunho 2 é todo ilustrado, sem foto nem vídeo real (exceção à regra da imagem real, pedida em 28/12), com bonecos humanos no meio e a coruja só na primeira e na última cena.
+
 ### 28/12/2026 (5): satisfação do roteiro (5 pontos), ônibus com duas passagens e datas de ida e volta
 
 Pedido do tech lead. Desenho em `docs/desenho-satisfacao-roteiro.md`. No ar em 28/12/2026, com o ok do tech lead.

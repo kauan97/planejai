@@ -59,16 +59,17 @@ const awin = (mid: number) => (url: string) =>
   `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${AWIN_PUBLISHER}&ued=${encodeURIComponent(url)}`;
 
 /**
- * Parksnet (BC, Penha, Pomerode), Creators plan, approved 28/12/2026. Our short link redirects to the home page with
- * `bookingAgency=<id>`; their site reads the same parameter on any page and keeps it for the visit, so a sight's own
- * page carries our id too. Do not add their `cupom` parameter: next to `bookingAgency` it is dropped, the person types it.
+ * Parksnet (BC, Penha, Pomerode), Creators plan, approved 28/12/2026. We link through their
+ * redirector with our code, `link.parksnet.com.br/roteirosc/<page>`, which lands on the page with `bookingAgency=<id>`;
+ * the parameter goes along too, so either one alone still credits us (every sight checked 28/12/2026). The data keeps
+ * the page's own URL. Do not add their `cupom` parameter: it is dropped, the person types the code.
  */
+export const PARKSNET_CODE = "roteirosc";
 export const PARKSNET_AGENCY = "8017";
 function parksnet(url: string): string | null {
   const u = new URL(url);
   if (u.protocol !== "https:" || u.hostname !== "parksnet.com.br") return null;
-  u.searchParams.set("bookingAgency", PARKSNET_AGENCY);
-  return u.toString();
+  return `https://link.parksnet.com.br/${PARKSNET_CODE}${u.pathname}?bookingAgency=${PARKSNET_AGENCY}`;
 }
 
 /**

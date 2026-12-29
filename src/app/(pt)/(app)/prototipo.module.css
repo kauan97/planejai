@@ -2697,6 +2697,176 @@
   }
 }
 
+/* Partner tickets (28/12/2026): the only orange blocks of the site, so they read as tickets, not as one more card. */
+.homeTickets,
+.ticketCard {
+  border: 1.5px dashed var(--accent);
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+}
+
+.homeTickets {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+/* On a guide or place page: coupon, button and one line of notice. */
+.ticketCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.ticketCard .ticketNote {
+  margin: 0;
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Dark ink on orange in both themes (white on orange fails contrast). */
+.ticketBuy,
+.homeTicketGo,
+.homeCoupon {
+  background: var(--accent);
+  color: #241400;
+  font-weight: 650;
+}
+
+/* Two classes: the article's own link color must not win. */
+.ticketCard .ticketBuy {
+  color: #241400;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* The code is outlined here: two filled orange buttons side by side would compete. */
+.ticketCard .homeCoupon {
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1.5px dashed var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.homeTicketGo {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.homeTickets p,
+.homeTickets h2[id] {
+  margin: 0;
+}
+
+.homeTicketsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.homeTicketsHead h2 {
+  scroll-margin-top: calc(var(--appbar-h, 56px) + 16px);
+}
+
+.ticketJump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  justify-self: start;
+  align-self: flex-start;
+  padding: 0 14px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.homeCoupon {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.homeCoupon strong {
+  letter-spacing: 0.06em;
+  user-select: all;
+}
+
+.homeCoupon > [aria-hidden] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.homeTicketList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.homeTicket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.homeTicket:hover {
+  border-color: var(--accent);
+}
+
+.homeTicket strong {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .homeTicketList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .homeTicketList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Home: "Como funciona" and the trust list in one band. */
 .howBand {
   display: grid;

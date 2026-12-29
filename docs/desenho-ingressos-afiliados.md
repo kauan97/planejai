@@ -1,6 +1,6 @@
 # Desenho: ingressos de atrações com cupom e link de afiliado
 
-**Situação em 28/12/2026:** fases 1 e 2 programadas com o ok do tech lead, **só no local**: sem commit, deploy nem migração 0034 em produção.
+**Situação em 28/12/2026:** fases 1 e 2 **no ar** desde 28/12/2026 (commit `dd03541`, migração 0034 aplicada). O bloco da home, o link com `/roteirosc` e o Cristo Luz entraram no mesmo dia.
 
 **Objetivo:** ter a primeira receita com o público que já existe e usá-la para impulsionar os reels. A referência é o roteirobc.com.br.
 
@@ -13,7 +13,11 @@
 5. Se a venda pelo nosso link com o cupom público `PARKSNETEXTRA` mantém a comissão.
 6. A regra de reembolso (<https://parksnet.com.br/cancelamento>).
 
-**Recebido em 28/12/2026:** cadastro feito; link geral `link.parksnet.com.br/roteirosc`, que redireciona com `bookingAgency=8017` (conferido); a Parksnet avisou pelo WhatsApp que o cupom está ativo, e o código pedido foi `ROTEIROSC`. **Testado no carrinho em 28/12/2026** pelo tech lead: `ROTEIROSC` no Combo Pomerode, de R$ 199,90 para R$ 189,91 (5%). O link com `bookingAgency=8017` direto na página da atração ainda não foi confirmado por uma venda nem pelo painel.
+**Recebido em 28/12/2026:** cadastro feito; link geral `link.parksnet.com.br/roteirosc`, que redireciona com `bookingAgency=8017` (conferido); a Parksnet avisou pelo WhatsApp que o cupom está ativo, e o código pedido foi `ROTEIROSC`. **Testado no carrinho em 28/12/2026** pelo tech lead: `ROTEIROSC` no Combo Pomerode, de R$ 199,90 para R$ 189,91 (5%). O link ainda não foi confirmado por uma venda nem pelo painel.
+
+**Formato do link (tech lead, 28/12/2026):** `link.parksnet.com.br/roteirosc/santa-catarina/<atração>?bookingAgency=8017`, montado em `affiliates.ts`. Redireciona para a página da atração; no teste, terminou com o mesmo `bookingAgency=8017` do link direto. O `/roteirosc` fica como segunda garantia.
+
+**Cristo Luz:** o combo oficial com a Roda FG (R$ 114,99 na bilheteria do Cristo Luz) sai mais barato que os dois ingressos separados com cupom (R$ 130,82). Por isso, nunca dizer "mais barato".
 
 ### Teste do cupom em BC (carrinho da Parksnet, sem comprar, 28/12/2026)
 
@@ -23,7 +27,8 @@
 | Oceanic Aquarium | 89,90 | 76,42 | 15% | 89,90 |
 | Bondinho Unipraias | 88,00 | 83,60 | 5% | 88,00 |
 | Zoo Balneário Camboriú | 60,00 | 57,00 | 5% | 60,00 |
-| Cristo Luz | 84,00 | 71,40 | 15% | não achado |
+| Cristo Luz | 84,00 | 71,40 | 15% | 84,00 (90,00 na hora) |
+| Multiparque (31/12, 1 adulto) | 160,00 | 152,00 | 5% | não lido (site fora do ar) |
 | Space Adventure | 99,90 | 73,06 | ~27% | não lido |
 | Classic Car Show | 49,90 | 39,92 | 20% | não achado |
 | Aventura Jurássica | 69,90 | 59,42 | 15% | não achado |
@@ -31,7 +36,7 @@
 | Aventura Pirata | 49,90 | 47,41 | 5% | não achado |
 | Beto Carrero World | 99,90 | não validado | | não lido |
 
-- Só as quatro primeiras têm o preço oficial conferido, então **só elas aparecem** no site, na `/ig` e nos stories. As outras entram quando o oficial for conferido (`checkedAt`).
+- Só as cinco primeiras têm o preço oficial conferido, então **só elas aparecem** no site, na `/ig` e nos stories. As outras entram quando o oficial for conferido (`checkedAt`).
 - O cupom público `PARKSNETEXTRA` dá o mesmo desconto em quase tudo e mais na Aventura Pirata (20%). Por isso, nunca prometer "melhor desconto" nem "desconto exclusivo".
 
 A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela em Florianópolis, Urubici, Bombinhas nem Garopaba. Há queixa no Reclame Aqui sobre retenção de 10% em cancelamento: o tech lead precisa ler a regra de reembolso antes de divulgarmos.
@@ -55,9 +60,12 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 | Roteiro | O botão de ingresso que já existe na parada, agora com a Parksnet |
 | Guias | Um botão no cartão da atração, gerado pelo id do lugar, sem mexer no texto do guia |
 | Página do lugar | Um botão abaixo do texto, nunca na faixa de fatos |
+| Home (só em português) | Bloco "Ingressos em ..." depois do hero, com botão de copiar o cupom, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home` |
 | `/ig` | Seção "Ingressos com desconto", destino do destaque fixo "Ingressos" |
 
-Entra todo guia que lista uma atração com oferta válida e a página de lugar dela. Ficam de fora o `onde-ficar` (quem lê quer hospedagem) e os exemplos de roteiro, como o `3-dias` (seo-critic, 28/12/2026). O aviso completo de publicidade aparece uma vez por guia, acima da primeira lista com ingresso; cada cartão mantém "Publicidade" e o cupom.
+Entra todo guia que lista uma atração com oferta válida e a página de lugar dela. Ficam de fora o `onde-ficar` (quem lê quer hospedagem) e os exemplos de roteiro, como o `3-dias` (seo-critic, 28/12/2026). O aviso completo aparece uma vez por guia, acima da primeira lista com ingresso; cada cartão mantém "link de parceiro".
+
+**Visual (tech lead, 28/12/2026):** cartão laranja com borda tracejada, só para ingressos, em todos os lugares do site; o cupom é um botão que copia. A palavra "Publicidade" saiu do site; a identificação é a ★ com "link de parceiro" e o `rel="sponsored"`. Em reel, legenda, comentário e story, "publicidade" continua.
 
 Oferta vencida some da tela pelo aparelho, mas fica no HTML estático até o próximo deploy: a conferência mensal de preço precisa terminar em deploy (a primeira, até 27/01/2027).
 

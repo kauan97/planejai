@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
-import { footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
+import { areaName, footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
+import { validTickets } from "@/prototype/ticket-list";
 import { GuideSlider } from "../../(conteudo)/destinos/GuideSlider";
 import { ORGANIZATION, SITE } from "@/app/site";
 import { HeroArt } from "./HeroArt";
+import { HomeTickets, TicketJump } from "./HomeTickets";
 import { HowVideo } from "./HowVideo";
 import { ISLAND, PIN, ROUTE, STATE } from "./Logo";
 import { Icon } from "./Icon";
@@ -20,6 +22,10 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   const [h1, mark, h2, brand, h3] = t.headline;
   // Guides picked by search intent (pages.ts).
   const guides = lang === "pt" ? homeGuides() : [];
+  // Partner tickets with our coupon, for who comes from the Instagram bio (28/12/2026). Portuguese only, like /ig.
+  const tickets = lang === "pt" ? validTickets() : [];
+  const ticketArea = new Set(tickets.map((x) => x.destino)).size === 1 ? areaName(tickets[0]!.destino as Parameters<typeof areaName>[0]) : "Santa Catarina";
+  const homeTickets = tickets.map(({ id, name, offer }) => ({ id, name, offer }));
   // The site and its publisher (structured data only where it is real: no SearchAction, no ratings).
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", alternateName: ["roteirosc", "roteirosc.com.br"], url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },
@@ -51,9 +57,12 @@ export function HomeScreen({ lang }: { lang: Lang }) {
           {/* "Conte sua viagem" in both languages (E4, 14/12/2026: Spanish read by the same rules, understand.ts). */}
           <NewTripReset />
           <TellTrip nextIcon={<Icon name="chevronRight" size={18} className={s.nudge} />} micIcon={<Icon name="mic" size={20} />} />
+          {homeTickets.length > 0 && <TicketJump tickets={homeTickets} area={ticketArea} />}
         </div>
         <HeroArt lang={lang} />
       </section>
+
+      {homeTickets.length > 0 && <HomeTickets tickets={homeTickets} area={ticketArea} />}
 
       {/* Guides right after the suggested trips (06/12/2026, ux-critic + seo-critic): individual guides picked
           by search intent (HOME_GUIDES) in the same slider as the end of each guide, the cities as chips linking
