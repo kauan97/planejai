@@ -11,7 +11,7 @@ import { localFactsOf } from "@/prototype/local-facts";
 import { TRIP_RULES } from "@/prototype/notices";
 import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
-import { placeTicket } from "@/prototype/tickets";
+import { guideTicket } from "@/prototype/tickets";
 import { destinationData } from "@/prototype/registry";
 import { CardSlider, GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
@@ -53,7 +53,7 @@ const longDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numer
 export function PlaceView({ page }: { page: PlacePage }) {
   const destino = page.destino as DestinationId;
   const place = placeById(destino, page.id)!;
-  const ticket = placeTicket(place.tags);
+  const ticket = guideTicket(destino, place.tags);
   const data = destinationData(destino);
   const draft = data.drafts.get(page.id);
   const facts = localFactsOf(destino);

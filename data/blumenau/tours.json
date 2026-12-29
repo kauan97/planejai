@@ -40,5 +40,174 @@
    ]
   }
  ],
- "links": []
+ "links": [
+  {
+   "id": "bioparque-zoo-pomerode",
+   "ticket": {
+    "name": "Zoo Pomerode",
+    "city": "Pomerode",
+    "mentions": [
+     "Zoológico de Pomerode"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/zoo-pomerode",
+      "checkedAt": "2026-12-29",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-29",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/zoo-pomerode",
+     "fetched_at": "2026-12-29"
+    },
+    {
+     "type": "manual",
+     "ref": "https://loja.zoopomerode.com.br",
+     "fetched_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "tour-nugali",
+   "ticket": {
+    "name": "Fábrica de chocolate Nugali",
+    "city": "Pomerode",
+    "mentions": [
+     "Nugali"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/nugali",
+      "checkedAt": "2026-12-29",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-29",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/nugali",
+     "fetched_at": "2026-12-29"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.nugali.com.br/pages/ingressos",
+     "fetched_at": "2026-12-29"
+    }
+   ]
+  }
+ ],
+ "listed": [
+  {
+   "id": "vila-encantada",
+   "ticket": {
+    "name": "Vila Encantada",
+    "city": "Pomerode",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/vila-encantada",
+      "checkedAt": "2026-12-29",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-29",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/vila-encantada",
+     "fetched_at": "2026-12-29"
+    },
+    {
+     "type": "manual",
+     "ref": "https://loja.vilaencantada.com.br",
+     "fetched_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "alles-park",
+   "ticket": {
+    "name": "Alles Park",
+    "city": "Pomerode",
+    "mentions": [],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/alles-park",
+      "checkedAt": "2026-12-29",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-29",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/alles-park",
+     "fetched_at": "2026-12-29"
+    },
+    {
+     "type": "manual",
+     "ref": "https://allespark.com.br/comprar",
+     "fetched_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "cervejaria-pomerania",
+   "ticket": {
+    "name": "Tour na Cervejaria Pomerânia",
+    "city": "Pomerode",
+    "mentions": [
+     "Cervejaria Pomerânia"
+    ],
+    "sellers": [
+     {
+      "seller": "parksnet",
+      "url": "https://parksnet.com.br/santa-catarina/cervejaria-pomerania",
+      "checkedAt": "2026-12-29",
+      "coupon": {
+       "code": "ROTEIROSC",
+       "testedAt": "2026-12-29",
+       "validUntil": null
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://parksnet.com.br/santa-catarina/cervejaria-pomerania",
+     "fetched_at": "2026-12-29"
+    },
+    {
+     "type": "manual",
+     "ref": "https://cervejariapomerania.com.br/ingressos",
+     "fetched_at": "2026-12-29"
+    }
+   ]
+  }
+ ]
 }

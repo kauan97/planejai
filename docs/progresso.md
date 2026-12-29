@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 29/12/2026 | Sem mudança de nota | Ingressos na home em abas por cidade, 9 → 17 atrações, todas com imagem e link nosso. Receita segue em 4/9 até a primeira venda |
 | 28/12/2026 | Sem mudança de nota | Ingressos com cupom também na home, destaque com cupom que copia no toque e Cristo Luz como 5ª atração. Receita segue em 4/9 até a primeira venda |
 | 28/12/2026 | Sem mudança de nota | Roteiro só com links de afiliado nosso, mais Booking, Airbnb e Rentcars, e ingressos com cupom, fases 1 e 2: roteiro, guias de BC, `/ig`, stories e reels. Receita segue em 4/9 até a primeira comissão |
 | 26/12/2026 | Sem mudança de nota | Funil, lote 1 (no ar em 27/12): "Continuar" depois do essencial, PDF que sai do Instagram para o Chrome, botão no topo dos hubs e medição mais fina. A nota só muda com o número de campo: alvos em [desenho-melhorias-funil.md](desenho-melhorias-funil.md) |

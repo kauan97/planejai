@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
-import { areaName, footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
-import { validTickets } from "@/prototype/ticket-list";
+import { footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
+import { ticketsByCity, validTickets } from "@/prototype/ticket-list";
+import { ticketPhoto } from "@/prototype/ticket-photos";
 import { GuideSlider } from "../../(conteudo)/destinos/GuideSlider";
+import { PhotoCredit } from "../../(conteudo)/destinos/PhotoCredit";
 import { ORGANIZATION, SITE } from "@/app/site";
 import { HeroArt } from "./HeroArt";
 import { HomeTickets, TicketJump } from "./HomeTickets";
@@ -23,9 +25,14 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   // Guides picked by search intent (pages.ts).
   const guides = lang === "pt" ? homeGuides() : [];
   // Partner tickets with our coupon, for who comes from the Instagram bio (28/12/2026). Portuguese only, like /ig.
-  const tickets = lang === "pt" ? validTickets() : [];
-  const ticketArea = new Set(tickets.map((x) => x.destino)).size === 1 ? areaName(tickets[0]!.destino as Parameters<typeof areaName>[0]) : "Santa Catarina";
-  const homeTickets = tickets.map(({ id, name, city, offer }) => ({ id, name, city, offer }));
+  // One tab per city (29/12/2026); the credits are rendered here, so the client block stays small.
+  const ticketCities = (lang === "pt" ? ticketsByCity(validTickets()) : []).map((g) => ({
+    city: g.city,
+    tickets: g.tickets.map(({ id, name, offer }) => {
+      const photo = ticketPhoto(id);
+      return { id, name, offer, image: photo?.src, credit: photo?.credit && <PhotoCredit photo={photo.credit} name={name} thumb /> };
+    }),
+  }));
   // The site and its publisher (structured data only where it is real: no SearchAction, no ratings).
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", alternateName: ["roteirosc", "roteirosc.com.br"], url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },
@@ -57,12 +64,12 @@ export function HomeScreen({ lang }: { lang: Lang }) {
           {/* "Conte sua viagem" in both languages (E4, 14/12/2026: Spanish read by the same rules, understand.ts). */}
           <NewTripReset />
           <TellTrip nextIcon={<Icon name="chevronRight" size={18} className={s.nudge} />} micIcon={<Icon name="mic" size={20} />} />
-          {homeTickets.length > 0 && <TicketJump tickets={homeTickets} area={ticketArea} />}
+          {ticketCities.length > 0 && <TicketJump cities={ticketCities} />}
         </div>
         <HeroArt lang={lang} />
       </section>
 
-      {homeTickets.length > 0 && <HomeTickets tickets={homeTickets} area={ticketArea} />}
+      {ticketCities.length > 0 && <HomeTickets cities={ticketCities} />}
 
       {/* Guides right after the suggested trips (06/12/2026, ux-critic + seo-critic): individual guides picked
           by search intent (HOME_GUIDES) in the same slider as the end of each guide, the cities as chips linking

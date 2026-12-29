@@ -3,8 +3,12 @@ import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import { loadDestination } from "@/prototype/data";
 import { placeById } from "@/prototype/engine";
+import { TICKET_SIGHTS } from "@/prototype/ticket-list";
+import { TICKET_PHOTO_CREDITS } from "@/prototype/ticket-photos";
 import { PREVIEW_PHOTO_OVERRIDES } from "@/prototype/preview-photos";
 import s from "../toolStyles";
+
+type Credit = { placeId: string; name: string; photo: { author: string; page_url: string; license: string } };
 
 /**
  * Every source and every photo credit, in one page linked from the footer: the screens stay clean and the
@@ -17,7 +21,9 @@ export async function CreditsPage({ lang }: { lang: Lang }) {
     LISTED_IDS.map(async (id) => {
       const data = await loadDestination(id);
       const photos = [...Object.entries(data.photos), ...Object.entries(PREVIEW_PHOTO_OVERRIDES[id] ?? {}).map(([placeId, photo]) => [`${placeId}-previa`, photo, placeId] as const)]
-        .map(([key, photo, placeId = key]) => ({ placeId: key, name: placeById(id, placeId)?.name ?? placeId, photo }))
+        .map(([key, photo, placeId = key]): Credit => ({ placeId: key, name: placeById(id, placeId)?.name ?? placeId, photo }))
+        // The photos of the ticket cards on the home, credited under the sight's destination.
+        .concat(TICKET_SIGHTS.flatMap((t) => (t.destino === id && TICKET_PHOTO_CREDITS[t.id] ? [{ placeId: `${t.id}-ingresso`, name: t.name, photo: TICKET_PHOTO_CREDITS[t.id]! }] : [])))
         .sort((a, b) => a.name.localeCompare(b.name, "pt"));
       return { id, name: DESTINATIONS[id].name, photos };
     }),

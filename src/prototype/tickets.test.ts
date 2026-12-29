@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { placeTicket, ticketDay, ticketOffer, type TicketSeller } from "./tickets";
-import { TICKET_SIGHTS, validTickets } from "./ticket-list";
+import { existsSync } from "node:fs";
+import { guideTicket, placeTicket, ticketDay, ticketOffer, type TicketSeller } from "./tickets";
+import { TICKET_SIGHTS, ticketsByCity, validTickets } from "./ticket-list";
+import { ticketPhoto } from "./ticket-photos";
 import { destinationData } from "./registry";
 import { loadDestination } from "./data";
 
@@ -32,15 +34,36 @@ describe("ticket offers", () => {
 });
 
 describe("the ticketed sights", () => {
-  it("every place with a ticket in the runtime is in the list the counter accepts", async () => {
-    await loadDestination("balneario-camboriu");
+  it.each([["balneario-camboriu", 11], ["blumenau", 2]] as const)("every place with a ticket in the runtime of %s is in the list the counter accepts", async (dest, n) => {
+    await loadDestination(dest);
     const ids = new Set(TICKET_SIGHTS.map((t) => t.id));
-    const tagged = Object.values(destinationData("balneario-camboriu").places).flat().filter((p) => p.tags["roteirosc:tickets"]);
-    expect(tagged.length).toBeGreaterThan(5);
+    const tagged = Object.values(destinationData(dest).places).flat().filter((p) => p.tags["roteirosc:tickets"]);
+    expect(tagged.length).toBe(n);
     expect(tagged.map((p) => p.id).filter((id) => !ids.has(id))).toEqual([]);
   });
-  it("lists only what is valid on the day", () => {
-    expect(validTickets("2026-12-28").map((t) => t.id).sort()).toEqual(["barco-pirata-de-balneario-camboriu", "beto-carrero-world", "classic-car-show", "complexo-turistico-cristo-luz", "fg-big-wheel", "oceanic-aquarium", "parque-aventura-jurassica", "parque-unipraias", "zoo-balneario-camboriu"]);
+  it("lists only what is valid on the day, by city, Balneário Camboriú first", () => {
+    expect(ticketsByCity(validTickets("2026-12-29")).map((c) => [c.city, c.tickets.map((t) => t.id).sort()])).toEqual([
+      ["Balneário Camboriú", ["barco-pirata-de-balneario-camboriu", "classic-car-show", "complexo-turistico-cristo-luz", "fg-big-wheel", "oceanic-aquarium", "parque-aventura-jurassica", "parque-unipraias", "zoo-balneario-camboriu"]],
+      ["Pomerode", ["alles-park", "bioparque-zoo-pomerode", "cervejaria-pomerania", "tour-nugali", "vila-encantada"]],
+      ["Penha", ["beto-carrero-world", "terra-atlantica"]],
+      ["Itapema", ["roda-gigante-itapema"]],
+      ["Itajaí", ["parque-aquatico-zacarias"]],
+    ]);
     expect(validTickets("2027-06-01")).toEqual([]);
+  });
+  it("every link is ours: our prefix and our agency (tech lead, 29/12/2026)", () => {
+    const all = validTickets("2026-12-29");
+    for (const t of all) expect(t.offer.url).toMatch(/^https:\/\/link\.parksnet\.com\.br\/roteirosc\/santa-catarina\/[a-z0-9-]+\?bookingAgency=8017$/);
+    expect(new Set(all.map((t) => t.offer.url)).size).toBe(all.length);
+  });
+  it("every sight has a card image on disk", () => {
+    for (const t of validTickets("2026-12-29")) expect(existsSync(`public${ticketPhoto(t.id)?.src}`), t.id).toBe(true);
+  });
+  it("the guides of a new city wait for Search Console; the itinerary does not", async () => {
+    await loadDestination("blumenau");
+    const zoo = Object.values(destinationData("blumenau").places).flat().find((p) => p.id === "bioparque-zoo-pomerode")!;
+    expect(placeTicket(zoo.tags, "2026-12-29")).not.toBeNull();
+    expect(guideTicket("blumenau", zoo.tags, "2026-12-29")).toBeNull();
+    expect(guideTicket("balneario-camboriu", zoo.tags, "2026-12-29")).not.toBeNull();
   });
 });

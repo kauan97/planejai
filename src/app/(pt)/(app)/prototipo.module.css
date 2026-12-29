@@ -2705,8 +2705,11 @@
   background: var(--accent-soft);
 }
 
+/* Flex, not grid: a sticky grid item would stay inside its own row. */
 .homeTickets {
-  display: grid;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   padding: 18px;
 }
@@ -2772,15 +2775,155 @@
   margin: 0;
 }
 
-.homeTicketsHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
+.homeTickets h2[id] {
+  scroll-margin-top: calc(var(--appbar-h, 56px) + 16px);
 }
 
-.homeTicketsHead h2 {
-  scroll-margin-top: calc(var(--appbar-h, 56px) + 16px);
+/* The coupon follows the list, right under the app bar: in sight in every tab (tech lead, 29/12/2026). */
+.couponBar {
+  position: sticky;
+  top: calc(var(--appbar-h, 56px) + env(safe-area-inset-top));
+  z-index: 5;
+  margin: -6px -18px;
+  padding: 6px 18px;
+  background: var(--accent-soft);
+}
+
+/* Wraps instead of scrolling sideways: a cut row would hide cities. */
+.ticketTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ticketTabs button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ticketTabs button:hover {
+  border-color: var(--accent);
+}
+
+.ticketTabs button[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.ticketTiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticketTiles > li {
+  position: relative;
+}
+
+.ticketTile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ticketTile:hover {
+  border-color: var(--accent);
+}
+
+.ticketTile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.ticketTileText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.ticketTileText strong {
+  display: block;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+/* Keyboard focus must not land under the app bar and the sticky coupon. */
+.ticketTile,
+.ticketTileCredit summary {
+  scroll-margin-top: calc(var(--appbar-h, 56px) + env(safe-area-inset-top) + 72px);
+}
+
+/* Over the photo only, beside the link (never inside it): the "i" is its own target. */
+.ticketTileCredit {
+  position: absolute;
+  inset: 1px 1px auto;
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+}
+
+.ticketTileCredit > * {
+  pointer-events: auto;
+}
+
+/* As quiet as the license allows (29/12/2026): a bare "i", and the credit opens inside the photo, off the name. */
+.ticketTileCredit .photoInfoThumb summary {
+  right: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 10px;
+  text-shadow: 0 0 3px rgb(0 0 0 / 0.9);
+}
+
+.ticketTileCredit .photoInfoThumb > span {
+  top: auto;
+  bottom: 4px;
+  left: 4px;
+  max-width: calc(100% - 26px);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.6);
+  box-shadow: none;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+/* /ig: the same cities as native accordions, no JS. */
+.ticketCity > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 650;
+  cursor: pointer;
 }
 
 .ticketJump {
@@ -2871,16 +3014,20 @@
   }
 }
 
-.couponMain:hover > [aria-hidden]:last-child {
-  background: #3d2503;
+/* iPhone SE: the coupon must not widen the page. */
+@media (max-width: 340px) {
+  .couponMain {
+    font-size: 14px;
+  }
+
+  .couponMain > [aria-hidden]:last-child {
+    padding: 0 8px;
+    font-size: 13px;
+  }
 }
 
-.homeTicketList {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.couponMain:hover > [aria-hidden]:last-child {
+  background: #3d2503;
 }
 
 .homeTicket {
@@ -2907,14 +3054,14 @@
 }
 
 @media (min-width: 700px) {
-  .homeTicketList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ticketTiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1000px) {
-  .homeTicketList {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .ticketTiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

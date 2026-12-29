@@ -70,6 +70,16 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 29/12/2026 (2): ingressos por cidade em abas na home (no ar em 29/12)
+
+Pedido do tech lead, com publicação autorizada.
+- **Home:** "Ingressos em Santa Catarina" com abas de BC (8, já aberta), Pomerode (5), Penha (2), Itapema (1) e Itajaí (1). Todas as 17 atrações têm imagem: 6 com foto livre, 11 com desenho nosso. O botão "Copiar cupom" fica fixo no topo da seção em qualquer aba.
+- **Oito atrações novas**, com cupom testado no carrinho e preço oficial conferido em 29/12. A tabela, as que ficaram de fora e o motivo estão em `docs/desenho-ingressos-afiliados.md`.
+- **Links:** todos com `/roteirosc` e `bookingAgency=8017`, travados por teste.
+- **Crédito das fotos** o mais discreto possível na home (pedido do tech lead): "i" sem fundo, texto dentro da foto.
+- **`/ig`:** as mesmas cidades, em acordeão.
+- **Pendente:** botões de Pomerode nos guias e páginas de lugar por volta de 05/01/2027, depois de olhar o Search Console; pedir à Parksnet autorização para usar as fotos das atrações.
+
 ### 29/12/2026: artes de story para as 9 atrações, Beto Carrero e link da bio
 
 - **Stories:** `/admin/stories` com 9 artes. Novas: Beto Carrero e Cristo Luz (foto do Commons, crédito na arte), Barco Pirata, Classic Car Show e Aventura Jurássica (desenho nosso em `scripts/story-art.mjs`, porque não há foto livre).

@@ -984,7 +984,9 @@ export const TourLink = z
   .object({ id: Slug, type: TourType.optional(), book: z.url().optional(), ticket: Ticket.optional(), sources: TourSources })
   .strict()
   .refine((l) => l.type !== undefined || l.book !== undefined || l.ticket !== undefined, { message: "link sem tipo, página de reserva nem ingresso" });
-export const ToursFile = z.object({ checked_at: IsoDate, programs: z.array(TourProgram), links: z.array(TourLink) }).strict();
+/** A ticketed sight that is not a place of ours: only in the ticket lists (home, /ig, /i), never in the itinerary. */
+export const TourListed = z.object({ id: Slug, ticket: Ticket, sources: TourSources }).strict();
+export const ToursFile = z.object({ checked_at: IsoDate, programs: z.array(TourProgram), links: z.array(TourLink), listed: z.array(TourListed).min(1).optional() }).strict();
 export type ToursFile = z.infer<typeof ToursFile>;
 export const TOURS_FILE = "tours.json";
 

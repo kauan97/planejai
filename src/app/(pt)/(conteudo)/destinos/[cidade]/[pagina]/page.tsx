@@ -24,7 +24,7 @@ import type { TripParams } from "@/prototype/params";
 import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { localFactsOf } from "@/prototype/local-facts";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
-import { placeTicket } from "@/prototype/tickets";
+import { guideTicket } from "@/prototype/tickets";
 import s from "../../../../(app)/prototipo.module.css";
 
 /** Only the published pages exist: any other URL is a 404, never a thin fallback. */
@@ -352,7 +352,7 @@ const SLOT_LABEL: Record<string, string> = { morning: "Manhã", lunch: "Almoço"
 /** Titles of text blocks that only point to other guides of the city (merged into "Mais guias"). */
 const RELATED_TITLE = /^outros guias de |\bnos guias de /i;
 
-const ticketFor = (destino: DestinationId | null, id: string) => (destino ? placeTicket(placeById(destino, id)?.tags ?? {}) : null);
+const ticketFor = (destino: DestinationId | null, id: string) => (destino ? guideTicket(destino, placeById(destino, id)?.tags ?? {}) : null);
 
 function Block({ id, block, destino, city, first, trip, cover, tickets, ticketNotice }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string; tickets: boolean; ticketNotice: boolean }) {
   if (block.tipo === "texto")

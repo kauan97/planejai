@@ -43,6 +43,21 @@
 
 A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela em Florianópolis, Urubici, Bombinhas nem Garopaba. Há queixa no Reclame Aqui sobre retenção de 10% em cancelamento: o tech lead precisa ler a regra de reembolso antes de divulgarmos.
 
+### Pomerode, Itapema, Penha e Itajaí (um adulto, sem comprar, 29/12/2026)
+
+| Atração | Parksnet | Com o cupom | Oficial |
+| --- | --- | --- | --- |
+| Zoo Pomerode | 66,00 | 62,70 | 66,00 (loja.zoopomerode.com.br) |
+| Vila Encantada | 59,00 | 53,10 | 69,00 (loja.vilaencantada.com.br) |
+| Fábrica de chocolate Nugali | 50,00 | 47,50 | 50,00 (nugali.com.br/pages/ingressos) |
+| Tour na Cervejaria Pomerânia (18+) | 40,00 | 38,00 | 45,00 com degustação, 20,00 sem (cervejariapomerania.com.br/ingressos) |
+| Alles Park (Super Promo, 31/12) | 94,50 | 5% testado no combo de 124,50 | 104,90 (allespark.com.br/comprar) |
+| Roda-gigante de Itapema | 80,00 | 72,00 | 80,00 na bilheteria, 72,00 online (ingressos.itwheel.com.br) |
+| Parque Terra Atlântica (Penha) | 37,99 | 36,10 | 44,90 (ingressos.terraatlantica.com.br) |
+| Parque Aquático Zacarias (Itajaí) | 99,90 | 94,91 | 99,90 (parqueaquaticozacarias.com.br/ingressos) |
+
+**Ficam de fora:** Museu do Automóvel, Museu do Brinquedo e Summit BC (sem preço oficial atual), Mini Cidade do Alles Park (preço só em notícia de terceiro), Spitz Pomer (o cupom desconta R$ 0,00), Garagem BC (indisponível) e Cine 7D (não testado).
+
 ## Regras
 
 - O botão só existe com link de afiliado nosso. Cupom só é anunciado depois de testado no carrinho, com a data da conferência.
@@ -55,6 +70,10 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 
 `data/<destino>/tours.json`: cada atração passa a ter uma lista de vendedores, cada um com `seller`, `url`, `coupon` (código, validade) e `checkedAt` (dia em que o preço foi comparado com o oficial). A regra única está em `src/prototype/tickets.ts`: roteiro, guias, `/ig`, link curto e trava do reel leem dali. Cupom vencido, ou sem conferência há mais de 30 dias, some de tudo sozinho.
 
+**Atração que o motor não usa** (`listed: true` em `tours.json`): aparece na lista de ingressos, mas não entra no roteiro nem em "Incluir". Todo link é `link.parksnet.com.br/roteirosc/...?bookingAgency=8017`, montado em `affiliates.ts` e travado por teste.
+
+**Imagens** (`node scripts/ticket-images.mjs` → `public/fotos/ingressos/`): foto livre com crédito em 6 atrações; desenho nosso nas outras 11 (`scripts/ticket-drawings.mjs`, os mesmos dos stories). Foto da Parksnet só com autorização. Na home, o crédito é um "i" sem fundo, e o texto abre dentro da foto; a lista completa está em `/creditos`.
+
 ## Onde aparece no site
 
 | Lugar | O quê |
@@ -62,8 +81,8 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 | Roteiro | O botão de ingresso que já existe na parada, agora com a Parksnet |
 | Guias | Um botão no cartão da atração, gerado pelo id do lugar, sem mexer no texto do guia |
 | Página do lugar | Um botão abaixo do texto, nunca na faixa de fatos |
-| Home (só em português) | Bloco "Ingressos em ..." depois do hero, com botão de copiar o cupom, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home` |
-| `/ig` | Seção "Ingressos com desconto", destino do destaque fixo "Ingressos" |
+| Home (só em português) | Bloco "Ingressos em Santa Catarina" depois do hero, com uma aba por cidade (BC já aberta), imagem em cada atração e o cupom fixo no topo enquanto a pessoa rola, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home` |
+| `/ig` | Ingressos por cidade, em acordeão (BC aberta), destino do destaque fixo "Ingressos" |
 
 Entra todo guia que lista uma atração com oferta válida e a página de lugar dela. Ficam de fora o `onde-ficar` (quem lê quer hospedagem) e os exemplos de roteiro, como o `3-dias` (seo-critic, 28/12/2026). O aviso completo aparece uma vez por guia, acima da primeira lista com ingresso; cada cartão mantém "link de parceiro".
 
@@ -74,7 +93,7 @@ Oferta vencida some da tela pelo aparelho, mas fica no HTML estático até o pr�
 **SEO:** o risco é o Google ver um site novo virar vitrine de afiliado. Para reduzir:
 - URL, title, H1 e texto não mudam;
 - links com `rel="sponsored nofollow"`, sem `Offer`, sem script de terceiro;
-- BC primeiro; Blumenau e Pomerode uma semana depois, se o Search Console não mostrar queda;
+- nos guias e páginas de lugar, BC e Penha primeiro; Pomerode por volta de 05/01/2027, se o Search Console não mostrar queda (`GUIDE_CITIES` em `tickets.ts`). Home, `/ig` e roteiro já mostram todas as cidades desde 29/12/2026;
 - páginas novas (Roda FG, Oceanic Aquarium, combos) só depois de 12/01, dentro da cadência de guias.
 
 ## Stories: o canal principal

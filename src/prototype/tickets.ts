@@ -47,3 +47,11 @@ export function placeTicket(tags: Record<string, string | undefined>, today = ti
     return null;
   }
 }
+
+/**
+ * Cities whose guides and place pages already show the ticket button. Indexed pages change one city at a time: the next
+ * one (Pomerode, in `blumenau`) enters only if Search Console shows no drop (docs/desenho-ingressos-afiliados.md). The
+ * itinerary, the home and /ig do not wait.
+ */
+const GUIDE_CITIES: ReadonlySet<string> = new Set(["balneario-camboriu"]);
+export const guideTicket = (destino: string, tags: Record<string, string | undefined>, today = ticketDay()): TicketOffer | null => (GUIDE_CITIES.has(destino) ? placeTicket(tags, today) : null);
