@@ -32,6 +32,11 @@ export default async function Stories() {
                   <div>
                     <h3>{s.title}</h3>
                     <p className="adm-meta">{s.tip}</p>
+                    {s.priceCheckedAt && (
+                      <p className="adm-meta">
+                        Preço conferido em {s.priceCheckedAt.split("-").reverse().join("/")}. Para postar em outro dia, confira de novo antes.
+                      </p>
+                    )}
                     <p className="adm-meta adm-stories-link">{s.link}</p>
                     <a className="adm-approve" href={s.art} download={`story-${s.id}.jpg`} aria-label={`Baixar a arte de ${s.title}`}>
                       <Icon name="download" /> Baixar arte
