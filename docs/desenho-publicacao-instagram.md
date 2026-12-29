@@ -14,7 +14,7 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
    - marca o post como `aprovado`.
 
    Depois o Claude faz o commit e o push **só desse `post.json`**. É uma autorização permanente, restrita a isso.
-3. **`publicar-social.yml`**, a cada 30 minutos:
+3. **`publicar-social.yml`**, a cada 15 minutos (o GitHub atrasa horas; para hora exata sem o PC ligado, `gh workflow run esperar-post.yml -f ate=<hora com fuso>`):
    - publica o que está `aprovado` e com o `publishAt` vencido;
    - grava `publicado` (com `mediaId` e `permalink`) ou `erro`, e faz o commit;
    - em caso de erro, abre uma issue.

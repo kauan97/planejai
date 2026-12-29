@@ -1,0 +1,46 @@
+# Publishes at an exact time without a computer on (tech lead, 28/12/2026): GitHub starts scheduled runs hours late, so
+# this run waits until `ate` and then starts publicar-social.yml. A job lasts at most 6 h, so a longer wait hands over
+# to a new run of itself. It decides nothing: publicar-social.yml still publishes only what is approved and due.
+#   gh workflow run esperar-post.yml -f ate=2026-12-29T07:59:00-03:00
+name: Esperar a hora do post
+
+on:
+  workflow_dispatch:
+    inputs:
+      ate:
+        description: "Hora com fuso, ex.: 2026-12-29T07:59:00-03:00 (até 24 h à frente)"
+        required: true
+
+concurrency:
+  group: esperar-post-${{ inputs.ate }}
+
+permissions:
+  actions: write # starts publicar-social.yml and the next leg of the wait
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Esperar e disparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ATE: ${{ inputs.ate }}
+        run: |
+          [[ "$ATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}[+-][0-9]{2}:[0-9]{2}$ ]] || { echo "Hora inválida"; exit 1; }
+          at=$(date -d "$ATE" +%s)
+          left=$((at - $(date +%s)))
+          if [ "$left" -gt 86400 ] || [ "$left" -lt -3600 ]; then echo "Fora da janela de espera: $left s"; exit 1; fi
+          start() { for _ in 1 2 3 4 5; do gh workflow run "$@" --ref main && return 0; sleep 10; done; return 1; }
+          max=$((330 * 60))
+          if [ "$left" -gt "$max" ]; then
+            echo "Faltam $left s: espera $max s e passa para outra rodada."
+            sleep "$max"
+            start esperar-post.yml -f ate="$ATE"
+          else
+            if [ "$left" -gt 0 ]; then sleep "$left"; fi
+            sleep 2
+            start publicar-social.yml
+            echo "Disparado às $(TZ=America/Sao_Paulo date +%T)"
+          fi

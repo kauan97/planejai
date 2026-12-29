@@ -6,7 +6,7 @@
 import type { SocialPost } from "@/social/schema";
 import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
-export const PUBLISH_CRON_MINUTES = [15, 45] as const;
+export const PUBLISH_CRON_MINUTES = [0, 15, 30, 45] as const;
 export const GITHUB_DELAY_MINUTES = 30;
 
 /** First publisher run at or after max(publishAt, now). */

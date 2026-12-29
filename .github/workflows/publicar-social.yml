@@ -1,6 +1,6 @@
 # Instagram queue (tech lead, 17/12/2026): publishes on @roteiro_sc only posts he approved ("post X aprovado",
 # status aprovado in docs/marketing/posts/<kind>/<slug>/post.json) once their publishAt has come, then commits the
-# new status. Design: docs/desenho-publicacao-instagram.md. Every 30 minutes because GitHub does not guarantee the
+# new status. Design: docs/desenho-publicacao-instagram.md. Every 15 minutes because GitHub does not guarantee the
 # hour; a run with nothing due stops before installing anything.
 # Secret IG_ACCESS_TOKEN (system user token of the "Roteiro SC" business portfolio, never expires) and
 # variable IG_USER_ID (repo Settings > Secrets and variables > Actions).
@@ -10,7 +10,7 @@ name: Publicar no Instagram
 
 on:
   schedule:
-    - cron: "15,45 * * * *"
+    - cron: "0,15,30,45 * * * *"
   workflow_dispatch:
 
 concurrency:
