@@ -1,37 +1,41 @@
 {
   "id": "video-30-br101-ano-novo",
-  "caption": "Hoje, Itapema já tinha fila às 6h47. Salva os horários de pico da BR-101 no Ano Novo e manda pra quem vai dirigir 👇\n\n🔴 A PRF espera mais de 70% acima do normal na BR-101, passando do dobro em alguns horários. Fila muito provável de Barra Velha a Itapema e de Araquari a Joinville (Operação Ano Novo, 31/12 a 03/01).\n🛣️ A Interpraias é saída para engarrafamento extremo, só para carro leve, e no verão também pode lotar.\n🎆 Vai pra BC no dia 31? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n🕘 Pico previsto pela Arteris na BR-101 de Florianópolis pra cima (e na BR-376 e na 116 no PR), sem separar ida e volta:\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\nFora desses horários, a previsão é de menos movimento, mas confira o Waze antes de sair.\n\nNo roteirosc.com.br, o \"Me recomende\" da ida e volta já sugere sair depois do pico.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e BC Trânsito (22/12).\nQue dia você volta?\n\nCompartilhe com seus amigos!\nSiga o Roteiro SC para mais dicas de Santa Catarina.\nAmanhã: onde não entrar no mar na virada.\n\n#br101 #transito #santacatarina #itapema #balneariocamboriu",
-  "publishAt": "2026-12-30T18:00:00-03:00",
+  "caption": "Descendo pra Floripa pela BR-101? Hoje, antes das 7h, já tinha fila em Itajaí, sentido Sul. Salva os horários de pico da ida e da volta no Ano Novo e manda pra quem vai dirigir 👇\n\n🔴 A PRF espera mais de 70% acima do normal na BR-101, passando do dobro em alguns horários. Vindo de Curitiba, Joinville ou Blumenau, a fila é muito provável de Araquari a Joinville e de Barra Velha a Itapema (Operação Ano Novo, 31/12 a 03/01).\n🛣️ A Interpraias, entre Balneário Camboriú e Itapema, é saída para engarrafamento extremo, só para carro leve, e no verão também pode lotar.\n🎆 Vai virar o ano em Balneário Camboriú? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n🕘 Pico previsto pela Arteris na BR-101 de Florianópolis pra cima (e na BR-376 e na 116 no PR), sem separar ida e volta:\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\nFora desses horários, a previsão é de menos movimento, mas confira o Waze antes de sair.\n\nNo roteirosc.com.br, o \"Me recomende\" da ida e volta já sugere sair depois do pico.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e BC Trânsito (22/12).\nQue dia você volta?\n\nCompartilhe com seus amigos!\nSiga o Roteiro SC para mais dicas de Santa Catarina.\nAmanhã: onde não entrar no mar na virada.\n\n#br101 #transito #santacatarina #itapema #balneariocamboriu",
+  "publishAt": "2026-12-30T11:30:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Florianópolis saindo de Curitiba: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQue dia e que horas você pega a BR-101? Conta o trecho 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "87ddf6e926c1a030",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-e148efa3-video-30-br101-ano-novo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-52f2b678-video-30-br101-ano-novo-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/saindo-de-curitiba",
     "label": "Florianópolis saindo de Curitiba"
   },
-  "phase": "roteiro",
   "script": {
     "lines": [
       {
         "id": "hook",
-        "text": "Hoje, quem saiu às 6h47 já pegou fila em Itapema."
+        "text": "Descendo pra Floripa pela BR-101? Hoje, antes das 7h, já tinha fila em Itajaí, sentido Sul."
       },
       {
         "id": "prom",
-        "text": "O horário pra escapar, dia a dia, tá no final."
+        "text": "O horário pra ir e pra voltar, dia a dia, tá no final."
       },
       {
         "id": "trava",
-        "text": "De amanhã até domingo, a PRF espera mais que o dobro de carros em alguns horários. Fila muito provável de Barra Velha a Itapema e de Araquari a Joinville."
+        "text": "De amanhã até domingo, a PRF espera mais que o dobro de carros em alguns horários. Quem vem de Curitiba, Joinville ou Blumenau: fila muito provável de Araquari a Joinville e de Barra Velha até Itapema."
       },
       {
         "id": "inter",
-        "text": "E a Interpraias? É saída pra quando a BR para de vez, só carro leve. E no verão, também lota."
+        "text": "Pensou na Interpraias, entre Balneário Camboriú e Itapema? É saída pra quando a BR para de vez, só carro leve. E no verão, também lota."
       },
       {
         "id": "bc",
-        "text": "Vai pra BC na virada? O acesso 137 da BR pode fechar sem hora marcada. Chegue cedo."
+        "text": "Vai virar o ano em Balneário Camboriú? O acesso 137 da BR pode fechar sem hora marcada. Chegue cedo."
       },
       {
         "id": "site",
@@ -39,7 +43,7 @@
       },
       {
         "id": "tab",
-        "text": "Agora, a mais importante: amanhã, o pico vai da 1h às 18h. Dia 1º, nada de estrada virado: durma e saia depois das 17h. No domingo, só depois das 15h."
+        "text": "Agora, a mais importante, na ida e na volta: amanhã, o pico vai da 1h às 18h. Dia 1º, nada de estrada virado: durma e saia depois das 17h. No domingo, só depois das 15h."
       },
       {
         "id": "cta",
@@ -48,7 +52,7 @@
     ],
     "images": [
       {
-        "label": "Ilustração própria (ponte, estrada, mapa e personagens)",
+        "label": "Ilustração própria (ponte, BR-101, mapa, Interpraias, acesso 137)",
         "credit": "Roteiro SC"
       },
       {
@@ -93,9 +97,18 @@
   "video": "video-30-br101-ano-novo.mp4",
   "cover": "video-30-br101-ano-novo-capa.jpg",
   "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-c184d193-video-30-br101-ano-novo.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-e4f47a17-video-30-br101-ano-novo-capa.jpg"
-  },
-  "contentHash": "43efed4a212769b7"
+  "targets": {
+    "youtube": {
+      "title": "BR-101 no Ano Novo: que horas sair, dia a dia",
+      "description": "Horários de pico previstos na BR-101 no Ano Novo (2026/2027), pra ida e pra volta:\n\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\n(Arteris Litoral Sul, BR-101 de Florianópolis pra cima, sem separar sentido. Fora disso a previsão é de menos movimento; confira o Waze antes de sair.)\n\nVindo de Curitiba, Joinville ou Blumenau: a PRF espera mais que o dobro de carros em alguns horários, com fila muito provável de Araquari a Joinville e de Barra Velha a Itapema (Operação Ano Novo, 31/12 a 03/01).\nA Interpraias, entre Balneário Camboriú e Itapema, é saída para engarrafamento extremo, só para carro leve, e no verão também lota.\nVai virar o ano em Balneário Camboriú? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e Prefeitura de Balneário Camboriú (22/12).\n\nRoteiro de viagem grátis, com a hora de sair: roteirosc.com.br"
+    },
+    "facebook": {
+      "title": "BR-101 no Ano Novo: que horas sair, dia a dia",
+      "description": "Horários de pico previstos na BR-101 no Ano Novo (2026/2027), pra ida e pra volta:\n\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\n(Arteris Litoral Sul, BR-101 de Florianópolis pra cima, sem separar sentido. Fora disso a previsão é de menos movimento; confira o Waze antes de sair.)\n\nVindo de Curitiba, Joinville ou Blumenau: a PRF espera mais que o dobro de carros em alguns horários, com fila muito provável de Araquari a Joinville e de Barra Velha a Itapema (Operação Ano Novo, 31/12 a 03/01).\nA Interpraias, entre Balneário Camboriú e Itapema, é saída para engarrafamento extremo, só para carro leve, e no verão também lota.\nVai virar o ano em Balneário Camboriú? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e Prefeitura de Balneário Camboriú (22/12).\n\nRoteiro de viagem grátis, com a hora de sair: roteirosc.com.br"
+    },
+    "tiktok": {
+      "title": "BR-101 no Ano Novo: que horas sair, dia a dia",
+      "description": "Horários de pico previstos na BR-101 no Ano Novo (2026/2027), pra ida e pra volta:\n\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\n(Arteris Litoral Sul, BR-101 de Florianópolis pra cima, sem separar sentido. Fora disso a previsão é de menos movimento; confira o Waze antes de sair.)\n\nVindo de Curitiba, Joinville ou Blumenau: a PRF espera mais que o dobro de carros em alguns horários, com fila muito provável de Araquari a Joinville e de Barra Velha a Itapema (Operação Ano Novo, 31/12 a 03/01).\nA Interpraias, entre Balneário Camboriú e Itapema, é saída para engarrafamento extremo, só para carro leve, e no verão também lota.\nVai virar o ano em Balneário Camboriú? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e Prefeitura de Balneário Camboriú (22/12).\n\nRoteiro de viagem grátis, com a hora de sair: roteirosc.com.br"
+    }
+  }
 }
