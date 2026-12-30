@@ -5,7 +5,12 @@
   "aiLabel": true,
   "firstComment": "📍 Praias de Balneário Camboriú: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nEm qual praia você vai pular as 7 ondas? 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "53c6d1ef49c85abd",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-d75034a9-video-31-balneabilidade-virada.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-3b4a4d68-video-31-balneabilidade-virada-capa.jpg"
+  },
   "link": {
     "path": "/destinos/balneario-camboriu/praias",
     "label": "Praias de Balneário Camboriú"
@@ -88,10 +93,5 @@
       "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
       "publishAt": "2026-12-30T17:45:00-03:00"
     }
-  },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-eee4ae74-video-31-balneabilidade-virada.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-f11e1c52-video-31-balneabilidade-virada-capa.jpg"
-  },
-  "contentHash": "9b0ac787d58ac784"
+  }
 }
