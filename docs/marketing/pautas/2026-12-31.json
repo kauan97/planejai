@@ -1,0 +1,136 @@
+{
+  "dia": "2026-12-31",
+  "geradaEm": "2026-12-30T13:00:00-03:00",
+  "candidatas": [
+    {
+      "id": "pomerode-um-dia",
+      "tema": "Pomerode, a cidade de SC com três línguas oficiais, e como aproveitar o dia lá",
+      "gancho": "Três línguas oficiais numa cidade só, e é em Santa Catarina.",
+      "porQueAgora": "Tema 1 aprovado; prometido no reel 29 e adiado pelo 30. Festa Pomerana de 13 a 24/01. Aposta de 30/12: curiosidade, mapa 3D, gancho na ferramenta. Manda para: quem passa janeiro no Vale ou em BC, porque tem a curiosidade e as datas da festa.",
+      "fatos": [
+        {
+          "texto": "Pomerode deu ao alemão status por lei municipal em 2010 (Lei 2.251, 'idioma complementar e secundário'), com uso no atendimento, turismo e sinalização.",
+          "fonte": {
+            "label": "Gazeta SP: a 'Alemanha brasileira' mantém o alemão nas escolas",
+            "url": "https://www.gazetasp.com.br/gazeta-mais/curiosidades/pomerode-alemanha-brasileira-3h-de-sp-alemao-nas-escolas/1170560/",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "O pomerano foi cooficializado com o português pela Lei Municipal 2.907, de 23/05/2017.",
+          "fonte": {
+            "label": "Correio Braziliense: vilarejo catarinense mantém o pomerano nas escolas",
+            "url": "https://www.correiobraziliense.com.br/cbradar/esse-vilarejo-catarinense-mantem-viva-a-tradicao-do-idioma-pomerano-nas-escolas/",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "Rota do Enxaimel, no Testo Alto: mais de 16 km de estrada rural com cerca de 50 casas enxaimel protegidas; selo Best Tourism Villages da ONU Turismo (2021).",
+          "fonte": {
+            "label": "ONU Turismo, Best Tourism Villages: Testo Alto",
+            "url": "https://tourism-villages.unwto.org/en/villages/testo-alto/",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "Pomerode fica a cerca de 25 a 30 km do Centro de Blumenau; 'cidade mais alemã do Brasil' é apelido, sem definição oficial.",
+          "fonte": {
+            "label": "Melhores Destinos: Pomerode",
+            "url": "https://www.melhoresdestinos.com.br/pomerode.html",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "A 42ª Festa Pomerana vai de 13 a 24 de janeiro de 2027, no Pavilhão Municipal de Eventos de Pomerode.",
+          "fonte": {
+            "label": "Festa Pomerana: perguntas frequentes (site oficial)",
+            "url": "https://www.festapomerana.com.br/faq",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "Festa Pomerana 2027: desfile nos domingos 17 e 24/01 às 9h30; crianças de até 11 anos têm entrada gratuita.",
+          "fonte": {
+            "label": "Festa Pomerana: perguntas frequentes (desfiles e gratuidade)",
+            "url": "https://www.festapomerana.com.br/faq",
+            "date": "2026-12-30"
+          }
+        },
+        {
+          "texto": "Programação completa da 42ª Festa Pomerana: desfiles às 9h30 nos domingos 17 e 24/01; gratuidade para crianças de até 11 anos.",
+          "fonte": {
+            "label": "Testo Notícias: programação completa da 42ª Festa Pomerana (29/12/2026)",
+            "url": "https://testonoticias.com.br/destaques/42a-festa-pomerana-divulga-programacao-completa-veja-horarios-shows-e-ingressos-por-dia/",
+            "date": "2026-12-30"
+          }
+        }
+      ],
+      "guia": "/destinos/blumenau/pomerode",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 4,
+        "gancho": 5,
+        "variedade": 5,
+        "imagem": 4
+      }
+    },
+    {
+      "id": "beto-carrero-sem-fila",
+      "tema": "Beto Carrero no verão sem passar o dia na fila",
+      "gancho": "Três horas de fila no Beto Carrero? Dá pra evitar.",
+      "porQueAgora": "Tema 19, aprovado em /admin/temas. Janeiro é o pico do parque. Manda para: a família que já comprou o ingresso pro verão, porque evita horas de fila.",
+      "fatos": [
+        {
+          "texto": "Segunda a quarta costumam ser os dias mais tranquilos; algumas atrações têm fila virtual.",
+          "fonte": {
+            "label": "Melhores Destinos: quando ir ao Beto Carrero",
+            "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+            "date": "2026-12-30"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/beto-carrero",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 4,
+        "variedade": 3,
+        "imagem": 3
+      },
+      "descartada": "Fica como reserva do 1º reel de 01/01: dor de janeiro com mais força perto do feriado; hoje Pomerode cumpre a promessa do reel 29."
+    },
+    {
+      "id": "ilha-de-porto-belo-travessia",
+      "tema": "Ilha de Porto Belo: barco, praia, trilha e mergulho num dia",
+      "gancho": "10 minutos de barco e você tá numa ilha.",
+      "porQueAgora": "Tema 12, aprovado em /admin/temas.",
+      "fatos": [
+        {
+          "texto": "A Ilha de Porto Belo tem travessia de barco curta, praia, trilha e mergulho.",
+          "fonte": {
+            "label": "NSC Total: a ilha de Porto Belo",
+            "url": "https://www.nsctotal.com.br/?p=7090534",
+            "date": "2026-12-30"
+          }
+        }
+      ],
+      "guia": "/destinos/bombinhas/o-que-fazer",
+      "nota": {
+        "decisao": 3,
+        "atualidade": 3,
+        "gancho": 3,
+        "variedade": 2,
+        "imagem": 3
+      },
+      "descartada": "Gancho abaixo de 4 e tema de praia sobre fotos (formato vetado em 30/12)."
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2026-12-31T11:45:00-03:00",
+      "candidata": "pomerode-um-dia",
+      "post": "video-32-pomerode-linguas"
+    }
+  ],
+  "reserva": "beto-carrero-sem-fila"
+}
