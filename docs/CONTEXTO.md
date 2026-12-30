@@ -70,6 +70,9 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 30/12/2026 (3): ingressos fora da /ig
+- O bloco de ingressos saiu da `/ig` a pedido do tech lead; segue na home, no roteiro e nos guias. O link do story geral passa a ser `/?via=story-ingressos-bc#ingressos`, e quem abre `/ig#ingressos` de um story antigo vai para o mesmo bloco da home.
+
 ### 30/12/2026 (2): evitar frutos do mar tira também sushi, temaki e poke
 - **Regra (`isSkipped` em `engine.ts`, todas as cidades):** `semcozinha=seafood` barra também as casas japonesas e de poke, pela tag ou pelo nome. Exceção: quem pediu `cozinha=japanese` continua recebendo japonês. Evitar japonês não tira frutos do mar.
 - **Medição (6 cidades, 8 perfis, todas as versões):** refeições em casa japonesa para quem evita só frutos do mar foram de 45 para 0; nenhuma refeição perdida e cerca de 3,9 opções por "Trocar".

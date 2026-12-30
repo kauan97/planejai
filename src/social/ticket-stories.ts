@@ -14,7 +14,7 @@ export function ticketStories(today = ticketDay(), listed: readonly TicketListed
     const ids = s.sights?.map((t) => t.id) ?? [s.id];
     const sights = ids.flatMap((id) => listed.find((t) => t.id === id && t.offer.coupon === s.coupon) ?? []);
     if (!s.art || !sights[0] || sights.length < ids.length) return [];
-    const link = s.sights ? `https://roteirosc.com.br/ig?via=story-${s.id}#ingressos` : `https://roteirosc.com.br/i/${s.id}?de=story`;
+    const link = s.sights ? `https://roteirosc.com.br/?via=story-${s.id}#ingressos` : `https://roteirosc.com.br/i/${s.id}?de=story`;
     return [{ id: s.id, title: s.title, tip: s.tip, art: `/stories/${s.art}`, link, seller: sights[0].offer.label }];
   });
 }

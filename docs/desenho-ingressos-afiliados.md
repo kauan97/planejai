@@ -82,7 +82,7 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 | Guias | Um botão no cartão da atração, gerado pelo id do lugar, sem mexer no texto do guia |
 | Página do lugar | Um botão abaixo do texto, nunca na faixa de fatos |
 | Home (só em português) | Bloco "Ingressos em Santa Catarina" depois do hero, com uma aba por cidade (BC já aberta), imagem em cada atração e o cupom fixo no topo enquanto a pessoa rola, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home` |
-| `/ig` | Ingressos por cidade, em acordeão (BC aberta), destino do destaque fixo "Ingressos" |
+| `/ig` | Sem ingressos desde 30/12/2026 (tech lead); `/ig#ingressos` de stories antigos leva ao bloco da home |
 
 Entra todo guia que lista uma atração com oferta válida e a página de lugar dela. Fica de fora o `onde-ficar` (quem lê quer hospedagem). Desde 29/12/2026, o `3-dias` de BC entra, a pedido do tech lead: o seo-critic tinha recomendado deixar os exemplos de roteiro sem botão (28/12/2026). Seção de texto que fala de uma atração usa o campo `ingressos` do bloco `texto` (até 4 ids, um cartão com um cupom e um botão por atração); só entra a atração que combina com o assunto da seção (bondinho e roda-gigante nunca no plano B de chuva). O aviso completo aparece uma vez por guia, acima da primeira lista com ingresso; cada cartão mantém "link de parceiro".
 
@@ -100,7 +100,7 @@ Oferta vencida some da tela pelo aparelho, mas fica no HTML estático até o pr�
 
 **Arte:** feita por nós para cada story. O modelo está em [marketing/posts/stories/ingressos-modelo](marketing/posts/stories/ingressos-modelo): foto real, uma dica útil, o cupom, a etiqueta de publicidade e o espaço livre para a figurinha.
 
-**Arte geral (29/12/2026):** "Vai pra BC nas férias?" mostra quatro atrações e leva a `/ig?via=story-ingressos-bc#ingressos`. Serve para fechar o dia depois de um ou dois stories de atração, sem repetir panfleto. Some do admin se uma das quatro perder o cupom.
+**Arte geral (29/12/2026):** "Vai pra BC nas férias?" mostra quatro atrações e leva a `/?via=story-ingressos-bc#ingressos`. Serve para fechar o dia depois de um ou dois stories de atração, sem repetir panfleto. Some do admin se uma das quatro perder o cupom.
 
 **Limite:** a API do Instagram publica story, mas não aceita figurinha de link. Há dois caminhos:
 

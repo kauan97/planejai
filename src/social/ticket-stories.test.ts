@@ -15,7 +15,7 @@ describe("ticket stories", () => {
   });
 
   it("links the general art to the ticket list, and hides it when one of its sights loses the coupon", () => {
-    expect(ticketStories(DAY).find((s) => s.id === "ingressos-bc")!.link).toBe("https://roteirosc.com.br/ig?via=story-ingressos-bc#ingressos");
+    expect(ticketStories(DAY).find((s) => s.id === "ingressos-bc")!.link).toBe("https://roteirosc.com.br/?via=story-ingressos-bc#ingressos");
     const without = validTickets(DAY).filter((t) => t.id !== "beto-carrero-world");
     expect(ticketStories(DAY, without).some((s) => s.id === "ingressos-bc")).toBe(false);
   });

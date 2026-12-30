@@ -7,6 +7,7 @@
 export const IG_OPEN_SCRIPT = `try{var k="planejai:ig-aberta";if(localStorage.getItem("planejai:interno")!=="1"&&navigator.sendBeacon&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");navigator.sendBeacon("/api/evento",new Blob([JSON.stringify({e:"ig",via:sessionStorage.getItem("planejai:via")||"direto"})],{type:"text/plain"}))}}catch(e){}`;
 
 /**
- * On those same devices, the ticket links carry `interno=1`: /i/ counts on the server, which cannot see localStorage.
+ * The tickets left /ig (tech lead, 30/12/2026). Stories and highlights already posted point to /ig#ingressos: they go
+ * on to the same block on the home, with the query (`via`) kept.
  */
-export const IG_INTERNAL_LINKS_SCRIPT = `try{if(localStorage.getItem("planejai:interno")==="1")document.querySelectorAll('a[href^="/i/"]').forEach(function(a){a.href+="&interno=1"})}catch(e){}`;
+export const IG_TICKETS_MOVED_SCRIPT = `if(location.hash==="#ingressos")location.replace("/"+location.search+"#ingressos")`;
