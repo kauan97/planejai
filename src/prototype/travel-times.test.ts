@@ -93,3 +93,44 @@ describe("Ida e volta", () => {
     expect(night.trip.volta).toBeUndefined();
   });
 });
+
+describe("Ida e volta no pico previsto da BR-101 (road-peaks.ts)", () => {
+  const NEW_YEAR = { ...BY_CAR, inicio: "2026-12-31", dias: 4, mes: 12, ida: "unknown", volta: "unknown" } as TripParams;
+
+  it("Curitiba to Florianópolis over New Year: leave after the Arteris peak, both ways, saying the source", () => {
+    const it = build(NEW_YEAR);
+    expect(it.travel.outbound).toMatchObject({ leaveHome: "18:00" });
+    expect(it.travel.outbound!.reason).toBe("A Arteris prevê pico na BR-101 nesse dia da 1h às 18h: sugerimos sair depois das 18h. Confira o Waze antes de sair");
+    // Sunday 03/01: peak 0h-15h, so not the generic "até umas 14h".
+    expect(it.travel.back).toMatchObject({ leave: "15:00" });
+    expect(it.travel.back!.reason).toMatch(/depois das 15h/);
+  });
+
+  it("never before the peak: on 1º de janeiro it waits until the afternoon (no driving the morning after)", () => {
+    const it = build({ ...NEW_YEAR, inicio: "2027-01-01", dias: 3 }); // back on 03/01
+    expect(it.travel.outbound).toMatchObject({ leaveHome: "17:00" });
+    expect(it.travel.back!.reason).toMatch(/da meia-noite às 15h/);
+  });
+
+  it("in Spanish too, with the source's hours", () => {
+    const it = build({ ...NEW_YEAR, lang: "es" } as TripParams);
+    expect(it.travel.outbound!.reason).toMatch(/Arteris prevé el pico de la BR-101 ese día de la 1 h a las 18 h/);
+  });
+
+  it("a road off the corridor keeps the usual advice: Porto Alegre to Florianópolis rides BR-101 Sul", () => {
+    const it = build({ ...NEW_YEAR, de: "4314902" });
+    expect(it.travel.outbound!.reason ?? "").not.toMatch(/Arteris/);
+    expect(it.travel.back?.reason ?? "").not.toMatch(/Arteris/);
+  });
+
+  it("outside the forecast dates nothing changes", () => {
+    const it = build({ ...NEW_YEAR, inicio: "2027-01-08" });
+    expect(it.travel.outbound!.reason).not.toMatch(/Arteris/);
+  });
+
+  it("a chosen period wins over the forecast", () => {
+    const it = build({ ...NEW_YEAR, ida: "manha", volta: "manha" });
+    expect(it.travel.outbound).toMatchObject({ leaveHome: "08:00", reason: null });
+    expect(it.travel.back).toMatchObject({ leave: "10:00", reason: null });
+  });
+});

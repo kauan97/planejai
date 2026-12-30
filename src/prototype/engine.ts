@@ -25,6 +25,7 @@ import { holidayNamesIn, peaksOf, pickDates, type DateChoice } from "./dates";
 import { DOG_FREE_SAND, inSeason, offSeasonIds, petBanned, placeNotes, tripNotices, type TripNotice } from "./notices";
 import { describeOpeningHours, isOpenAt, parseOpeningHours, type WeekHours } from "./hours";
 import { sunsetLocal } from "./sun";
+import { MAX_PEAK_TRIP_MINUTES, roadPeakOn, type RoadPeak } from "./road-peaks";
 import { draftBlocks, draftBonus, draftDuration, profileOf } from "./affinity";
 import { hubName, regionName, strollName, TEXT, textOf, type DomainText } from "./text";
 import type { Lang } from "../i18n/lang";
@@ -1701,8 +1702,21 @@ const DRIVING_DAY_HOURS = 9;
 /** Nights on the way when the road does not fit in a day at the wheel. */
 const roadNights = (minutes: number) => Math.max(1, Math.ceil(minutes / 60 / DRIVING_DAY_HOURS) - 1);
 
-function travelTimes(t: TripParams, mode: Arrival["mode"], doorToDoor: number, busy: { out: boolean; back: boolean }): { chega?: string; parte?: string; travel: TravelTimes } {
+/** "01:00" → 1: the reasons word the hour themselves ("da 1h", "das 9h"). */
+const hourLabel = (hhmm: string) => Number(hhmm.slice(0, 2));
+
+function travelTimes(
+  t: TripParams,
+  mode: Arrival["mode"],
+  doorToDoor: number,
+  busy: { out: boolean; back: boolean },
+  peaks: { out: RoadPeak | null; back: RoadPeak | null } = { out: null, back: null },
+): { chega?: string; parte?: string; travel: TravelTimes } {
   const W = X.travelTimes;
+  // A concessionaire's peak forecast for that day (road-peaks.ts): by car and not too far, leave once it is over.
+  const peakFor = (peak: RoadPeak | null) => (mode === "own_car" && peak && doorToDoor <= MAX_PEAK_TRIP_MINUTES ? peak : null);
+  const peakOut = peakFor(peaks.out);
+  const peakBack = peakFor(peaks.back);
   const travel: TravelTimes = { outbound: null, back: null };
   if (mode === "local") return { travel };
   let chega: string | undefined;
@@ -1712,11 +1726,30 @@ function travelTimes(t: TripParams, mode: Arrival["mode"], doorToDoor: number, b
     // Me recomende: by car, early (the road on a holiday or in season usually jams late morning); otherwise in the
     // morning, so day 1 still has an afternoon.
     // Bus or flight (travel-critic, 08/12/2026): aim at arriving by ~14h, between 5h and 8h; a long trip cannot.
-    const leave = t.ida === "unknown" ? (mode === "own_car" ? (doorToDoor >= 240 ? 5 * 60 + 30 : 7 * 60) : Math.min(8 * 60, Math.max(5 * 60, 14 * 60 - doorToDoor))) : OUTBOUND_LEAVE[t.ida];
+    const leave =
+      auto && peakOut
+        ? toMinutes(peakOut.to)
+        : t.ida === "unknown"
+          ? mode === "own_car"
+            ? doorToDoor >= 240
+              ? 5 * 60 + 30
+              : 7 * 60
+            : Math.min(8 * 60, Math.max(5 * 60, 14 * 60 - doorToDoor))
+          : OUTBOUND_LEAVE[t.ida];
     const arrive = leave + doorToDoor;
     const afterMidnight = arrive > LAST_ARRIVAL;
     chega = clock(Math.min(arrive, LAST_ARRIVAL - 5));
-    const reason = !auto ? null : mode === "own_car" ? (busy.out ? W.autoCarOut : W.autoCarOutCalm) : arrive > 15 * 60 ? W.autoOutLate : W.autoOut;
+    const reason = !auto
+      ? null
+      : peakOut
+        ? W.peakOut(hourLabel(peakOut.from), hourLabel(peakOut.to))
+        : mode === "own_car"
+          ? busy.out
+            ? W.autoCarOut
+            : W.autoCarOutCalm
+          : arrive > 15 * 60
+            ? W.autoOutLate
+            : W.autoOut;
     travel.outbound = { leaveHome: clock(leave), arrive: afterMidnight ? clock(arrive) : chega, afterMidnight, nextDay: arrive >= DAY_MINUTES + 6 * 60, reason };
   }
   // A full day at the wheel and no preference: after breakfast, not a midnight arrival (simulated users, 27/12/2026).
@@ -1729,10 +1762,11 @@ function travelTimes(t: TripParams, mode: Arrival["mode"], doorToDoor: number, b
     travel.back = { leave: clock(leave), reason: overnight ? W.autoCarBackSplit(Math.round(doorToDoor / 60), roadNights(doorToDoor)) : W.autoCarBackLong(Math.round(doorToDoor / 60)) };
   } else if (!t.parte && t.volta !== "any") {
     const auto = t.volta === "unknown";
-    const leave = t.volta === "unknown" ? (mode === "own_car" ? 14 * 60 : 15 * 60) : RETURN_LEAVE[t.volta];
+    const leave = auto && peakBack ? toMinutes(peakBack.to) : t.volta === "unknown" ? (mode === "own_car" ? 14 * 60 : 15 * 60) : RETURN_LEAVE[t.volta];
     // `parte` is the main leg's time: a flight leaves ~3 h after the traveler does, a bus ~1h30 (as in daySlots).
     parte = clock(Math.min(leave + (mode === "flight" ? 180 : 90), LAST_ARRIVAL - 5));
-    travel.back = { leave: clock(leave), reason: auto ? (mode === "own_car" ? (busy.back ? W.autoCarBack : W.autoCarBackCalm) : W.autoBack) : null };
+    const backReason = peakBack ? W.peakBack(hourLabel(peakBack.from), hourLabel(peakBack.to)) : mode === "own_car" ? (busy.back ? W.autoCarBack : W.autoCarBackCalm) : W.autoBack;
+    travel.back = { leave: clock(leave), reason: auto ? backReason : null };
   }
   return { chega, parte, travel };
 }
@@ -1894,6 +1928,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const timed = travelTimes(t, version.arrival.mode, doorToDoor, {
     out: crowded || weekday(dates[0]!) === 5 || weekday(dates[0]!) === 6,
     back: crowded || weekday(dates.at(-1)!) === 0,
+  }, {
+    out: roadPeakOn(dates[0]!, originOf(t), base.geo),
+    back: roadPeakOn(dates.at(-1)!, originOf(t), base.geo),
   });
   t = { ...t, chega: t.chega ?? timed.chega, parte: t.parte ?? timed.parte };
   const climate = D.climate.find((c) => c.region === baseRegion && c.month === month) ?? D.climate.find((c) => c.region === version.region && c.month === month) ?? null;

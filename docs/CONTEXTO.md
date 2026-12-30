@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 30/12/2026: "Me recomende" de carro foge do pico previsto da BR-101 no Ano Novo
+
+- **Motivo:** no reel 30 (BR-101 no Ano Novo), a ferramenta dizia "saia cedo" e "volte até umas 14h", e as duas sugestões caíam dentro do pico previsto pela Arteris. Decisão do tech lead (opção A): o motor passa a seguir a previsão, e o reel faz a ponte com a ferramenta.
+- **Feito** (`road-peaks.ts`): horários de maior movimento da Arteris Litoral Sul de 30/12 a 04/01, com fonte e data. O "Me recomende" de ida e de volta, de carro, em viagem de até 5 h que passa pelo corredor (Palhoça–Curitiba, aproximado pela latitude), sugere sair **depois** do pico, nunca antes (travel-critic: ninguém dirige virado na manhã do dia 1º). O motivo cita a Arteris e o Waze. Fora dessas datas, nada muda: o dado vence sozinho.
+- **Fica de fora:** Porto Alegre–Floripa (BR-101 Sul, outra concessão), a serra (BR-282) e as viagens longas.
+- **Testes:** `road-peaks.test.ts` e 7 casos em `travel-times.test.ts`; suíte 1.881/1.881.
+
 ### 29/12/2026 (5): quem evita frutos do mar não recebe casa "regional" sem cardápio conferido
 - **Regra (só no litoral, `mayServeSeafood` em `engine.ts`):** com `semcozinha=seafood`, saem as casas cuja tag é só `regional`, `brazilian` ou `local`, e as sem tag com nome de petiscaria, rancho, "do mar" ou "sabor/tempero da ilha". Nome que já diz outra cozinha (Uai de Minas, Rosa Grill, Cozinha da Mamma) fica. Nada disso aparece na tela como fato.
 - **Conferidas na web:** Ilha Formosa (Florianópolis) e Zequinha (Barra de Ibiraquera) são de frutos do mar e entraram em `seafoodHouses`. Araçá Silvestre, sem cardápio encontrado, está em `uncheckedMenu`.

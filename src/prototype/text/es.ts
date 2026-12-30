@@ -108,6 +108,8 @@ export const es: DomainText = {
     autoCarBackLong: (hours: number) => `Son ~${hours} h de ruta: te sugerimos salir temprano para no manejar de noche`,
     autoCarBackSplit: (hours: number, nights: number) => `Son ~${hours} h de ruta, no se hace en un solo día: salí después del desayuno y dormí en el camino (${nights} ${nights > 1 ? "noches" : "noche"}, no incluidas en el costo del viaje)`,
     autoCarBackCalm: "Te sugerimos salir a la ruta a primera hora de la tarde, para llegar a casa con luz de día",
+    peakOut: (from: number, to: number) => `Arteris prevé el pico de la BR-101 ese día ${from === 0 ? "desde la medianoche" : from === 1 ? "de la 1 h" : `de las ${from} h`} a las ${to} h: te sugerimos salir después de las ${to} h. Revisá Waze antes de salir`,
+    peakBack: (from: number, to: number) => `Arteris prevé el pico de la BR-101 ese día ${from === 0 ? "desde la medianoche" : from === 1 ? "de la 1 h" : `de las ${from} h`} a las ${to} h: te sugerimos salir a la ruta después de las ${to} h. Revisá Waze antes de salir`,
     autoBack: "Te sugerimos volver a la tarde: la mañana del último día queda libre",
     mountainNight: "Llegando de noche a la sierra: las rutas tienen curvas y suele haber niebla. Si podés, llegá con luz de día.",
     mountainNightWinter: "Llegando de noche a la sierra en invierno: las rutas tienen curvas y suele haber niebla y helada. Si podés, llegá con luz de día.",

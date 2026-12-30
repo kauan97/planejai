@@ -70,6 +70,8 @@ export const pt = {
     autoCarBackLong: (hours: number) => `São ~${hours} h de estrada: sugerimos sair cedo para não dirigir de noite`,
     autoCarBackSplit: (hours: number, nights: number) => `São ~${hours} h de estrada, não dá em um dia só: saia depois do café e durma no caminho (${nights} ${nights > 1 ? "pernoites" : "pernoite"}, fora da conta da viagem)`,
     autoCarBackCalm: "Sugerimos pegar a estrada no começo da tarde, para chegar em casa com luz do dia",
+    peakOut: (from: number, to: number) => `A Arteris prevê pico na BR-101 nesse dia ${from === 0 ? "da meia-noite" : from === 1 ? "da 1h" : `das ${from}h`} às ${to}h: sugerimos sair depois das ${to}h. Confira o Waze antes de sair`,
+    peakBack: (from: number, to: number) => `A Arteris prevê pico na BR-101 nesse dia ${from === 0 ? "da meia-noite" : from === 1 ? "da 1h" : `das ${from}h`} às ${to}h: sugerimos pegar a estrada depois das ${to}h. Confira o Waze antes de sair`,
     autoBack: "Sugerimos voltar à tarde: a manhã do último dia fica livre",
     mountainNight: "Chegando à noite na serra: as estradas têm curvas e costumam ter neblina. Se der, chegue com luz do dia.",
     mountainNightWinter: "Chegando à noite na serra no inverno: as estradas têm curvas e costumam ter neblina e geada. Se der, chegue com luz do dia.",
