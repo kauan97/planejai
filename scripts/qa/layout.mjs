@@ -214,9 +214,9 @@ const SCREENS = [
   { name: "hub-bc", path: "/destinos/balneario-camboriu" },
   { name: "guia-o-que-fazer", path: "/destinos/florianopolis/o-que-fazer" },
   { name: "guia-3-dias", path: "/destinos/balneario-camboriu/3-dias" },
-  // Ticket buttons (28/12/2026): inside the place cards of a guide and the list on /ig.
+  // Ticket buttons (28/12/2026): inside the place cards of a guide. /ig has none since 30/12/2026.
   { name: "guia-ingressos", path: "/destinos/balneario-camboriu/com-criancas" },
-  { name: "ig-ingressos", path: "/ig" },
+  { name: "ig", path: "/ig" },
   { name: "guia-feriados", path: "/destinos/santa-catarina/feriados-2027" },
   { name: "guia-onde-ficar", path: "/destinos/urubici/onde-ficar" },
   { name: "lugar-praia", path: "/destinos/florianopolis/praia-da-joaquina" },

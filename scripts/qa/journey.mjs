@@ -904,7 +904,7 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: photos >= 4 && (await b.ev(overflow)) <= 0, detail: `${photos} fotos` };
   });
   // 28/12/2026: tickets with our coupon. Every seller link is ours, marked as an ad, and never on a page without one.
-  for (const [path, min] of [["/destinos/balneario-camboriu/com-criancas", 1], ["/destinos/balneario-camboriu/parque-unipraias", 1], ["/ig", 4]]) {
+  for (const [path, min] of [["/destinos/balneario-camboriu/com-criancas", 1], ["/destinos/balneario-camboriu/parque-unipraias", 1]]) {
     await b.go(path);
     await check(b, `Ingressos: ${path} com link nosso, cupom e aviso de publicidade`, async () => {
       const sel = `a[href*="parksnet.com.br"], a[href^="/i/"]`;
