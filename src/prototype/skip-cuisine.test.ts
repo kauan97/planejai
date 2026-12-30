@@ -50,6 +50,18 @@ describe("a kind of food to skip", () => {
     }
   });
 
+  it("takes sushi, temaki and poke out with seafood, unless Japanese food was asked for", () => {
+    const raw = [house("Sushi Yuzu"), house("Temakeria Makis"), house("Vibe Poke"), house("Asahi", "japanese"), house("Aloha", "hawaiian")];
+    for (const p of raw) {
+      expect(isSkipped({ cozinha: [], semcozinha: ["seafood"] }, p), p.name).toBe(true);
+      expect(isSkipped({ cozinha: ["japanese"], semcozinha: ["seafood"] }, p), p.name).toBe(false);
+      expect(isSkipped({ cozinha: [], semcozinha: ["burger"] }, p), p.name).toBe(false);
+    }
+    // One way only: who skips Japanese food still gets fish, and asking for Japanese food does not bring fish back.
+    expect(isSkipped({ cozinha: [], semcozinha: ["japanese"] }, house("Rancho do Camarão"))).toBe(false);
+    expect(isSkipped({ cozinha: ["japanese"], semcozinha: ["seafood"] }, house("Rancho do Camarão"))).toBe(true);
+  });
+
   const check = (t: TripParams, where: string) => {
     const wrong: string[] = [];
     for (const v of buildVersions(t))
@@ -72,10 +84,13 @@ describe("a kind of food to skip", () => {
   it.each(DESTINATION_IDS)("%s: skipped in every version, and no meal is lost", (destino) => {
     for (const patch of [{ comida: ["local"] }, { dias: 6, chegada: "own_car", locomocao: "own_car" }, { criancas: [3], orcamento: 3000 }, { categoria: "luxo" }] as Partial<TripParams>[]) {
       const base = { ...DEFAULTS, destino, dias: 4, mes: 3, ...patch } as TripParams;
-      const t = { ...base, semcozinha: ["japanese", "seafood"] } as TripParams;
-      expect(check(t, destino)).toEqual([]);
       const meals = (x: TripParams) => buildItinerary(x, buildVersions(x)[0]!, at).days.flatMap((d) => d.stops).filter((s) => s.role === "meal").length;
-      expect(meals(t)).toBeGreaterThanOrEqual(meals(base));
+      const expected = meals(base);
+      for (const semcozinha of [["japanese", "seafood"], ["seafood"]] as TripParams["semcozinha"][]) {
+        const t = { ...base, semcozinha };
+        expect(check(t, destino)).toEqual([]);
+        expect(meals(t)).toBeGreaterThanOrEqual(expected);
+      }
     }
   });
 });

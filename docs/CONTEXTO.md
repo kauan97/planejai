@@ -70,6 +70,10 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 30/12/2026 (2): evitar frutos do mar tira também sushi, temaki e poke
+- **Regra (`isSkipped` em `engine.ts`, todas as cidades):** `semcozinha=seafood` barra também as casas japonesas e de poke, pela tag ou pelo nome. Exceção: quem pediu `cozinha=japanese` continua recebendo japonês. Evitar japonês não tira frutos do mar.
+- **Medição (6 cidades, 8 perfis, todas as versões):** refeições em casa japonesa para quem evita só frutos do mar foram de 45 para 0; nenhuma refeição perdida e cerca de 3,9 opções por "Trocar".
+
 ### 30/12/2026: "Me recomende" de carro foge do pico previsto da BR-101 no Ano Novo
 
 - **Motivo:** no reel 30 (BR-101 no Ano Novo), a ferramenta dizia "saia cedo" e "volte até umas 14h", e as duas sugestões caíam dentro do pico previsto pela Arteris. Decisão do tech lead (opção A): o motor passa a seguir a previsão, e o reel faz a ponte com a ferramenta.

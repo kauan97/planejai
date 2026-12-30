@@ -1351,8 +1351,12 @@ const mayServeSeafood = (p: Candidate) => {
 export const skipsCuisine = (p: Candidate, kind: Cuisine) =>
   cuisineIs(p, kind) || Boolean(SKIP_TAG[kind]?.test(p.tags.cuisine ?? "")) || namedAs(p, kind) ||
   (kind === "seafood" && mayServeSeafood(p));
-/** A house of a kind the traveler asked to skip. */
-export const isSkipped = (t: { semcozinha: Cuisine[] }, p: Candidate) => t.semcozinha.some((kind) => skipsCuisine(p, kind));
+/**
+ * A house of a kind the traveler asked to skip. Sushi, temaki and poke are fish: skipping seafood leaves them out too,
+ * unless the traveler asked for Japanese food (tech lead, 30/12/2026).
+ */
+export const isSkipped = (t: { cozinha: Cuisine[]; semcozinha: Cuisine[] }, p: Candidate) =>
+  t.semcozinha.some((kind) => skipsCuisine(p, kind) || (kind === "seafood" && !t.cozinha.includes("japanese") && skipsCuisine(p, "japanese")));
 
 /** Kinds of food with enough places in the loaded destination (3+) to be worth offering in "Personalizar". */
 export function cuisineOptions(t: TripParams): Cuisine[] {
