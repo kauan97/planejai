@@ -1,0 +1,101 @@
+{
+  "id": "video-30-br101-ano-novo",
+  "caption": "Hoje, Itapema já tinha fila às 6h47. Salva os horários de pico da BR-101 no Ano Novo e manda pra quem vai dirigir 👇\n\n🔴 A PRF espera mais de 70% acima do normal na BR-101, passando do dobro em alguns horários. Fila muito provável de Barra Velha a Itapema e de Araquari a Joinville (Operação Ano Novo, 31/12 a 03/01).\n🛣️ A Interpraias é saída para engarrafamento extremo, só para carro leve, e no verão também pode lotar.\n🎆 Vai pra BC no dia 31? O acesso 137 da BR-101 pode fechar sem hora marcada. Chegue cedo.\n🕘 Pico previsto pela Arteris na BR-101 de Florianópolis pra cima (e na BR-376 e na 116 no PR), sem separar ida e volta:\nqui 31: 1h às 18h\nsex 1º: 9h às 17h\nsáb 2: 6h às 17h\ndom 3: 0h às 15h\nseg 4: 6h às 15h\nFora desses horários, a previsão é de menos movimento, mas confira o Waze antes de sair.\n\nNo roteirosc.com.br, o \"Me recomende\" da ida e volta já sugere sair depois do pico.\n\nFontes: PRF (28/12), Arteris Litoral Sul (30/12) e BC Trânsito (22/12).\nQue dia você volta?\n\nCompartilhe com seus amigos!\nSiga o Roteiro SC para mais dicas de Santa Catarina.\nAmanhã: onde não entrar no mar na virada.\n\n#br101 #transito #santacatarina #itapema #balneariocamboriu",
+  "publishAt": "2026-12-30T18:00:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Florianópolis saindo de Curitiba: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQue dia e que horas você pega a BR-101? Conta o trecho 👇",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/saindo-de-curitiba",
+    "label": "Florianópolis saindo de Curitiba"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Hoje, quem saiu às 6h47 já pegou fila em Itapema."
+      },
+      {
+        "id": "prom",
+        "text": "O horário pra escapar, dia a dia, tá no final."
+      },
+      {
+        "id": "trava",
+        "text": "De amanhã até domingo, a PRF espera mais que o dobro de carros em alguns horários. Fila muito provável de Barra Velha a Itapema e de Araquari a Joinville."
+      },
+      {
+        "id": "inter",
+        "text": "E a Interpraias? É saída pra quando a BR para de vez, só carro leve. E no verão, também lota."
+      },
+      {
+        "id": "bc",
+        "text": "Vai pra BC na virada? O acesso 137 da BR pode fechar sem hora marcada. Chegue cedo."
+      },
+      {
+        "id": "site",
+        "text": "E no site do Roteiro SC, marque 'Me recomende' na ida e na volta: ele já sugere sair depois do pico de cada dia."
+      },
+      {
+        "id": "tab",
+        "text": "Agora, a mais importante: amanhã, o pico vai da 1h às 18h. Dia 1º, nada de estrada virado: durma e saia depois das 17h. No domingo, só depois das 15h."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Ilustração própria (ponte, estrada, mapa e personagens)",
+        "credit": "Roteiro SC"
+      },
+      {
+        "label": "Telas do site no celular",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Visor Notícias: PRF prevê filas de Barra Velha a Itapema e movimento até 100% maior na BR-101",
+        "url": "https://visornoticias.com.br/prf-ano-novo-br-101-fluxo-pode-dobrar-itapema-barra-velha-balanco-natal/",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Estradas.com.br: horários de maior movimento previstos pela Arteris no Réveillon",
+        "url": "https://estradas.com.br/reveillon-2027-rodovias-da-arteris-devem-receber-mais-de-52-milhoes-de-veiculos-ate-segunda-feira-4/",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "ND Mais: corrida para as praias provoca filas na BR-101 antes das 7h",
+        "url": "https://ndmais.com.br/transito/corrida-para-as-praias-de-sc-ja-provoca-filas-e-trava-transito-na-br-101-antes-das-7h-blogueira-brinca-todo-mundo-pensou-igual/",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "ND Mais: rotas alternativas para fugir do trânsito rumo às praias de SC (Interpraias)",
+        "url": "https://ndmais.com.br/transito/as-melhores-rotas-alternativas-para-fugir-do-transito-rumo-as-praias-de-sc/",
+        "date": "2025-12-31"
+      },
+      {
+        "label": "ND Mais: 3 rotas alternativas no litoral de SC (PRF: Interpraias congestiona no verão)",
+        "url": "https://ndmais.com.br/transito/3-rotas-alternativas-transito-litoral-de-sc/",
+        "date": "2023-12-20"
+      },
+      {
+        "label": "Prefeitura de BC / BC Trânsito: mobilidade no Réveillon (acesso 137 pode fechar sem hora marcada, Waze)",
+        "url": "https://www.bc.sc.gov.br/noticia/45355",
+        "date": "2026-12-22"
+      }
+    ]
+  },
+  "type": "reel",
+  "video": "video-30-br101-ano-novo.mp4",
+  "cover": "video-30-br101-ano-novo-capa.jpg",
+  "shareToFeed": true,
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-c184d193-video-30-br101-ano-novo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-30-br101-ano-novo-e4f47a17-video-30-br101-ano-novo-capa.jpg"
+  },
+  "contentHash": "43efed4a212769b7"
+}
