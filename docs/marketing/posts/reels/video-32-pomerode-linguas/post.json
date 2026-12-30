@@ -1,11 +1,16 @@
 {
   "id": "video-32-pomerode-linguas",
-  "caption": "Compartilhe com quem vai pro Vale Europeu nas férias! 🇧🇷\nVocê sabia? Em Pomerode, perto de Blumenau, são 3 línguas: além do português, o alemão ganhou lei municipal em 2010 e o pomerano, em 2017.\n\n🏡 Rota do Enxaimel, no Testo Alto: umas 50 casas históricas ao longo de 16 km de estrada rural. Muitas têm morador: veja da estrada e entre só onde há visita aberta (a Casa Siewert tem visita guiada; confirme o horário). Vá de carro e de manhã.\n🦁 Com criança: o zoológico fica no centro e cabe no mesmo dia.\n\n🧭 A mais importante: a Festa Pomerana vai de 13 a 24 de janeiro de 2027. Vá num domingo (17 ou 24): o desfile começa às 9h30, e criança até 11 anos não paga.\n\nProgramação sujeita a alteração: confira no site oficial da festa antes de ir.\n\nFontes: Festa Pomerana (FAQ oficial, 30/12), Testo Notícias (29/12), ONU Turismo (Best Tourism Villages: Testo Alto), Gazeta SP e Correio Braziliense (leis municipais). Ilustração do Roteiro SC; mapa © colaboradores do OpenStreetMap, Copernicus Sentinel 2026.\n\nAmanhã: Beto Carrero com menos fila. Siga o Roteiro SC para mais dicas.\n\n📍 Pomerode, o que fazer: roteirosc.com.br/ig\n\n#pomerode #blumenau #valeeuropeu #santacatarina #festapomerana",
+  "caption": "Manda pra quem tem sobrenome alemão ou pomerano! 🇧🇷\nVocê sabia? Em Pomerode, perto de Blumenau, são 3 línguas: além do português, o alemão ganhou lei municipal em 2010 e o pomerano, em 2017. O pomerano veio da Pomerânia, região que hoje é quase toda da Polônia: lá ele quase sumiu, aqui ainda se fala. E tem escola na cidade que ensina alemão.\n\n🏡 Rota do Enxaimel, no Testo Alto: umas 50 casas históricas ao longo de 16 km de estrada rural, escolhida pela ONU Turismo em 2021 entre as melhores vilas turísticas do mundo. Muitas têm morador: veja da estrada e entre só onde há visita aberta (a Casa Siewert tem visita guiada; confirme o horário). Vá de carro e de manhã.\n☕ De tarde, pare num café colonial: é refeição inteira, com cuca, torta e pães.\n🦁 Com criança: reserve meio dia pro zoológico, de 1932 e o mais antigo de SC, no centro.\n\n🧭 A mais importante: a Festa Pomerana vai de 13 a 24 de janeiro de 2027. Vá num domingo (17 ou 24): o desfile começa às 9h30, e criança até 11 anos não paga. Com traje típico germânico completo, a entrada também é grátis, desde que siga as regras da organização. Adulto no domingo: R$ 25 (FAQ oficial, 30/12).\n\nProgramação sujeita a alteração: confira no site oficial da festa antes de ir.\n\nFontes: Festa Pomerana (FAQ e programação oficiais, 30/12), UFPel (pomerano), Guia da Semana (zoo), ONU Turismo (Best Tourism Villages: Testo Alto), Gazeta SP e Correio Braziliense (leis municipais). Ilustração do Roteiro SC; mapa © colaboradores do OpenStreetMap, Copernicus Sentinel 2026.\n\nAmanhã: Beto Carrero com menos fila. Siga o Roteiro SC para mais dicas.\n\n📍 Pomerode, o que fazer: roteirosc.com.br/ig\n\n#pomerode #blumenau #valeeuropeu #santacatarina #festapomerana",
   "publishAt": "2026-12-31T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Pomerode: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já foi pra Pomerode? Qual cidade de SC te surpreendeu? 🏡",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "d20c55eaa719ccf1",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-fd96988e-video-32-pomerode-linguas.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-c232e342-video-32-pomerode-linguas-capa.jpg"
+  },
   "link": {
     "path": "/destinos/blumenau/pomerode",
     "label": "Pomerode: o que fazer"
@@ -20,19 +25,27 @@
       },
       {
         "id": "pom",
-        "text": "É Pomerode, perto de Blumenau. Além do português, o alemão e o pomerano ganharam lei."
+        "text": "É Pomerode, a uns trinta quilômetros de Blumenau. Além do português, o alemão e o pomerano ganharam lei."
       },
       {
         "id": "rota",
-        "text": "No Testo Alto, a Rota do Enxaimel tem umas cinquenta casas históricas. Muitas têm morador: veja da estrada, de carro e de manhã."
+        "text": "No Testo Alto, a Rota do Enxaimel tem umas cinquenta casas históricas, e a ONU Turismo pôs essa vila entre as melhores do mundo. Muitas têm morador: veja da estrada, de carro e de manhã."
+      },
+      {
+        "id": "lingua",
+        "text": "E por que pomerano? Ele veio da Pomerânia, hoje quase toda na Polônia. Lá, a língua quase sumiu; aqui, ainda se fala."
+      },
+      {
+        "id": "cafe",
+        "text": "De tarde, pare num café colonial: é uma refeição inteira, com cuca, torta e pães."
       },
       {
         "id": "site",
-        "text": "Com criança, junte o zoológico no mesmo dia: no site do Roteiro SC, o roteiro sai pronto."
+        "text": "Com criança, reserve meio dia pro zoológico, o mais antigo de SC: no site do Roteiro SC, o roteiro sai pronto."
       },
       {
         "id": "festa",
-        "text": "Agora, a mais importante: de treze a vinte e quatro de janeiro, tem Festa Pomerana. Vá num domingo: o desfile é às nove e meia, e criança até onze anos não paga."
+        "text": "Agora, a mais importante: de treze a vinte e quatro de janeiro, tem Festa Pomerana. Vá num domingo: o desfile é às nove e meia. Criança até onze anos não paga, e quem vai de traje típico completo, nas regras da festa, também entra de graça."
       },
       {
         "id": "cta",
@@ -53,11 +66,6 @@
       {
         "label": "Festa Pomerana: perguntas frequentes (datas, desfiles, gratuidade)",
         "url": "https://www.festapomerana.com.br/faq",
-        "date": "2026-12-30"
-      },
-      {
-        "label": "Testo Notícias: programação completa da 42ª Festa Pomerana",
-        "url": "https://testonoticias.com.br/destaques/42a-festa-pomerana-divulga-programacao-completa-veja-horarios-shows-e-ingressos-por-dia/",
         "date": "2026-12-30"
       },
       {
@@ -84,6 +92,36 @@
         "label": "Grupo Dicas: Rota do Enxaimel (Casa Siewert com visita guiada)",
         "url": "https://www.grupodicas.com/rota-enxaimel-conheca-o-passeio-mais-tradicional-de-pomerode/",
         "date": "2026-12-30"
+      },
+      {
+        "label": "UFPel, Tesouro Linguístico: Pomerano, uma língua brasileira (origem na Pomerânia; moribunda na Europa)",
+        "url": "https://wp.ufpel.edu.br/tesouro-linguistico/2019/12/06/pomerano-uma-lingua-brasileira/",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "Melhores Destinos: Rota do Enxaimel eleita pela ONU entre as melhores vilas do mundo (2021)",
+        "url": "https://www.melhoresdestinos.com.br/rota-enxaimel-melhor-mundo-onu.html",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "Guia da Semana: Zoo Pomerode (desde 1932, o mais antigo de SC)",
+        "url": "https://www.guiadasemana.com.br/turismo/noticia/zoo-pomerode",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "Festa Pomerana: programação 2027 (desfiles, horários, traje típico)",
+        "url": "https://www.festapomerana.com.br/programacao",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "Guia publicado: o que fazer em Pomerode (café colonial)",
+        "url": "https://roteirosc.com.br/destinos/blumenau/pomerode",
+        "date": "2026-12-30"
+      },
+      {
+        "label": "NSC Total: escolas municipais de Pomerode com ensino em português e alemão",
+        "url": "https://www.nsctotal.com.br/?p=2536867",
+        "date": "2026-12-30"
       }
     ],
     "pauta": "2026-12-31"
@@ -105,10 +143,5 @@
       "title": "Pomerode: a cidade de SC com 3 línguas oficiais",
       "description": "Você sabia? Pomerode (SC), perto de Blumenau, tem 3 línguas: além do português, o alemão ganhou lei municipal em 2010 e o pomerano, em 2017.\n\nRota do Enxaimel, no Testo Alto: umas 50 casas históricas em 16 km de estrada rural. Muitas têm morador: veja da estrada e entre só onde há visita aberta (a Casa Siewert tem visita guiada). Vá de carro e de manhã. Com criança, junte o zoológico do centro no mesmo dia.\n\nA mais importante: Festa Pomerana de 13 a 24 de janeiro de 2027. Vá num domingo (17 ou 24): desfile às 9h30, e criança até 11 anos não paga. Programação sujeita a alteração.\n\nFontes: Festa Pomerana (FAQ oficial), Testo Notícias, ONU Turismo, Gazeta SP e Correio Braziliense.\n\nRoteiro de viagem grátis: roteirosc.com.br"
     }
-  },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-b2f56a78-video-32-pomerode-linguas.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-5848ddb0-video-32-pomerode-linguas-capa.jpg"
-  },
-  "contentHash": "bc25e12b264a3258"
+  }
 }
