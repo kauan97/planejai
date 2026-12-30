@@ -1,0 +1,97 @@
+{
+  "id": "video-31-balneabilidade-virada",
+  "caption": "Vai pular onda na virada? No relatório do IMA de 29/12 (coletas de 28/12), 5 dos 10 pontos da Praia Central de Balneário Camboriú estavam impróprios: as duas pontas, onde deságua um rio. Laranjeiras, Taquaras, Estaleiro e Estaleirinho estavam próprias. Em Itapema, 5 de 8 pontos impróprios.\n\nO resultado muda: confira em balneabilidade.ima.sc.gov.br o ponto mais perto de você antes de entrar no mar, e depois de chuva forte espere 24 a 48 h.\n\nManda pra quem vai passar a virada na praia. Amanhã: Pomerode, a cidade de SC com 3 línguas oficiais.\n\n#balneariocamboriu #reveillon #itapema #santacatarina #floripa",
+  "publishAt": "2026-12-30T17:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Praias de Balneário Camboriú: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nEm qual praia você vai pular as 7 ondas? 👇",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/balneario-camboriu/praias",
+    "label": "Praias de Balneário Camboriú"
+  },
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Metade dos pontos da Praia Central de Balneário está imprópria pra banho. Sabe qual metade? A dica mais importante tá no final."
+      },
+      {
+        "id": "mapa",
+        "text": "As duas pontas. No norte, o Pontal. No sul, a Barra Sul, da Rua 3500 pra baixo. No meio, quase tudo verde."
+      },
+      {
+        "id": "porque",
+        "text": "Repara: nas duas pontas deságua um rio. E depois de chuva forte, o risco é maior perto de rio, canal e galeria."
+      },
+      {
+        "id": "alt",
+        "text": "Quer mar em Balneário? Laranjeiras, Taquaras, Estaleiro e Estaleirinho estão próprias."
+      },
+      {
+        "id": "flo",
+        "text": "Em Floripa, Jurerê, o mar do Campeche e a Joaquina, também. Nos Ingleses, 2 dos 8 pontos, não."
+      },
+      {
+        "id": "site",
+        "text": "E se a praia do seu roteiro deu vermelho? No Roteiro SC, toque em Trocar, pra ver outra opção perto. Antes de ir, confira ela no IMA."
+      },
+      {
+        "id": "imp",
+        "text": "Agora, a mais importante: não olhe só o nome da praia. No mapa do IMA, veja o ponto mais perto de você. E se chover forte, evite o mar por 24 a 48 horas."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Ilustração própria (mapa da Praia Central, rios, chuva, Interpraias, Ilha)",
+        "credit": "Roteiro SC"
+      },
+      {
+        "label": "Telas do site no celular",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "IMA: relatório de balneabilidade nº 5, 29/12/2026 (coletas de 28/12)",
+        "url": "https://balneabilidade.ima.sc.gov.br/relatorio/downloadPDF/2026-12-29",
+        "date": "2026-12-29"
+      },
+      {
+        "label": "OpenStreetMap: posição das ruas da Av. Atlântica (Balneário Camboriú), conferida em 30/12/2026",
+        "url": "https://www.openstreetmap.org/",
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  "type": "reel",
+  "video": "video-31-balneabilidade-virada.mp4",
+  "cover": "video-31-balneabilidade-virada-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Praia Central de BC: qual metade está imprópria?",
+      "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
+      "publishAt": "2026-12-30T17:45:00-03:00"
+    },
+    "facebook": {
+      "title": "Praia Central de BC: qual metade está imprópria?",
+      "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
+      "publishAt": "2026-12-30T17:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "Praia Central de BC: qual metade está imprópria?",
+      "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
+      "publishAt": "2026-12-30T17:45:00-03:00"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-eee4ae74-video-31-balneabilidade-virada.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-f11e1c52-video-31-balneabilidade-virada-capa.jpg"
+  },
+  "contentHash": "9b0ac787d58ac784"
+}
