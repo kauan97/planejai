@@ -6,7 +6,7 @@
   "firstComment": "📍 O que fazer em Pomerode: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já foi pra Pomerode? Qual cidade de SC te surpreendeu? 🏡",
   "status": "pendente",
   "revision": 2,
-  "contentHash": "d20c55eaa719ccf1",
+  "contentHash": "128f7c5f9bd5ea40",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-fd96988e-video-32-pomerode-linguas.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-c232e342-video-32-pomerode-linguas-capa.jpg"
@@ -16,7 +16,7 @@
     "label": "Pomerode: o que fazer"
   },
   "couponSkip": "Beto Carrero aparece só no anúncio do próximo reel (Amanhã); este reel é sobre Pomerode e não fala de ingresso.",
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -143,5 +143,10 @@
       "title": "Pomerode: a cidade de SC com 3 línguas oficiais",
       "description": "Você sabia? Pomerode (SC), perto de Blumenau, tem 3 línguas: além do português, o alemão ganhou lei municipal em 2010 e o pomerano, em 2017.\n\nRota do Enxaimel, no Testo Alto: umas 50 casas históricas em 16 km de estrada rural. Muitas têm morador: veja da estrada e entre só onde há visita aberta (a Casa Siewert tem visita guiada). Vá de carro e de manhã. Com criança, junte o zoológico do centro no mesmo dia.\n\nA mais importante: Festa Pomerana de 13 a 24 de janeiro de 2027. Vá num domingo (17 ou 24): desfile às 9h30, e criança até 11 anos não paga. Programação sujeita a alteração.\n\nFontes: Festa Pomerana (FAQ oficial), Testo Notícias, ONU Turismo, Gazeta SP e Correio Braziliense.\n\nRoteiro de viagem grátis: roteirosc.com.br"
     }
+  },
+  "scriptApproved": {
+    "hash": "c0d87a3c4db0e535",
+    "revision": 2,
+    "at": "2026-12-30T17:35:19-03:00"
   }
 }
