@@ -4,13 +4,17 @@
   "publishAt": "2026-12-30T17:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praias de Balneário Camboriú: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nEm qual praia você vai pular as 7 ondas? 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "d84cfc5ad2afeb72",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-a7301414-video-31-balneabilidade-virada.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-31-balneabilidade-virada-84d0df94-video-31-balneabilidade-virada-capa.jpg"
   },
+  "approvedAt": "2026-12-30T16:38:11-03:00",
+  "publishedAt": "2026-12-30T17:45:57-03:00",
+  "mediaId": "17937117135163402",
+  "permalink": "https://www.instagram.com/reel/Dhliv79BAUx/",
   "link": {
     "path": "/destinos/balneario-camboriu/praias",
     "label": "Praias de Balneário Camboriú"
@@ -81,18 +85,30 @@
     "youtube": {
       "title": "Praia Central de BC: qual metade está imprópria?",
       "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
-      "publishAt": "2026-12-30T17:45:00-03:00"
+      "publishAt": "2026-12-30T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "2vO273Ek02Y",
+      "permalink": "https://www.youtube.com/shorts/2vO273Ek02Y",
+      "publishedAt": "2026-12-30T17:45:57-03:00"
     },
     "facebook": {
       "title": "Praia Central de BC: qual metade está imprópria?",
       "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
-      "publishAt": "2026-12-30T17:45:00-03:00"
+      "publishAt": "2026-12-30T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "2442657023172961",
+      "permalink": "https://www.facebook.com/reel/2442657023172961",
+      "publishedAt": "2026-12-30T17:45:57-03:00"
     },
     "tiktok": {
       "title": "Praia Central de BC: qual metade está imprópria?",
       "description": "Balneabilidade na virada (relatório nº 5 do IMA, 29/12/2026, coletas de 28/12):\n\nPraia Central de Balneário Camboriú: 5 de 10 pontos impróprios, nas duas pontas (Pontal Norte, junto ao Rio Marambaia, e Barra Sul, da Rua 3500 à 4900, junto ao Rio Camboriú) e na Rua 2500. No meio, quase tudo próprio.\nLaranjeiras, Taquaras, Estaleiro e Estaleirinho: próprias.\nFlorianópolis: Jurerê, o mar do Campeche e a Joaquina próprios; nos Ingleses, 2 de 8 pontos impróprios.\nItapema: 5 de 8 pontos impróprios.\n\nO resultado muda a cada relatório: confira o ponto mais perto de você em balneabilidade.ima.sc.gov.br. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 horas.\n\nRoteiro de viagem grátis, com outra praia perto no toque de Trocar: roteirosc.com.br",
-      "publishAt": "2026-12-30T17:45:00-03:00"
+      "publishAt": "2026-12-30T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "6b356e24897ea29066b514ca",
+      "permalink": "https://tiktok.com/@roteiro_sc/video/7725201852626636053",
+      "publishedAt": "2026-12-30T17:45:57-03:00"
     }
   },
-  "approvedAt": "2026-12-30T16:38:11-03:00"
+  "mediaRemovedAt": "2026-12-30T17:50:28-03:00"
 }
