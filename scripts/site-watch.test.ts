@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { assetsOf, dataFileOf, guideOfHour, MAX_5XX, serverProblem, visitor5xx, watch } from "./site-watch.mjs";
 
 const HTML = '<h1 class="x">Roteiro SC</h1><script src="/_next/static/a.js"></script><link href="/_next/static/b.css"> "/dados/florianopolis-ab12.json"';
-type Answer = { status?: number; body?: string; fail?: boolean };
+type Answer = { status?: number; body?: string; fail?: boolean; headers?: Record<string, string> };
+const CHALLENGE: Answer = { status: 403, body: "Just a moment...", headers: { "cf-mitigated": "challenge" } };
 /** A site where `over(url, call)` decides the odd answers. */
 const site = (over: (url: string, nth: number) => Answer | undefined = () => undefined) => {
   const calls: Record<string, number> = {};
@@ -12,14 +13,14 @@ const site = (over: (url: string, nth: number) => Answer | undefined = () => und
     calls[url] = (calls[url] ?? 0) + 1;
     const a = over(url, calls[url]) ?? {};
     if (a.fail) throw new TypeError("fetch failed");
-    return new Response(a.body ?? (url.includes("/dados/") ? "{}" : HTML), { status: a.status ?? 200 });
+    return new Response(a.body ?? (url.includes("/dados/") ? "{}" : HTML), { status: a.status ?? 200, headers: a.headers ?? {} });
   });
 };
 const now = new Date("2026-12-31T12:00:00Z");
 const run = async (fetcher: ReturnType<typeof site>, token?: string) => {
   const wait = vi.fn(async () => {});
   const warn = vi.fn();
-  return { problems: await watch({ guide: "/destinos/bombinhas/3-dias", now, token, fetcher, wait, warn }), wait, warn };
+  return { ...(await watch({ guide: "/destinos/bombinhas/3-dias", now, token, fetcher, wait, warn })), wait, warn };
 };
 const analytics = (rows: unknown) => (url: string): Answer | undefined =>
   url.includes("/zones?") ? { body: '{"result":[{"id":"z"}]}' } : url.includes("/graphql") ? { body: JSON.stringify(rows) } : undefined;
@@ -49,6 +50,24 @@ describe("site-watch", () => {
     const { problems } = await run(site((u) => (u.includes(path) ? answer : undefined)));
     expect(problems.map((p: { problem: string }) => p.problem)).toEqual([problem]);
   });
+
+  it("asks again when Cloudflare challenges the first connection", async () => {
+    const { problems, unseen } = await run(site((_, nth) => (nth === 1 ? CHALLENGE : undefined)));
+    expect([problems, unseen]).toEqual([[], []]);
+  });
+
+  it("a page that stays challenged is unseen, never an outage", async () => {
+    const { problems, unseen } = await run(site((u) => (u.includes("/planejar") ? CHALLENGE : undefined)));
+    expect([problems, unseen]).toEqual([[], ["Formulário (/planejar)"]]);
+  });
+
+  it("challenged scripts do not count as missing", async () => {
+    const { problems, unseen } = await run(site((u) => (u.includes("/_next/") ? CHALLENGE : undefined)));
+    expect([problems, unseen]).toEqual([[], ["Página inicial"]]);
+  });
+
+  it("a plain 403 is still an outage", async () =>
+    expect((await run(site((u) => (u.includes("/planejar") ? { status: 403 } : undefined)))).problems).toHaveLength(1));
 
   it("counts visitors' 5xx only above the threshold", async () => {
     expect((await run(site(analytics(groups(MAX_5XX - 1))), "t")).problems).toEqual([]);
