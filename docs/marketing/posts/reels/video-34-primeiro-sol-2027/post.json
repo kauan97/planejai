@@ -4,13 +4,18 @@
   "publishAt": "2026-12-31T17:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praia da Joaquina: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocês vão ver o 1º sol de 2027 ou vão dormir depois da virada? 🌅",
-  "status": "pendente",
-  "revision": 1,
+  "status": "aprovado",
+  "revision": 3,
+  "contentHash": "911972b101b1aaf2",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-26b40b9b-video-34-primeiro-sol-2027.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-763b26dd-video-34-primeiro-sol-2027-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/praia-da-joaquina",
     "label": "Praia da Joaquina"
   },
-  "phase": "roteiro",
+  "phase": "final",
   "script": {
     "lines": [
       {
@@ -30,12 +35,12 @@
         "text": "Em Floripa, vá pro leste da ilha: na Joaquina, ele sai do mar às 5h22. E nada de entrar no mar: é aberto, e nessa hora não conte com guarda-vidas."
       },
       {
-        "id": "site",
-        "text": "E depois do sol, o que fazer no primeiro dia do ano? No site do Roteiro SC, você monta o roteiro grátis."
-      },
-      {
         "id": "imp",
         "text": "Agora, a mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55. E espie o céu antes de sair: nuvem no horizonte atrasa tudo."
+      },
+      {
+        "id": "site",
+        "text": "E depois do sol, o que fazer no primeiro dia do ano? No site do Roteiro SC, você monta o roteiro grátis."
       },
       {
         "id": "cta",
@@ -81,6 +86,11 @@
     ],
     "pauta": "2026-12-31"
   },
+  "scriptApproved": {
+    "hash": "ed549c17aca49ee1",
+    "revision": 2,
+    "at": "2026-12-31T16:11:05-03:00"
+  },
   "type": "reel",
   "video": "video-34-primeiro-sol-2027.mp4",
   "cover": "video-34-primeiro-sol-2027-capa.jpg",
@@ -102,9 +112,5 @@
       "publishAt": "2026-12-31T17:45:00-03:00"
     }
   },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-ed054e73-video-34-primeiro-sol-2027.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-98c97867-video-34-primeiro-sol-2027-capa.jpg"
-  },
-  "contentHash": "1ff7f0bd9fd72d5b"
+  "approvedAt": "2026-12-31T16:11:08-03:00"
 }
