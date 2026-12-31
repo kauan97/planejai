@@ -1,7 +1,6 @@
 # Instagram queue (tech lead, 17/12/2026): publishes on @roteiro_sc only posts he approved ("post X aprovado",
 # status aprovado in docs/marketing/posts/<kind>/<slug>/post.json) once their publishAt has come, then commits the
-# new status. Design: docs/desenho-publicacao-instagram.md. Every 15 minutes because GitHub does not guarantee the
-# hour; a run with nothing due stops before installing anything.
+# new status. Design: docs/desenho-publicacao-instagram.md. A run with nothing due stops before installing anything.
 # Secret IG_ACCESS_TOKEN (system user token of the "Roteiro SC" business portfolio, never expires) and
 # variable IG_USER_ID (repo Settings > Secrets and variables > Actions).
 # Same run sends the reel to YouTube Shorts when the post has targets.youtube (26/12/2026): secrets YT_*, written by
@@ -9,8 +8,11 @@
 name: Publicar no Instagram
 
 on:
+  # Only in the posting windows (tech lead, 30/12/2026): 11h45–12h45 and 17h45–18h45 BRT, in UTC. The on-time
+  # trigger is the roteirosc-cron Worker (docs/desenho-agendador-cloudflare.md); this is the backup.
   schedule:
-    - cron: "0,15,30,45 * * * *"
+    - cron: "45 14,20 * * *"
+    - cron: "*/15 15,21 * * *"
   workflow_dispatch:
 
 concurrency:

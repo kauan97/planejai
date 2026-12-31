@@ -9,6 +9,8 @@ Uma sessão do Claude Code só para isto. Para ligar, numa sessão nova: **"inic
 | O quê | Quando | Acorda o Claude? |
 | --- | --- | --- |
 | Publicar post aprovado e vencido (`publicar-social.yml`) | a cada 5 min; perto do horário de um post aprovado, acorda 30 s depois dele | não |
+
+Desde 30/12/2026, quem garante o horário é o Worker `roteirosc-cron`, que dispara o `publicar-social.yml` a cada 15 min nas janelas de postagem (11h45–12h45 e 17h45–18h45), mesmo com o notebook desligado ([desenho](desenho-agendador-cloudflare.md)). O vigia fica como reserva.
 | Disparar o radar (`radar-social.yml`) | 9h, 14h e 20h | não |
 | Pedidos ao Claude (`/admin/pedidos`, [desenho](desenho-pedidos-claude.md)); cada leitura é o batimento que o painel mostra | a cada 10 min | só se houver pedido novo ou resposta nova |
 | Negócios aprovados sem link no app ([desenho](desenho-cadastro-negocios.md), "Cadastro automático") | a cada 10 min | sim, uma vez por aprovação |

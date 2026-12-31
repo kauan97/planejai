@@ -70,6 +70,20 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 30/12/2026: agendador no Cloudflare para o publicador
+
+- **O que aconteceu:**
+  - o reel 29 saiu às 18h11, e não às 18h00, porque foi disparado à mão;
+  - o `schedule` do GitHub rodou de 3 a 4 vezes por dia, e não as 48 configuradas;
+  - o vigia local estava parado desde 28/12, às 11h55.
+- **O que mudou:**
+  - o Worker separado `roteirosc-cron` (`workers/cron/`) dispara o `publicar-social.yml` a cada 15 min, só nas janelas de postagem: das 11h45 às 12h45 e das 17h45 às 18h45 (tech lead, 30/12);
+  - o `schedule` do GitHub ficou nas mesmas janelas, como reserva;
+  - story ou outra rede vencida fora da janela espera a seguinte;
+  - está no ar, com o token gravado pelo tech lead, e o primeiro disparo automático foi às 13h00 de 30/12.
+- **Desenho:** [docs/desenho-agendador-cloudflare.md](desenho-agendador-cloudflare.md).
+- **Pendência:** trocar o token *fine-grained* antes de vencer (1 ano).
+
 ### 30/12/2026 (4): toques mais rápidos no celular (INP)
 - **Sintoma:** em campo, INP p75 do planejar até 300 ms (35 medições; meta < 200). A conta inclui `/planejar/sugestoes`, e era ali: formulário e quiz já ficavam abaixo de 150 ms.
 - **Causas e correções:** (1) o giro no botão da sugestão recalculava o motor inteiro dentro do clique → `computeSuggestions` em `useMemo`; (2) todo menu, passo do tour ou "Personalizar" redesenhava o `PrintView` escondido com os QR codes dos dias → `memo` com `samePrint`, e um desenho por texto em `qrSvg`; (3) `fmt` criava um formatador por preço → um só `Intl.NumberFormat`.
