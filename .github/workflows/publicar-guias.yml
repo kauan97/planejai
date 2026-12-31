@@ -81,10 +81,12 @@ jobs:
         if: steps.due.outputs.go == 'true'
         run: |
           # The new version can take a while to reach every edge (404 at 20 s on 23/12/2026): retry for ~3 min.
+          # Cloudflare challenges (403) a curl from GitHub that does not say who it is.
+          ua='Mozilla/5.0 (compatible; roteirosc-publicador/1.0; +https://roteirosc.com.br)'
           for url in ${{ steps.due.outputs.urls }}; do
             for attempt in 1 2 3 4 5 6 7 8 9; do
               sleep 20
-              code="$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "$url?v=$attempt")"
+              code="$(curl -s -A "$ua" -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "$url?v=$attempt")"
               echo "$code $url (tentativa $attempt)"
               [ "$code" = "200" ] && break
             done
