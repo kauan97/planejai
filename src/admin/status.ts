@@ -1,12 +1,13 @@
 /**
- * How a post's state reads in /admin, and when it should go out. The publisher runs at PUBLISH_CRON_MINUTES of every
- * hour (publicar-social.yml; a test keeps both in step) and GitHub often starts scheduled runs late, so the estimate is
- * a window: the first run at or after publishAt, up to GITHUB_DELAY_MINUTES later.
+ * How a post's state reads in /admin, and when it should go out. The publisher runs only in the
+ * posting windows (PUBLISH_RUNS_UTC; a test keeps it in step with publicar-social.yml) and GitHub often starts scheduled
+ * runs late, so the estimate is a window: the first run at or after publishAt, up to GITHUB_DELAY_MINUTES later.
  */
 import type { SocialPost } from "@/social/schema";
 import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
-export const PUBLISH_CRON_MINUTES = [0, 15, 30, 45] as const;
+/** 11h45–12h45 and 17h45–18h45 BRT, every 15 min (tech lead, 30/12/2026). */
+export const PUBLISH_RUNS_UTC: readonly string[] = ["14:45", "15:00", "15:15", "15:30", "15:45", "20:45", "21:00", "21:15", "21:30", "21:45"];
 export const GITHUB_DELAY_MINUTES = 30;
 
 /** First publisher run at or after max(publishAt, now). */
@@ -15,7 +16,7 @@ export function nextPublishRun(publishAt: string, now: Date): Date {
   const run = new Date(t);
   run.setUTCSeconds(0, 0);
   for (let i = 0; i < 3 * 24 * 60; i++) {
-    if ((PUBLISH_CRON_MINUTES as readonly number[]).includes(run.getUTCMinutes()) && run.getTime() >= t.getTime() - 59_000) return run;
+    if (PUBLISH_RUNS_UTC.includes(run.toISOString().slice(11, 16)) && run.getTime() >= t.getTime() - 59_000) return run;
     run.setUTCMinutes(run.getUTCMinutes() + 1);
   }
   return run;

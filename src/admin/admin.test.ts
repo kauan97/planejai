@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
 import { approvalBlocker, deletionBlocker, scriptApprovalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
 import { fromBrtInput, toBrtInput } from "./format";
-import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
+import { displayStatus, nextPublishRun, PUBLISH_RUNS_UTC } from "./status";
 import { buildTimeline } from "./timeline";
 import { playableUrl, previewOf, RELEASE_BASE, releaseAsset } from "./preview";
 import type { Activity } from "./store";
@@ -339,19 +339,27 @@ const act = (over: Partial<Activity>): Activity => ({
 });
 
 describe("status and publish estimate", () => {
-  it("runs the estimate on the publisher's cron minutes", () => {
+  it("runs the estimate on the publisher's cron runs", () => {
     const yml = readFileSync(".github/workflows/publicar-social.yml", "utf8");
-    // Two windows since 30/12/2026 ("45 14,20", "*/15 15,21"): together they run on every minute of the estimate, and no other.
-    const minutes = [...yml.matchAll(/- cron: "(\S+) /g)].flatMap(([, m]) => (m!.startsWith("*/") ? [0, 15, 30, 45].filter((x) => x % Number(m!.slice(2)) === 0) : m!.split(",").map(Number)));
-    expect([...new Set(minutes)].sort((x, y) => x - y)).toEqual([...PUBLISH_CRON_MINUTES]);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const runs = [...yml.matchAll(/- cron: "(\S+) (\S+) \* \* \*"/g)].flatMap(([, min, hours]) => {
+      const minutes = min!.startsWith("*/") ? Array.from({ length: 60 }, (_, m) => m).filter((m) => m % Number(min!.slice(2)) === 0) : min!.split(",").map(Number);
+      return hours!.split(",").flatMap((h) => minutes.map((m) => `${pad(Number(h))}:${pad(m)}`));
+    });
+    expect(yml.match(/- cron:/g)).toHaveLength(2);
+    expect(runs.sort()).toEqual([...PUBLISH_RUNS_UTC]);
   });
 
-  it("is the first quarter hour at or after the scheduled time, or now when it has passed", () => {
-    const now = new Date("2026-12-17T20:00:00Z");
-    expect(nextPublishRun("2026-12-22T18:00:00-03:00", now).toISOString()).toBe("2026-12-22T21:00:00.000Z");
-    expect(nextPublishRun("2026-12-22T18:15:00-03:00", now).toISOString()).toBe("2026-12-22T21:15:00.000Z");
-    expect(nextPublishRun("2026-12-22T18:16:00-03:00", now).toISOString()).toBe("2026-12-22T21:30:00.000Z");
-    expect(nextPublishRun("2026-12-01T10:00:00-03:00", now).toISOString()).toBe("2026-12-17T20:00:00.000Z");
+  it("is the first run of a posting window at or after the scheduled time, or after now when it has passed", () => {
+    const now = new Date("2026-12-17T11:00:00Z");
+    const run = (at: string, from = now) => nextPublishRun(at, from).toISOString();
+    expect(run("2026-12-22T11:45:00-03:00")).toBe("2026-12-22T14:45:00.000Z");
+    expect(run("2026-12-22T18:16:00-03:00")).toBe("2026-12-22T21:30:00.000Z");
+    // Outside the windows it waits for the next one, the same day or the day after.
+    expect(run("2026-12-22T08:00:00-03:00")).toBe("2026-12-22T14:45:00.000Z");
+    expect(run("2026-12-22T13:00:00-03:00")).toBe("2026-12-22T20:45:00.000Z");
+    expect(run("2026-12-22T19:00:00-03:00")).toBe("2026-12-23T14:45:00.000Z");
+    expect(run("2026-12-01T10:00:00-03:00", new Date("2026-12-17T21:50:00Z"))).toBe("2026-12-18T14:45:00.000Z");
   });
 
   it("says where the post is, including a decision on its way", () => {

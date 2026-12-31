@@ -144,7 +144,7 @@ function ScheduleForm({ action, popover, post, now, submit }: { action: string; 
         </span>
       </label>
       <p className="adm-meta" id={help}>
-        Sai na próxima rodada do publicador (a cada 15 min), com até ~30 min de atraso. Até lá, dá para tirar da fila.
+        Sai na próxima rodada do publicador (das 11h45 às 12h45 e das 17h45 às 18h45), com até ~30 min de atraso. Até lá, dá para tirar da fila.
       </p>
       <div className="adm-confirm-actions">
         <button className="adm-btn adm-approve" type="submit">
@@ -352,7 +352,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
                     {late ? " (o horário marcado já passou: próxima rodada)" : ""}
                   </summary>
                   <p className="adm-meta">
-                    Horário marcado: {when(post.publishAt)}. O publicador roda a cada 15 min e o GitHub pode atrasar, então pode sair até ~{fmtHour(win.to)}. Só a revisão aprovada é publicada.
+                    Horário marcado: {when(post.publishAt)}. O publicador só roda das 11h45 às 12h45 e das 17h45 às 18h45 e pode atrasar: deve sair até ~{fmtHour(win.to)}. Só a revisão aprovada é publicada.
                   </p>
                 </details>
                 {canGoBack && (

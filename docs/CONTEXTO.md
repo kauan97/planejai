@@ -87,6 +87,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - `ticketOffer` acrescenta o parâmetro só com cupom válido. Vale para home, guias, páginas de lugar, roteiro, /ig e `/i/` (stories já postados inclusive). O botão de copiar fica como garantia, com o texto "O cupom já vai no link; se o desconto não aparecer, cole no carrinho".
 - Motivo: em 29/12, 8 das 16 pessoas que abriram um ingresso não copiaram o cupom.
 - Meus testes de 31/12 somam cerca de 30 aberturas no portal com o 8017: descontar dos cliques do dia.
+- A previsão de publicação do `/admin` passa a seguir as janelas do agendador (11h45–12h45 e 17h45–18h45): post marcado fora delas mostra a rodada seguinte (`PUBLISH_RUNS_UTC` em `src/admin/status.ts`, com teste contra o `publicar-social.yml`).
 
 ### 30/12/2026: reels alternam mapa 3D e ilustrado
 
