@@ -16,30 +16,43 @@
   "publishedAt": "2026-12-19T14:39:55-03:00",
   "mediaId": "18367031248301602",
   "permalink": "https://www.instagram.com/reel/DhI4s72Mrx-/",
-  "type": "reel",
-  "video": "video-05-vento-sul.mp4",
-  "cover": "video-05-vento-sul-capa.jpg",
-  "shareToFeed": true,
   "link": {
     "path": "/destinos/florianopolis/lado-da-ilha-vento",
     "label": "Qual praia com vento em Floripa"
   },
+  "type": "reel",
+  "video": "video-05-vento-sul.mp4",
+  "cover": "video-05-vento-sul-capa.jpg",
+  "shareToFeed": true,
   "neutralVideo": "video-05-vento-sul-neutro.mp4",
   "targets": {
     "youtube": {
       "title": "Vento sul em Floripa: para qual praia ir",
       "description": "Vento sul em Floripa? Tem praia com mar calmo e praia com vento de frente.\n\nCom vento sul, vá para as praias de baía do Norte: Jurerê, Canasvieiras, Forte e Daniela.\n\nO vento sul costuma trazer frente fria: mar mais calmo não quer dizer dia de sol.\n\nNa praia, a bandeira do guarda-vidas vale mais que qualquer regra.\n\nQual é a sua praia em dia de vento sul?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#florianopolis #floripa #ventosul",
-      "publishAt": "2026-12-31T11:45:00-03:00"
+      "publishAt": "2026-12-31T11:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "UTmCIFhTitU",
+      "permalink": "https://www.youtube.com/shorts/UTmCIFhTitU",
+      "publishedAt": "2026-12-31T11:45:57-03:00"
     },
     "facebook": {
       "title": "Vento sul em Floripa: para qual praia ir",
       "description": "Vento sul em Floripa? Tem praia com mar calmo e praia com vento de frente.\n\nCom vento sul, vá para as praias de baía do Norte: Jurerê, Canasvieiras, Forte e Daniela.\n\nO vento sul costuma trazer frente fria: mar mais calmo não quer dizer dia de sol.\n\nNa praia, a bandeira do guarda-vidas vale mais que qualquer regra.\n\nQual é a sua praia em dia de vento sul?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#florianopolis #floripa #ventosul",
-      "publishAt": "2026-12-31T11:45:00-03:00"
+      "publishAt": "2026-12-31T11:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "30349398401319306",
+      "permalink": "https://www.facebook.com/reel/30349398401319306",
+      "publishedAt": "2026-12-31T11:45:57-03:00"
     },
     "tiktok": {
       "title": "Vento sul em Floripa: para qual praia ir",
       "description": "Vento sul em Floripa? Tem praia com mar calmo e praia com vento de frente.\n\nCom vento sul, vá para as praias de baía do Norte: Jurerê, Canasvieiras, Forte e Daniela.\n\nO vento sul costuma trazer frente fria: mar mais calmo não quer dizer dia de sol.\n\nNa praia, a bandeira do guarda-vidas vale mais que qualquer regra.\n\nQual é a sua praia em dia de vento sul?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap. Narração com voz sintética.\n\n#florianopolis #floripa #ventosul",
-      "publishAt": "2026-12-31T11:45:00-03:00"
+      "publishAt": "2026-12-31T11:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "6b366aee2d966fc1e33bf565",
+      "permalink": "https://tiktok.com/@roteiro_sc/video/7725479798536949000",
+      "publishedAt": "2026-12-31T11:45:57-03:00"
     }
-  }
+  },
+  "mediaRemovedAt": "2026-12-31T11:50:16-03:00"
 }

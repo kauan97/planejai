@@ -4,13 +4,14 @@
   "publishAt": "2026-12-31T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Pomerode: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já foi pra Pomerode? Qual cidade de SC te surpreendeu? 🏡",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "3b33cfbcba372879",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-ecd25027-video-32-pomerode-linguas.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-32-pomerode-linguas-e20a419a-video-32-pomerode-linguas-capa.jpg"
   },
+  "approvedAt": "2026-12-30T18:00:05-03:00",
   "link": {
     "path": "/destinos/blumenau/pomerode",
     "label": "Pomerode: o que fazer"
@@ -152,5 +153,7 @@
       "publishAt": "2027-01-01T17:45:00-03:00"
     }
   },
-  "approvedAt": "2026-12-30T18:00:05-03:00"
+  "mediaId": "18196013515412171",
+  "publishedAt": "2026-12-31T11:45:57-03:00",
+  "permalink": "https://www.instagram.com/reel/Dhnes1uIqFs/"
 }
