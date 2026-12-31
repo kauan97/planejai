@@ -19,7 +19,14 @@ export const currentShortLink = () => current;
 
 /** QR renderer, loaded by "Baixar PDF" (the day maps' codes in the PDF); null before that (Ctrl+P: links only). */
 let renderQr: ((text: string) => string) | null = null;
-export const qrSvg = (text: string) => renderQr?.(text) ?? null;
+/** One drawing per text: a swap changes one day, the other days' codes stay the same. */
+const drawnQrs = new Map<string, string>();
+export function qrSvg(text: string): string | null {
+  if (!renderQr) return null;
+  let svg = drawnQrs.get(text);
+  if (svg === undefined) drawnQrs.set(text, (svg = renderQr(text)));
+  return svg;
+}
 
 /** Loads the QR renderer (small chunk); the print layout calls it when idle, so Ctrl+P also gets the codes. */
 export function loadQr(): Promise<boolean> {

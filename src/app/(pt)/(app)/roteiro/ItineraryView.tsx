@@ -3777,22 +3777,7 @@ function lineValue(
     : I.plusToConfirm(`R$ ${fmt(l.value)}`, unpriced.length);
 }
 
-function PrintView({
-  trip,
-  itinerary,
-  version,
-  destinationName,
-  people,
-  totalRange,
-  perPersonRange,
-  arrivalPlan,
-  arrivalText,
-  doorToDoor,
-  checklist,
-  regionLabel,
-  detailed,
-  edited,
-}: {
+type PrintViewProps = {
   trip: TripParams;
   itinerary: Itinerary;
   version: Version;
@@ -3808,7 +3793,24 @@ function PrintView({
   regionLabel: (id: string, dayIndex?: number, placeId?: string) => string;
   detailed: boolean;
   edited: boolean;
-}) {
+};
+
+const PrintView = memo(function PrintView({
+  trip,
+  itinerary,
+  version,
+  destinationName,
+  people,
+  totalRange,
+  perPersonRange,
+  arrivalPlan,
+  arrivalText,
+  doorToDoor,
+  checklist,
+  regionLabel,
+  detailed,
+  edited,
+}: PrintViewProps) {
   const pCombo =
     "combo" in itinerary ? (itinerary as ComboItinerary).combo : null;
   const costs = pCombo
@@ -4300,6 +4302,22 @@ function PrintView({
       </footer>
     </div>
   );
+}, samePrint);
+
+/**
+ * The hidden PDF layout is only drawn again when the trip changes (30/12/2026): every menu, tour step or
+ * "Personalizar" tap redrew it with a QR code per day, the slowest part of the tap on a slow phone. `regionLabel` is a
+ * new function each time, but it only reads the itinerary's cities; the language comes from the context.
+ */
+function samePrint(
+  a: Readonly<PrintViewProps>,
+  b: Readonly<PrintViewProps>,
+): boolean {
+  return (Object.keys(b) as (keyof PrintViewProps)[]).every((k) => {
+    if (k === "regionLabel" || Object.is(a[k], b[k])) return true;
+    if (k === "trip" || k === "itinerary" || k === "version") return false;
+    return JSON.stringify(a[k]) === JSON.stringify(b[k]);
+  });
 }
 
 /** Screen-reader hint for links that open in a new tab. */

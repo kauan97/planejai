@@ -2,7 +2,7 @@
 
 import { LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { rememberOriginal } from "../../roteiro/original-trip";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { budgetFit, budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
 import { localOriginName } from "@/prototype/origins";
@@ -10,6 +10,7 @@ import { buildCombo, comboCosts } from "@/prototype/combo";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
+import type { Lang } from "@/i18n/lang";
 import { tripQuery } from "@/prototype/query";
 import { orderVersions } from "@/prototype/version-order";
 import { CORE_KEYS } from "@/prototype/core-keys";
@@ -26,12 +27,11 @@ const CATEGORY_ORDER = ["mochileiro", "economico", "conforto", "luxo"];
 
 const ARRIVAL_ICON: Record<string, IconName> = { flight: "plane", bus: "bus", own_car: "car", local: "mapPin" };
 
-/** The 3 versions and the budget check, computed in the browser (destination data already loaded). */
-export function SugestoesView({ raw }: { raw: RawSearchParams }) {
-  /** The version whose "Ver roteiro dia a dia" was tapped: its button spins until the itinerary opens. */
-  const [opening, setOpening] = useState<string | null>(null);
-  const { lang, t, T, path } = useI18n();
-  const S = t.suggestions;
+/**
+ * Everything the engine computes for this screen: the city choice, the versions, their itineraries and the budget.
+ * Hundreds of ms on a slow phone, so it is kept apart from the render (see useMemo below).
+ */
+function computeSuggestions(raw: RawSearchParams, lang: Lang) {
   const trip = withLang(decodeTrip(raw), lang);
   const destino = destinoOf(trip);
   // "Me recomende": chosen at "Montando" (rec=1); an old link with destino=auto keeps the old rules and wording.
@@ -39,18 +39,29 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   // The trip changed since the choice (a budget exit): keep the city, with no word on what the budget did.
   const current = choice?.id === destino ? choice : null;
   const reason = trip.rec ? cityReason(trip, destino) : trip.destino === "auto" ? recommendDestination(trip).reason : null;
-  const placeName = (id: DestinationId) => (id === "urubici" ? S.serra : destinationOf(id).name);
   const versions = buildVersions(trip);
   // Card price = the itinerary's own estimate (same number the roteiro shows before any edit).
   // Combined trip: each card is the whole trip with that version in the first city (combo.ts).
   const combos = new Map(versions.map((v) => [v.id, buildCombo(trip, v)]));
   const costsOf = new Map(versions.map((v) => { const c = combos.get(v.id); return [v.id, c ? comboCosts(trip, c) : itineraryCosts(trip, buildItinerary(trip, v))]; }));
+  return { trip, destino, current, reason, versions, combos, costsOf, plan: budgetPlan(trip, versions) };
+}
+
+/** The 3 versions and the budget check, computed in the browser (destination data already loaded). */
+export function SugestoesView({ raw }: { raw: RawSearchParams }) {
+  /** The version whose "Ver roteiro dia a dia" was tapped: its button spins until the itinerary opens. */
+  const [opening, setOpening] = useState<string | null>(null);
+  const { lang, t, T, path } = useI18n();
+  const S = t.suggestions;
+  // Memoized (30/12/2026): the spinner's own state used to run the engine again inside the tap, before the paint
+  // (485 of the 568 ms of that tap, CPU 6x slower).
+  const { trip, destino, current, reason, versions, combos, costsOf, plan } = useMemo(() => computeSuggestions(raw, lang), [raw, lang]);
+  const placeName = (id: DestinationId) => (id === "urubici" ? S.serra : destinationOf(id).name);
   const cost = (v: (typeof versions)[number]) => costsOf.get(v.id)!;
   const origin = originOf(trip);
   const originName = localOriginName(origin.name, lang);
   const people = travelerCount(trip);
   const query = tripQuery(trip);
-  const plan = budgetPlan(trip, versions);
   const over = plan?.level === "over";
   // Over budget, or a cheap trip asked for: the cheapest version first (version-order.ts).
   const { shown, cheapest, lead, saving } = orderVersions(versions, (v) => cost(v).total, {

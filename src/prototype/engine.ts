@@ -3422,7 +3422,9 @@ function restaurantWhy(t: TripParams, p: Candidate, prevSlot: Slot | null, near:
   return why;
 }
 
-export const fmt = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+/** One formatter for all: `toLocaleString` with options builds a new one per call, slow with hundreds of prices. */
+const wholeNumber = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+export const fmt = (value: number) => wholeNumber.format(value);
 /** Example values are shown as a range, never as one "exact" number: −12% to +15%, rounded to R$ 10. */
 /** "R$ 5.760 – 7.530": spaced dash that never wraps away from the first number. */
 export const rangeLabel = ([min, max]: [number, number]) => `R$ ${fmt(min)}\u00a0– ${fmt(max)}`;
