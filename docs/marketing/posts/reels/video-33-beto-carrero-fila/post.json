@@ -1,11 +1,16 @@
 {
   "id": "video-33-beto-carrero-fila",
-  "caption": "Manda pra quem vai ao Beto Carrero com você: a fila virtual grátis abre 5 dias antes! 🎢\n\nVai até o dia 6? A agenda da fila virtual pode já estar aberta.\n\n📅 O dia: se der, vá de segunda a quinta. De sexta a domingo é mais cheio, e em janeiro todo dia enche.\n⏰ A hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical, a área mais disputada. Firewhip e Big Drop pedem 1,30 m.\n🎟️ Ainda sem ingresso? No site do Roteiro SC tem o link com o cupom ROTEIROSC, na Parksnet: roteirosc.com.br/ig\n🗺️ Lá mesmo, escreva que quer ir ao Beto Carrero: ele ganha um dia inteiro no roteiro, com chegada perto da abertura.\n\n🧭 A mais importante: a fila virtual é grátis, no app oficial do parque (BCW+). Cadastre o ingresso de cada pessoa e agende até 3 brinquedos por pessoa. A agenda abre 5 dias antes da data do ingresso e as vagas acabam: tente logo no primeiro dia. Comprou fora do site do parque? Confira no app, antes da véspera, se o ingresso cadastra. A lista de brinquedos e as regras mudam sem aviso.\n\nHorário e regras podem mudar: confira no site e no app do parque antes de ir.\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos (fila virtual e quando ir), A Tarde (14/12), App BCW+. Ilustração do Roteiro SC.\n\nAmanhã: a ilha a 10 minutos de barco. Siga o Roteiro SC para mais dicas.\n\n📍 Beto Carrero saindo de BC: roteirosc.com.br/ig\n\n#betocarrero #betocarreroworld #penha #balneariocamboriu #santacatarina\n\n#publi: link de afiliado, você paga o mesmo e ajuda a manter o Roteiro SC grátis.",
-  "publishAt": "2027-01-01T17:45:00-03:00",
+  "caption": "Manda pra quem vai ao Beto Carrero com você: a fila virtual grátis abre 5 dias antes! 🎢\n\nVai até o dia 6? A agenda da fila virtual pode já estar aberta.\n\n📅 O dia: se der, vá de segunda a quinta. De sexta a domingo é mais cheio, e em janeiro todo dia enche.\n⏰ A hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical, a área mais disputada. Firewhip e Big Drop pedem 1,30 m.\n\n🧭 A mais importante: a fila virtual é grátis, no app oficial do parque (BCW+). Cadastre o ingresso de cada pessoa e agende até 3 brinquedos por pessoa. A agenda abre 5 dias antes da data do ingresso e as vagas acabam: tente logo no primeiro dia. Comprou fora do site do parque? Confira no app, antes da véspera, se o ingresso cadastra. A lista de brinquedos e as regras mudam sem aviso.\n\n🎟️ E se ainda não tem ingresso? No site do Roteiro SC tem o link com o cupom ROTEIROSC, na Parksnet: roteirosc.com.br/ig\n🗺️ Lá mesmo, escreva que quer ir ao Beto Carrero: ele ganha um dia inteiro no roteiro, com chegada perto da abertura.\n\nHorário e regras podem mudar: confira no site e no app do parque antes de ir.\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos (fila virtual e quando ir), A Tarde (14/12), App BCW+. Ilustração do Roteiro SC.\n\nAmanhã: a ilha a 10 minutos de barco. Siga o Roteiro SC para mais dicas.\n\n📍 Beto Carrero saindo de BC: roteirosc.com.br/ig\n\n#betocarrero #betocarreroworld #penha #balneariocamboriu #santacatarina\n\n#publi: link de afiliado, você paga o mesmo e ajuda a manter o Roteiro SC grátis.",
+  "publishAt": "2027-01-01T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "🎟️ Beto Carrero World com o cupom ROTEIROSC: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQual brinquedo vocês não perdem de jeito nenhum? 🎢",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "7d091e29ff1e1055",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-1e590d7b-video-33-beto-carrero-fila.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-7a202c10-video-33-beto-carrero-fila-capa.jpg"
+  },
   "link": {
     "path": "/destinos/balneario-camboriu/beto-carrero",
     "label": "Beto Carrero saindo de BC"
@@ -26,16 +31,16 @@
         "text": "Chegue antes das dez, quando os brinquedos abrem. Todo mundo com mais de um metro e trinta? Comece pela Aventura Radical, a área mais disputada."
       },
       {
+        "id": "s3",
+        "text": "Agora, a mais importante: a fila virtual é grátis. No aplicativo do parque, cadastre o ingresso de cada um e agende até três brinquedos por pessoa. A agenda abre cinco dias antes, e as vagas acabam."
+      },
+      {
         "id": "cupom",
-        "text": "Ainda sem ingresso? No site do Roteiro SC tem o link com o cupom Roteiro SC."
+        "text": "E se ainda não tem ingresso, no site do Roteiro SC tem o link com o cupom Roteiro SC."
       },
       {
         "id": "app",
         "text": "E lá mesmo, escreva que quer ir ao Beto Carrero: ele ganha um dia inteiro, com chegada perto da abertura."
-      },
-      {
-        "id": "s3",
-        "text": "Agora, a mais importante: a fila virtual é grátis. No aplicativo do parque, cadastre o ingresso de cada um e agende até três brinquedos por pessoa. A agenda abre cinco dias antes, e as vagas acabam."
       },
       {
         "id": "cta",
@@ -125,10 +130,5 @@
       "description": "Fila de horas no Beto Carrero (Penha, SC)? Dá pra pegar bem menos.\n\nO dia: se der, vá de segunda a quinta; de sexta a domingo é mais cheio.\nA hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical (Firewhip e Big Drop pedem 1,30 m).\nA mais importante: a fila virtual é grátis no app oficial do parque. Cadastre o ingresso de cada pessoa e agende até 3 brinquedos. A agenda abre 5 dias antes e as vagas acabam. Regras e brinquedos mudam: confira no app.\n\nIngresso com o cupom ROTEIROSC: roteirosc.com.br/#ingressos\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos, A Tarde (14/12/2026).\n\nRoteiro de viagem grátis: roteirosc.com.br",
       "publishAt": "2027-01-02T17:45:00-03:00"
     }
-  },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-e9059d66-video-33-beto-carrero-fila.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-2b84893b-video-33-beto-carrero-fila-capa.jpg"
-  },
-  "contentHash": "4bf5936718a0128b"
+  }
 }
