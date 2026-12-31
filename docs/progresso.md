@@ -14,7 +14,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 | Motor | 69 | 5,5/8 | Preços e voos com fonte melhor |
 | Dados e curadoria | 63 | 5/8 | Aeroportos regionais e jantares na serra |
 | SEO | 72 | 6,5/9 | Tráfego orgânico: 25 cliques desde 03/12, posição média 14,7 |
-| Mobile e desempenho | 63 | 5/8 | Publicar a correção do toque lento (INP p75 de até 300 ms do formulário às sugestões) e medir em campo; teste no iPhone |
+| Mobile e desempenho | 63 | 5/8 | Medir em campo a correção do toque lento, no ar desde 31/12 (INP p75 era de até 300 ms do formulário às sugestões); teste no iPhone |
 | Marketing | 81 | 6,5/8 | Primeiro contato medido de um negócio parceiro |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
 | Validação com pessoas | 50 | 4/8 | 20 pessoas com nota 4,5 ou mais; nenhuma avaliação gravada até 30/12/2026 |
@@ -28,7 +28,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Motor:** restrições duras (1) · afinidade e rascunhos (1) · plano de orçamento (1) · logística, vento e horários (1) · 80 perfis dentro do orçamento (0,5: 4 passam do teto, p11, p25, p29 e p43, em 29/12) · clássicos e último dia (0,5: falta testar no ar) · preços com fonte (0,5) · voos com confiança alta (0)
 - **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
 - **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (1: 71 de 75 em 28/12) · Core Web Vitals em campo (0,5: home e guias no verde, mas só 31 medições de LCP nos guias e hubs quase sem amostra) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
-- **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0,5: no celular, p75 de LCP até 1,5 s, INP até 150 ms e CLS até 0,01; do formulário às sugestões, INP até 300 ms, com correção pronta em 30/12 e ainda não publicada) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0,5: com CPU 4x mais lenta, 212 ms em 4 dias e 318 ms em 10) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
+- **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0,5: no celular, p75 de LCP até 1,5 s, INP até 150 ms e CLS até 0,01; do formulário às sugestões, INP até 300 ms, medidos antes da correção de 31/12) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0,5: com CPU 4x mais lenta, 212 ms em 4 dias e 318 ms em 10) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
 - **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (1: posts no ar desde 17/12) · parcerias (0,5: cadastro de negócios no ar, com transfer e agências de passeio; falta o primeiro negócio entrar) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (1: 23 posts, ao menos um por dia de 17 a 30/12)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0,5: 62%, 67 de 108, em 28 dias; pode incluir testes nossos de antes do `?interno=1`) · Core Web Vitals em campo (0,5: ver Mobile) · teste moderado (0)
@@ -38,7 +38,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
-| 30/12/2026 | Sem mudança de nota | Toques mais rápidos no roteiro: da sugestão para o roteiro, 568 → 80 ms em celular lento simulado. O critério só muda com o INP medido em campo depois do deploy |
+| 30/12/2026 | Sem mudança de nota | Toques mais rápidos no roteiro: da sugestão para o roteiro, 568 → 80 ms em celular lento simulado. No ar em 31/12 (em produção, 80 e 120 ms). O critério só muda com o INP medido em campo |
 | 30/12/2026 | Conteúdo 75 → 81, Infra 81 → 88, SEO 67 → 72, Mobile 56 → 63, Marketing 56 → 81, Validação 38 → 50. Os outros não mudam | Placar refeito: critérios já cumpridos seguiam com a nota antiga. Evidência em cada critério (D1, Search Console, fila de posts e hubs no ar). As linhas de histórico que estavam na tabela de segmentos vieram para cá |
 | 29/12/2026 | Sem mudança de nota | Ingressos na home em abas por cidade, 9 → 17 atrações, todas com imagem e link nosso. Receita segue em 4/9 até a primeira venda |
 | 28/12/2026 | Sem mudança de nota | Ingressos com cupom também na home, destaque com cupom que copia no toque e Cristo Luz como 5ª atração. Receita segue em 4/9 até a primeira venda |

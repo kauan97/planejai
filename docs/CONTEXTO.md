@@ -88,6 +88,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Sintoma:** em campo, INP p75 do planejar até 300 ms (35 medições; meta < 200). A conta inclui `/planejar/sugestoes`, e era ali: formulário e quiz já ficavam abaixo de 150 ms.
 - **Causas e correções:** (1) o giro no botão da sugestão recalculava o motor inteiro dentro do clique → `computeSuggestions` em `useMemo`; (2) todo menu, passo do tour ou "Personalizar" redesenhava o `PrintView` escondido com os QR codes dos dias → `memo` com `samePrint`, e um desenho por texto em `qrSvg`; (3) `fmt` criava um formatador por preço → um só `Intl.NumberFormat`.
 - **Laboratório (CPU 6×, build local; antes → depois):** sugestão → roteiro 568 (produção) → 80 ms; abrir todos os dias 1152 → 552; pular tour 352 → 208; mapa 432 → 216–272; personalizar 640 → 336–432; voltar para a lista 2184 → 1208–1336; menu ⋯ 496–824 → 368–496.
+- **No ar em 31/12** (versão 91a56fd6): sugestão → roteiro em 80 e 120 ms em produção, com a mesma CPU 6×.
 - **Falta:** o menu ⋯ gasta 200–330 ms no `showModal`, que deixa a página inteira inerte (`show()` custa ~8 ms). Saídas: popover com foco preso à mão, ou `content-visibility` nas seções (abre em ~55 ms, com risco na rolagem até as âncoras). Voltar para a lista remonta todos os dias. A transição sugestão → roteiro ainda leva ~0,6 s depois do toque.
 
 ### 30/12/2026 (3): ingressos fora da /ig
