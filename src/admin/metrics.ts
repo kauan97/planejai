@@ -75,8 +75,11 @@ const one = async <T>(db: D1Db, sql: string, ...args: unknown[]) =>
     .bind(...args)
     .first<T>();
 
-/** What narrows the trips: the period (Brasília days) and, optionally, destination, channel, one person, kept only. */
-export type TripFilter = { from: string; to: string; destino?: string; via?: string; person?: string; kept?: boolean };
+/** What narrows the trips: the period (Brasília days) and, optionally, destination, channel, one person, what was done with it. */
+export type TripFilter = { from: string; to: string; destino?: string; via?: string; person?: string; kept?: boolean; booked?: boolean; swapped?: boolean; rated?: boolean };
+
+/** Trips where a stop was swapped: only the journey records it (since 24/12/2026), by the visitor index. */
+const swappedSql = (trips: string) => `EXISTS (SELECT 1 FROM journey_events e WHERE e.visitor = ${trips}.visitante AND e.rid = ${trips}.id AND e.kind = 'troca')`;
 
 /** The WHERE of a TripFilter, with plain `?` placeholders (the period by `created_hour`, which is indexed). */
 export function tripWhere(f: TripFilter, alias = ""): { sql: string; args: unknown[] } {
@@ -97,6 +100,9 @@ export function tripWhere(f: TripFilter, alias = ""): { sql: string; args: unkno
     args.push(f.person);
   }
   if (f.kept) c.push(`(${a}pdf_at IS NOT NULL OR ${a}shared_at IS NOT NULL)`);
+  if (f.booked) c.push(`${a}booked_at IS NOT NULL`);
+  if (f.rated) c.push(`${a}rating IS NOT NULL`);
+  if (f.swapped) c.push(swappedSql(alias || "trips"));
   return { sql: c.join(" AND "), args };
 }
 
@@ -111,6 +117,7 @@ export type TripTotals = {
   pdf: number;
   shared: number;
   saved: number;
+  savedPessoas: number;
   booked: number;
   bookedPessoas: number;
   /** Itineraries and people that opened Personalizar at least once (since 24/12/2026). */
@@ -126,7 +133,7 @@ export const perPerson = (t: Pick<TripTotals, "roteiros" | "semCodigo" | "pessoa
 
 const TOTALS_SQL = `SELECT COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas, COUNT(*) - COUNT(visitante) AS semCodigo, COALESCE(SUM(${KEPT}), 0) AS kept,
   COUNT(DISTINCT CASE WHEN ${KEPT} THEN ${PERSON} END) AS keptPessoas, COUNT(pdf_at) AS pdf, COUNT(shared_at) AS shared,
-  COUNT(saved_at) AS saved, COUNT(booked_at) AS booked, COUNT(DISTINCT CASE WHEN booked_at IS NOT NULL THEN ${PERSON} END) AS bookedPessoas,
+  COUNT(saved_at) AS saved, COUNT(DISTINCT CASE WHEN saved_at IS NOT NULL THEN ${PERSON} END) AS savedPessoas, COUNT(booked_at) AS booked, COUNT(DISTINCT CASE WHEN booked_at IS NOT NULL THEN ${PERSON} END) AS bookedPessoas,
   COUNT(personalized_at) AS personalized, COUNT(DISTINCT CASE WHEN personalized_at IS NOT NULL THEN ${PERSON} END) AS personalizedPessoas,
   COUNT(rating) AS rated FROM trips WHERE `;
 
@@ -134,7 +141,7 @@ export async function tripTotals(db: D1Db, f: TripFilter): Promise<TripTotals> {
   const w = tripWhere(f);
   const t = await one<Omit<TripTotals, "voltaram">>(db, TOTALS_SQL + w.sql, ...w.args);
   const back = await one<{ n: number }>(db, `SELECT COUNT(*) AS n FROM (SELECT ${PERSON} AS p FROM trips WHERE ${w.sql} AND visitante IS NOT NULL GROUP BY p HAVING COUNT(DISTINCT ${TRIP_DAY}) > 1)`, ...w.args);
-  return { roteiros: 0, pessoas: 0, semCodigo: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
+  return { roteiros: 0, pessoas: 0, semCodigo: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, savedPessoas: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
 }
 
 /** One point of the chart: an hour ("2026-12-21T13", UTC) or a Brasília day. Null: still to come (later today). */

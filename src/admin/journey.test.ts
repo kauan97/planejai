@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { testD1 } from "./test-d1";
 import { JOURNEY_INSERT } from "@/app/api/jornada/journey";
-import { answerChanges, answers, firstAndLast, firstAnswers, journeyLines, listJourneyPeople, loadJourney, markLabel, sessions, type JourneyEventRow } from "./journey";
+import { answerChanges, answers, countJourneyStages, firstAndLast, firstAnswers, journeyLines, listJourneyPeople, loadJourney, loadJourneys, markLabel, sessions, type JourneyEventRow } from "./journey";
 
 const row = (id: number, at: string, kind: string, extra: Partial<JourneyEventRow> = {}): JourneyEventRow => ({ id, tab: "t", rid: null, at, kind, page: null, detail: null, q: null, summary: null, ...extra });
 
@@ -47,8 +47,32 @@ describe("journey history (admin)", () => {
     await db.prepare(JOURNEY_INSERT).bind("aaaaaaaaaaaa", "t1", "e1", null, at(1), "pagina", "/", null, null, null).run();
     await db.prepare(JOURNEY_INSERT).bind("bbbbbbbbbbbb", "t2", "e2", null, at(2), "roteiro", "/roteiro", "x", null, "Dia 1: A").run();
     await db.prepare(JOURNEY_INSERT).bind("bbbbbbbbbbbb", "t2", "e3", null, at(3), "marco", "/roteiro", "pdf", null, null).run();
-    expect((await listJourneyPeople(db)).map((p) => [p.visitor, p.roteiros, p.pdf])).toEqual([["bbbbbbbbbbbb", 1, 1], ["aaaaaaaaaaaa", 0, 0]]);
-    expect((await listJourneyPeople(db, { reached: true })).map((p) => p.visitor)).toEqual(["bbbbbbbbbbbb"]);
+    expect((await listJourneyPeople(db)).map((p) => [p.visitor, p.stage])).toEqual([["bbbbbbbbbbbb", 5], ["aaaaaaaaaaaa", 0]]);
+    expect((await listJourneyPeople(db, { started: true })).map((p) => p.visitor)).toEqual(["bbbbbbbbbbbb"]);
+    expect((await listJourneyPeople(db, { stage: 5 })).map((p) => p.visitor)).toEqual(["bbbbbbbbbbbb"]);
     expect((await loadJourney(db, "bbbbbbbbbbbb")).map((r) => r.kind)).toEqual(["roteiro", "marco"]);
+  });
+  it("counts where each person stopped, by period and destination", async () => {
+    const db = testD1();
+    let n = 0;
+    const add = (visitor: string, kind: string, page: string | null, detail: string | null, q: string | null, day = "24") =>
+      db.prepare(JOURNEY_INSERT).bind(visitor, "t", `e${++n}`, null, `2026-12-${day}T10:00:${String(n).padStart(2, "0")}Z`, kind, page, detail, q, null).run();
+    await add("site00000000", "pagina", "/", null, null);
+    await add("form00000000", "pagina", "/planejar", null, "passo=0");
+    await add("quiz00000000", "pagina", "/planejar", null, "destino=urubici&passo=2");
+    await add("quizfloripa0", "pagina", "/es/planejar", null, "dias=5&passo=1");
+    await add("sugestoes000", "pagina", "/planejar/sugestoes", null, "destino=bombinhas");
+    await add("roteiro00000", "roteiro", "/roteiro", "urubici · 4 dias · versão 1", null);
+    await add("roteiro00000", "marco", "/roteiro", "pdf-app", null);
+    await add("enviou000000", "marco", "/roteiro", "compartilhar", null, "10");
+    expect(await countJourneyStages(db)).toEqual([1, 1, 2, 1, 1, 1]);
+    const scope = { start: "2026-12-24T03", end: "2026-12-25T03" };
+    expect(await countJourneyStages(db, scope)).toEqual([1, 1, 2, 1, 1, 0]);
+    expect(await countJourneyStages(db, { ...scope, destino: "urubici" })).toEqual([0, 0, 1, 0, 1, 0]);
+    // The URL omits the default destination: a quiz page with none is a trip to Florianópolis.
+    expect((await listJourneyPeople(db, { destino: "florianopolis" })).map((p) => p.visitor)).toEqual(["quizfloripa0"]);
+    const by = await loadJourneys(db, ["roteiro00000", "enviou000000"], scope);
+    expect(by.get("roteiro00000")!.map((r) => r.kind)).toEqual(["roteiro", "marco"]);
+    expect(by.get("enviou000000")).toEqual([]);
   });
 });

@@ -850,6 +850,20 @@
   margin-top: 8px;
 }
 
+/* The end of a day or of the page, for the journey history (day-read.ts): takes no visible room. */
+.readEnd {
+  order: 99;
+  display: block;
+  width: 1px;
+  height: 1px;
+  margin-top: -1px;
+}
+
+/* .tripBelow is a grid with a 20 px gap: the mark takes it back too. */
+.tripBelow > .readEnd {
+  margin-top: -21px;
+}
+
 .stop {
   display: grid;
   grid-template-columns: var(--stop-time-w, 64px) 20px minmax(0, 1fr);
@@ -898,7 +912,8 @@
   top: 10px;
 }
 
-.stop:last-child .stopRail::before {
+.stop:last-child .stopRail::before,
+.stop:has(+ .readEnd) .stopRail::before {
   bottom: auto;
   height: 10px;
 }

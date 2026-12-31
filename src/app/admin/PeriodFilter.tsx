@@ -25,6 +25,7 @@ export function PeriodFilter({
   vias,
   via,
   hidden = {},
+  datesOnly = false,
 }: {
   base: string;
   period: Period;
@@ -33,6 +34,8 @@ export function PeriodFilter({
   vias?: string[];
   via?: string;
   hidden?: FilterParams;
+  /** The screen has its own destination and channel menus (Roteiros). */
+  datesOnly?: boolean;
 }) {
   return (
     <div className="adm-pfilter">
@@ -43,10 +46,10 @@ export function PeriodFilter({
           </a>
         ))}
       </nav>
-      <details className="adm-pdetails" open={!period.preset || !!destino || !!via}>
+      <details className="adm-pdetails" open={!period.preset || (!datesOnly && (!!destino || !!via))}>
         <summary>
-          <Icon name="calendar" size={16} /> Data, destino{vias ? " e canal" : ""}
-          {(destino || via || !period.preset) && <span className="adm-h2-count">{(destino ? 1 : 0) + (via ? 1 : 0) + (period.preset ? 0 : 1)}</span>}
+          <Icon name="calendar" size={16} /> {datesOnly ? "Escolher datas" : `Data, destino${vias ? " e canal" : ""}`}
+          {!datesOnly && (destino || via || !period.preset) && <span className="adm-h2-count">{(destino ? 1 : 0) + (via ? 1 : 0) + (period.preset ? 0 : 1)}</span>}
         </summary>
         <form method="get" action={base} className="adm-pform">
           {Object.entries(hidden).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
@@ -58,7 +61,7 @@ export function PeriodFilter({
             <span>Até</span>
             <input type="date" name="ate" defaultValue={period.to} min={period.minDay} max={period.today} />
           </label>
-          <label>
+          {!datesOnly && <label>
             <span>Destino</span>
             <select name="destino" defaultValue={destino ?? ""}>
               <option value="">Todos</option>
@@ -68,7 +71,7 @@ export function PeriodFilter({
                 </option>
               ))}
             </select>
-          </label>
+          </label>}
           {vias && (
             <label>
               <span>Canal</span>

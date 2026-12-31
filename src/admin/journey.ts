@@ -1,40 +1,92 @@
 /**
- * Journey history in the admin (tech lead, 24/12/2026; migrations/0024_journey_events.sql): the people of the last
- * 30 days and, for one of them, every event in order, in sessions, with the answers, the first and the last
+ * Journey history in the admin (tech lead, 24/12/2026; migrations/0024_journey_events.sql): the people of a period
+ * and, for one of them, every event in order, in sessions, with the answers, the first and the last
  * itinerary seen and each swap. Pure helpers here; the page only lays them out.
  */
 import type { D1Db } from "./store";
+import { DEFAULTS } from "@/prototype/query";
 import { monthLabel } from "@/app/admin/labels";
 import { BOOKING_KIND_LABEL, programLabel } from "@/app/admin/labels";
 
 export type JourneyEventRow = { id: number; tab: string; rid: string | null; at: string; kind: string; page: string | null; detail: string | null; q: string | null; summary: string | null };
-export type JourneyPerson = { visitor: string; first: string; last: string; events: number; tabs: number; roteiros: number; trocas: number; dias: number; pdf: number; reservas: number };
+/**
+ * How far a person went: 0 only looked at the site, 1 form, 2 quiz, 3 suggestions, 4 itinerary, 5 downloaded or sent
+ * it. "pdf-app" (an attempt inside Instagram) and "copiar-link" are not a 5.
+ */
+export type Stage = 0 | 1 | 2 | 3 | 4 | 5;
+export type JourneyPerson = { visitor: string; first: string; last: string; stage: Stage };
+/** What the list and the counts look at: a period ("YYYY-MM-DDT03", end excluded) and, if any, a destination. */
+export type JourneyScope = { start?: string; end?: string; destino?: string };
 
 /** A pause longer than this starts a new session. */
 export const SESSION_GAP_MS = 30 * 60_000;
-export const PEOPLE_PAGE = 30;
+export const PEOPLE_PAGE = 15;
 
-export async function listJourneyPeople(db: D1Db, opts: { limit?: number; offset?: number; reached?: boolean } = {}): Promise<JourneyPerson[]> {
-  const limit = Math.min(opts.limit ?? PEOPLE_PAGE, 100);
+export const STAGE_SQL = `CASE
+  WHEN kind = 'marco' AND (detail = 'pdf' OR detail LIKE 'pdf:%' OR detail LIKE 'compartilhar%') THEN 5
+  WHEN kind = 'roteiro' THEN 4
+  WHEN kind = 'marco' AND detail LIKE 'sugestoes%' THEN 3
+  WHEN kind = 'pagina' AND page LIKE '%/planejar/sugestoes%' THEN 3
+  WHEN kind = 'pagina' AND page LIKE '%/planejar%' AND ('&' || q) LIKE '%&passo=_%' AND ('&' || q || '&') NOT LIKE '%&passo=0&%' THEN 2
+  WHEN kind = 'pagina' AND page LIKE '%/planejar%' THEN 1
+  ELSE 0 END`;
+
+/** One row per person of the scope: visitor, first, last, stage. */
+function peopleSql(scope: JourneyScope): { sql: string; args: string[] } {
+  const where: string[] = [];
+  const args: string[] = [];
+  if (scope.start) (where.push("at >= ?"), args.push(scope.start));
+  if (scope.end) (where.push("at < ?"), args.push(scope.end));
+  let having = "";
+  if (scope.destino) {
+    // The URL leaves the default destination (Florianópolis) out, so a quiz page with none is a trip there.
+    const absent = scope.destino === DEFAULTS.destino ? " OR (kind = 'pagina' AND ('&' || q) LIKE '%&passo=_%' AND ('&' || q || '&') NOT LIKE '%&passo=0&%' AND ('&' || q) NOT LIKE '%&destino=%')" : "";
+    having = ` HAVING SUM(CASE WHEN (kind = 'roteiro' AND detail LIKE ?) OR (kind = 'pagina' AND ('&' || q || '&') LIKE ?)${absent} THEN 1 ELSE 0 END) > 0`;
+    args.push(`${scope.destino} ·%`, `%&destino=${scope.destino}&%`);
+  }
+  return { sql: `SELECT visitor, MIN(at) AS first, MAX(at) AS last, MAX(${STAGE_SQL}) AS stage FROM journey_events ${where.length ? `WHERE ${where.join(" AND ")}` : ""} GROUP BY visitor${having}`, args };
+}
+
+/** The people of the scope, the latest first. `started` leaves out who only looked at the site (stage 0). */
+export async function listJourneyPeople(db: D1Db, opts: JourneyScope & { limit?: number; offset?: number; stage?: Stage; started?: boolean } = {}): Promise<JourneyPerson[]> {
+  const limit = Math.min(opts.limit ?? PEOPLE_PAGE, 90);
   const offset = Math.max(0, Math.floor(opts.offset ?? 0));
+  const { sql, args } = peopleSql(opts);
+  const stage = opts.stage === undefined ? [] : [opts.stage];
   const res = await db
-    .prepare(
-      `SELECT visitor, MIN(at) AS first, MAX(at) AS last, COUNT(*) AS events, COUNT(DISTINCT tab) AS tabs,
-        SUM(kind = 'roteiro') AS roteiros, SUM(kind = 'troca') AS trocas, SUM(kind = 'dia') AS dias,
-        SUM(kind = 'marco' AND detail = 'pdf') AS pdf, SUM(kind = 'marco' AND detail LIKE 'reserva%') AS reservas
-        FROM journey_events GROUP BY visitor ${opts.reached ? "HAVING SUM(kind = 'roteiro') > 0" : ""} ORDER BY last DESC LIMIT ? OFFSET ?`,
-    )
-    .bind(limit, offset)
+    .prepare(`SELECT * FROM (${sql}) ${stage.length ? "WHERE stage = ?" : opts.started ? "WHERE stage > 0" : ""} ORDER BY last DESC, visitor LIMIT ? OFFSET ?`)
+    .bind(...args, ...stage, limit, offset)
     .all<JourneyPerson>();
   return res.results;
 }
 
-export async function countJourneyPeople(db: D1Db, reached = false): Promise<number> {
-  const r = await db
-    .prepare(`SELECT COUNT(*) AS n FROM (SELECT visitor FROM journey_events GROUP BY visitor ${reached ? "HAVING SUM(kind = 'roteiro') > 0" : ""})`)
-    .bind()
-    .first<{ n: number }>();
-  return r?.n ?? 0;
+/** How many people stopped at each stage (index = stage). */
+export async function countJourneyStages(db: D1Db, scope: JourneyScope = {}): Promise<number[]> {
+  const { sql, args } = peopleSql(scope);
+  const res = await db.prepare(`SELECT stage, COUNT(*) AS n FROM (${sql}) GROUP BY stage`).bind(...args).all<{ stage: number; n: number }>();
+  return [0, 1, 2, 3, 4, 5].map((i) => res.results.find((r) => r.stage === i)?.n ?? 0);
+}
+
+/** The events of the people of one page of the list, by person, in order (the latest ones if there are too many). */
+export async function loadJourneys(db: D1Db, visitors: string[], scope: JourneyScope = {}): Promise<Map<string, JourneyEventRow[]>> {
+  const out = new Map<string, JourneyEventRow[]>(visitors.map((v) => [v, []]));
+  if (!visitors.length) return out;
+  const args: string[] = [...visitors];
+  let when = "";
+  if (scope.start) ((when += " AND at >= ?"), args.push(scope.start));
+  if (scope.end) ((when += " AND at < ?"), args.push(scope.end));
+  const res = await db
+    .prepare(`SELECT visitor, id, tab, rid, at, kind, page, detail, q, NULL AS summary FROM journey_events WHERE visitor IN (${visitors.map(() => "?").join(", ")})${when} ORDER BY at DESC, id DESC LIMIT 6000`)
+    .bind(...args)
+    .all<JourneyEventRow & { visitor: string }>();
+  for (const r of res.results.reverse()) out.get(r.visitor)?.push(r);
+  return out;
+}
+
+/** The channel of the person's latest itinerary that has one (trips.via), when the history itself does not say it. */
+export async function journeyVia(db: D1Db, visitor: string): Promise<string | null> {
+  const r = await db.prepare("SELECT via FROM trips WHERE visitante = ? AND via IS NOT NULL AND via <> '' ORDER BY created_hour DESC LIMIT 1").bind(visitor).first<{ via: string }>();
+  return r?.via ?? null;
 }
 
 export async function loadJourney(db: D1Db, visitor: string): Promise<JourneyEventRow[]> {
@@ -201,6 +253,12 @@ export function journeyLines(rows: JourneyEventRow[]): JourneyLine[] {
         return { ...base, icon: "check", text: `Tocou em “${r.detail ?? "?"}”` };
       case "dia":
         return { ...base, icon: "calendar", text: `Viu o dia ${r.detail ?? "?"}` };
+      case "leu":
+        return { ...base, icon: "calendar", text: `Leu até o fim o dia ${r.detail ?? "?"}` };
+      case "fim":
+        return { ...base, icon: "flag", text: "Chegou ao fim da página" };
+      case "ingresso":
+        return { ...base, icon: "ticket", text: `Clicou no ingresso: ${r.detail ?? "?"}` };
       case "troca":
         return { ...base, icon: "sparkles", text: `Trocou ${slotsInPortuguese(r.detail ?? "")}` };
       case "edicao":

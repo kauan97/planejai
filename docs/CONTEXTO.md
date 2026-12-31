@@ -70,6 +70,22 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 31/12/2026: Métricas e Roteiros criados com o layout novo (no ar)
+
+- **Métricas** abre com o que decide: de cada 100 que começam, quantos chegam ao roteiro; quantos baixam ou enviam; a nota. Depois, onde param, até onde leem, o que fazem, cliques em reserva, origem e destinos. O detalhe antigo ficou em "Ver mais". Erro no navegador aparece fora dele.
+- **Roteiros criados:** quatro números, filtros pelo que a pessoa fez e uma tabela que vira cartões no celular, com o link para a jornada.
+- **A jornada passa a levar a origem (`via`)**, para saber de onde veio quem começou e não terminou. Antes de 31/12 aparece "Sem origem".
+- **Ingresso tocado dentro do roteiro grava dois cliques** (ingresso e passeio): a tela desconta o repetido.
+- **Testes do motor:** com o PC ocupado, `trip-personas`, `classics` e `meal-variety` podem estourar o tempo. Repetir com o PC livre antes de procurar defeito.
+
+### 31/12/2026: Jornadas refeita e dados guardados por 12 meses (no ar)
+
+- **Prazo:** `journey_events` (era 30 dias), `trips`, `starts` e `steps` (eram 90) passam a ser apagados em 12 meses. O tech lead revê se o volume subir. O código do aparelho continua trocando a cada 30 dias, então a mesma pessoa vira outra depois disso. O filtro do admin ganhou "12 meses". Sino, pedidos, reportes e cadastros recusados não mudaram.
+- **Registros novos:** dia lido até o fim, fim da página e ingresso tocado, com o nome. Valem só para visitas depois do deploy.
+- **Tela Jornadas:** onde cada pessoa parou e, por pessoa, o que fez dentro do roteiro. Desenho em [desenho-painel-admin.md](desenho-painel-admin.md).
+- **`/privacidade`** atualizada com o prazo e os registros novos.
+- **Teste local de gravação:** o filtro de robôs descarta o navegador sem interface (`HeadlessChrome`); usar um user agent de celular.
+
 ### 31/12/2026: Falhas em produção à vista: vigia, erros do navegador e tela de erro (no ar)
 
 - **Vigia** (`vigia-site.yml` + `scripts/site-watch.mjs`): de hora em hora, no GitHub Actions, abre a home e os scripts dela, um guia (outro a cada hora; avisa também se a home ou o guia vier com `noindex`), `/planejar`, um roteiro e os dados da cidade; só conta o que falhar duas vezes, com 1 minuto de intervalo. Lê também os 5xx de visitantes na última hora (limite: 10; só `eyeball`, porque os 504 internos do cache não são erro). Abre **uma** issue, atribuída ao dono, e a fecha quando o site volta. O repositório é público: só contagens, nunca endereço de visitante. Não roda JavaScript: roteiro que quebra na tela aparece no item seguinte.

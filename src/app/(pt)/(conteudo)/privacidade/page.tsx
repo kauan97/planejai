@@ -68,21 +68,21 @@ export default function PrivacyPage() {
           <strong>Resumo de cada roteiro:</strong> quando um roteiro aparece na tela, guardamos um resumo dele com um código aleatório que vale só para aquela aba: a data,
           a hora e o minuto, o destino, os dias, o mês, quantos adultos e quantas crianças (sem idades), a categoria, a ocasião, a faixa de orçamento, o estado de origem e
           se o roteiro foi baixado em PDF, compartilhado, salvo, levou a um link de reserva ou recebeu nota. Não guardamos a marca &ldquo;Gestante&rdquo;, idades,
-          preferências de comida, IP, navegador nem seu nome. O resumo é apagado depois de 90 dias.
+          preferências de comida, IP, navegador nem seu nome. O resumo é apagado depois de 12 meses.
         </p>
         <p>
           <strong>Código do aparelho:</strong> para contar pessoas, e não só roteiros (quem monta três roteiros conta uma vez), o navegador guarda um código aleatório
           que vai junto com o resumo do roteiro e com o aviso de cada etapa até o PDF (formulário aberto, cada pergunta, sugestões, escolha, PDF e compartilhamento:
           só o dia, a etapa, o código e quantos segundos se passaram desde o formulário), e é trocado sozinho a cada 30 dias. Ele não tem seu nome, IP ou contato,
           não é cookie, não vai para nenhum outro serviço e não entra no link curto nem na avaliação. Serve só para
-          juntar o que veio do mesmo aparelho nas nossas contas e é apagado em 90 dias. Para apagar antes, limpe os dados do site no navegador. Também somamos por dia quantas vezes cada lugar
+          juntar o que veio do mesmo aparelho nas nossas contas e é apagado em 12 meses. Para apagar antes, limpe os dados do site no navegador. Também somamos por dia quantas vezes cada lugar
           apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam. Nos guias, contamos por dia quantas vezes cada guia foi aberto, lido até a metade e até o fim, e quantas vezes levou a montar um roteiro, por até 13 meses (nas páginas de cada cidade, só as aberturas e os cliques para montar um roteiro). Dos ingressos de atrações, somamos por dia os cliques de cada atração e a origem (roteiro, guia, Instagram), também por até 13 meses;
           o resumo do roteiro guarda também o último guia aberto naquela visita.
         </p>
         <p>
           <strong>Caminho no app:</strong> para achar onde a ferramenta confunde ou trava, guardamos com o mesmo código o caminho feito no app: as páginas abertas com as
-          respostas do formulário e do quiz (sem a informação de gestante), o nome dos botões tocados, os dias do roteiro que apareceram na tela, as trocas de lugar e o
-          roteiro mostrado. Nunca o que você digita, seu IP ou o modelo do aparelho. Esse caminho é apagado em 30 dias.
+          respostas do formulário e do quiz (sem a informação de gestante), o nome dos botões tocados, os dias do roteiro que apareceram na tela e os que foram lidos até o fim, se a página
+          foi vista até o final, as trocas de lugar, o ingresso de atração tocado, o roteiro mostrado e de onde a visita veio (por exemplo, um link de vídeo ou uma busca). Nunca o que você digita, seu IP ou o modelo do aparelho. Esse caminho é apagado em 12 meses.
         </p>
         <p>
           <strong>Velocidade do site:</strong> para saber se as páginas abrem rápido no seu aparelho, medimos quanto tempo cada uma leva para aparecer e responder ao toque.

@@ -81,7 +81,7 @@ Pedido do tech lead: ver se o produto cresce sem rodar comandos. Desenho e concl
 - **`trips`:** uma linha por roteiro (aba × destino × dias; trocar de versão soma em `versoes`).
   - O navegador manda um resumo em whitelist (`tripSummary`/`readSummary`): dias, versão, mês, adultos, nº de crianças, categoria, ocasião, faixa de orçamento, UF de origem.
   - Nunca `gest`, idades, cozinha ou a query.
-  - Hora e minuto desde 24/12/2026 (antes, só a hora), código aleatório por aba (sessionStorage), 90 dias.
+  - Hora e minuto desde 24/12/2026 (antes, só a hora), código aleatório por aba (sessionStorage), 12 meses (31/12/2026; antes, 90 dias).
   - PDF, compartilhar, salvar e reserva gravam só a primeira vez (`WHERE col IS NULL`). A nota vem da avaliação com o mesmo código.
 - **`place_hits`:** agregado diário lugar × (roteiro | PDF), 13 meses. É um agregado, e não lista por roteiro, porque a lista seria um rastro quase único.
 - **`admin_feed`:** o sino das interações.
@@ -122,17 +122,17 @@ Pedido do tech lead: a mesma pessoa monta vários roteiros e infla os números; 
 
 - **Código de visitante** (`visitorId` em `track.ts`, `migrations/0017_trip_visitor.sql`):
   - 12 caracteres aleatórios no `localStorage` (`planejai:visitante`), trocados a cada 30 dias;
-  - vai só no beacon "roteiro" e fica só em `trips.visitante` (apagado com o roteiro, 90 dias); nunca em `events`, link curto ou avaliação (testes);
+  - vai só no beacon "roteiro" e fica só em `trips.visitante` (apagado com o roteiro, 12 meses); nunca em `events`, link curto ou avaliação (testes);
   - pessoa = `COALESCE(visitante, id)`: roteiro antigo ou de navegador sem storage conta como uma pessoa. O erro é para mais pessoas (troca de aparelho, aba anônima, Safari apagando o storage), o lado seguro;
   - `/privacidade` ganhou o parágrafo "Código do aparelho".
-- **Filtro** (`src/admin/period.ts`, `PeriodFilter.tsx`): Hoje, Ontem, 7, 28 e 90 dias, ou De/Até, Destino (e Canal em Roteiros), tudo na URL (GET, sem JS). Dias de Brasília; nada antes dos 90 dias guardados. Compara com o período anterior de mesmo tamanho.
+- **Filtro** (`src/admin/period.ts`, `PeriodFilter.tsx`): Hoje, Ontem, 7, 28 e 90 dias, 12 meses, ou De/Até, Destino (e Canal em Roteiros), tudo na URL (GET, sem JS). Dias de Brasília; nada antes dos 12 meses guardados. Compara com o período anterior de mesmo tamanho.
 - **Métricas:**
   - KPIs: roteiros, pessoas, roteiros por pessoa (delta neutro), pessoas com PDF ou compart.; o resto no "Resumo do período";
   - gráfico de linhas (`LineChart.tsx`, SVG sem biblioteca): por hora até 2 dias, por dia acima; roteiros, pessoas e pessoas com PDF, mais o período anterior tracejado (só quando ele tem dados guardados); a legenda mostra o valor do ponto escolhido e liga/desliga a linha; mira, setas do teclado, tabela; o ponto em andamento é oco e tracejado, para não parecer queda. Cores validadas pelo validador do dataviz (`--serie-1..3`);
   - mapa de calor dia da semana × hora (a partir de 3 dias e 20 roteiros), acessos e inícios por dia, canal e destino com pessoas, "Quem monta" (grupo, duração, orçamento, UF, mês, ocasião, por pessoa);
   - metas: "baixam ou compartilham" por pessoa, com a taxa por roteiro ao lado; "chegam ao roteiro" continua por formulário (o início não leva código, de propósito). Deltas de pessoas cujo período anterior começa antes do código mostram "sem código de pessoa".
 - **Roteiros criados:** "Cada roteiro" ou "Por pessoa", "Só com PDF ou compartilhamento"; o selo da pessoa (4 primeiros caracteres) mostra "2º de 3" (entre os roteiros guardados dela) e filtra os roteiros dela; o cabeçalho do dia diz "n roteiros de m pessoas".
-- **Início do formulário por pessoa (decisão do tech lead, 23/12):** o beacon "inicio" leva o mesmo código; `starts` (`0018_form_starts.sql`) guarda só dia × código, 90 dias. "Chegam ao roteiro" passa a ser por pessoa (quem abriu o formulário e montou um roteiro no período), com a taxa por formulário ao lado; sem dados em `starts`, volta a ser por formulário.
+- **Início do formulário por pessoa (decisão do tech lead, 23/12):** o beacon "inicio" leva o mesmo código; `starts` (`0018_form_starts.sql`) guarda só dia × código, 12 meses. "Chegam ao roteiro" passa a ser por pessoa (quem abriu o formulário e montou um roteiro no período), com a taxa por formulário ao lado; sem dados em `starts`, volta a ser por formulário.
 - **Passado (decisão do tech lead, 23/12):** conta a partir de agora; o que veio antes do código conta como uma pessoa por roteiro, sem reescrever nada. Os deltas de pessoas comparam normalmente.
 - **Guias mais lidos (23/12, aprovado pelo tech lead, com o meio do texto):**
   - `guide_reads` (`0019_guide_reads.sql`): dia × página (guia ou lugar publicado) × `visita | meio | fim | cta`, só contagem, 13 meses;
@@ -144,7 +144,7 @@ Pedido do tech lead: a mesma pessoa monta vários roteiros e infla os números; 
 
 ## Funil por pessoa e cliques de reserva (23/12/2026, local)
 
-- **Funil por pessoa** (migração `0021_form_steps.sql`, tabela `steps`): cada etapa entre o formulário e o PDF (pergunta 1–4, sugestões, escolha, roteiro, PDF, compartilhar) leva o código do aparelho e os segundos desde o formulário (`secondsSinceForm`, sessionStorage `planejai:etapas-em`). Uma linha por pessoa, etapa e dia (vale a primeira), apagada em 90 dias. Card "Onde as pessoas param": % sobre quem abriu o formulário no período (link compartilhado fica de fora), mediana do tempo desde o formulário, selo "maior perda" (com o número) e "mais lenta" (maior salto). PDF e Compartilhar são saídas paralelas, com a % sobre quem viu o roteiro. Não filtra por destino (as etapas não o levam).
+- **Funil por pessoa** (migração `0021_form_steps.sql`, tabela `steps`): cada etapa entre o formulário e o PDF (pergunta 1–4, sugestões, escolha, roteiro, PDF, compartilhar) leva o código do aparelho e os segundos desde o formulário (`secondsSinceForm`, sessionStorage `planejai:etapas-em`). Uma linha por pessoa, etapa e dia (vale a primeira), apagada em 12 meses. Card "Onde as pessoas param": % sobre quem abriu o formulário no período (link compartilhado fica de fora), mediana do tempo desde o formulário, selo "maior perda" (com o número) e "mais lenta" (maior salto). PDF e Compartilhar são saídas paralelas, com a % sobre quem viu o roteiro. Não filtra por destino (as etapas não o levam).
 - **Cliques de reserva**: card por segmento e empresa a partir de `clicks` (`<segmento>-<programa>[-sem][-lista]`), com ★ = pelo link de parceiro; uma escala só para todas as barras. Corrigido: clique de seguro viagem era descartado pelo servidor (faltava `seguro` no formato aceito).
 - Revisão (ux-critic, prints com dados de teste locais já apagados): selo na linha da etapa e com número, PDF/compartilhar paralelos, duas linhas por etapa no celular, colunas fixas nas reservas.
 - `/privacidade`: o código do aparelho agora vai também com cada etapa (dia, etapa, código e segundos); não vai nos cliques de reserva.
@@ -153,3 +153,25 @@ Pedido do tech lead: a mesma pessoa monta vários roteiros e infla os números; 
 1. Login, fila do Instagram (lista, prévia, pedir alteração, aprovar), workflow de aprovação e limpeza do release.
 2. Feita em 18/12/2026 (acima): métricas, roteiros, interações, ranking de lugares e sino.
 3. Depois: moderação do `aprovado` das avaliações (depoimentos) e o nome real dos lugares.
+
+## Tela de Jornadas refeita (31/12/2026, no ar)
+
+- **Pedido do tech lead:** saber o que a pessoa fez depois de abrir o roteiro. Desenho aprovado em imagem (celular e desktop).
+- **Lista** (`src/app/admin/jornada/page.tsx`, contas puras em `src/admin/journey-view.ts`): período e destino na URL, o quadro "Onde cada pessoa parou" (cinco etapas; o toque filtra) e as pessoas por dia. Quem só olhou o site fica fora da lista e entra por um link.
+- **Pessoa:** etapas, respostas, "O que fez dentro do roteiro" (quanto leu de cada dia, fim da página, trocas, PDF, reserva e ingresso com o nome), quiz, o caminho em quatro momentos e o roteiro inicial e final. No desktop, lista e pessoa lado a lado.
+- **Visita antiga**, sem os registros `leu` e `fim`, mostra "apareceu na tela" em azul-claro nos dias vistos, "sem registro" no fim e uma nota de que é anterior ao registro de leitura; nunca aparece como "não leu".
+- **Navegação:** abas Métricas, Roteiros e Jornadas no cabeçalho.
+
+## Métricas e Roteiros criados no mesmo layout (31/12/2026, no ar)
+
+Substitui o topo das duas telas descrito nas seções de 18 e 23/12. As consultas e os cartões antigos de Métricas continuam em "Ver mais".
+
+- **Duas bases, sempre escritas na tela:**
+  - "Chegam ao roteiro", "Até onde as pessoas chegam" e "De onde vieram" vêm das jornadas (`src/admin/usage.ts`, desde 24/12/2026). Quem só abriu um roteiro pronto por link fica fora e é contado à parte.
+  - "Baixam ou enviam" e "O que fizeram" vêm dos roteiros criados (`tripTotals`).
+  - "Até onde leram" conta quem abriu um roteiro, inclusive por link, desde 31/12/2026.
+- **Metas:** 40 em 100, 15% e 4,5. Abaixo de 30 pessoas ou notas, a tela diz a amostra em vez de julgar.
+- **Cliques em reserva** (`src/admin/booking-summary.ts`): toques, não pessoas nem reservas feitas. O ingresso tocado no roteiro conta uma vez.
+- **Período vazio:** só o aviso, sem cartões zerados.
+- **Roteiros criados:** os quatro números são do período; os filtros de ação mudam só a lista ("Mostrando X de Y"). Uma tabela só, com um `tbody` por dia; no celular as linhas viram cartões, e os `role` mantêm a leitura de tabela.
+- **Arquivos:** `metricas/Summary.tsx`, `metricas.css` e `roteiros/page.tsx`.

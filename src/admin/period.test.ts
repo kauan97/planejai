@@ -9,13 +9,14 @@ describe("the date filter of the metrics screens", () => {
     expect(parsePeriod({}, NOW)).toMatchObject({ from: "2026-12-12", to: "2026-12-18", days: 7, preset: "7d" });
     expect(parsePeriod({ periodo: "hoje" }, new Date("2026-12-19T02:30:00Z"))).toMatchObject({ from: "2026-12-18", to: "2026-12-18", days: 1 });
     expect(parsePeriod({ periodo: "ontem" }, NOW)).toMatchObject({ from: "2026-12-17", to: "2026-12-17" });
-    expect(parsePeriod({ periodo: "90d" }, NOW)).toMatchObject({ from: "2026-09-20", days: 90, minDay: "2026-09-20" });
+    expect(parsePeriod({ periodo: "90d" }, NOW)).toMatchObject({ from: "2026-09-20", days: 90, minDay: "2025-12-19" });
+    expect(parsePeriod({ periodo: "12m" }, NOW)).toMatchObject({ from: "2025-12-19", days: 365, preset: "12m" });
     expect(parsePeriod({ periodo: "lixo" }, NOW, "90d").preset).toBe("90d");
   });
-  it("a specific day or range, clamped to the 90 days of trips and to today, reversed dates swapped", () => {
+  it("a specific day or range, clamped to the 12 months of trips and to today, reversed dates swapped", () => {
     expect(parsePeriod({ de: "2026-12-10" }, NOW)).toMatchObject({ from: "2026-12-10", to: "2026-12-10", days: 1, preset: null });
     expect(parsePeriod({ de: "2026-12-15", ate: "2026-12-10" }, NOW)).toMatchObject({ from: "2026-12-10", to: "2026-12-15", days: 6 });
-    expect(parsePeriod({ de: "2025-01-01", ate: "2027-01-01" }, NOW)).toMatchObject({ from: "2026-09-20", to: "2026-12-18" });
+    expect(parsePeriod({ de: "2025-01-01", ate: "2027-01-01" }, NOW)).toMatchObject({ from: "2025-12-19", to: "2026-12-18" });
     expect(parsePeriod({ de: "2026-02-31" }, NOW).preset).toBe("7d");
     // Dates that match a preset become the preset (its button lights up).
     expect(parsePeriod({ de: "2026-12-18", ate: "2026-12-18" }, NOW).preset).toBe("hoje");

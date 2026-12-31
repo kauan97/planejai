@@ -1,12 +1,14 @@
-import { listPeople, listTrips, perPerson, rate, tripsPerDay, tripTotals, tripVias, type ListedTrip, type TripFilter } from "@/admin/metrics";
-import { isLive, parsePeriod, periodLabel, periodParams } from "@/admin/period";
+import { listPeople, listTrips, tripsPerDay, tripTotals, tripVias, type ListedTrip, type TripFilter } from "@/admin/metrics";
+import { channelSentence } from "@/admin/journey-view";
+import { isLive, parsePeriod, periodParams } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
+import { JOURNEY_SINCE, swappedTrips } from "@/admin/usage";
 import { TRIP_ID } from "@/app/api/evento/trips";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { AdminHeader } from "../AdminHeader";
 import { AutoRefresh } from "../AutoRefresh";
-import { H2, Icon, type IconName } from "../icons";
-import { BUDGET_LABEL, destName, hourLabel, monthLabel, num, pct } from "../labels";
+import { Icon, type IconName } from "../icons";
+import { BUDGET_LABEL, dayLabel, destName, hourLabel, monthLabel, num } from "../labels";
 import { Pager } from "../Pager";
 import { pageCount, pageHref, parsePage } from "../pager";
 import { filterHref, PeriodFilter } from "../PeriodFilter";
@@ -23,19 +25,63 @@ const timeOf = (h: string) => hourLabel(h).split(", ").pop();
 /** "07:40" when the minute is known (since 24/12/2026), else "07h". */
 const timeAt = (h: string, min: number | null) => (min === null ? timeOf(h) : `${timeOf(h)!.replace(/h$/, "")}:${String(min).padStart(2, "0")}`);
 
-/** "K3F9": the first 4 characters of the visitor code, enough to tell people apart on one screen. */
-const personTag = (t: { visitante: string | null }) => (t.visitante ? t.visitante.slice(0, 4).toUpperCase() : null);
-const ord = (n: number) => `${n}º`;
 
-function Kpi({ icon, label, value, note }: { icon: IconName; label: string; value: string; note?: string | undefined }) {
+/** What was done with the itinerary, as filter chips. "1" is the old link of the PDF filter. */
+const ACTIONS = [
+  { key: "baixou", label: "Baixou ou enviou", filter: { kept: true } },
+  { key: "reservou", label: "Clicou em reserva", filter: { booked: true } },
+  { key: "trocou", label: "Trocou parada", filter: { swapped: true } },
+  { key: "nota", label: "Com nota", filter: { rated: true } },
+] as const satisfies readonly { key: string; label: string; filter: Partial<TripFilter> }[];
+
+const WEEKDAY = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", weekday: "long" });
+/** "Hoje", "Ontem", "Terça, 29/12". */
+function dayTitle(day: string, today: string): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  if (day === today) return "Hoje";
+  if (d.getTime() === Date.parse(`${today}T12:00:00Z`) - 86_400_000) return "Ontem";
+  const w = WEEKDAY.format(d).replace("-feira", "");
+  return `${w.charAt(0).toUpperCase()}${w.slice(1)}, ${dayLabel(day)}`;
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function whoOf(t: ListedTrip): string | null {
+  const kids = t.criancas ? `${t.criancas} criança${t.criancas > 1 ? "s" : ""}` : null;
+  if (t.adultos === 2 && !kids) return "Casal";
+  return [t.adultos != null && `${t.adultos} adulto${t.adultos === 1 ? "" : "s"}`, kids].filter(Boolean).join(", ") || null;
+}
+
+function Kpi({ icon, label, value }: { icon: IconName; label: string; value: number }) {
   return (
-    <div className="adm-kpi">
-      <span className="adm-goal-label">
-        <Icon name={icon} size={16} /> {label}
-      </span>
-      <strong>{value}</strong>
-      {note && <span className="adm-meta">{note}</span>}
+    <div className="adm-jn-card">
+      <Icon name={icon} size={18} />
+      <strong>{num(value)}</strong>
+      <span>{label}</span>
     </div>
+  );
+}
+
+function Menu({ name, all, current, items }: { name: string; all: { label: string; href: string }; current: string | undefined; items: { key: string; label: string; href: string }[] }) {
+  return (
+    <details className="adm-rt-menu" data-on={current ? "" : undefined} name="adm-rt-menu">
+      <summary>
+        {items.find((i) => i.key === current)?.label ?? name} <Icon name="chevronDown" size={15} />
+      </summary>
+      <ul>
+        <li>
+          <a href={all.href} aria-current={!current ? "page" : undefined}>
+            {all.label}
+          </a>
+        </li>
+        {items.map((i) => (
+          <li key={i.key}>
+            <a href={i.href} aria-current={i.key === current ? "page" : undefined}>
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -52,67 +98,46 @@ function facts(t: ListedTrip): string[] {
   ].filter((x): x is string => !!x);
 }
 
-function ActionPills({ t }: { t: ListedTrip }) {
+function ActionPills({ t, swapped = false }: { t: ListedTrip; swapped?: boolean }) {
   return (
     <>
       {t.versoes > 1 && <span className="adm-pill">{t.versoes} versões</span>}
       {t.pdf_at && (
         <span className="adm-pill" data-tone="verde">
-          <Icon name="file" size={13} /> PDF
+          <Icon name="download" size={13} /> Baixou o PDF
         </span>
       )}
       {t.shared_at && (
         <span className="adm-pill" data-tone="verde">
-          <Icon name="share" size={13} /> compartilhou
+          <Icon name="share" size={13} /> Enviou
         </span>
       )}
       {t.saved_at && (
         <span className="adm-pill" data-tone="verde">
-          <Icon name="bookmark" size={13} /> salvou
+          <Icon name="bookmark" size={13} /> Salvou
         </span>
       )}
       {t.personalized_at && (
         <span className="adm-pill" data-tone="azul">
-          <Icon name="sparkles" size={13} /> personalizou
+          <Icon name="sparkles" size={13} /> Personalizou
+        </span>
+      )}
+      {swapped && (
+        <span className="adm-pill" data-tone="azul">
+          <Icon name="sliders" size={13} /> Trocou parada
         </span>
       )}
       {t.booked_at && (
         <span className="adm-pill" data-tone="laranja">
-          <Icon name="ticket" size={13} /> reserva
+          <Icon name="ticket" size={13} /> Clicou em reserva
         </span>
       )}
       {t.rating && (
         <span className="adm-pill" data-tone="azul">
-          <Icon name="star" size={13} /> nota {t.rating}
+          <Icon name="star" size={13} /> Nota {t.rating}
         </span>
       )}
     </>
-  );
-}
-
-/** The person badge of a trip: links to that person's itineraries; "3º de 4" when they built more than one. */
-function PersonBadge({ t, href }: { t: ListedTrip; href: (person: string) => string }) {
-  const tag = personTag(t);
-  if (!tag)
-    return (
-      <span className="adm-person" data-none title="Roteiro de antes do código de pessoa (ou navegador sem armazenamento)">
-        sem código
-      </span>
-    );
-  return (
-    <a
-      className="adm-person"
-      href={href(t.pessoa)}
-      aria-label={`Pessoa ${tag}, ${t.person_pos}º roteiro de ${t.person_trips} guardados: ver todos`}
-      title="Pessoa (mesmo navegador, 30 dias): ver os roteiros dela"
-    >
-      <Icon name="users" size={13} /> {tag}
-      {t.person_trips > 1 && (
-        <span className="adm-person-n">
-          {ord(t.person_pos)} de {t.person_trips}
-        </span>
-      )}
-    </a>
   );
 }
 
@@ -126,14 +151,17 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
   const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
   const via = q.via && /^[a-z0-9._-]{1,40}$/.test(q.via) ? q.via : undefined;
   const person = q.pessoa && TRIP_ID.test(q.pessoa) ? q.pessoa : undefined;
-  const kept = q.acao === "1";
+  const action = ACTIONS.find((a) => a.key === (q.acao === "1" ? "baixou" : q.acao));
   const byPerson = q.ver === "pessoas" && !person;
-  const f: TripFilter = { from: period.from, to: period.to, ...(destino ? { destino } : {}), ...(via ? { via } : {}), ...(person ? { person } : {}), ...(kept ? { kept } : {}) };
-  const params = { ...periodParams(period), destino, via, acao: kept ? "1" : undefined, ver: byPerson ? "pessoas" : undefined, pessoa: person };
+  const every: TripFilter = { from: period.from, to: period.to, ...(destino ? { destino } : {}), ...(via ? { via } : {}), ...(person ? { person } : {}) };
+  const f: TripFilter = { ...every, ...action?.filter };
+  const params = { ...periodParams(period), destino, via, acao: action?.key, ver: byPerson ? "pessoas" : undefined, pessoa: person };
   const base = "/admin/roteiros";
 
   const db = env.DB;
-  const [totals, counts, vias] = db ? await Promise.all([tripTotals(db, f), tripsPerDay(db, f), tripVias(db, f)]) : [null, new Map<string, { roteiros: number; pessoas: number }>(), [] as string[]];
+  const [overall, narrowed, counts, vias] = db ? await Promise.all([tripTotals(db, every), action ? tripTotals(db, f) : null, tripsPerDay(db, f), tripVias(db, f)]) : [null, null, new Map<string, { roteiros: number; pessoas: number }>(), [] as string[]];
+  // The cards on top keep the whole period; the chips narrow only the list.
+  const totals = narrowed ?? overall;
   const listed = totals?.roteiros ?? 0;
   // "Por pessoa" lists each itinerary without a visitor code on its own row.
   const rows = (totals?.pessoas ?? 0) + (totals?.semCodigo ?? 0);
@@ -143,25 +171,26 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
   const people = db && byPerson ? await listPeople(db, f, { limit: PEOPLE_PAGE, offset: (page - 1) * PEOPLE_PAGE }) : [];
   const href = (p: number) => pageHref(base, params, "p", p, "#lista");
   const personHref = (code: string) => filterHref(base, { ...params, ver: undefined }, { pessoa: code }, "#lista");
-  const share = (n: number, of = listed) => (of ? pct(n / of) : undefined);
-  const per = (totals && perPerson(totals)?.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })) ?? "–";
-  const hidden = { ver: byPerson ? "pessoas" : undefined, acao: kept ? "1" : undefined, pessoa: person };
+  const byDay: { day: string; trips: ListedTrip[] }[] = [];
+  for (const t of shown) {
+    const day = brDay(t.created_hour);
+    if (byDay.at(-1)?.day !== day) byDay.push({ day, trips: [] });
+    byDay.at(-1)!.trips.push(t);
+  }
+  const swapped = db ? await swappedTrips(db, shown) : new Set<string>();
+  const hidden = { destino, via, ver: byPerson ? "pessoas" : undefined, acao: action?.key, pessoa: person };
+  const today = brDay(now.toISOString().slice(0, 13));
+  const go = (change: Record<string, string | undefined>) => filterHref(base, params, change, "#lista");
 
   return (
     <>
       <AdminHeader current="roteiros" />
-      <main className="adm-main adm-main-wide">
-        <h1 className="adm-h1">
-          <Icon name="route" size={24} /> Roteiros criados
-        </h1>
+      <main className="adm-main adm-main-wide adm-jn">
+        <div className="adm-jn-head">
+          <h1 className="adm-h1">Roteiros criados</h1>
+          <PeriodFilter base={base} period={period} params={params} destino={destino} via={via} hidden={hidden} datesOnly />
+        </div>
         <AutoRefresh live={isLive(period)} />
-        <p>
-          <a className="adm-link" href="/admin/jornada">
-            <Icon name="users" size={15} /> Jornadas: o passo a passo de cada pessoa (30 dias)
-          </a>
-        </p>
-
-        <PeriodFilter base={base} period={period} params={params} destino={destino} vias={vias} via={via} hidden={hidden} />
 
         {person && (
           <p className="adm-msg" data-k="info">
@@ -170,56 +199,54 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
           </p>
         )}
 
-        {totals && (
-          <section className="adm-card">
-            <H2 icon="calendar">
-              {periodLabel(period)}
-              <span className="adm-h2-note">
-                <a href={filterHref("/admin/metricas", { ...periodParams(period), destino }, {})}>ver o gráfico em Métricas</a>
-              </span>
-            </H2>
-            <div className="adm-kpis adm-kpis-compact">
-              <Kpi icon="route" label="Roteiros" value={num(totals.roteiros)} />
-              <Kpi icon="users" label="Pessoas" value={num(totals.pessoas)} note={`${per} roteiro${per === "1,0" ? "" : "s"} por pessoa${totals.semCodigo ? ` · ${num(totals.semCodigo)} sem código, à parte` : ""}`} />
-              <Kpi icon="users" label="Voltaram outro dia" value={num(totals.voltaram)} note={share(totals.voltaram, totals.pessoas) && `${share(totals.voltaram, totals.pessoas)} das pessoas`} />
-              <Kpi icon="file" label="Baixaram o PDF" value={num(totals.pdf)} note={share(totals.pdf)} />
-              <Kpi icon="share" label="Compartilharam" value={num(totals.shared)} note={share(totals.shared)} />
-              <Kpi icon="file" label="Pessoas com PDF ou compart." value={num(totals.keptPessoas)} note={pct(rate(totals.keptPessoas, totals.pessoas))} />
-              <Kpi icon="sparkles" label="Abriram o Personalizar" value={num(totals.personalized)} note={share(totals.personalized) && `${share(totals.personalized)} · ${num(totals.personalizedPessoas)} pess.`} />
-              <Kpi icon="bookmark" label="Salvaram" value={num(totals.saved)} note={share(totals.saved) && `${share(totals.saved)} · clique em salvar`} />
-              <Kpi icon="ticket" label="Clicaram em reserva" value={num(totals.booked)} note={share(totals.booked)} />
-              <Kpi icon="star" label="Avaliaram" value={num(totals.rated)} note={share(totals.rated)} />
-            </div>
-          </section>
+        {overall && (
+          <div className="adm-rt-kpis">
+            <Kpi icon="route" label={overall.roteiros === 1 ? "roteiro criado" : "roteiros criados"} value={overall.roteiros} />
+            <Kpi icon="users" label={overall.pessoas === 1 ? "pessoa" : "pessoas"} value={overall.pessoas} />
+            <Kpi icon="download" label={overall.keptPessoas === 1 ? "pessoa baixou ou enviou" : "pessoas baixaram ou enviaram"} value={overall.keptPessoas} />
+            <Kpi icon="ticket" label={overall.bookedPessoas === 1 ? "pessoa clicou em reserva" : "pessoas clicaram em reserva"} value={overall.bookedPessoas} />
+          </div>
         )}
 
-        <div className="adm-toolbar" id="lista">
-          {!person && (
-            <nav className="adm-seg" aria-label="Como listar">
-              <a href={filterHref(base, params, { ver: undefined }, "#lista")} aria-current={!byPerson ? "page" : undefined}>
-                <Icon name="clock" size={15} /> Cada roteiro
+        <div className="adm-rt-tools" id="lista">
+          <nav className="adm-filter" aria-label="O que fizeram com o roteiro">
+            <a href={go({ acao: undefined })} aria-current={!action ? "page" : undefined}>
+              Todos
+            </a>
+            {ACTIONS.map((a) => (
+              <a key={a.key} href={go({ acao: a.key })} aria-current={action?.key === a.key ? "page" : undefined}>
+                {a.label}
               </a>
-              <a href={filterHref(base, params, { ver: "pessoas" }, "#lista")} aria-current={byPerson ? "page" : undefined}>
-                <Icon name="users" size={15} /> Por pessoa
+            ))}
+          </nav>
+          <div className="adm-rt-menus">
+            <Menu name="Destino" all={{ label: "Todos os destinos", href: go({ destino: undefined }) }} current={destino} items={DESTINATION_IDS.map((id) => ({ key: id, label: destName(id), href: go({ destino: id }) }))} />
+            <Menu
+              name="Origem"
+              all={{ label: "Todas as origens", href: go({ via: undefined }) }}
+              current={via}
+              items={[...new Set([...(via ? [via] : []), ...vias])].map((v) => ({ key: v, label: cap(v), href: go({ via: v }) }))}
+            />
+            {!person && (
+              <a href={go({ ver: byPerson ? undefined : "pessoas" })} aria-current={byPerson ? "true" : undefined}>
+                <Icon name={byPerson ? "check" : "users"} size={15} /> Por pessoa
               </a>
-            </nav>
-          )}
-          <a className="adm-toggle" href={filterHref(base, params, { acao: kept ? undefined : "1" }, "#lista")} aria-pressed={kept}>
-            <Icon name={kept ? "check" : "file"} size={15} /> Só com PDF ou compartilhamento
-          </a>
+            )}
+          </div>
         </div>
 
-        <section className="adm-card">
-          <H2 icon={byPerson ? "users" : "clock"}>
-            {byPerson ? "Pessoas, da mais recente" : "Mais recentes"}
-            {listed > 0 && <span className="adm-h2-note">{byPerson ? `${num(totals!.pessoas)} pessoas · ${num(listed)} roteiros${totals!.semCodigo ? ` (${num(totals!.semCodigo)} sem código)` : ""}` : `${num(listed)} no total`}</span>}
-          </H2>
+        <section aria-label={byPerson ? "Pessoas, da mais recente" : "Roteiros, do mais recente"}>
+          {action && listed > 0 && (
+            <p className="adm-rt-showing">
+              Mostrando {num(listed)} de {num(overall?.roteiros ?? 0)} roteiros
+            </p>
+          )}
           {!listed ? (
-            <p className="adm-empty">
-              <Icon name="inbox" size={20} /> Nenhum roteiro com esses filtros. O registro individual começou em 18/12/2026 e cada roteiro fica 90 dias.
+            <p className="adm-jn-card adm-empty">
+              <Icon name="inbox" size={20} /> Nenhum roteiro com esses filtros. O registro individual começou em 18/12/2026 e cada roteiro fica 12 meses.
             </p>
           ) : byPerson ? (
-            <ul className="adm-people">
+            <ul className="adm-people adm-jn-card">
               {people.map((p) => {
                 const tag = p.coded ? p.pessoa.slice(0, 4).toUpperCase() : null;
                 const dests = p.destinos.split(",").map(destName);
@@ -288,39 +315,76 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
               })}
             </ul>
           ) : (
-            <ul className="adm-trips">
-              {shown.map((t, i) => {
-                const day = dayOf(t.created_hour);
-                const head = i === 0 || dayOf(shown[i - 1]!.created_hour) !== day;
-                const c = counts.get(brDay(t.created_hour));
-                return (
-                  <li key={t.id}>
-                    {head && (
-                      <p className="adm-day">
-                        {day} · {num(c?.roteiros ?? 0)} roteiro
-                        {c?.roteiros === 1 ? "" : "s"} de {num(c?.pessoas ?? 0)} pessoa{c?.pessoas === 1 ? "" : "s"}
-                      </p>
-                    )}
-                    <div className="adm-trip-head">
-                      <strong>
-                        <Icon name="pin" size={16} /> {destName(t.destino)}
-                      </strong>
-                      <span className="adm-trip-side">
-                        <PersonBadge t={t} href={personHref} />
-                        <span className="adm-meta">{timeAt(t.created_hour, t.created_min)}</span>
-                      </span>
-                    </div>
-                    <p className="adm-meta">{facts(t).join(" · ")}</p>
-                    <p className="adm-pills">
-                      <a className="adm-pill" href={filterHref(base, params, { via: t.via }, "#lista")}>
-                        via {t.via}
-                      </a>
-                      <ActionPills t={t} />
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="adm-rt-card">
+              <table className="adm-rt-table" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Hora</th>
+                    <th scope="col" role="columnheader">Destino</th>
+                    <th scope="col" role="columnheader">Duração</th>
+                    <th scope="col" role="columnheader">Quem vai</th>
+                    <th scope="col" role="columnheader">Mês</th>
+                    <th scope="col" role="columnheader">Orçamento</th>
+                    <th scope="col" role="columnheader">Origem</th>
+                    <th scope="col" role="columnheader">O que fez</th>
+                    <th scope="col" role="columnheader">
+                      <span className="adm-sr">Jornada</span>
+                    </th>
+                  </tr>
+                </thead>
+                {byDay.map(({ day, trips }) => {
+                  const c = counts.get(day);
+                  return (
+                    <tbody key={day} role="rowgroup">
+                      <tr className="adm-rt-day" role="row">
+                        <th colSpan={9} scope="rowgroup" role="rowheader">
+                          {dayTitle(day, today)}
+                          {c && (
+                            <small>
+                              {num(c.roteiros)} roteiro{c.roteiros === 1 ? "" : "s"} de {num(c.pessoas)} pessoa{c.pessoas === 1 ? "" : "s"}
+                            </small>
+                          )}
+                        </th>
+                      </tr>
+                      {trips.map((t) => {
+                        const who = whoOf(t);
+                        const month = monthLabel(t.mes);
+                        const budget = t.orcamento ? BUDGET_LABEL[t.orcamento] : null;
+                        const did = !!(t.pdf_at || t.shared_at || t.saved_at || t.personalized_at || t.booked_at || t.rating || t.versoes > 1 || swapped.has(t.id));
+                        return (
+                          <tr key={t.id} className="adm-rt-trip" role="row">
+                            <td role="cell" className="adm-rt-time">{timeAt(t.created_hour, t.created_min)}</td>
+                            <td role="cell" className="adm-rt-dest">
+                              <strong>{destName(t.destino)}</strong>
+                              {!person && t.person_trips > 1 && (
+                                <a href={personHref(t.pessoa)}>
+                                  {t.person_pos}º de {t.person_trips} desta pessoa
+                                </a>
+                              )}
+                            </td>
+                            <td role="cell" className="adm-rt-days">{t.dias ? `${t.dias} ${t.dias === 1 ? "dia" : "dias"}` : null}</td>
+                            <td role="cell" className="adm-rt-fact">{who && <><Icon name="users" size={15} />{who}</>}</td>
+                            <td role="cell" className="adm-rt-fact">{month && <><Icon name="calendar" size={15} />{cap(month)}</>}</td>
+                            <td role="cell" className="adm-rt-fact">{budget && <><Icon name="target" size={15} />{cap(budget)}</>}</td>
+                            <td role="cell" className="adm-rt-via">{channelSentence(t.via)}</td>
+                            <td role="cell" className="adm-rt-did">
+                              <span className="adm-pills">{did ? <ActionPills t={t} swapped={swapped.has(t.id)} /> : <span className="adm-pill">Só olhou o roteiro</span>}</span>
+                            </td>
+                            <td role="cell" className="adm-rt-go">
+                              {t.visitante && day >= JOURNEY_SINCE && (
+                                <a href={`/admin/jornada?v=${t.visitante}`} aria-label={`Ver a jornada: ${destName(t.destino)}, ${timeAt(t.created_hour, t.created_min)}`}>
+                                  Ver jornada <Icon name="chevronRight" size={15} />
+                                </a>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  );
+                })}
+              </table>
+            </div>
           )}
           <Pager
             page={page}
@@ -333,7 +397,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
         </section>
         <p className="adm-meta adm-pad">
           Um roteiro é uma aba × destino × duração; trocar de versão não conta como novo. Uma pessoa é o mesmo aparelho e navegador, por um código aleatório que troca a cada 30 dias; &ldquo;3º de
-          4&rdquo; conta os roteiros dela guardados (90 dias). Datas e horas de Brasília; roteiros anteriores a 24/12/2026 só têm a hora. Sem dado pessoal, só os campos acima.
+          4&rdquo; conta os roteiros dela guardados (12 meses). Datas e horas de Brasília; roteiros anteriores a 24/12/2026 só têm a hora. Sem dado pessoal, só os campos acima.
         </p>
       </main>
     </>

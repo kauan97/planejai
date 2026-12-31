@@ -237,7 +237,7 @@ describe("metrics", () => {
     expect(urubici.totals).toMatchObject({ roteiros: 4, pessoas: 2 });
   });
   it("insights: people against itineraries, who kept the PDF, who came back, channel and peak hour", () => {
-    const t = (o: Partial<TripTotals>): TripTotals => ({ roteiros: 0, pessoas: 0, semCodigo: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, voltaram: 0, ...o });
+    const t = (o: Partial<TripTotals>): TripTotals => ({ roteiros: 0, pessoas: 0, semCodigo: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, savedPessoas: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, voltaram: 0, ...o });
     const heat = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => 0));
     heat[2]![10] = 9;
     heat[5]![21] = 3;

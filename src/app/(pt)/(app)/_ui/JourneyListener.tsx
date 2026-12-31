@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { cleanQuery, journey, tapLabel } from "./journey";
+import { cleanQuery, withChannel, journey, tapLabel } from "./journey";
 
 /**
  * Journey history in the app (journey.ts): each page with its query (the form and quiz answers live in the URL) and
@@ -19,7 +19,7 @@ export function JourneyListener() {
     const key = `${path}?${search}`;
     if (key === lastPage) return;
     lastPage = key;
-    journey("pagina", { q: cleanQuery(search) });
+    journey("pagina", { q: cleanQuery(withChannel(search)) });
   }, [path, search]);
   useEffect(() => {
     const onTap = (e: MouseEvent) => {

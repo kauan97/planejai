@@ -48,9 +48,9 @@ describe("journey beacon", () => {
     expect(safeQuery("gest=1")).toBeNull();
     expect(safeQuery("Bad-Key=1&dias=3")).toBe("dias=3");
   });
-  it("writes once per event id and prunes after 30 days", async () => {
+  it("writes once per event id and prunes after 12 months", async () => {
     const db = testD1();
-    const old = new Date(Date.now() - 31 * 86_400_000).toISOString();
+    const old = new Date(Date.now() - 366 * 86_400_000).toISOString();
     await db.prepare(JOURNEY_INSERT).bind(V, TAB, "e1", null, old, "dia", "/roteiro", "1", null, null).run();
     await db.prepare(JOURNEY_INSERT).bind(V, TAB, "e2", null, new Date().toISOString(), "dia", "/roteiro", "2", null, null).run();
     await db.prepare(JOURNEY_INSERT).bind(V, TAB, "e2", null, new Date().toISOString(), "dia", "/roteiro", "2", null, null).run(); // the copy sent again

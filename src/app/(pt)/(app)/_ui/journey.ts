@@ -3,11 +3,11 @@
  * for the admin to check the navigation. Events wait in a queue and leave in one beacon every FLUSH_MS and when the
  * page hides. Nothing on an internal device (`?interno=1`) or on the business's own link (`via=negocio`).
  * What may leave: the page and its query (the answers; `gest` is dropped here and again on the server), the visible
- * label of what was tapped (never what was typed), days seen, swaps and the itinerary on screen as place names.
+ * label of what was tapped (never what was typed), days seen and read to the end, the sight of a tapped ticket, swaps and the itinerary on screen as place names.
  */
 import { currentTripId, isInternal, trackHooks, UNCOUNTED_VIA, VIA_KEY, visitorId, type TrackEvent } from "./track";
 
-export const JOURNEY_KINDS = ["pagina", "clique", "dia", "troca", "edicao", "roteiro", "marco"] as const;
+export const JOURNEY_KINDS = ["pagina", "clique", "dia", "troca", "edicao", "roteiro", "marco", "leu", "fim", "ingresso"] as const;
 export type JourneyKind = (typeof JOURNEY_KINDS)[number];
 export type JourneyEvent = { k: JourneyKind; i: string; d?: string; q?: string; s?: string; p?: string; rid?: string; t: number };
 
@@ -24,6 +24,20 @@ export function cleanQuery(search: string): string {
   const q = new URLSearchParams(search);
   for (const k of DROP_KEYS) q.delete(k);
   return q.toString().slice(0, 2000);
+}
+
+/** The page's query with the channel of the visit when the URL does not carry it: Métricas compares who starts and who arrives by channel. */
+export function withChannel(search: string): string {
+  const q = new URLSearchParams(search);
+  if (q.has("via")) return search;
+  try {
+    const via = sessionStorage.getItem(VIA_KEY);
+    if (!via) return search;
+    q.set("via", via);
+  } catch {
+    return search;
+  }
+  return q.toString();
 }
 
 let queue: JourneyEvent[] = [];

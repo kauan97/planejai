@@ -3,7 +3,7 @@ import { overLimit, type WriteLimits } from "../rate-limit";
 import { countWritten, journeyFull, type CeilingDb } from "./ceiling";
 import { JOURNEY_INSERT, JOURNEY_PRUNE, readJourney } from "./journey";
 
-/** Journey history beacon (journey.ts): one row per event, 30 days. Never fails for the person: over the limit
+/** Journey history beacon (journey.ts): one row per event, 12 months. Never fails for the person: over the limit
  *  per connection (JOURNEY_LIMIT, wrangler.jsonc) or over the table's daily ceiling (ceiling.ts) the events are
  *  dropped with a 429 that the beacon ignores. */
 export const dynamic = "force-dynamic";

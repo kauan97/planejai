@@ -26,7 +26,7 @@ h2 { margin: 0 0 10px; font-size: 1.05rem; }
 .adm-top-actions { display: flex; gap: 4px; }
 .adm-icon { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--texto); cursor: pointer; padding: 0; }
 .adm-icon:hover { background: var(--fundo); }
-.adm-dot { position: absolute; top: 2px; right: 1px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #b4520f; color: #fff; font-size: .75rem; font-weight: 700; line-height: 20px; text-align: center; border: 2px solid var(--card); box-sizing: content-box; }
+.adm-dot { position: absolute; top: 2px; right: 1px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 99px; background: #b4520f; color: #fff; font-size: .75rem; font-weight: 700; line-height: 16px; text-align: center; border: 2px solid var(--card); box-sizing: border-box; }
 
 /* Popovers: bell, menu, confirmations */
 .adm-pop { margin: 0; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--card); color: var(--texto); padding: 0; box-shadow: 0 12px 40px rgb(15 35 50 / .18); }

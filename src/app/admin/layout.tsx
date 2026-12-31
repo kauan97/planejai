@@ -4,6 +4,7 @@ import { AdminPending } from "./AdminPending";
 import "./admin.css";
 import "./pedidos.css";
 import "./jornada.css";
+import "./metricas.css";
 
 /** Admin root layout (docs/desenho-painel-admin.md): no site chrome, fonts, analytics or vitals beacon. */
 export const metadata: Metadata = {

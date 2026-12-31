@@ -163,6 +163,7 @@ import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
 import { isInternal, track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
 import { journey } from "../_ui/journey";
+import { readTracker } from "../_ui/day-read";
 import { INSTAGRAM, SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
@@ -1274,23 +1275,32 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   /** Below 760 px days 2+ show a preview; there the cut-off stops are inert (keyboard and screen readers skip them). */
   const phone = useMediaQuery("(max-width: 759px)");
   const [view, setView] = useState<"list" | "map">("list");
-  // Journey history: each day that came into view, once per day of this trip (the map view has none on screen).
+  // Journey history: each day that reached the middle of the screen, the days read to their last stop and the end of
+  // the page, once per trip (the map view has no days on screen).
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const n = e.target.id.match(/^dia-(\d+)$/)?.[1];
-          const key = `${destino}:${trip.dias}:${n}`;
-          if (!e.isIntersecting || !n || seenJourneyDays.has(key)) continue;
-          seenJourneyDays.add(key);
-          journey("dia", { d: n });
-        }
-      },
-      { threshold: 0.3 },
+    const total = itinerary.days.length;
+    const read = readTracker(`${destino}:${trip.dias}`, seenJourneyDays, (m) =>
+      journey(m.kind, m.day ? { d: `${m.day} de ${total}` } : {}),
     );
-    document.querySelectorAll('[id^="dia-"]').forEach((el) => /^dia-\d+$/.test(el.id) && io.observe(el));
-    return () => io.disconnect();
+    const middle = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && read.day(Number(e.target.id.slice(4)))),
+      { rootMargin: "-30% 0px -30% 0px" },
+    );
+    const ends = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        const n = (e.target as HTMLElement).dataset.readEnd;
+        if (n === "fim") read.pageEnd(e.isIntersecting);
+        else read.dayEnd(Number(n), e.isIntersecting);
+      }),
+    );
+    document.querySelectorAll('[id^="dia-"]').forEach((el) => /^dia-\d+$/.test(el.id) && middle.observe(el));
+    document.querySelectorAll("[data-read-end]").forEach((el) => ends.observe(el));
+    return () => {
+      middle.disconnect();
+      ends.disconnect();
+      read.stop();
+    };
   }, [daysLine, view]); // eslint-disable-line react-hooks/exhaustive-deps
   const [mapDay, setMapDay] = useState<number | null>(null);
   const mapDays: TripMapDay[] = itinerary.days.map((d, i) => ({
@@ -2503,6 +2513,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                               : I.restDay}
                         </p>
                       )}
+                      {/* Inside the timeline: a closed day on a phone clips it, so only an open day counts as read. */}
+                      <span className={s.readEnd} data-read-end={day.number} aria-hidden />
                     </div>
                     {!isDayOpen(day.number) && (
                       <span
@@ -3574,6 +3586,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               {I.otherVersions}
             </Link>
           </div>
+          <span className={s.readEnd} data-read-end="fim" aria-hidden />
           </div>
         </div>
         {wide && (
@@ -4487,7 +4500,10 @@ function StopView({
           </a>
           {ticket && (
             <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={X.ticket} star
-              onTap={ticketed ? () => countTicket(place.id, ticketed.seller) : undefined} />
+              onTap={ticketed ? () => {
+                countTicket(place.id, ticketed.seller);
+                journey("ingresso", { d: place.name });
+              } : undefined} />
           )}
           {ticket && ticketed && (
             <span className={`${s.small} ${s.muted} ${s.noPrint}`} style={{ flexBasis: "100%" }}>

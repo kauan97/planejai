@@ -11,7 +11,7 @@ import { Icon, type IconName } from "./icons";
 
 const GUIDE_TITLE = new Map(ALL_CONTENT_PAGES.map((p) => [contentPath(p), p.h1]));
 
-export type Section = "pedidos" | "temas" | "stories" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
+export type Section = "pedidos" | "temas" | "stories" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "jornada" | "interacoes" | "negocios" | "acesso";
 
 const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] = [
   { id: "instagram", label: "Fila do Instagram", href: "/admin", icon: "instagram" },
@@ -22,9 +22,17 @@ const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] =
   { id: "reels", label: "Desempenho dos reels", href: "/admin/reels", icon: "play" },
   { id: "metricas", label: "Métricas", href: "/admin/metricas", icon: "chart" },
   { id: "roteiros", label: "Roteiros criados", href: "/admin/roteiros", icon: "route" },
+  { id: "jornada", label: "Jornadas", href: "/admin/jornada", icon: "users" },
   { id: "interacoes", label: "Avaliações e interações", href: "/admin/interacoes", icon: "message" },
   { id: "negocios", label: "Negócios cadastrados", href: "/admin/negocios", icon: "store" },
   { id: "acesso", label: "Acesso e Face ID", href: "/admin/acesso", icon: "key" },
+];
+
+/** The three screens about what people do on the site, as tabs in the top bar. */
+const TABS: { id: Section; label: string; href: string }[] = [
+  { id: "metricas", label: "Métricas", href: "/admin/metricas" },
+  { id: "roteiros", label: "Roteiros", href: "/admin/roteiros" },
+  { id: "jornada", label: "Jornadas", href: "/admin/jornada" },
 ];
 
 const ICON: Record<BellKind, IconName> = { pedido: "sparkles", tema: "calendar", negocio: "store", entrega: "sparkles", comentario: "send", avaliacao: "star", curtida: "heart", reporte: "flag", marco: "target", resumo: "calendar", saude: "alert" };
@@ -86,8 +94,9 @@ export async function AdminHeader({ current, pendingCount }: { current?: Section
   const items = env.DB ? await loadBell(env.DB, now).catch(() => []) : [];
   const n = items.length;
   const local = localQueueRoot(env) !== null;
+  const tabs = TABS.some((t) => t.id === current);
   return (
-    <header className="adm-top">
+    <header className="adm-top" data-tabs={tabs || undefined}>
       {/* Logged-in admin = the tech lead's device: mark it internal (track.ts), also inside the Home Screen app, whose
           storage is its own on iOS (24/12/2026). Same key and value as ?interno=1. */}
       <script dangerouslySetInnerHTML={{ __html: `try{localStorage.setItem("planejai:interno","1")}catch(e){}` }} />
@@ -97,6 +106,15 @@ export async function AdminHeader({ current, pendingCount }: { current?: Section
         </span>
         Roteiro <b>SC</b> <span className="adm-badge">{local ? "teste local" : "admin"}</span>
       </a>
+      {tabs && (
+        <nav className="adm-tabs" aria-label="Uso do site">
+          {TABS.map((t) => (
+            <a key={t.id} href={t.href} aria-current={current === t.id ? "page" : undefined}>
+              {t.label}
+            </a>
+          ))}
+        </nav>
+      )}
       <div className="adm-top-actions">
         <button className="adm-icon" type="button" popoverTarget="adm-notif" aria-label={n ? `Notificações: ${n} nova${n > 1 ? "s" : ""}` : "Notificações: nada novo"}>
           <Icon name="bell" size={22} />

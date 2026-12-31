@@ -65,13 +65,13 @@ export const TRIP_INSERT =
 export const TRIP_VERSION = "UPDATE trips SET versao = ?1, versoes = versoes + 1 WHERE id = ?2 AND versao IS NOT ?1";
 export const TRIP_RATING = "UPDATE trips SET rating = ?1 WHERE id = ?2";
 export const PLACE_HIT = "INSERT INTO place_hits (day, destino, place_id, kind, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (day, destino, place_id, kind) DO UPDATE SET n = n + 1";
-export const TRIPS_PRUNE = "DELETE FROM trips WHERE created_hour < strftime('%Y-%m-%dT%H', 'now', '-90 days')";
+export const TRIPS_PRUNE = "DELETE FROM trips WHERE created_hour < strftime('%Y-%m-%dT%H', 'now', '-365 days')";
 /** One row per Brasília day × visitor that opened the form (migrations/0018_form_starts.sql). */
 export const START_INSERT = "INSERT OR IGNORE INTO starts (day, visitante) VALUES (?1, ?2)";
-export const STARTS_PRUNE = "DELETE FROM starts WHERE day < date('now', '-90 days')";
+export const STARTS_PRUNE = "DELETE FROM starts WHERE day < date('now', '-365 days')";
 /** Funnel per person (23/12/2026, migrations/0021_form_steps.sql): the first time of each step per person and day. */
 export const STEP_INSERT = "INSERT OR IGNORE INTO steps (day, step, visitante, secs) VALUES (?1, ?2, ?3, ?4)";
-export const STEPS_PRUNE = "DELETE FROM steps WHERE day < date('now', '-90 days')";
+export const STEPS_PRUNE = "DELETE FROM steps WHERE day < date('now', '-365 days')";
 
 /** The cards of the form and Continuar (26/12/2026, migrations/0032_form_cards.sql): first touch, never the value. */
 export const FORM_CARDS = ["f-origem", "f-quem", "f-quando", "f-extras", "f-continuar"] as const;

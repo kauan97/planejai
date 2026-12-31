@@ -6,7 +6,8 @@ import { fromThisSite } from "../evento/event";
 import { TRIP_ID } from "../evento/trips";
 import { DROP_KEYS, JOURNEY_KINDS, SENSITIVE_TEXT, type JourneyKind } from "@/app/(pt)/(app)/_ui/journey";
 
-export const JOURNEY_DAYS = 30;
+/** 12 months (tech lead, 31/12/2026; was 30 days). The visitor code still changes every 30 days (track.ts). */
+export const JOURNEY_DAYS = 365;
 export const JOURNEY_PRUNE = `DELETE FROM journey_events WHERE at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${JOURNEY_DAYS} days')`;
 export const JOURNEY_INSERT = "INSERT OR IGNORE INTO journey_events (visitor, tab, eid, rid, at, kind, page, detail, q, summary) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)";
 const PER_BEACON = 60;

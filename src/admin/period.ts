@@ -1,6 +1,6 @@
 /**
  * The date filter of the admin metrics screens (Métricas, Roteiros criados; 23/12/2026). Days are Brasília calendar
- * days (UTC−3, no DST since 2019), as every counter is written (api/day.ts). Trips are kept 90 days, so a period never
+ * days (UTC−3, no DST since 2019), as every counter is written (api/day.ts). Trips are kept 12 months, so a period never
  * starts before that. Pure: parsed from the query string, so a filtered screen is a link that survives a reload.
  */
 import { brDay } from "@/app/api/day";
@@ -11,11 +11,12 @@ export const PRESETS = [
   { key: "7d", label: "7 dias" },
   { key: "28d", label: "28 dias" },
   { key: "90d", label: "90 dias" },
+  { key: "12m", label: "12 meses" },
 ] as const;
 export type PresetKey = (typeof PRESETS)[number]["key"];
 
-/** Trips are deleted after 90 days (TRIPS_PRUNE): the oldest day that still has them. */
-export const MAX_DAYS = 90;
+/** Trips are deleted after 12 months (TRIPS_PRUNE, 31/12/2026): the oldest day that still has them. */
+export const MAX_DAYS = 365;
 /** Up to this many days the chart goes hour by hour. */
 export const HOURLY_MAX_DAYS = 2;
 
@@ -54,13 +55,15 @@ export function presetPeriod(key: PresetKey, now: Date): Period {
     case "28d":
       return make(addDays(today, -27), today, key, today);
     case "90d":
+      return make(addDays(today, -89), today, key, today);
+    case "12m":
       return make(addDays(today, -(MAX_DAYS - 1)), today, key, today);
   }
 }
 
 /**
  * `?periodo=7d`, or `?de=2026-12-18&ate=2026-12-20` (a single day: `de` alone, or both equal). Dates are clamped to
- * the 90 days that have trips and to today; reversed dates are swapped. Anything else falls back to `fallback`.
+ * the 12 months that have trips and to today; reversed dates are swapped. Anything else falls back to `fallback`.
  */
 export function parsePeriod(q: { periodo?: string; de?: string; ate?: string }, now: Date, fallback: PresetKey = "7d"): Period {
   const today = brDay(now);

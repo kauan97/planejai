@@ -2,6 +2,7 @@ import { bookingClicks, GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overv
 import { isHourly, isLive, parsePeriod, periodLabel, periodParams, previousLabel } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
 import { siteErrors } from "@/admin/site-errors";
+import { swappedCount, usage } from "@/admin/usage";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { TICKET_SIGHTS } from "@/prototype/ticket-list";
 import { TICKET_SOURCES, type TicketSource } from "@/prototype/tickets";
@@ -14,6 +15,7 @@ import { BOOKING_KIND_LABEL, BUDGET_LABEL, dayLabel, destName, num, pct, placeLa
 import { LineChart } from "../LineChart";
 import { filterHref, PeriodFilter } from "../PeriodFilter";
 import { SiteErrorsCard } from "./SiteErrorsCard";
+import { Summary } from "./Summary";
 
 export const dynamic = "force-dynamic";
 
@@ -53,22 +55,6 @@ function KpiTile({ k, against }: { k: Kpi; against: string }) {
       <strong>{k.decimal ? dec(k.d.now) : num(k.d.now)}</strong>
       <DeltaLine d={k.d} against={against} neutral={k.key === "porPessoa"} />
       {k.note && <span className="adm-meta">{k.note}</span>}
-    </div>
-  );
-}
-
-function Goal({ label, value, goal, n, help }: { label: string; value: number | null; goal: number; n: number; help: string }) {
-  const small = n < SMALL_N;
-  const ok = value !== null && value >= goal;
-  return (
-    <div className="adm-goal" data-tone={small || value === null ? "cinza" : ok ? "verde" : "vermelho"}>
-      <span className="adm-goal-label">{label}</span>
-      <strong>{pct(value)}</strong>
-      <span className="adm-goal-verdict">
-        <Icon name={small || value === null ? "hourglass" : ok ? "check" : "x"} size={14} /> {small || value === null ? `Amostra pequena (${n})` : ok ? "Meta atingida" : "Abaixo da meta"}
-      </span>
-      <span className="adm-meta">meta {pct(goal)}</span>
-      <span className="adm-meta">{help}</span>
     </div>
   );
 }
@@ -298,13 +284,15 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   }
   const period = parsePeriod(q, now);
   const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
-  const [o, places, guides, steps, bookings, tickets, errors] = await Promise.all([
+  const [o, places, guides, steps, bookings, tickets, use, swapped, errors] = await Promise.all([
     overview(env.DB, now, period, { ...(destino ? { destino } : {}), destName }),
     topPlaces(env.DB, period, destino ? { destino } : {}),
     guideStats(env.DB, period, destino ? { destino } : {}),
     stepFunnel(env.DB, period),
     bookingClicks(env.DB, period, destino ? { destino } : {}),
     ticketClicks(env.DB, period),
+    usage(env.DB, period, destino ? { destino } : {}),
+    swappedCount(env.DB, { from: period.from, to: period.to, ...(destino ? { destino } : {}) }),
     siteErrors(env.DB, period.from, period.to),
   ]);
   const params = { ...periodParams(period), destino };
@@ -324,10 +312,11 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   return (
     <>
       <AdminHeader current="metricas" />
-      <main className="adm-main adm-main-wide">
-        <h1 className="adm-h1">
-          <Icon name="chart" size={24} /> Métricas
-        </h1>
+      <main className="adm-main adm-main-wide adm-jn">
+        <div className="adm-jn-head">
+          <h1 className="adm-h1">Métricas</h1>
+          <PeriodFilter base="/admin/metricas" period={period} params={params} destino={destino} />
+        </div>
         <AutoRefresh live={isLive(period)} />
         {stale && (
           <p className="adm-msg" data-k="erro" role="alert">
@@ -335,13 +324,20 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
           </p>
         )}
 
+        <Summary usage={use} totals={t} swapped={swapped.pessoas} rating={o.rating} bookings={bookings} tickets={tickets} byDestino={o.byDestino} period={period} destino={destino} />
+
+        {/* Errors with something to act on never hide behind "Ver mais". */}
+        {!!errors?.total && <SiteErrorsCard data={errors} period={periodLabel(period)} />}
+
+        <details className="adm-mt-more">
+          <summary>
+            Ver mais: horários, guias, lugares e velocidade <Icon name="chevronDown" size={18} />
+          </summary>
         <p className="adm-verdict">
           Hoje até agora: <strong>{num(o.now.roteiros)}</strong> roteiros de <strong>{num(o.now.pessoas)}</strong> pessoas{" "}
           <span className="adm-meta">(ontem até esta hora: {num(o.now.yesterdaySameHour)} roteiros)</span> · <strong>{num(o.now.kept)}</strong> PDF ou compart. · {num(o.now.acessos)} acessos ·{" "}
           {num(o.now.inicio)} inícios
         </p>
-
-        <PeriodFilter base="/admin/metricas" period={period} params={params} destino={destino} />
 
         <section className="adm-card">
           <H2 icon="route">
@@ -434,46 +430,6 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
               {num(t.voltaram)} de {num(t.pessoas)} pessoas montaram roteiros em mais de um dia do período.
             </p>
           )}
-        </section>
-
-        <section className="adm-card">
-          <H2 icon="target">
-            Metas da fase 1<span className="adm-h2-note">{periodLabel(period)}</span>
-          </H2>
-          <div className="adm-goals">
-            <Goal
-              label={f.starters ? "Chegam ao roteiro (por pessoa)" : "Chegam ao roteiro (por formulário)"}
-              value={f.starters ? rate(f.reached, f.starters) : rate(f.form, f.inicio)}
-              goal={GOALS.reach}
-              n={f.starters || f.inicio}
-              help={
-                f.starters
-                  ? `${num(f.reached)} de ${num(f.starters)} pessoas que abriram o formulário montaram um roteiro; por formulário: ${pct(rate(f.form, f.inicio))} (${num(f.form)} de ${num(f.inicio)}). Por pessoa desde 23/12/2026`
-                  : `${num(f.form)} de ${num(f.inicio)} formulários abertos chegaram ao roteiro (por pessoa a partir de 23/12/2026)`
-              }
-            />
-            <Goal
-              label="Baixam ou compartilham (por pessoa)"
-              value={rate(f.keptPessoas, f.pessoas)}
-              goal={GOALS.keep}
-              n={f.pessoas}
-              help={`${num(f.keptPessoas)} de ${num(f.pessoas)} pessoas; por roteiro: ${pct(rate(f.kept, f.roteiros))} (${num(f.kept)} de ${num(f.roteiros)})`}
-            />
-            <div className="adm-goal" data-tone={o.rating.n < SMALL_N || o.rating.avg === null ? "cinza" : o.rating.avg >= 4.5 ? "verde" : "vermelho"}>
-              <span className="adm-goal-label">
-                <Icon name="star" size={16} /> Nota média
-              </span>
-              <strong>{o.rating.avg === null ? "–" : o.rating.avg.toFixed(1).replace(".", ",")}</strong>
-              <span className="adm-goal-verdict">
-                <Icon name={o.rating.n < SMALL_N || o.rating.avg === null ? "hourglass" : o.rating.avg >= 4.5 ? "check" : "x"} size={14} />{" "}
-                {o.rating.n < SMALL_N || o.rating.avg === null ? `Amostra pequena (${o.rating.n})` : o.rating.avg >= 4.5 ? "Meta atingida" : "Abaixo da meta"}
-              </span>
-              <span className="adm-meta">meta 4,5 · {o.rating.n} avaliações</span>
-              <a className="adm-meta" href="/admin/interacoes#avaliacoes">
-                Ver avaliações
-              </a>
-            </div>
-          </div>
         </section>
 
         <StepFunnel rows={steps} label={periodLabel(period)} filtered={!!destino} />
@@ -740,13 +696,14 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
           </ul>
         </section>
 
-        <SiteErrorsCard data={errors} period={periodLabel(period)} />
+        {!errors?.total && <SiteErrorsCard data={errors} period={periodLabel(period)} />}
 
         <p className="adm-meta adm-pad">
           Período em dias de Brasília ({dayWithWeekday(period.from)} a {dayWithWeekday(period.to)}), comparado com {against}. Roteiros, pessoas, PDF e compartilhamento vêm de cada roteiro; inícios,
           acessos e curtidas são contadores diários (sem dado pessoal). &ldquo;Salvaram&rdquo; conta o clique em salvar. Roteiros individuais desde{" "}
-          {o.sinceTrips ? dayLabel(brHour(o.sinceTrips).day) : "o próximo roteiro"}, guardados por 90 dias.
+          {o.sinceTrips ? dayLabel(brHour(o.sinceTrips).day) : "o próximo roteiro"}, guardados por 12 meses.
         </p>
+        </details>
       </main>
     </>
   );

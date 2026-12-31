@@ -71,10 +71,12 @@ Feito em 16/12/2026 (desenho pré-aprovado pelo tech lead). Ainda local: a migra
 ## 5. Jornada por pessoa (`/api/jornada`, 24/12/2026)
 
 - **Pedido do tech lead:** ver no `/admin/jornada` o passo a passo de cada pessoa (respostas, toques, dias vistos, PDF, mapa, trocas "X por Y", roteiro inicial e final).
-- **Tabela `journey_events`** (migração 0024): código do aparelho (30 dias), aba, id do evento, roteiro, hora, tipo (`pagina`, `clique`, `dia`, `troca`, `edicao`, `roteiro`, `marco`), página, detalhe, a query da URL e, no `roteiro`, os dias com os nomes dos lugares. Apagada em **30 dias** (`JOURNEY_PRUNE`, 2% dos envios).
+- **Tabela `journey_events`** (migração 0024): código do aparelho (30 dias), aba, id do evento, roteiro, hora, tipo (`pagina`, `clique`, `dia`, `troca`, `edicao`, `roteiro`, `marco` e, desde 31/12/2026, `leu`, `fim` e `ingresso`), página, detalhe, a query da URL e, no `roteiro`, os dias com os nomes dos lugares. Apagada em **12 meses** (31/12/2026, decisão do tech lead; antes, 30 dias; `JOURNEY_PRUNE`, 2% dos envios).
 - **Nunca:** `gest` (tirado no navegador e de novo no servidor), texto digitado (o clique guarda só o rótulo visível de botão, link ou summary; campo de texto nunca), IP, user-agent. `?interno=1` e `via=negocio` não gravam.
 - **Envio:** fila no navegador espelhada no `sessionStorage`, um beacon a cada 8 s e ao esconder a página. Na saída o lote também fica na aba e a página seguinte reenvia; o índice único `(tab, eid)` ignora a cópia. Teto de 400 eventos por aba e 60 por beacon.
-- **Admin:** lista de pessoas (só quem chegou ao roteiro, ou todas) e, por pessoa, respostas, roteiro inicial e final (com link para abrir de novo), trocas e as sessões (pausa de 30 min) linha a linha.
+- **Leitura do roteiro** (`_ui/day-read.ts`, 31/12/2026): `dia` quando o dia cruza o meio da tela; `leu` quando o fim do dia fica 1 s visível e já se passaram 3 s desde que o dia apareceu; `fim` com 1 s no fim da página; `ingresso` com o nome da atração no toque do botão. Cada um uma vez por roteiro.
+- **Origem** (`withChannel` em `_ui/journey.ts`, 31/12/2026): a query gravada leva o `via` da aba (instagram, google...), só o nome do canal. Serve para saber de onde veio quem não chegou ao roteiro.
+- **Admin:** a tela está em [desenho-painel-admin.md](desenho-painel-admin.md), "Tela de Jornadas refeita".
 
 ## 6. Erros no navegador (`/api/erro`, 31/12/2026)
 
