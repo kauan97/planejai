@@ -14,5 +14,8 @@ export default defineConfig({
     testTimeout: 30_000,
     exclude: ["node_modules/**", ".next/**", ".open-next/**"],
     setupFiles: ["./src/test/setup.ts"],
+    // At most 4 workers (tech lead, 31/12/2026): the full run took every core and slowed reel renders on this PC.
+    // CI sets VITEST_MAX_WORKERS to use the whole runner.
+    maxWorkers: Number(process.env.VITEST_MAX_WORKERS ?? 4),
   },
 });
