@@ -26,7 +26,8 @@ describe("/i/<sight>", () => {
   it("sends to the seller with our agency, uncached and unindexed, and counts by source", async () => {
     const r = await open("fg-big-wheel?de=story");
     expect(r.status).toBe(302);
-    expect(new URL(r.headers.get("location")!).searchParams.get("bookingAgency")).toBe("8017");
+    const to = new URL(r.headers.get("location")!).searchParams;
+    expect([to.get("bookingAgency"), to.get("cupom")]).toEqual(["8017", "ROTEIROSC"]);
     expect(r.headers.get("x-robots-tag")).toContain("noindex");
     expect(r.headers.get("cache-control")).toBe("no-store");
     await open("fg-big-wheel?de=story");

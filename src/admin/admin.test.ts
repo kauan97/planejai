@@ -341,7 +341,9 @@ const act = (over: Partial<Activity>): Activity => ({
 describe("status and publish estimate", () => {
   it("runs the estimate on the publisher's cron minutes", () => {
     const yml = readFileSync(".github/workflows/publicar-social.yml", "utf8");
-    expect(yml).toContain(`cron: "${PUBLISH_CRON_MINUTES.join(",")} * * * *"`);
+    // Two windows since 30/12/2026 ("45 14,20", "*/15 15,21"): together they run on every minute of the estimate, and no other.
+    const minutes = [...yml.matchAll(/- cron: "(\S+) /g)].flatMap(([, m]) => (m!.startsWith("*/") ? [0, 15, 30, 45].filter((x) => x % Number(m!.slice(2)) === 0) : m!.split(",").map(Number)));
+    expect([...new Set(minutes)].sort((x, y) => x - y)).toEqual([...PUBLISH_CRON_MINUTES]);
   });
 
   it("is the first quarter hour at or after the scheduled time, or now when it has passed", () => {

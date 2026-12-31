@@ -26,8 +26,8 @@ export type ProgramId =
   | "melhor-seguro";
 
 export type Affiliate = {
-  /** How the plain URL becomes our tracked link; null = no tracked link for that page (keep it plain). */
-  wrap: (url: string) => string | null;
+  /** How the plain URL becomes our tracked link; null = no tracked link for that page (keep it plain). `coupon`: a valid code the seller applies from the link. */
+  wrap: (url: string, coupon?: string | null) => string | null;
 };
 
 /** Travelpayouts account (marker shown in the dashboard as "ID"). */
@@ -62,14 +62,15 @@ const awin = (mid: number) => (url: string) =>
  * Parksnet (BC, Penha, Pomerode), Creators plan, approved 28/12/2026. We link through their
  * redirector with our code, `link.parksnet.com.br/roteirosc/<page>`, which lands on the page with `bookingAgency=<id>`;
  * the parameter goes along too, so either one alone still credits us (every sight checked 28/12/2026). The data keeps
- * the page's own URL. Do not add their `cupom` parameter: it is dropped, the person types the code.
+ * the page's own URL. `cupom=<code>` survives the redirect and the page applies the discount by itself (checked
+ * 31/12/2026; on 28/12 it was dropped), so the copy button stays on screen as the fallback.
  */
 export const PARKSNET_CODE = "roteirosc";
 export const PARKSNET_AGENCY = "8017";
-function parksnet(url: string): string | null {
+function parksnet(url: string, coupon?: string | null): string | null {
   const u = new URL(url);
   if (u.protocol !== "https:" || u.hostname !== "parksnet.com.br") return null;
-  return `https://link.parksnet.com.br/${PARKSNET_CODE}${u.pathname}?bookingAgency=${PARKSNET_AGENCY}`;
+  return `https://link.parksnet.com.br/${PARKSNET_CODE}${u.pathname}?bookingAgency=${PARKSNET_AGENCY}${coupon ? `&cupom=${encodeURIComponent(coupon)}` : ""}`;
 }
 
 /**

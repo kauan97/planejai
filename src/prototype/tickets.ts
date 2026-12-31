@@ -26,13 +26,15 @@ export function ticketOffer(sellers: readonly TicketSeller[], today = ticketDay(
   for (const s of sellers) {
     if (!s.checkedAt) continue;
     const until = addDays(s.checkedAt, TICKET_MAX_AGE_DAYS);
-    const url = until >= today ? (AFFILIATES[s.seller]?.wrap(s.url) ?? null) : null;
-    if (!url) continue;
+    if (until < today) continue;
     const c = s.coupon;
     const fresh = c ? addDays(c.testedAt, TICKET_MAX_AGE_DAYS) : null;
     const couponUntil = c && fresh ? (c.validUntil && c.validUntil < fresh ? c.validUntil : fresh) : null;
     const valid = couponUntil !== null && couponUntil >= today;
-    return { seller: s.seller, label: SELLER_LABEL[s.seller], url, coupon: valid ? c!.code : null, couponUntil: valid ? couponUntil : null, until };
+    const coupon = valid ? c!.code : null;
+    const url = AFFILIATES[s.seller]?.wrap(s.url, coupon) ?? null;
+    if (!url) continue;
+    return { seller: s.seller, label: SELLER_LABEL[s.seller], url, coupon, couponUntil: valid ? couponUntil : null, until };
   }
   return null;
 }

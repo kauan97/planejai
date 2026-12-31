@@ -33,7 +33,7 @@ export function TicketButton({ place, name, offer, short = false }: { place: str
         <span className={s.srOnly}> de {name}, parceiro do Roteiro SC, abre em nova aba</span>
       </a>
       <p className={s.ticketNote} data-nosnippet="">
-        {short ? `${offer.label} · link de parceiro` : <>{coupon && "Copie o cupom e cole no carrinho. "}Link de parceiro, que ajuda a manter o Roteiro SC grátis.</>}
+        {short ? `${offer.label} · link de parceiro` : <>{coupon && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}Link de parceiro, que ajuda a manter o Roteiro SC grátis.</>}
       </p>
     </div>
   );
@@ -61,7 +61,7 @@ export function TicketList({ tickets }: { tickets: { place: string; name: string
         </a>
       ))}
       <p className={s.ticketNote} data-nosnippet="">
-        Pela {[...new Set(valid.map((t) => t.offer.label))].join(" e ")}. {coupon && "Copie o cupom e cole no carrinho. "}★ Link de parceiro, que ajuda a manter o Roteiro SC grátis.
+        Pela {[...new Set(valid.map((t) => t.offer.label))].join(" e ")}. {coupon && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}★ Link de parceiro, que ajuda a manter o Roteiro SC grátis.
       </p>
     </div>
   );

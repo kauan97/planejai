@@ -21,8 +21,8 @@ describe("ticket offers", () => {
   });
   it("the coupon leaves by its own validity or 30 days after the test, the ticket stays", () => {
     const c = { code: "ROTEIROSC", testedAt: "2026-12-01", validUntil: "2026-12-15" };
-    expect(ticketOffer([seller({ coupon: c })], "2026-12-15")).toMatchObject({ coupon: "ROTEIROSC", couponUntil: "2026-12-15" });
-    expect(ticketOffer([seller({ coupon: c })], "2026-12-16")).toMatchObject({ coupon: null, couponUntil: null });
+    expect(ticketOffer([seller({ coupon: c })], "2026-12-15")).toMatchObject({ coupon: "ROTEIROSC", couponUntil: "2026-12-15", url: expect.stringMatching(/\?bookingAgency=8017&cupom=ROTEIROSC$/) });
+    expect(ticketOffer([seller({ coupon: c })], "2026-12-16")).toMatchObject({ coupon: null, couponUntil: null, url: expect.stringMatching(/\?bookingAgency=8017$/) });
     const open = seller({ checkedAt: "2026-12-20", coupon: { ...c, validUntil: null } });
     expect(ticketOffer([open], "2027-01-01")!.coupon).toBeNull();
   });
@@ -51,9 +51,9 @@ describe("the ticketed sights", () => {
     ]);
     expect(validTickets("2027-06-01")).toEqual([]);
   });
-  it("every link is ours: our prefix and our agency (tech lead, 29/12/2026)", () => {
+  it("every link is ours, with the coupon applied: our prefix, our agency, our code (tech lead, 29 and 31/12/2026)", () => {
     const all = validTickets("2026-12-29");
-    for (const t of all) expect(t.offer.url).toMatch(/^https:\/\/link\.parksnet\.com\.br\/roteirosc\/santa-catarina\/[a-z0-9-]+\?bookingAgency=8017$/);
+    for (const t of all) expect(t.offer.url).toMatch(/^https:\/\/link\.parksnet\.com\.br\/roteirosc\/santa-catarina\/[a-z0-9-]+\?bookingAgency=8017&cupom=ROTEIROSC$/);
     expect(new Set(all.map((t) => t.offer.url)).size).toBe(all.length);
   });
   it("every sight has a card image on disk", () => {

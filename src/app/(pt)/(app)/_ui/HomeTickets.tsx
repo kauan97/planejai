@@ -79,7 +79,7 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
         </div>
       )}
       <p className={`${s.small} ${s.muted}`}>
-        {shared && "Copie o cupom e cole no carrinho. "}
+        {shared && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}
         {seller && `Venda pela ${seller}. `}★ Links de parceiro, que ajudam a manter o Roteiro SC grátis.
       </p>
       {valid.length > 1 && (

@@ -457,7 +457,7 @@ function Block({ id, block, destino, city, first, trip, cover, tickets, ticketNo
       {block.intro && <Markdown md={block.intro} />}
       {tickets && ticketNotice && (
         <p className={`${s.small} ${s.muted}`} data-nosnippet="">
-          ★ Os botões de ingresso são links de parceiro, que ajudam a manter o Roteiro SC grátis. O cupom é digitado no carrinho.
+          ★ Os botões de ingresso são links de parceiro, que ajudam a manter o Roteiro SC grátis. O cupom já vai no link; se o desconto não aparecer, cole no carrinho.
         </p>
       )}
       <ul className={s.contentPlaces}>

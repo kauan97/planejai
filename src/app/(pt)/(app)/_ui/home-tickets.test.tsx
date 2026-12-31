@@ -19,7 +19,7 @@ describe("tickets on the home", () => {
     const links = out.match(/<a [^>]+>/g)!;
     expect(links).toHaveLength(real.length);
     for (const a of links) {
-      expect(a).toMatch(/link\.parksnet\.com\.br\/roteirosc\/[^"]+bookingAgency=8017/);
+      expect(a).toMatch(/link\.parksnet\.com\.br\/roteirosc\/[^"]+bookingAgency=8017&amp;cupom=ROTEIROSC"/);
       expect(a).toContain('rel="sponsored nofollow noopener"');
     }
     expect(out).toContain("★ Links de parceiro");
@@ -31,7 +31,7 @@ describe("tickets on the home", () => {
     expect(html([offer(), offer()]).match(/ROTEIROSC/g)).toHaveLength(1);
     const mixed = html([offer(), offer({ coupon: null, couponUntil: null })]);
     expect(mixed).toContain("cupom ROTEIROSC");
-    expect(mixed).not.toContain("Copie o cupom");
+    expect(mixed).not.toContain("O cupom já vai no link");
   });
   it("one tab per city, the first selected, its panel the only one open, the coupon outside the panels", () => {
     const out = renderToStaticMarkup(<HomeTickets cities={["Balneário Camboriú", "Pomerode"].map((city) => ({ city, tickets: [{ id: city, name: city, offer: offer(), image: "/x.webp" }] }))} />);
