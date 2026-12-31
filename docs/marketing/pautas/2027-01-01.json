@@ -1,0 +1,87 @@
+{
+  "dia": "2027-01-01",
+  "geradaEm": "2026-12-31T09:30:00-03:00",
+  "candidatas": [
+    {
+      "id": "beto-carrero-sem-fila",
+      "tema": "Beto Carrero no verão com menos fila: o dia, a hora e a fila virtual grátis",
+      "gancho": "Até duas horas de fila no Beto Carrero? Dá pra pegar bem menos.",
+      "porQueAgora": "Tema 19 aprovado; anunciado no cartão final do reel 32 (Amanhã: Beto Carrero com menos fila). Janeiro é alta temporada. Formato ilustrado (alternância com o mapa 3D do 32). Manda para: quem vai ao Beto Carrero comigo, porque a fila virtual grátis abre 5 dias antes e as vagas acabam.",
+      "fatos": [
+        {
+          "texto": "Fila virtual grátis no app BCW+: cadastra o ingresso e agenda até 3 atrações; abre 5 dias antes, vagas limitadas.",
+          "fonte": {
+            "label": "Melhores Destinos: fila virtual",
+            "url": "https://guia.melhoresdestinos.com.br/fila-virtual-beto-carrero.html",
+            "date": "2026-12-31"
+          }
+        },
+        {
+          "texto": "Firewhip e Big Drop exigem 1,30 m.",
+          "fonte": {
+            "label": "Beto Carrero World (site oficial): Firewhip",
+            "url": "https://www.betocarrero.com.br/atracoes/firewhip",
+            "date": "2026-12-31"
+          }
+        },
+        {
+          "texto": "Verão: das 10h às 21h, segundo a empresa.",
+          "fonte": {
+            "label": "A Tarde, 14/12/2026",
+            "url": "https://atarde.com.br/turismo/parque-mais-visitado-do-brasil-tera-11-horas-de-funcionamento-no-verao-1412576",
+            "date": "2026-12-31"
+          }
+        },
+        {
+          "texto": "Sexta a domingo são os dias mais cheios; a Aventura Radical é a área mais disputada.",
+          "fonte": {
+            "label": "Melhores Destinos: quando ir",
+            "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+            "date": "2026-12-31"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/beto-carrero",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 4,
+        "variedade": 4,
+        "imagem": 4
+      }
+    },
+    {
+      "id": "ilha-de-porto-belo-travessia",
+      "tema": "Ilha de Porto Belo: 10 minutos de barco, trilha e praia num dia",
+      "gancho": "Uma ilha inteira a 10 minutos de barco.",
+      "porQueAgora": "Tema 12 aprovado. Fica como reserva do reel de 02/01, no formato mapa 3D (a travessia no mapa).",
+      "fatos": [
+        {
+          "texto": "Travessia de cerca de 10 minutos a partir do píer de Porto Belo; trilha circular de 1,3 km, cerca de 1 h.",
+          "fonte": {
+            "label": "NSC Total: a ilha de Porto Belo (25/02/2024)",
+            "url": "https://www.nsctotal.com.br/cotidiano/como-um-local-para-caca-de-baleias-se-transformou-na-ilha-paradisiaca-do-litoral-de-sc",
+            "date": "2026-12-31"
+          }
+        }
+      ],
+      "guia": "/destinos/bombinhas/o-que-fazer",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 4,
+        "gancho": 4,
+        "variedade": 4,
+        "imagem": 3
+      },
+      "descartada": "Reserva de 02/01: o 32 já prometeu o Beto Carrero para 01/01. Preços e horários da travessia divergem entre as fontes: o reel não cita valores."
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2027-01-01T11:45:00-03:00",
+      "candidata": "beto-carrero-sem-fila",
+      "post": "video-33-beto-carrero-fila"
+    }
+  ],
+  "reserva": "ilha-de-porto-belo-travessia"
+}

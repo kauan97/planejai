@@ -70,6 +70,17 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 31/12/2026: automações enxutas, publicidade discreta e reel 33
+
+- **Comentários em post de outro perfil encerrados** (tech lead: "não ficou bom"). `parseInbox` do vigia só conta respostas nos nossos posts; o radar é disparado só às 14h (mais a rodada das ~7h do workflow).
+- **Um horário de reel no vigia:** `REEL_HOURS = [11.75]`. Post a mais de 3 h do horário não ocupa a vaga, então um carrossel às 17h45 não esconde o reel das 11h45.
+- **Publicação de reserva desligada no vigia:** quem dispara é o Worker `roteirosc-cron`. `WATCH_PUBLISH=1` religa a reserva.
+- **Publicidade uma vez só** (tech lead: a palavra em tudo afasta o público). `ticket-gate.ts` aceita "#publi", "publicidade" ou "parceria" uma vez na legenda e não pede mais a palavra no 1º comentário; no vídeo vai uma etiqueta pequena "parceria" na cena do cupom.
+- **Checklist diário** (`.claude/hooks/daily-reminder.sh`) atualizado: só respostas no radar; reel do dia nos modelos 32 e 30.
+- **Teste do cron do publicador** (`admin.test.ts`) passou a conferir os crons do Worker (`workers/cron/wrangler.jsonc`). Ele falhava na main desde a troca do agendador e travaria o deploy diário dos guias.
+- **Reel 33, Beto Carrero com menos fila** (01/01, 11h45, ilustrado): é a fase de roteiro, com voz grátis, 47,7 s. Tem a fila virtual grátis no app do parque, a altura mínima de 1,30 m e o cupom ROTEIROSC dentro do recorte do site. Ficou em aberto se o ingresso comprado na Parksnet entra no app do parque, e a legenda pede para conferir. Na primeira captura o motor pôs o Beto Carrero num sábado; com `inicio` numa terça, caiu numa quinta.
+- **Sincronização da árvore compartilhada:** o trabalho sem commit de outras sessões foi mesclado em três vias sobre a main. Cópias velhas ficaram com a versão da main; `cli.ts`, `journey.mjs`, `PersonalizeTip.tsx` e `desenho-preco-restaurantes.md` também ficaram com a versão da main.
+
 ### 30/12/2026: agendador no Cloudflare para o publicador
 
 - **O que aconteceu:**

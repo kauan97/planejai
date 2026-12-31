@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-ignore plain .mjs script, run by node without a build
-import { finalsDue, isOpen, mayWake, missingSlots, nextDay, nextWait, parseTasks, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
+import { finalsDue, isOpen, mayWake, missingSlots, nextDay, nextWait, parseTasks, parseInbox, parseRequests, radarSlot, requestLines, themesToSuggest, weeklyUsage } from "../../scripts/automation-watch.mjs";
 
 const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m);
 
@@ -10,15 +10,15 @@ describe("automation-watch", () => {
     expect(weeklyUsage("outra coisa")).toBeNull();
   });
 
-  it("asks for the reels of tomorrow only for the 12h and 18h slots still empty", () => {
+  it("asks for tomorrow's reel only for the 11h45 slot, and an evening post does not fill it", () => {
     expect(nextDay(new Date(2026, 11, 31, 9))).toBe("2027-01-01");
-    const posts = [
-      { status: "aprovado", publishAt: "2026-12-25T12:30:00-03:00" },
-      { status: "erro", publishAt: "2026-12-25T18:00:00-03:00" },
-      { status: "pendente", publishAt: "2026-12-26T18:00:00-03:00" },
+    expect(missingSlots([{ status: "aprovado", publishAt: "2026-12-25T12:30:00-03:00" }], "2026-12-25")).toEqual([]);
+    const evening = [
+      { status: "pendente", publishAt: "2026-12-25T17:45:00-03:00" },
+      { status: "erro", publishAt: "2026-12-25T11:45:00-03:00" },
+      { status: "pendente", publishAt: "2026-12-26T11:45:00-03:00" },
     ];
-    expect(missingSlots(posts, "2026-12-25")).toEqual(["2026-12-25T18:00:00-03:00"]);
-    expect(missingSlots([...posts, { status: "pendente", publishAt: "2026-12-25T21:00:00Z" }], "2026-12-25")).toEqual([]);
+    expect(missingSlots(evening, "2026-12-25")).toEqual(["2026-12-25T11:45:00-03:00"]);
   });
 
   it("wakes for the final version once per approved script", () => {
@@ -57,9 +57,8 @@ describe("automation-watch", () => {
   });
 
   it("gives the latest radar slot of the day", () => {
-    expect(radarSlot(at(8))).toBeNull();
-    expect(radarSlot(at(13, 59))).toBe("2026-12-20 9");
-    expect(radarSlot(at(21))).toBe("2026-12-20 20");
+    expect(radarSlot(at(13, 59))).toBeNull();
+    expect(radarSlot(at(21))).toBe("2026-12-20 14");
   });
 
   it("splits requests, keeping multi-line bodies together", () => {
@@ -71,6 +70,35 @@ describe("automation-watch", () => {
 
   it("reads the inbox ids before the summary line", () => {
     const json = JSON.stringify({ respostas: [{ comment_id: "1", text: "a } b" }], comentarios: [{ media_id: "2" }] }, null, 2);
-    expect(parseInbox(`${json}\n\nPara responder: 1. Para comentar: 1.`)).toEqual(["resposta:1", "comentario:2"]);
+    expect(parseInbox(`${json}\n\nPara responder: 1. Para comentar: 1.`)).toEqual(["resposta:1"]);
+  });
+});
+
+describe("requestLines", () => {
+  const req = (post: string) => ({ post, text: `${post} (revisão 1) · Vídeo · 2026-12-26T18:29\n  ajuste` });
+
+  it("wakes for a request on a recently touched post, with a note instead of a hold", () => {
+    const lines = requestLines([req("video-23"), req("video-24")], (post: string) => post === "video-23");
+    expect(lines[0]).toBe("## PAINEL: pedidos novos");
+    expect(lines).toHaveLength(3);
+    expect(lines[1]).toContain("confira se outra sessão");
+    expect(lines[2]).not.toContain("confira");
+  });
+
+  it("says nothing without new requests", () => {
+    expect(requestLines([], () => true)).toEqual([]);
+  });
+});
+
+describe("themesToSuggest", () => {
+  it("keeps 12 suggestions waiting for approval, refilling at 8 or fewer", () => {
+    expect(themesToSuggest({ aprovados: 4, sugeridos: 0 })).toBe(12);
+    expect(themesToSuggest({ aprovados: 0, sugeridos: 8 })).toBe(4);
+    expect(themesToSuggest({ aprovados: 20, sugeridos: 3 })).toBe(9);
+  });
+
+  it("asks for nothing above 8 waiting; approved themes do not count", () => {
+    expect(themesToSuggest({ aprovados: 0, sugeridos: 9 })).toBe(0);
+    expect(themesToSuggest({ aprovados: 12, sugeridos: 12 })).toBe(0);
   });
 });

@@ -3,6 +3,7 @@
  *
  * npm run -s temas -- push <arquivo.json>   → new suggestions (ThemeFileSchema); a slug already on record is skipped
  * npm run -s temas -- aprovados             → approved themes not used yet, as JSON (the 9h automation)
+ * npm run -s temas -- estoque               → {"aprovados": N, "sugeridos": N}, for the watcher (keep 12, refill at 8)
  * npm run -s temas -- conhecidos            → every slug and theme on record, so suggestions do not repeat
  * npm run -s temas -- usar <id> <post>      → the theme became that post
  *
@@ -11,7 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { APPROVED_SQL, KNOWN_SQL, pruneThemesSql, suggestionsSql, ThemeFileSchema, useThemeSql } from "./reel-themes";
+import { APPROVED_SQL, KNOWN_SQL, STOCK_SQL, pruneThemesSql, suggestionsSql, ThemeFileSchema, useThemeSql } from "./reel-themes";
 
 const where = process.argv.includes("--local") ? "--local" : "--remote";
 
@@ -43,6 +44,11 @@ function main(): number {
     case "aprovados":
       console.log(JSON.stringify(d1<Record<string, unknown>>(APPROVED_SQL), null, 2));
       return 0;
+    case "estoque": {
+      const r = d1<{ aprovados: number | null; sugeridos: number | null }>(STOCK_SQL)[0];
+      console.log(JSON.stringify({ aprovados: r?.aprovados ?? 0, sugeridos: r?.sugeridos ?? 0 }));
+      return 0;
+    }
     case "conhecidos":
       console.log(JSON.stringify(d1<Record<string, unknown>>(KNOWN_SQL)));
       return 0;
@@ -54,7 +60,7 @@ function main(): number {
       return 0;
     }
     default:
-      throw new Error("uso: temas push <arquivo.json> | aprovados | conhecidos | usar <id> <post>");
+      throw new Error("uso: temas push <arquivo.json> | aprovados | estoque | conhecidos | usar <id> <post>");
   }
 }
 

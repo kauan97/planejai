@@ -81,6 +81,8 @@ export const pruneThemesSql = (now: Date) =>
   `DELETE FROM reel_themes WHERE status IN ('recusado', 'usado') AND COALESCE(used_at, decided_at, created_at) < ${sql(new Date(now.getTime() - THEME_KEEP_DAYS * 86_400_000).toISOString())};`;
 
 export const APPROVED_SQL = "SELECT * FROM reel_themes WHERE status = 'aprovado' ORDER BY decided_at, id";
+/** The stock the 9h reels draw from: approved and not used yet, plus suggestions still waiting for the tech lead. */
+export const STOCK_SQL = "SELECT SUM(status = 'aprovado') AS aprovados, SUM(status = 'sugerido') AS sugeridos FROM reel_themes";
 /** Every slug and theme on record, so the next suggestions do not repeat one. */
 export const KNOWN_SQL = "SELECT slug, tema, status FROM reel_themes ORDER BY id";
 

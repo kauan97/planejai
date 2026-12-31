@@ -11,7 +11,21 @@ Diário de leitura dos números (`/admin/reels`, tabela `ig_media_daily` no D1).
   - O 1º quadro já mostra o problema em imagem (o mapa vermelho, a fila), e não um título.
   - O que mais rendeu, o reel 06, teve 18 s de tempo médio e 41% de pulo.
 
+- **Tema traz alcance; animação rica traz retenção (30/12/2026, leitura do tech lead).** O 06 (TPA, polêmico) viralizou com visual simples; o especial de BC, todo ilustrado, teve o menor pulo (30,8%) mas só 1.461 de alcance. Lista de "praia certa" sobre foto (13, 15) não engaja: formato aposentado. Pauta passa primeiro pelo filtro dor, polêmica ou utilidade na hora; depois, kit ilustrado ([modelo-reel-animado.md](../modelo-reel-animado.md)).
+
 ## Leituras
+
+### 30/12/2026, 18h10: reel 30 (BR-101 no Ano Novo, ilustrado) com ~6h40 no ar
+
+- **Números (D1, foto das 18h10):** 10.726 visualizações, alcance de 8.877, 138 curtidas, 130 compartilhamentos (1,2% das visualizações), 30 salvos, tempo médio de 16,0 s e 45,2% pulando no início. Para comparar: o reel 29 (réveillon em BC e vizinhos), com 21 h no ar, tinha 8.662 de alcance, 218 compartilhamentos, 14,0 s e 47,5%.
+- **Leitura:** a impressão de "pouco alcance" veio de uma leitura cedo demais. Em menos de 7 h, o 30 já tem o maior alcance dos 8 últimos reels e é o primeiro ilustrado a passar da meta de 15 s. Compartilhar acima de 1% confirma a regra da dor local e concreta: horário de estrada na véspera de feriado.
+- **Lição:** só leia o alcance de um reel depois de pelo menos 6 h no ar, e compare com a foto de ~1 dia (`/admin/reels`). O ilustrado com tema quente (o 30) somou alcance e retenção, que o especial de BC não tinha conseguido juntar: o tema decide o alcance, o formato rico segura a pessoa. Reforça a alternância de 30/12 ([padrao-reels.md](padrao-reels.md)).
+- **Reel 31 (balneabilidade, 17h45):** saiu nas 4 redes. Com 25 min no ar, tinha 82 visualizações e 22,6 s de tempo médio; a leitura fica para amanhã.
+
+### 29/12/2026, 14h30: especial de BC (com cupom), e o anúncio dele
+
+- **Orgânico:** alcance de 1.461, tempo médio de 14,0 s, 13 compartilhamentos (0,9%) e 30,8% pulando no início, o menor até agora. O gancho segurou; faltou 1 s para a meta de 15 s.
+- **Anúncio para visitas ao site (cancelado no dia):** R$ 18,71, alcance de 4.578, 240 visitas, 3 seguidores, 6 compartilhamentos, 0 venda. **Aprendizado:** com objetivo de visita ao site, não veio seguidor nem comprador. Quem quer seguidor anuncia para o perfil; ingresso só volta a ter anúncio depois de provar venda no orgânico ([CONTEXTO](../CONTEXTO.md), 29/12/2026 (2)).
 
 ### 24/12/2026, 15h53: reel 16 (fila na SC-401) com 3h30 no ar
 

@@ -1,6 +1,6 @@
 # Reels automáticos em 2 fases (24/12/2026)
 
-Aprovado pelo tech lead em 24/12/2026. Todo dia às 9h, a sessão de automações levanta as pautas e produz os 2 reels do **dia seguinte** (12h e 18h, todos os dias), com a voz grátis. O tech lead aprova o roteiro e as imagens no `/admin`, e só então o Claude grava a voz do Gemini. A versão final já entra aprovada na fila.
+Aprovado pelo tech lead em 24/12/2026. Todo dia às 9h, a sessão de automações levanta as pautas e produz o reel do **dia seguinte** (11h45, todos os dias; desde 30/12/2026 as 17h45 ficam só para um carrossel excelente feito à mão, e desde 31/12 o vigia só pede o das 11h45), com a voz grátis. O tech lead aprova o roteiro e as imagens no `/admin`, e só então o Claude grava a voz do Gemini. A versão final já entra aprovada na fila.
 
 ## Fluxo
 
@@ -34,6 +34,8 @@ Sem aprovação do roteiro, nada sai: o post fica pendente e o horário passa.
 
 ## Pautas: como escolher
 
+**Formato da vez (30/12/2026):** os reels alternam o **mapa 3D** (modelo: reel 32) e o **ilustrado** (modelo: reel 30), um por dia. Antes de escolher o tema, veja o formato do último reel publicado e escolha um tema que sirva no outro formato. Regras, ferramentas e lições em [padrao-reels.md](marketing/padrao-reels.md).
+
 **Fontes, nesta ordem:**
 - alertas e notícias de SC: Defesa Civil SC, NSC Total, ND+, prefeituras;
 - previsão: Epagri/Ciram, INMET;
@@ -57,20 +59,21 @@ Vence a soma maior. Empate vai para quem tem `decisao` maior.
 - Todo fato com fonte e data. Fato histórico também precisa de fonte. Sem fonte, a pauta é descartada, e o motivo fica no arquivo.
 - Nada de preço, horário ou telefone sem fonte. Na dúvida, a pauta vira uma dica de como conferir.
 - O guia do `link` precisa estar no ar na data do post.
-- **A `reserva` é o tema do 1º reel do dia seguinte:** o reel das 18h termina com "Amanhã: <reserva>" e o das 12h com "Mais tarde: <tema das 18h>", no cartão final e na legenda, fora da voz (26/12). Na manhã seguinte, a reserva entra como a candidata favorita, e só cai se surgir notícia mais forte. Nesse caso, a legenda do reel que anunciou a reserva não promete o que não vai sair: a fala diz o tema, não a hora.
+- **A `reserva` é o tema do 1º reel do dia seguinte:** o reel das 17h45 termina com "Amanhã: <reserva>" e o das 11h45 com "Mais tarde: <tema das 17h45>", no cartão final e na legenda, fora da voz (26/12). Na manhã seguinte, a reserva entra como a candidata favorita, e só cai se surgir notícia mais forte. Nesse caso, a legenda do reel que anunciou a reserva não promete o que não vai sair: a fala diz o tema, não a hora.
 
 **Cada reel segue as regras do CLAUDE.md:**
+- fala do cupom, se houver, antes do recorte do site (28/12);
 - recorte de ~4 s do site antes da última dica ([pauta](marketing/pauta-reels-animados.md), 26/12);
 - imagens reais e movimento constante;
 - `@roteiro_sc` no topo, sem ícone de rede, e o mesmo vídeo para as quatro redes: o `post.json` já nasce com `targets.youtube`, `targets.facebook` e `targets.tiktok` ([outras redes](desenho-publicacao-instagram.md));
-- "Marque aquele seu amigo nos comentários!";
+- "Compartilhe com seus amigos!" (desde 28/12/2026; antes, "Marque aquele seu amigo nos comentários!");
 - o gancho do próximo reel;
 - última fala "Siga o Roteiro SC para mais dicas!";
 - 1º comentário com `roteirosc.com.br/ig` e `@roteiro_sc`.
 
 ## Produção do vídeo
 
-- Cada reel é um `.cache/video/anim/<id>.mjs` sobre o `engine.mjs`. O ponto de partida é o reel mais recente com estrutura **diferente** da do anterior.
+- Cada reel é um `.cache/video/anim/<id>.mjs` sobre o `engine.mjs`. O ponto de partida é o modelo do formato da vez: `video-32-pomerode-linguas.mjs` (mapa 3D) ou `video-30-br101-ano-novo.mjs` (ilustrado), conforme [padrao-reels.md](marketing/padrao-reels.md).
 - **Rascunho:** `TTS=edge` (Francisca, grátis), em resolução final, porque o painel mostra esse vídeo. O render final só troca a voz e retima pelas falas.
 - **Gemini:** só depois de `roteiro-ok`. O cache por hash da fala impede gasto em re-render.
 - **Fábrica de cenas:** a primeira peça é a `.cache/video/anim/photo-reel.mjs` (24/12/2026), um reel de fotos montado a partir de uma configuração (falas, fotos, enquadramentos, títulos, etiquetas, carimbos, chuva, fontes, fechamento e capa). O reel novo é só um arquivo de dados (modelo: `video-17-floripa-chuva.mjs`); troque a paleta e a ordem das cenas para não repetir o anterior. Próximas peças: o mapa curto em movimento abrindo para a foto (reel 15 v3) e o contador.

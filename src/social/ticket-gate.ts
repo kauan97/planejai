@@ -10,6 +10,9 @@ import { ticketDay } from "../prototype/tickets";
 export const COUPON_CODE = "ROTEIROSC";
 /** Script line ids (docs/marketing/pauta-reels-animados.md). */
 export const COUPON_LINE = "cupom";
+/** The caption's single ad mark (CDC/CONAR): "#publi", "publicidade" or "parceria". */
+export const AD_MARK = /#publi\b|publicidade|parceria/i;
+export const AD_LINE = "#publi: link de afiliado, você paga o mesmo e ajuda a manter o Roteiro SC grátis.";
 const SITE_LINE = "app";
 export const MAX_COUPON_REELS_PER_WEEK = 2;
 
@@ -40,9 +43,10 @@ export function ticketProblem(post: SocialPost, sights: readonly TicketSight[] =
   const who = named.map((s) => s.name).join(", ");
   const codes = [...new Set(named.map((s) => s.offer.coupon!))];
   if (!codes.some((c) => post.caption.includes(c))) return `a legenda cita ${who} e não traz o cupom ${codes.join(" ou ")} (ou explique em couponSkip)`;
-  if (!/publicidade/i.test(post.caption)) return "a legenda com cupom precisa dizer que é publicidade";
+  // One discreet mark per post (tech lead, 31/12/2026: "publicidade" everywhere drives the audience away): the caption
+  // carries it once, usually "#publi" at the end; the video has a small tag on the coupon scene; the comment needs none.
+  if (!AD_MARK.test(post.caption)) return "a legenda com cupom precisa de uma marca de publicidade, uma vez (#publi no fim)";
   if (!codes.some((c) => post.firstComment?.includes(c))) return `o firstComment precisa trazer o cupom ${codes.join(" ou ")} (${who})`;
-  if (!/publicidade/i.test(post.firstComment ?? "")) return "o firstComment com cupom precisa dizer que é publicidade";
   return post.type === "reel" && post.script ? scriptProblem(post.script.lines) : undefined;
 }
 
@@ -81,7 +85,7 @@ export function couponTexts(sight: TicketListed): { caption: string; comment: st
   const { coupon, label } = sight.offer;
   if (!coupon) return null;
   return {
-    caption: `🎟️ Ingresso com desconto (${sight.name}): use o cupom ${coupon} na ${label}. O link está em roteirosc.com.br/ig (publicidade: ganhamos comissão).`,
-    comment: `🎟️ ${sight.name}: cupom ${coupon} na ${label} (publicidade)`,
+    caption: `🎟️ Ingresso com desconto (${sight.name}): use o cupom ${coupon} na ${label}. O link está em roteirosc.com.br/ig.\n\n${AD_LINE}`,
+    comment: `🎟️ ${sight.name}: cupom ${coupon} na ${label}`,
   };
 }

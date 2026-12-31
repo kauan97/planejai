@@ -6,12 +6,12 @@
 
 ## O que depende do tech lead
 
-1. A tabela de comissões de SC (portal da Parksnet, Ganhos → Tabela de comissões) e a base de cálculo.
+1. A base de cálculo da comissão. A tabela chegou em 29/12/2026: 10% nas nossas atrações, 7% nos opcionais do Beto Carrero ([plano](plano-monetizacao.md)).
 2. **Se o cupom sozinho, sem o clique no link, conta como venda nossa.** Essa resposta decide quanto dos stories pode ser automático (ver Stories).
 3. A validade do cupom, e se os descontos por atração variam.
 4. Se as contrapartidas de creator (@ na bio, exclusividade) valem para nós. Não aceitar até saber.
 5. Se a venda pelo nosso link com o cupom público `PARKSNETEXTRA` mantém a comissão.
-6. A regra de reembolso (<https://parksnet.com.br/cancelamento>).
+6. Confirmar a regra de reembolso com o Willian. A página (<https://parksnet.com.br/cancelamento>, versão de 26/11/2026, lida em 29/12/2026) diz: valor inteiro em até 7 dias da compra; depois, a regra de cada atração (em geral, até 24 h antes da data marcada, ou enquanto não usado se a data é aberta); devolução em até 10 dias úteis; nada por não comparecimento. Não cita a retenção de 10%.
 
 **Recebido em 28/12/2026:** cadastro feito; link geral `link.parksnet.com.br/roteirosc`, que redireciona com `bookingAgency=8017` (conferido); a Parksnet avisou pelo WhatsApp que o cupom está ativo, e o código pedido foi `ROTEIROSC`. **Testado no carrinho em 28/12/2026** pelo tech lead: `ROTEIROSC` no Combo Pomerode, de R$ 199,90 para R$ 189,91 (5%). O link ainda não foi confirmado por uma venda nem pelo painel.
 

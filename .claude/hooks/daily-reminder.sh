@@ -9,8 +9,8 @@ today="$(TZ=America/Sao_Paulo date +%F)"
 mkdir -p "$dir/.cache"
 printf '%s\n' "$today" > "$stamp"
 context="Primeira mensagem do dia ($today). Antes de responder ao pedido, abra a resposta com o checklist diário, curto, em português:
-1. \"atende o radar\": comentários dos nossos posts e posts do nicho para comentar (npm run social -- inbox; rascunhos com social drafts push; depois /admin/comentarios).
-2. Vídeo do dia: diga qual é o próximo reel da pauta (docs/marketing/pauta-reels-animados.md e a fila em npm run social -- list) e ofereça produzi-lo no modelo do reel 05 (vento sul).
+1. \"atende o radar\": só as respostas aos comentários dos nossos posts (npm run social -- inbox; rascunhos com social drafts push; depois /admin/comentarios). Nada de comentário em post de outro perfil (encerrado em 31/12/2026).
+2. Reel do dia (um por dia, 11h45): diga qual é o próximo da fila (npm run social -- list) e o formato da vez, alternando o mapa 3D (modelo: reel 32) e o ilustrado (modelo: reel 30), conforme docs/marketing/padrao-reels.md.
 3. Aprovar no /admin os posts pendentes (liste os da fila com status pendente e a data).
 Depois do checklist, atenda o pedido normalmente."
 jq -n --arg c "$context" '{hookSpecificOutput: {hookEventName: "UserPromptSubmit", additionalContext: $c}}'

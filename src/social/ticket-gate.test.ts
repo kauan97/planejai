@@ -44,11 +44,15 @@ describe("trava do cupom", () => {
     expect(ticketProblem(reel(), WITH)).toBeUndefined();
   });
 
+  it("aceita uma marca só, #publi no fim da legenda, e o comentário sem a palavra", () => {
+    const post = reel({ caption: "Roda FG no fim da tarde: cupom ROTEIROSC.\n\n#publi: link de afiliado.", firstComment: "roteirosc.com.br/ig @roteiro_sc cupom ROTEIROSC" });
+    expect(ticketProblem(post, WITH)).toBeUndefined();
+  });
+
   it.each([
     ["legenda sem cupom", reel({ caption: "Roda FG no fim da tarde." }), /legenda cita Roda FG/],
     ["legenda sem publicidade", reel({ caption: "Roda FG: cupom ROTEIROSC." }), /publicidade/],
     ["comentário sem cupom", reel({ firstComment: "roteirosc.com.br/ig @roteiro_sc" }), /firstComment/],
-    ["comentário sem publicidade", reel({ firstComment: "roteirosc.com.br/ig @roteiro_sc ROTEIROSC" }), /publicidade/],
     ["vídeo sem a linha", reel({}, without("cupom")), /não tem a linha/],
     ["cupom antes da dica", reel({}, [LINES[0]!, LINES[2]!, LINES[1]!, LINES[3]!, LINES[4]!]), /depois de uma dica/],
     ["cupom depois do site", reel({}, [LINES[0]!, LINES[1]!, LINES[3]!, LINES[2]!, LINES[4]!]), /antes do recorte/],

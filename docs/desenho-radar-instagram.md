@@ -72,6 +72,7 @@ Sino: "Instagram: N respostas para enviar, M comentários para postar" (some qua
   - **sempre termina com uma pergunta** simpática e fácil de responder, ligada ao assunto (puxa conversa e alcance),
     nunca genérica ("e você, o que acha?");
   - comentário só de emoji ou piada ganha resposta no mesmo clima, divertida, e a pergunta no fim.
+- **Comentário em post alheio: encerrado em 31/12/2026** (tech lead: "não ficou bom"). O Claude não rascunha mais comentário para post de outro perfil, e o watcher só acorda com resposta nos nossos posts. As regras abaixo ficam como histórico.
 - **Comentário em post alheio** (21/12/2026):
   - só em **perfis de audiência grande** (o comentário precisa ser visto); perfil pequeno fica só para observar;
   - escrito por quem entende de viagem em SC: acrescenta algo que o criador ou o público ainda não sabem (vento, maré,
@@ -91,6 +92,27 @@ Sino: "Instagram: N respostas para enviar, M comentários para postar" (some qua
   - política, polêmica ou segurança sem fonte;
   - defender um lugar criticado (agradecer e corrigir o fato, se for nosso);
   - pedir ou dar dado pessoal.
+
+**Personalidade do tech lead** (26/12/2026, pedido dele: os rascunhos devem soar como ele). Aprendido comparando
+os 19 rascunhos enviados ou feitos e os 13 descartados com o que de fato saiu. A amostra é pequena e isto vale como
+hipótese, a revisar a cada lote:
+- **Curto e caloroso antes de informativo.** A única resposta que ele reescreveu trocou 3 frases de fatos (tags,
+  pontos de atendimento, prazo) por "Ótimo ponto! Nosso trabalho aqui também é avisar as pessoas para que evitem multas
+  e dor de cabeça, obrigado pelo comentário!". Ou seja: reconhece quem comentou, agradece e diz para que serve a conta.
+  O fato só entra quando a pessoa perguntou.
+- **Fala como "a gente" ou "nosso trabalho"**, um perfil de pessoas que ajudam quem viaja, não como manual.
+- **Humor curto e cúmplice** no comentário de piada ("Ri porque já pagou duas vezes ou porque nunca pagou? 😂"), com um
+  emoji, no máximo.
+- **"Pra", "tá" e frase de conversa**, como ele escreve no painel. Sem formalidade ("Entendemos", "Segundo a imprensa").
+- **Em post alheio, ele descarta dica despejada** ("Quem vai à Nugali pode emendar…", "Quem não aguenta esse calor tem
+  a serra…"), palpite de adivinhação ("Meu palpite é a Ilha do Marajó") e elogio vazio ("Que lugar!"). Ele manteve os
+  que somam uma observação de quem conhece o lugar, ligada ao que o post mostra (o vento em Bombinhas, a tainha em
+  Garopaba, a serra do Grão-Pará).
+- **A pergunta do fim continua**, mas curta e de conversa. Agradecimento sozinho também serve, quando a pessoa só fez
+  um alerta ou deu uma informação.
+- **Para aprender mais:** o texto que ele digita direto no Instagram não volta para nós, porque o `comments-fetch`
+  descarta os comentários da nossa conta (`dumpRows` em `src/social/comments.ts`). Quando ele editar um rascunho antes
+  de enviar, o texto editado fica no `ig_drafts` e entra na próxima revisão desta lista.
 
 **Perfis do radar:** a lista atual tem candidatos, que o primeiro run confirma. O alvo é ~25 perfis:
 - criadores e páginas de viagem com **bastante seguidores e engajamento** (21/12/2026: antes era 5 a 80 mil; o tech lead

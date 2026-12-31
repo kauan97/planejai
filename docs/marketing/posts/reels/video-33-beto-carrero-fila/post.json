@@ -1,0 +1,134 @@
+{
+  "id": "video-33-beto-carrero-fila",
+  "caption": "Manda pra quem vai ao Beto Carrero com você: a fila virtual grátis abre 5 dias antes! 🎢\n\nVai até o dia 6? A agenda da fila virtual pode já estar aberta.\n\n📅 O dia: se der, vá de segunda a quinta. De sexta a domingo é mais cheio, e em janeiro todo dia enche.\n⏰ A hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical, a área mais disputada. Firewhip e Big Drop pedem 1,30 m.\n🎟️ Ainda sem ingresso? No site do Roteiro SC tem o link com o cupom ROTEIROSC, na Parksnet: roteirosc.com.br/ig\n🗺️ Lá mesmo, escreva que quer ir ao Beto Carrero: ele ganha um dia inteiro no roteiro, com chegada perto da abertura.\n\n🧭 A mais importante: a fila virtual é grátis, no app oficial do parque (BCW+). Cadastre o ingresso de cada pessoa e agende até 3 brinquedos por pessoa. A agenda abre 5 dias antes da data do ingresso e as vagas acabam: tente logo no primeiro dia. Comprou fora do site do parque? Confira no app, antes da véspera, se o ingresso cadastra. A lista de brinquedos e as regras mudam sem aviso.\n\nHorário e regras podem mudar: confira no site e no app do parque antes de ir.\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos (fila virtual e quando ir), A Tarde (14/12), App BCW+. Ilustração do Roteiro SC.\n\nAmanhã: a ilha a 10 minutos de barco. Siga o Roteiro SC para mais dicas.\n\n📍 Beto Carrero saindo de BC: roteirosc.com.br/ig\n\n#betocarrero #betocarreroworld #penha #balneariocamboriu #santacatarina\n\n#publi: link de afiliado, você paga o mesmo e ajuda a manter o Roteiro SC grátis.",
+  "publishAt": "2027-01-01T11:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "🎟️ Beto Carrero World com o cupom ROTEIROSC: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQual brinquedo vocês não perdem de jeito nenhum? 🎢",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/balneario-camboriu/beto-carrero",
+    "label": "Beto Carrero saindo de BC"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Até duas horas de fila no Beto Carrero? Dá pra pegar bem menos, e a dica mais importante tá no final."
+      },
+      {
+        "id": "s1",
+        "text": "Se der, vá de segunda a quinta: de sexta a domingo é mais cheio."
+      },
+      {
+        "id": "s2",
+        "text": "Chegue antes das dez, quando os brinquedos abrem. Todo mundo com mais de um metro e trinta? Comece pela Aventura Radical, a área mais disputada."
+      },
+      {
+        "id": "cupom",
+        "text": "Ainda sem ingresso? No site do Roteiro SC tem o link com o cupom Roteiro SC."
+      },
+      {
+        "id": "app",
+        "text": "E lá mesmo, escreva que quer ir ao Beto Carrero: ele ganha um dia inteiro, com chegada perto da abertura."
+      },
+      {
+        "id": "s3",
+        "text": "Agora, a mais importante: a fila virtual é grátis. No aplicativo do parque, cadastre o ingresso de cada um e agende até três brinquedos por pessoa. A agenda abre cinco dias antes, e as vagas acabam."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Ilustração própria (parque genérico, montanha-russa, fila, castelo, família)",
+        "credit": "Roteiro SC"
+      },
+      {
+        "label": "Telas do site no celular (roteiro de BC com o Beto Carrero num dia inteiro)",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Beto Carrero World: Firewhip (altura mínima 1,30 m)",
+        "url": "https://www.betocarrero.com.br/atracoes/firewhip",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Beto Carrero World: Big Drop (altura mínima 1,30 m)",
+        "url": "https://www.betocarrero.com.br/atracoes/big-drop",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Melhores Destinos: fila virtual do Beto Carrero (BCW+, até 3 atrações, 5 dias antes)",
+        "url": "https://guia.melhoresdestinos.com.br/fila-virtual-beto-carrero.html",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Melhores Destinos: quando ir ao Beto Carrero (dias mais cheios, até 2 h de espera)",
+        "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "A Tarde: parque abre das 10h às 21h no verão (14/12/2026)",
+        "url": "https://atarde.com.br/turismo/parque-mais-visitado-do-brasil-tera-11-horas-de-funcionamento-no-verao-1412576",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "travel.com.br: fila virtual grátis do Beto Carrero",
+        "url": "https://travel.com.br/?p=77989",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Vipzinho: fila virtual vale por ingresso cadastrado (30/12/2025)",
+        "url": "https://vipzinho.com.br/como-furar-fila-de-graca-no-beto-carrero-o-truque-gratuito-que-economiza-horas-de-espera/",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "App Store: BCW+, app oficial do parque",
+        "url": "https://apps.apple.com/app/id1510234716",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Parksnet: ingresso do Beto Carrero (cupom ROTEIROSC testado em 28/12)",
+        "url": "https://parksnet.com.br/santa-catarina/beto-carrero-world",
+        "date": "2026-12-28"
+      },
+      {
+        "label": "Roteiro SC: Beto Carrero saindo de Balneário Camboriú",
+        "url": "https://roteirosc.com.br/destinos/balneario-camboriu/beto-carrero",
+        "date": "2026-12-31"
+      }
+    ]
+  },
+  "type": "reel",
+  "video": "video-33-beto-carrero-fila.mp4",
+  "cover": "video-33-beto-carrero-fila-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Beto Carrero com menos fila: a fila virtual grátis",
+      "description": "Fila de horas no Beto Carrero (Penha, SC)? Dá pra pegar bem menos.\n\nO dia: se der, vá de segunda a quinta; de sexta a domingo é mais cheio.\nA hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical (Firewhip e Big Drop pedem 1,30 m).\nA mais importante: a fila virtual é grátis no app oficial do parque. Cadastre o ingresso de cada pessoa e agende até 3 brinquedos. A agenda abre 5 dias antes e as vagas acabam. Regras e brinquedos mudam: confira no app.\n\nIngresso com o cupom ROTEIROSC: roteirosc.com.br/#ingressos\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos, A Tarde (14/12/2026).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T17:45:00-03:00"
+    },
+    "facebook": {
+      "title": "Beto Carrero com menos fila: a fila virtual grátis",
+      "description": "Fila de horas no Beto Carrero (Penha, SC)? Dá pra pegar bem menos.\n\nO dia: se der, vá de segunda a quinta; de sexta a domingo é mais cheio.\nA hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical (Firewhip e Big Drop pedem 1,30 m).\nA mais importante: a fila virtual é grátis no app oficial do parque. Cadastre o ingresso de cada pessoa e agende até 3 brinquedos. A agenda abre 5 dias antes e as vagas acabam. Regras e brinquedos mudam: confira no app.\n\nIngresso com o cupom ROTEIROSC: roteirosc.com.br/#ingressos\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos, A Tarde (14/12/2026).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T17:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "Beto Carrero com menos fila: a fila virtual grátis",
+      "description": "Fila de horas no Beto Carrero (Penha, SC)? Dá pra pegar bem menos.\n\nO dia: se der, vá de segunda a quinta; de sexta a domingo é mais cheio.\nA hora: chegue antes das 10h, quando os brinquedos abrem, e comece pela Aventura Radical (Firewhip e Big Drop pedem 1,30 m).\nA mais importante: a fila virtual é grátis no app oficial do parque. Cadastre o ingresso de cada pessoa e agende até 3 brinquedos. A agenda abre 5 dias antes e as vagas acabam. Regras e brinquedos mudam: confira no app.\n\nIngresso com o cupom ROTEIROSC: roteirosc.com.br/#ingressos\n\nFontes: Beto Carrero World (site oficial), Melhores Destinos, A Tarde (14/12/2026).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T17:45:00-03:00"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-e9059d66-video-33-beto-carrero-fila.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-33-beto-carrero-fila-2b84893b-video-33-beto-carrero-fila-capa.jpg"
+  },
+  "contentHash": "4bf5936718a0128b"
+}

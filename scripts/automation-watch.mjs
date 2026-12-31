@@ -22,14 +22,27 @@ const ORIGIN = join(DIR, "origin");
 const USAGE_LIMIT = 95;
 const OPEN_HOUR = 9;
 const CLOSE_HOUR = 22;
-const RADAR_HOURS = [9, 14, 20];
+/** Since 31/12/2026 the radar only brings replies on our posts: once here, plus the workflow's own ~7h run. */
+const RADAR_HOURS = [14];
 const TICK_MS = 5 * 60_000;
-const POLL_MS = 60 * 60_000;
+/** Post requests from /admin and radar items: read with the "Pedidos ao Claude", every 10 min (tech lead, 26/12/2026). */
+const POLL_MS = 10 * 60_000;
 /** "Pedidos ao Claude" (/admin/pedidos): read every 10 min; each read is also the heartbeat the panel shows. */
 const TASKS_MS = 10 * 60_000;
 /** Automatic reels (docs/desenho-reels-automaticos.md): produced at 9h for the next day, one per slot. */
-export const REEL_HOURS = [12, 18];
+/**
+ * Reel slots in Brasília time, as decimal hours. One rich reel a day at 11h45 since 30/12/2026 (tech lead): 17h45 is left
+ * for an excellent carousel made by hand, so the 9h run never asks for a second reel (31/12/2026).
+ */
+export const REEL_HOURS = [11.75];
+/** A post fills a slot only within this many hours of it (an 18h carousel does not fill 11h45). */
+const SLOT_REACH_H = 3;
 const PAUTA_MINUTES = 9 * 60;
+/** Reel themes (/admin/temas): always 12 suggestions waiting for his approval; at 8 or fewer, suggest the rest (tech lead, 26/12/2026). */
+export const THEMES_TARGET = 12;
+export const THEMES_LOW = 8;
+/** A refill that did not land (push failed, he is away) is asked for again only after this. */
+const THEMES_RETRY_MS = 6 * 60 * 60_000;
 /** A post touched this recently is being worked on in another session. */
 const BUSY_MS = 3 * 60 * 60_000;
 /** An approved script is not edited again until the final render (tech lead, 25/12/2026): a short hold is enough. */
@@ -74,9 +87,11 @@ export function missingSlots(posts, day) {
     const brt = new Date(Date.parse(p.publishAt) - 3 * 3_600_000);
     if (brt.toISOString().slice(0, 10) !== day) continue;
     const hour = brt.getUTCHours() + brt.getUTCMinutes() / 60;
-    taken.add(REEL_HOURS.reduce((a, b) => (Math.abs(b - hour) < Math.abs(a - hour) ? b : a)));
+    const near = REEL_HOURS.reduce((a, b) => (Math.abs(b - hour) < Math.abs(a - hour) ? b : a));
+    if (Math.abs(near - hour) <= SLOT_REACH_H) taken.add(near);
   }
-  return REEL_HOURS.filter((h) => !taken.has(h)).map((h) => `${day}T${String(h).padStart(2, "0")}:00:00-03:00`);
+  const hhmm = (h) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
+  return REEL_HOURS.filter((h) => !taken.has(h)).map((h) => `${day}T${hhmm(h)}:00-03:00`);
 }
 
 /** Automatic reels whose script he approved in /admin: the Claude renders the Gemini voice (`social final`). */
@@ -90,6 +105,12 @@ export function parseRequests(text) {
     .split(/\n(?=\S+ \(revisão \d+\))/)
     .map((block) => ({ post: /^(\S+) \(revisão \d+\)/.exec(block.trim())?.[1], text: block.trim() }))
     .filter((r) => r.post);
+}
+
+/** New panel requests → lines that wake the Claude; a recently touched post gets a "check first" note, never a hold. */
+export function requestLines(fresh, busy) {
+  if (!fresh.length) return [];
+  return ["## PAINEL: pedidos novos", ...fresh.map((r) => (busy(r.post) ? `${r.text}\n  (post mexido nas últimas 3 h: confira se outra sessão já está nele antes de começar)` : r.text))];
 }
 
 /** Output of `social -- inbox` (JSON and a summary line) → ids still without a draft. */
@@ -110,7 +131,8 @@ export function parseTasks(text) {
 
 export function parseInbox(text) {
   const data = JSON.parse(text.slice(0, text.lastIndexOf("}") + 1));
-  return [...data.respostas.map((r) => `resposta:${r.comment_id}`), ...data.comentarios.map((r) => `comentario:${r.media_id}`)];
+  // Only replies on our posts wake the Claude: comment drafts on other accounts' posts ended on 31/12/2026 (tech lead).
+  return data.respostas.map((r) => `resposta:${r.comment_id}`);
 }
 
 // ---------- effects ----------
@@ -192,6 +214,23 @@ function pautaWork(now) {
   return [`## PAUTAS: reels de ${tomorrow} (docs/desenho-reels-automaticos.md)`, `Horários vagos: ${slots.join(", ")}`];
 }
 
+/** How many themes to suggest now: approved ones do not count, only those waiting for him; 0 above the floor. */
+export function themesToSuggest(stock, target = THEMES_TARGET, low = THEMES_LOW) {
+  const have = stock?.sugeridos ?? 0;
+  return have > low ? 0 : target - have;
+}
+
+function themesWork(state, now) {
+  if (now - (state.themesAt ?? 0) < THEMES_RETRY_MS) return [];
+  const stock = attempt("temas", () => JSON.parse(run("npm", ["run", "-s", "temas", "--", "estoque"])));
+  if (!stock) return [];
+  const n = themesToSuggest(stock);
+  if (!n) return [];
+  return [
+    `## TEMAS: ${stock.sugeridos} temas esperando a aprovação do tech lead (${stock.aprovados} já aprovados); sugira ${n} para voltar a ${THEMES_TARGET} (docs/automacoes.md)`,
+  ];
+}
+
 /** Scripts he approved, not shown to the Claude yet (another session working on the post waits). */
 function finalWork(state, now) {
   const seen = new Set(state.seen ?? []);
@@ -200,6 +239,8 @@ function finalWork(state, now) {
 
 /** Approved and due posts: GitHub's own schedule runs hours late. The workflow decides again what is really due. */
 function publishDue(state, now, dry) {
+  // Off since 31/12/2026: the Cloudflare Worker roteirosc-cron fires publicar-social.yml every 15 min (desenho-agendador-cloudflare.md).
+  if (process.env.WATCH_PUBLISH !== "1") return;
   attempt("origin", syncOrigin);
   const due = attempt("fila", () => originScript("social-due.mjs"));
   if (!due) return;
@@ -225,12 +266,12 @@ function pollWork(state, now) {
   const requests = attempt("pedidos", () => parseRequests(social("pedidos"))) ?? [];
   const inbox = attempt("inbox", () => parseInbox(social("inbox"))) ?? [];
   const seen = new Set(state.seen ?? []);
-  const waiting = requests.filter((r) => !seen.has(r.text) && postBusy(r.post, now));
-  if (waiting.length) log(`pedido em andamento em outra sessão: ${waiting.map((r) => r.post).join(", ")}`);
-  const fresh = requests.filter((r) => !seen.has(r.text) && !waiting.includes(r));
+  // A post touched recently is not proof that someone took the request (26/12/2026: the bee reel waited 1h30 in
+  // silence), so every new request wakes the Claude once; the note tells him to check before working on it.
+  const fresh = requests.filter((r) => !seen.has(r.text));
   const freshInbox = inbox.filter((id) => !seen.has(id));
   const lines = [
-    ...(fresh.length ? ["## PAINEL: pedidos novos", ...fresh.map((r) => r.text)] : []),
+    ...requestLines(fresh, (post) => postBusy(post, now)),
     ...(freshInbox.length ? [`## RADAR: ${freshInbox.length} itens novos sem rascunho (npm run social -- inbox)`] : []),
   ];
   return { lines, seen: [...seen, ...fresh.map((r) => r.text), ...freshInbox].slice(-500) };
@@ -301,10 +342,11 @@ function pass(state, now, dry) {
   const businesses = taskPoll ? pollBusiness(state) : [];
   if (taskPoll && !dry) state.tasksAt = now;
   const finals = finalWork(state, now);
+  const themes = taskPoll ? themesWork(state, now) : [];
   const pautaDue = minutes >= PAUTA_MINUTES && state.pautaDay !== day;
   const pautas = pautaDue ? pautaWork(now) : [];
   if (pautaDue && !pautas.length && !dry) state.pautaDay = day; // tomorrow is already full
-  if (!poll && !round && !seo && !tasks.length && !businesses.length && !finals.length && !pautas.length) return null;
+  if (!poll && !round && !seo && !tasks.length && !businesses.length && !finals.length && !pautas.length && !themes.length) return null;
 
   const usage = readUsage();
   if (!mayWake(usage)) {
@@ -324,11 +366,12 @@ function pass(state, now, dry) {
     ? [`## NEGÓCIOS APROVADOS: ${businesses.length} (rotina "Cadastro automático" do docs/desenho-cadastro-negocios.md)`, ...businesses.map((b) => `#${b.id} ${b.nome} (${b.tipo}, ${b.destino})${b.test ? " [teste: só npm run -s negocios -- teste " + b.id + "]" : ""}`)]
     : [];
   const finalLines = finals.length ? [`## VERSÃO FINAL: roteiro aprovado no /admin (voz Gemini e social final)`, ...finals.map((f) => f.id)] : [];
-  const lines = [...taskLines, ...businessLines, ...finalLines, ...pautas, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
+  const lines = [...taskLines, ...businessLines, ...finalLines, ...pautas, ...themes, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
   if (dry) return [`Uso semanal: ${usage}%`, ...lines, ...(round ? ["(faria a ronda)"] : []), ...(seo ? ["(faria o SEO)"] : [])];
   if (poll) state.pollAt = now;
   state.seen = [...work.seen, ...tasks.map((t) => t.key), ...businesses.map((b) => b.key), ...finals.map((f) => f.key)].slice(-500);
   if (pautas.length) state.pautaDay = day;
+  if (themes.length) state.themesAt = now;
   if (round) state.roundDay = day;
   if (seo) state.seoDay = day;
   return lines.length ? [`Uso semanal: ${usage}%`, ...lines] : null;
