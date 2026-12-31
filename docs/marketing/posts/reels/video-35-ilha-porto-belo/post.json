@@ -6,12 +6,17 @@
   "firstComment": "📍 O que fazer em Bombinhas: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê iria de escuna ou pelo píer, no seu tempo? ⛵",
   "status": "pendente",
   "revision": 1,
+  "contentHash": "0ae47585f1399ab5",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-bbd83781-video-35-ilha-porto-belo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-85ae5ed6-video-35-ilha-porto-belo-capa.jpg"
+  },
   "link": {
     "path": "/destinos/bombinhas/o-que-fazer",
     "label": "O que fazer em Bombinhas"
   },
   "couponSkip": "Beto Carrero aparece só no anúncio do próximo reel (Mais tarde); este reel é sobre a Ilha de Porto Belo e não fala de ingresso.",
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -117,9 +122,9 @@
       "publishAt": "2027-01-01T11:45:00-03:00"
     }
   },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-bbd83781-video-35-ilha-porto-belo.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-85ae5ed6-video-35-ilha-porto-belo-capa.jpg"
-  },
-  "contentHash": "0174f38df6615b56"
+  "scriptApproved": {
+    "hash": "c65c42eb4d91560b",
+    "revision": 1,
+    "at": "2026-12-31T17:09:01-03:00"
+  }
 }
