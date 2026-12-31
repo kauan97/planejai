@@ -1,15 +1,15 @@
 {
   "id": "video-34-primeiro-sol-2027",
-  "caption": "Manda pra quem vai virar o ano na praia! 🌅\nO 1º sol de 2027 nasce às 5h22 em Floripa e às 5h23 em BC e em Bombinhas. Mas em Balneário Camboriú ele chega atrasado: tem um morro na frente.\n\n🏙️ BC, Praia Central: no meio da praia, o sol só aparece lá pelas 5h40; no canto norte, umas 5h30.\n🌊 Bombinhas: quer ver o sol sair da água? Vá pra Mariscal, mar aberto e sem morro na frente, às 5h23.\n🏝️ Floripa: vá pro leste da ilha. Na Joaquina, ele sai do mar às 5h22. E nada de entrar no mar: é aberto, e nessa hora não conte com guarda-vidas.\n\n🧭 A mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55. E espie o céu antes de sair: nuvem no horizonte atrasa tudo.\n\nBebeu? Não dirija nem entre no mar. Na virada, o trânsito complica: prefira uma praia perto de onde você está.\n\nHorários aproximados, com céu limpo: cálculo astronômico (algoritmo da NOAA) com o relevo do mapa (Terrain Tiles).\n\nMapa 3D e ilustração do Roteiro SC; mapa © colaboradores do OpenStreetMap, Copernicus Sentinel 2025–2026.\n\nAmanhã: a ilha a 10 min de barco. Siga o Roteiro SC para mais dicas.\n\n📍 Praia da Joaquina: roteirosc.com.br/ig\n\n#reveillon2027 #nascerdosol #florianopolis #balneariocamboriu #bombinhas #santacatarina",
-  "publishAt": "2026-12-31T17:45:00-03:00",
+  "caption": "Manda pra quem vai virar o ano na praia! 🌅\nO 1º sol de 2027 nasce às 5h22 em Floripa e às 5h23 em BC e em Bombinhas. Mas em Balneário Camboriú ele chega atrasado: tem um morro na frente.\n\n🏙️ BC, Praia Central: no meio da praia, o sol só aparece lá pelas 5h40; no canto norte, umas 5h30.\n🌊 Bombinhas: quer ver o sol sair do mar? Vá pra Mariscal: lá o mar é aberto, e ele aparece às 5h23.\n🏝️ Floripa: vá pra Joaquina, no leste da ilha. O sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\n🧭 A mais importante: o céu fica colorido antes do sol nascer. Então chegue na praia antes das 5h. E olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nBebeu? Não dirija nem entre no mar. Na virada, o trânsito complica: prefira uma praia perto de onde você está.\n\nHorários aproximados, com céu limpo: cálculo astronômico (algoritmo da NOAA) com o relevo do mapa (Terrain Tiles).\n\nMapa 3D e ilustração do Roteiro SC; mapa © colaboradores do OpenStreetMap, Copernicus Sentinel 2025–2026.\n\nAmanhã: a ilha a 10 min de barco. Siga o Roteiro SC para mais dicas.\n\n📍 Praia da Joaquina: roteirosc.com.br/ig\n\n#reveillon2027 #nascerdosol #florianopolis #balneariocamboriu #bombinhas #santacatarina",
+  "publishAt": "2026-12-31T18:20:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praia da Joaquina: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocês vão ver o 1º sol de 2027 ou vão dormir depois da virada? 🌅",
-  "status": "pendente",
-  "revision": 3,
-  "contentHash": "911972b101b1aaf2",
+  "status": "aprovado",
+  "revision": 5,
+  "contentHash": "cb838cb3077ac4c3",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-26b40b9b-video-34-primeiro-sol-2027.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-763b26dd-video-34-primeiro-sol-2027-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-d02f1eda-video-34-primeiro-sol-2027.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-df63c9cc-video-34-primeiro-sol-2027-capa.jpg"
   },
   "link": {
     "path": "/destinos/florianopolis/praia-da-joaquina",
@@ -20,23 +20,23 @@
     "lines": [
       {
         "id": "hook",
-        "text": "Em Balneário Camboriú, o primeiro sol de 2027 chega atrasado: tem um morro na frente. E a dica mais importante tá no final."
+        "text": "O primeiro sol de 2027 em Balneário Camboriú vai chegar atrasado: tem um morro na frente. E a dica mais importante tá no final."
       },
       {
         "id": "bc",
-        "text": "Ele nasce às 5h23, mas no meio da Praia Central, só aparece lá pelas 5h40. No canto norte, umas 5h30."
+        "text": "Ele nasce às 5h23, mas no meio da Praia Central, só aparece lá pelas 5h40."
       },
       {
         "id": "mar",
-        "text": "Quer ver o sol sair da água? Em Bombinhas, vá pra Mariscal: mar aberto, sem morro na frente, às 5h23."
+        "text": "Quer ver o sol sair do mar? Em Bombinhas, vá pra Mariscal: lá o mar é aberto, e ele aparece às 5h23."
       },
       {
         "id": "flo",
-        "text": "Em Floripa, vá pro leste da ilha: na Joaquina, ele sai do mar às 5h22. E nada de entrar no mar: é aberto, e nessa hora não conte com guarda-vidas."
+        "text": "Em Floripa, vá pra Joaquina: o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas."
       },
       {
         "id": "imp",
-        "text": "Agora, a mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55. E espie o céu antes de sair: nuvem no horizonte atrasa tudo."
+        "text": "Agora, a mais importante: o céu fica colorido antes do sol nascer. Então chegue na praia antes das cinco. E olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais."
       },
       {
         "id": "site",
@@ -87,9 +87,9 @@
     "pauta": "2026-12-31"
   },
   "scriptApproved": {
-    "hash": "ed549c17aca49ee1",
-    "revision": 2,
-    "at": "2026-12-31T16:11:05-03:00"
+    "hash": "f45e7f18b2136ad1",
+    "revision": 4,
+    "at": "2026-12-31T18:28:01-03:00"
   },
   "type": "reel",
   "video": "video-34-primeiro-sol-2027.mp4",
@@ -98,18 +98,19 @@
   "targets": {
     "youtube": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
-      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, mar aberto e sem morro na frente, o sol sai da água às 5h23.\n• Floripa: no leste da ilha, na Joaquina, sai do mar às 5h22. Nada de entrar no mar: nessa hora não conte com guarda-vidas.\n\nA mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55, e espie o céu antes de sair: nuvem no horizonte atrasa tudo.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T17:45:00-03:00"
+      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2026-12-31T18:20:00-03:00"
     },
     "facebook": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
-      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, mar aberto e sem morro na frente, o sol sai da água às 5h23.\n• Floripa: no leste da ilha, na Joaquina, sai do mar às 5h22. Nada de entrar no mar: nessa hora não conte com guarda-vidas.\n\nA mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55, e espie o céu antes de sair: nuvem no horizonte atrasa tudo.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T17:45:00-03:00"
+      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2026-12-31T18:20:00-03:00"
     },
     "tiktok": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
-      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, mar aberto e sem morro na frente, o sol sai da água às 5h23.\n• Floripa: no leste da ilha, na Joaquina, sai do mar às 5h22. Nada de entrar no mar: nessa hora não conte com guarda-vidas.\n\nA mais importante: a cor do céu vem antes do sol. Esteja na areia às 4h55, e espie o céu antes de sair: nuvem no horizonte atrasa tudo.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T17:45:00-03:00"
+      "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2026-12-31T18:20:00-03:00"
     }
-  }
+  },
+  "approvedAt": "2026-12-31T18:28:05-03:00"
 }
