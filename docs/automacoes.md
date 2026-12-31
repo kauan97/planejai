@@ -29,6 +29,8 @@ Estado em `.cache/automacao/` (`state.json`, rondas e relatórios). Ensaio sem e
 
 ## O que o Claude faz ao acordar
 
+**Vídeo vai para a sessão de vídeos (31/12/2026, tech lead):** PAINEL (ajuste de reel), VERSÃO FINAL, PAUTAS e pedido do `/admin/pedidos` que mexe num reel não são feitos pela sessão do watcher. Ela repassa o item, com o id do post e o texto do pedido, à sessão "Automação videos" (`ListAgents` e `SendMessage`) e segue com o resto. Sem essa sessão aberta, a do watcher faz o trabalho e avisa o tech lead.
+
 0. **PEDIDOS AO CLAUDE:** `npm run -s pedidos-claude -- ver <id>`, depois `status <id> lido`. Atende pelas regras do [desenho](desenho-pedidos-claude.md) e fecha com `status <id> feito|publicado --commit <sha>|preciso|recusado --msg "…"`.
 0b. **NEGÓCIOS APROVADOS:** a rotina "Cadastro automático" do [desenho](desenho-cadastro-negocios.md): publica só aquele negócio e fecha com `npm run -s negocios -- pronto|preciso|teste <id>`. Nunca envia o e-mail de aprovação.
 1. **PAINEL:** `git pull --ff-only`, refaz a peça pedida, `stage` e commit e push só daquele `post.json` (regra do CLAUDE.md). Pedido de post cuja pasta ou script do vídeo (`.cache/video/anim/<id>.mjs`) foi mexido há menos de 3 h fica com a outra sessão (o script já pula).

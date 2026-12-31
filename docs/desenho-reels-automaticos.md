@@ -51,6 +51,8 @@ Sem aprovação do roteiro, nada sai: o post fica pendente e o horário passa.
 - `variedade`: tema, abertura, capa e estrutura diferentes dos últimos 5 posts;
 - `imagem`: foto ou vídeo bom do lugar, sem CC BY-SA.
 
+**Validade (tech lead, 31/12/2026):** priorize tema que ainda sirva 30 dias ou mais depois do post, para ele poder impulsionar o reel que viralizar. Anote no `porQueAgora` até quando o tema vale. Tema que vence antes só entra com o motivo escrito. Detalhe no [padrão dos reels](marketing/padrao-reels.md).
+
 **Teste do repost (tech lead, 26/12), antes da nota:** complete "vou mandar isso para ___ porque ___" e registre a frase no `porQueAgora`. Sem resposta concreta, a pauta é descartada. A meta é tempo médio de 15 s ou mais; o detalhe está no Padrão da [pauta de reels](marketing/pauta-reels-animados.md).
 
 Vence a soma maior. Empate vai para quem tem `decisao` maior.

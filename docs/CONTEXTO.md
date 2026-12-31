@@ -70,6 +70,18 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 31/12/2026: recorte do site no fim e voz sem acelerar
+
+- **Recorte do site no fim (tech lead, reel 34 em diante):** vai depois de "Agora, a mais importante:" e antes de "Compartilhe", nascido da última dica, para segurar mais gente até o final. O reel 33 (Beto Carrero) também passou o cupom ROTEIROSC para o fim, junto do site (pedido do painel).
+- **Voz no ritmo natural (tech lead, reel 34: "voz muito acelerada e o tom de várias frases soa meio estranho"):** o 34 saiu da fila às 17h22, foi refeito com a Gemini em `TEMPO=1.0`, com frases faladas e uma fala cortada para caber em 58,7 s, e publicado às 18h29 nas 4 redes. Regra em [padrao-reels.md](marketing/padrao-reels.md).
+- **Relevo do mapa 3D:** o AWS Terrain Tiles tinha buracos falsos (−1.800 a −4.700 m) em volta da Ilha de Porto Belo, que viravam blocos cinza no mapa. Os 75 tiles afetados de `.cache/video/broll/reveillon-bc3/dem` foram preenchidos com a mediana dos vizinhos (originais em `dem-orig-backup`).
+
+### 31/12/2026: reels com tema de alta validade, para poder impulsionar
+
+- **Decisão do tech lead:** os próximos reels priorizam tema de alta validade. Se um deles viralizar, ele impulsiona para atrair audiência e seguidores. Ele acompanha os números e escolhe o reel à mão: nenhuma sessão impulsiona nem precisa avisar.
+- **Por quê:** o impulsionamento do reel 06 (R$ 203 em 7 dias, visitas ao perfil) coincidiu com ~327 seguidores por dia (24 a 28/12); depois que acabou, ~93 por dia (28 a 31/12). São cerca de R$ 0,12 por seguidor acima do ritmo atual, com a ressalva de que o reel já tinha viralizado sozinho. Os reels 29 (réveillon) e 30 (BR-101 no Ano Novo) alcançaram mais de 8 mil contas cada, mas o tema venceu na virada.
+- **Regra de trabalho:** em [padrao-reels.md](marketing/padrao-reels.md) e [desenho-reels-automaticos.md](desenho-reels-automaticos.md).
+
 ### 31/12/2026: Métricas e Roteiros criados com o layout novo (no ar)
 
 - **Métricas** abre com o que decide: de cada 100 que começam, quantos chegam ao roteiro; quantos baixam ou enviam; a nota. Depois, onde param, até onde leem, o que fazem, cliques em reserva, origem e destinos. O detalhe antigo ficou em "Ver mais". Erro no navegador aparece fora dele.
