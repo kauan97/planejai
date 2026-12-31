@@ -4,13 +4,17 @@
   "publishAt": "2026-12-31T18:20:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praia da Joaquina: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocês vão ver o 1º sol de 2027 ou vão dormir depois da virada? 🌅",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 5,
   "contentHash": "cb838cb3077ac4c3",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-d02f1eda-video-34-primeiro-sol-2027.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-34-primeiro-sol-2027-df63c9cc-video-34-primeiro-sol-2027-capa.jpg"
   },
+  "approvedAt": "2026-12-31T18:28:05-03:00",
+  "publishedAt": "2026-12-31T18:29:06-03:00",
+  "mediaId": "18121753001136899",
+  "permalink": "https://www.instagram.com/reel/DhoMiyxhNC9/",
   "link": {
     "path": "/destinos/florianopolis/praia-da-joaquina",
     "label": "Praia da Joaquina"
@@ -99,18 +103,30 @@
     "youtube": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
       "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T18:20:00-03:00"
+      "publishAt": "2026-12-31T18:20:00-03:00",
+      "status": "publicado",
+      "mediaId": "WE7cyGdicM4",
+      "permalink": "https://www.youtube.com/shorts/WE7cyGdicM4",
+      "publishedAt": "2026-12-31T18:29:06-03:00"
     },
     "facebook": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
       "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T18:20:00-03:00"
+      "publishAt": "2026-12-31T18:20:00-03:00",
+      "status": "publicado",
+      "mediaId": "1512513830947574",
+      "permalink": "https://www.facebook.com/reel/1512513830947574",
+      "publishedAt": "2026-12-31T18:29:06-03:00"
     },
     "tiktok": {
       "title": "Onde ver o 1º sol de 2027 em SC (e onde ele atrasa)",
       "description": "Onde ver o 1º nascer do sol de 2027 em SC, e onde ele chega atrasado:\n\n• Balneário Camboriú, Praia Central: nasce às 5h23, mas atrás do morro. No meio da praia, aparece lá pelas 5h40; no canto norte, umas 5h30.\n• Bombinhas: em Mariscal, o mar é aberto e o sol sai do mar às 5h23.\n• Floripa: na Joaquina, no leste da ilha, o sol sai do mar às 5h22. Só não entre na água: nessa hora, não tem guarda-vidas.\n\nA mais importante: o céu fica colorido antes do sol nascer. Chegue na praia antes das 5h, e olhe o céu antes de sair: com nuvem no horizonte, o sol demora mais.\n\nHorários aproximados, com céu limpo (cálculo astronômico com o relevo do mapa).\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2026-12-31T18:20:00-03:00"
+      "publishAt": "2026-12-31T18:20:00-03:00",
+      "status": "publicado",
+      "mediaId": "6b36c9ebe2ea5b483684403b",
+      "permalink": "https://tiktok.com/@roteiro_sc/video/7725584231564365076",
+      "publishedAt": "2026-12-31T18:29:06-03:00"
     }
   },
-  "approvedAt": "2026-12-31T18:28:05-03:00"
+  "mediaRemovedAt": "2026-12-31T18:34:19-03:00"
 }
