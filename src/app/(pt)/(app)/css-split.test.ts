@@ -67,7 +67,7 @@ const sharedClasses = new Set(shared.flatMap((r) => r.classes));
 const toolClasses = new Set(tool.flatMap((r) => r.classes));
 
 const publicEntries = files.filter(
-  (f) => /\(conteudo\)\/.*(page|layout|not-found)\.tsx$/.test(f) || /\/app\/\((pt|es)\)\/layout\.tsx$/.test(f) || /\(app\)\/(page|layout)\.tsx$/.test(f),
+  (f) => /\(conteudo\)\/.*(page|layout|not-found|error)\.tsx$/.test(f) || /\/app\/\((pt|es)\)\/layout\.tsx$/.test(f) || /\(app\)\/(page|layout|error)\.tsx$/.test(f),
 );
 
 describe("shared and tool stylesheets", () => {

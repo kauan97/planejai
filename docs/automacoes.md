@@ -10,6 +10,8 @@ Uma sessão do Claude Code só para isto. Para ligar, numa sessão nova: **"inic
 | --- | --- | --- |
 | Publicar post aprovado e vencido (`publicar-social.yml`) | **desligado no vigia desde 31/12/2026**: quem dispara é o Worker `roteirosc-cron`, a cada 15 min (`WATCH_PUBLISH=1` religa a reserva) | não |
 
+**Vigia do site (`vigia-site.yml`, 31/12/2026):** roda no GitHub de hora em hora, sem o notebook e sem Claude. Se o site falhar, abre a issue "Site com problema: roteirosc.com.br" e a fecha quando voltar; a ronda das 9h30 já olha as issues.
+
 Desde 29/12/2026, quem garante o horário é o Worker `roteirosc-cron`, que dispara o `publicar-social.yml` a cada 15 min mesmo com o notebook desligado ([desenho](desenho-agendador-cloudflare.md)). O vigia fica como reserva.
 | Disparar o radar (`radar-social.yml`) | 14h, além da rodada das ~7h do próprio workflow (31/12/2026: só respostas nos nossos posts) | não |
 | Pedidos ao Claude (`/admin/pedidos`, [desenho](desenho-pedidos-claude.md)); cada leitura é o batimento que o painel mostra | a cada 10 min | só se houver pedido novo ou resposta nova |

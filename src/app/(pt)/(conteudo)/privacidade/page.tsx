@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "27 de dezembro de 2026";
+const UPDATED = "31 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -88,6 +88,10 @@ export default function PrivacyPage() {
           <strong>Velocidade do site:</strong> para saber se as páginas abrem rápido no seu aparelho, medimos quanto tempo cada uma leva para aparecer e responder ao toque.
           Guardamos só a data, o tipo de página (por exemplo, &ldquo;guia&rdquo; ou &ldquo;roteiro&rdquo;), se é celular ou computador e uma faixa de tempo, somados por dia,
           por até 13 meses. Não guardamos o endereço exato da página nem nada que identifique você.
+        </p>
+        <p>
+          <strong>Erros do site:</strong> quando algo quebra na página, guardamos a mensagem técnica do erro, já sem endereços e dados do seu roteiro, a data, o tipo de página e
+          se é celular ou computador, somados por dia, por até 90 dias. Nada que identifique você.
         </p>
         <p>
           <strong>&ldquo;Este lugar fechou?&rdquo;:</strong> quando você avisa que um lugar fechou ou está com informação errada, guardamos só a data e a hora, o destino, o lugar e o

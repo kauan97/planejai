@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { HTML_LANG, type Lang } from "@/i18n/lang";
 import "../globals.css";
+import { ERROR_SCRIPT } from "./error-script";
 import { VIA_SCRIPT } from "./via-script";
 import { Vitals } from "./Vitals";
 
@@ -45,7 +46,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
     // a guide lands at the top at once; only in-page anchors glide).
     <html lang={HTML_LANG[lang]} className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INTERNAL_SCRIPT + VIA_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INTERNAL_SCRIPT + ERROR_SCRIPT + VIA_SCRIPT }} />
         {children}
         <Vitals />
       </body>

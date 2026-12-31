@@ -76,6 +76,15 @@ Feito em 16/12/2026 (desenho pré-aprovado pelo tech lead). Ainda local: a migra
 - **Envio:** fila no navegador espelhada no `sessionStorage`, um beacon a cada 8 s e ao esconder a página. Na saída o lote também fica na aba e a página seguinte reenvia; o índice único `(tab, eid)` ignora a cópia. Teto de 400 eventos por aba e 60 por beacon.
 - **Admin:** lista de pessoas (só quem chegou ao roteiro, ou todas) e, por pessoa, respostas, roteiro inicial e final (com link para abrir de novo), trocas e as sessões (pausa de 30 min) linha a linha.
 
+## 6. Erros no navegador (`/api/erro`, 31/12/2026)
+
+- **Para quê:** saber que algo quebrou na tela de quem visita. O Worker não vê: o roteiro é montado no navegador.
+- **De onde vem:** script inline (`src/app/_root/error-script.ts`), antes do React, para pegar também o arquivo que não carregou; e as telas de erro (`ErrorScreen.tsx`, `global-error.tsx`), porque o React não repassa ao navegador o que elas seguram. No máximo 5 por página, cada um uma vez. Aparelho interno e extensões não contam.
+- **O que grava:** `site_errors` (migração 0035): dia, tipo de tela, celular ou computador, tipo do erro, mensagem limpa e contagem.
+- **Limpeza da mensagem** (`cleanMessage`): saem endereços, e-mails, números longos, trechos de JSON e texto entre aspas que não seja nome de código. Qualquer menção a gestação apaga a mensagem inteira, no navegador e de novo no servidor.
+- **Teto e prazo:** 1.000 erros por dia somados (na própria instrução SQL), mais o limite por conexão; apagado em 90 dias.
+- **Leitura:** Métricas, cartão "Erros no navegador" (`src/admin/site-errors.ts`).
+
 ## Ordem sugerida
 
 1. **"Fechou?"**: o menor esforço, e fecha o ciclo do feedback sobre atrações fechadas.

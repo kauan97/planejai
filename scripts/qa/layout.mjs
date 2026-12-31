@@ -67,6 +67,9 @@ const MATRIX = [
 const SCREENS = [
   { name: "home", path: "/" },
   { name: "cadastro-negocio", path: "/cadastre-seu-negocio", ready: "form" },
+  // The error screens (31/12/2026): `broken` makes the page's own code throw, no test route needed.
+  { name: "erro", path: `/roteiro?${TRIP}`, broken: true, ready: "[role=alert] h1", timeout: 25000 },
+  { name: "erro-es-escuro", path: `/es/roteiro?${TRIP}`, broken: true, dark: true, ready: "[role=alert] h1", timeout: 25000 },
   { name: "formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]" },
   // Nothing about dates: the card opens on departure and return (10/12/2026).
   { name: "formulario-sem-datas", path: "/planejar?destino=bombinhas&dias=4", ready: "[aria-labelledby=quando] button[aria-haspopup=dialog]" },
@@ -633,6 +636,12 @@ async function runDevice(entry) {
           try {
             localStorage.setItem("planejai-theme", "dark");
           } catch {}
+        });
+      if (screen.broken)
+        await page.addInitScript(() => {
+          Intl.NumberFormat = function () {
+            throw new TypeError("qa: quebra forçada");
+          };
         });
       if (screen.saved)
         // Something saved on the device: "Minhas viagens" joins the top bar (07/12/2026, the "Montar roteiro" button was

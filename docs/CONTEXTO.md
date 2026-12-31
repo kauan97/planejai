@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 31/12/2026: Falhas em produção à vista: vigia, erros do navegador e tela de erro (no ar)
+
+- **Vigia** (`vigia-site.yml` + `scripts/site-watch.mjs`): de hora em hora, no GitHub Actions, abre a home e os scripts dela, um guia (outro a cada hora; avisa também se a home ou o guia vier com `noindex`), `/planejar`, um roteiro e os dados da cidade; só conta o que falhar duas vezes, com 1 minuto de intervalo. Lê também os 5xx de visitantes na última hora (limite: 10; só `eyeball`, porque os 504 internos do cache não são erro). Abre **uma** issue, atribuída ao dono, e a fecha quando o site volta. O repositório é público: só contagens, nunca endereço de visitante. Não roda JavaScript: roteiro que quebra na tela aparece no item seguinte.
+- **Erros do navegador:** seção 6 de `docs/desenho-d1-gravacao.md`. Migração `0035_site_errors.sql`.
+- **Tela de erro** em português e espanhol, com "Tentar de novo" (recarrega: a viagem está no endereço, e isso também busca os arquivos novos depois de um deploy) e "Ir para o início". `global-error.tsx` cobre a quebra do próprio layout.
+
 ### 31/12/2026: automações enxutas, publicidade discreta e reel 33
 
 - **Comentários em post de outro perfil encerrados** (tech lead: "não ficou bom"). `parseInbox` do vigia só conta respostas nos nossos posts; o radar é disparado só às 14h (mais a rodada das ~7h do workflow).

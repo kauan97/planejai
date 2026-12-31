@@ -481,6 +481,14 @@
   width: 100%;
 }
 
+/* Error screens (_root/ErrorScreen.tsx) */
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .shell :is(a, button, input, select, summary):focus-visible {
   outline: 3px solid var(--brand-strong);
   outline-offset: 2px;

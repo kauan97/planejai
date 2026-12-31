@@ -1,6 +1,7 @@
 import { bookingClicks, GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, stepFunnel, ticketClicks, topPlaces, type BookingSegment, type Delta, type Dist, type Kpi, type StepRow, type TicketRow } from "@/admin/metrics";
 import { isHourly, isLive, parsePeriod, periodLabel, periodParams, previousLabel } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
+import { siteErrors } from "@/admin/site-errors";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { TICKET_SIGHTS } from "@/prototype/ticket-list";
 import { TICKET_SOURCES, type TicketSource } from "@/prototype/tickets";
@@ -12,6 +13,7 @@ import { H2, Icon, type IconName } from "../icons";
 import { BOOKING_KIND_LABEL, BUDGET_LABEL, dayLabel, destName, num, pct, placeLabel, programLabel, secsLabel, STEP_LABEL } from "../labels";
 import { LineChart } from "../LineChart";
 import { filterHref, PeriodFilter } from "../PeriodFilter";
+import { SiteErrorsCard } from "./SiteErrorsCard";
 
 export const dynamic = "force-dynamic";
 
@@ -296,13 +298,14 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   }
   const period = parsePeriod(q, now);
   const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
-  const [o, places, guides, steps, bookings, tickets] = await Promise.all([
+  const [o, places, guides, steps, bookings, tickets, errors] = await Promise.all([
     overview(env.DB, now, period, { ...(destino ? { destino } : {}), destName }),
     topPlaces(env.DB, period, destino ? { destino } : {}),
     guideStats(env.DB, period, destino ? { destino } : {}),
     stepFunnel(env.DB, period),
     bookingClicks(env.DB, period, destino ? { destino } : {}),
     ticketClicks(env.DB, period),
+    siteErrors(env.DB, period.from, period.to),
   ]);
   const params = { ...periodParams(period), destino };
   const against = previousLabel(period);
@@ -736,6 +739,8 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
             ))}
           </ul>
         </section>
+
+        <SiteErrorsCard data={errors} period={periodLabel(period)} />
 
         <p className="adm-meta adm-pad">
           Período em dias de Brasília ({dayWithWeekday(period.from)} a {dayWithWeekday(period.to)}), comparado com {against}. Roteiros, pessoas, PDF e compartilhamento vêm de cada roteiro; inícios,

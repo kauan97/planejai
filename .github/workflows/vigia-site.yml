@@ -1,0 +1,68 @@
+# Every hour, from outside Cloudflare (31/12/2026): is the site up? See scripts/site-watch.mjs and docs/automacoes.md.
+# Broken: opens ONE issue assigned to the owner, and GitHub e-mails it. Working again: comments and closes that issue.
+# The run itself stays green after the issue is open, so an outage is one e-mail, not one per hour.
+# Free: public repository. Logs and issues are public too: the script prints counts and our own pages, never a visitor's address.
+name: Vigia do site
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigia-site
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Abrir o site
+        id: watch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          code=0
+          node scripts/site-watch.mjs > "$RUNNER_TEMP/report.txt" || code=$?
+          cat "$RUNNER_TEMP/report.txt"
+          # An empty report means the script itself broke: that must fail loudly, not look like an outage.
+          [ -s "$RUNNER_TEMP/report.txt" ]
+          echo "broken=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir ou fechar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BROKEN: ${{ steps.watch.outputs.broken }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          title="Site com problema: roteirosc.com.br"
+          # Anyone can open an issue in a public repository: only ours counts.
+          open=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          if [ "$BROKEN" != "0" ] && [ -z "$open" ]; then
+            {
+              echo "O vigia abriu o site duas vezes, com um minuto de intervalo, e encontrou:"
+              echo
+              cat "$RUNNER_TEMP/report.txt"
+              echo
+              echo "Execução: $RUN_URL"
+              echo
+              echo "Primeiro passo: abrir https://roteirosc.com.br e https://www.cloudflarestatus.com. Se começou logo depois de um deploy, \`npx wrangler rollback\` volta a versão anterior."
+              echo
+              echo "Esta issue fecha sozinha quando o site voltar."
+            } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$title" --assignee "$OWNER" --body-file "$RUNNER_TEMP/issue.md"
+          elif [ "$BROKEN" = "0" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Voltou ao normal: $RUN_URL"
+          fi

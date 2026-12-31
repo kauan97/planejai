@@ -1,0 +1,10 @@
+/**
+ * Errors in the visitor's browser (31/12/2026), sent to /api/erro. Inline and first, so it also sees what breaks before
+ * React starts (a script that did not load after a deploy). ES5 on purpose: it has to run on the old browser where the
+ * rest fails. Sends the message, the path without the query, and phone or computer; the server cleans the message.
+ * Kinds: js, promessa, rede (a request that failed), arquivo (our own script or stylesheet that did not load) and
+ * tela (the error screen appeared: `window.__erro`, called by ErrorScreen.tsx, because React keeps those to itself).
+ * At most 5 per page load, each one once; nothing from internal devices (`?interno=1`, INTERNAL_SCRIPT runs first),
+ * from extensions or from other sites' scripts.
+ */
+export const ERROR_SCRIPT = `(function(){try{var n=0,seen={},o=location.origin;var send=function(k,m){try{m=String(m||"").slice(0,300);if(/\\bgest(\\b|ante)/i.test(m))m="(mensagem omitida)";var id=k+m;if(!m||n>=5||seen[id]||!navigator.sendBeacon)return;try{if(localStorage.getItem("planejai:interno")==="1")return}catch(e){}seen[id]=1;n++;var d=window.matchMedia&&matchMedia("(pointer: coarse)").matches?"celular":"computador";navigator.sendBeacon("/api/erro",new Blob([JSON.stringify({k:k,m:m,p:location.pathname,d:d})],{type:"text/plain"}))}catch(e){}};var ours=function(u){return String(u||"").indexOf(o+"/")===0};window.__erro=send;window.addEventListener("error",function(e){var t=e.target;if(t&&t!==window&&t.tagName){var u=t.tagName==="SCRIPT"?t.src:t.tagName==="LINK"&&/stylesheet/.test(t.rel)?t.href:"";if(ours(u))send("arquivo",t.tagName==="SCRIPT"?"script nao carregou":"folha de estilo nao carregou");return}if(e.filename&&!ours(e.filename))return;send("js",e.message)},true);window.addEventListener("unhandledrejection",function(e){var r=e.reason,m=r&&r.message?(r.name||"Error")+": "+r.message:typeof r==="string"?r:"";if(r&&r.stack&&/-extension:\\/\\//.test(r.stack))return;send(/Failed to fetch|Load failed|NetworkError/i.test(m)?"rede":"promessa",m)})}catch(e){}})();`;
