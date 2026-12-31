@@ -50,7 +50,8 @@ jobs:
         run: |
           title="Site com problema: roteirosc.com.br"
           # Anyone can open an issue in a public repository: only ours counts.
-          open=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          mine=$(gh issue list --state open --limit 500 --json number,title,author | jq -r --arg t "$title" '.[] | select(.title == $t and .author.is_bot and (.author.login | test("github-actions"))) | .number')
+          open=$(echo "$mine" | head -1)
           if [ "$BROKEN" = "2" ]; then
             echo "::error::O vigia não conseguiu conferir todas as páginas: a proteção da Cloudflare barrou."
             exit 1
@@ -68,5 +69,5 @@ jobs:
             } > "$RUNNER_TEMP/issue.md"
             gh issue create --title "$title" --assignee "$OWNER" --body-file "$RUNNER_TEMP/issue.md"
           elif [ "$BROKEN" = "0" ] && [ -n "$open" ]; then
-            gh issue close "$open" --comment "Voltou ao normal: $RUN_URL"
+            for n in $mine; do gh issue close "$n" --comment "Voltou ao normal: $RUN_URL"; done
           fi
