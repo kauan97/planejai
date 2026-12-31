@@ -81,6 +81,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Reel 33, Beto Carrero com menos fila** (01/01, 11h45, ilustrado): é a fase de roteiro, com voz grátis, 47,7 s. Tem a fila virtual grátis no app do parque, a altura mínima de 1,30 m e o cupom ROTEIROSC dentro do recorte do site. Ficou em aberto se o ingresso comprado na Parksnet entra no app do parque, e a legenda pede para conferir. Na primeira captura o motor pôs o Beto Carrero num sábado; com `inicio` numa terça, caiu numa quinta.
 - **Sincronização da árvore compartilhada:** o trabalho sem commit de outras sessões foi mesclado em três vias sobre a main. Cópias velhas ficaram com a versão da main; `cli.ts`, `journey.mjs`, `PersonalizeTip.tsx` e `desenho-preco-restaurantes.md` também ficaram com a versão da main.
 
+### 31/12/2026: o cupom vai aplicado no link da Parksnet
+
+- Teste do tech lead: `cupom=ROTEIROSC` na URL já aplica o desconto. Conferido no navegador pelo nosso redirecionador, com o 8017 mantido, nas 20 páginas de atração, e no carrinho da Roda FG (R$ 44,00 → R$ 41,80, sem comprar).
+- `ticketOffer` acrescenta o parâmetro só com cupom válido. Vale para home, guias, páginas de lugar, roteiro, /ig e `/i/` (stories já postados inclusive). O botão de copiar fica como garantia, com o texto "O cupom já vai no link; se o desconto não aparecer, cole no carrinho".
+- Motivo: em 29/12, 8 das 16 pessoas que abriram um ingresso não copiaram o cupom.
+- Meus testes de 31/12 somam cerca de 30 aberturas no portal com o 8017: descontar dos cliques do dia.
+
+### 30/12/2026: reels alternam mapa 3D e ilustrado
+
+- **Decisão do tech lead**, ao aprovar o reel 32 (Pomerode, 31/12 11h45): os modelos de que ele mais gosta são o mapa 3D (reel 32) e o ilustrado (reel 30, BR-101, publicado em 30/12 11h30). Os reels passam a alternar os dois, um rico por dia.
+- **Reel 32, revisão 2** (pedido do painel): a voz diz "Pomerôde", e o reel passou de 38 para 60 s com quatro dicas novas: origem do pomerano, selo da ONU Turismo (2021), café colonial e zoo mais antigo de SC. A festa ganhou o traje típico completo, que dá entrada grátis "nas regras da festa". O travel-critic barrou "pomerano nas escolas" (fonte única) e o social-strategist pôs a Rota antes da curiosidade.
+- **Onde ficou:** [docs/marketing/padrao-reels.md](marketing/padrao-reels.md) junta as lições das sessões de vídeo (formato da vez, ordem, fontes, pronúncia, legibilidade, ferramentas de cada formato), com uma linha no `CLAUDE.md` e o formato da vez em `desenho-reels-automaticos.md`.
+
 ### 30/12/2026: agendador no Cloudflare para o publicador
 
 - **O que aconteceu:**
@@ -115,6 +128,31 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Feito** (`road-peaks.ts`): horários de maior movimento da Arteris Litoral Sul de 30/12 a 04/01, com fonte e data. O "Me recomende" de ida e de volta, de carro, em viagem de até 5 h que passa pelo corredor (Palhoça–Curitiba, aproximado pela latitude), sugere sair **depois** do pico, nunca antes (travel-critic: ninguém dirige virado na manhã do dia 1º). O motivo cita a Arteris e o Waze. Fora dessas datas, nada muda: o dado vence sozinho.
 - **Fica de fora:** Porto Alegre–Floripa (BR-101 Sul, outra concessão), a serra (BR-282) e as viagens longas.
 - **Testes:** `road-peaks.test.ts` e 7 casos em `travel-times.test.ts`; suíte 1.881/1.881.
+
+### 29/12/2026 (6): primeiro dia de ingressos com anúncio, muita visita e nenhuma venda
+
+Leitura às ~17h50, no D1 (só pessoas, sem robôs), mais os prints do anúncio e do portal da Parksnet. Só análise: nada mudou no site.
+
+- **O que aconteceu:** 303 pessoas na home (27 no dia 28). 261 vieram do anúncio e 42 do resto.
+
+| Origem | Pessoas | Abriram um ingresso | Taxa |
+|---|---|---|---|
+| Anúncio | 261 | 6 | 2,3% |
+| Resto (bio, stories, busca, direto) | 42 | 10 | 24% |
+
+- **Anúncio:** R$ 18,71 gastos de R$ 280, R$ 0,08 por visita, 3 seguidores, 0 venda. Saiu a ~R$ 3,10 por pessoa que abriu um ingresso. **Cancelado pelo tech lead no mesmo dia.**
+- **Zero venda ainda não prova defeito:** com só 16 pessoas abrindo ingresso, zero é o esperado mesmo com 2% a 3% de compra (taxa suposta, não medida).
+- **Comissão:** 10% no ingresso das nossas atrações, inclusive Beto Carrero. Tabela e contas em [plano-monetizacao.md](plano-monetizacao.md).
+
+**Aprendizados:**
+1. **Visita barata não é intenção de compra.** 247 das 261 pessoas do anúncio não tocaram em nada. O número a olhar é o custo por pessoa que abre um ingresso, não o custo por visita.
+2. **Fazer a conta do retorno antes de anunciar.** Um pedido de 3 ingressos rende ~R$ 22, então quem abre um ingresso vale R$ 0,45 a 0,67. O anúncio custava 5 a 7 vezes isso.
+3. **Provar no orgânico primeiro.** Não anunciar ingresso de novo antes da 1ª venda orgânica ou de 100 a 150 pessoas abrindo ingresso.
+4. **Todo anúncio com link próprio:** `roteirosc.com.br/?via=ig-ads#ingressos`. Desta vez a origem teve de ser deduzida do `fbclid`.
+5. **Separar o teste do clique real.** O portal mostrou 95 cliques no dia 29 e o nosso D1, 28; até 22 são testes nossos por `curl`, e o resto segue sem explicação. Até lá, a referência de cliques é o D1, e a de vendas é o portal.
+6. **Metade desiste antes do cupom:** 8 das 16 pessoas não copiaram o código. O motivo ainda não é conhecido.
+
+**Próximos passos:** dar mais espaço ao Beto Carrero em stories e reels (a Roda FG segue como isca, por ser a mais clicada); falar com família e grupo; manter os stories com link. A comissão pesa só na divulgação: o motor e a ordem no roteiro continuam sem saber dela.
 
 ### 29/12/2026 (5): quem evita frutos do mar não recebe casa "regional" sem cardápio conferido
 - **Regra (só no litoral, `mayServeSeafood` em `engine.ts`):** com `semcozinha=seafood`, saem as casas cuja tag é só `regional`, `brazilian` ou `local`, e as sem tag com nome de petiscaria, rancho, "do mar" ou "sabor/tempero da ilha". Nome que já diz outra cozinha (Uai de Minas, Rosa Grill, Cozinha da Mamma) fica. Nada disso aparece na tela como fato.
