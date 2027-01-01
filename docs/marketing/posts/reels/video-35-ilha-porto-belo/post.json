@@ -6,7 +6,7 @@
   "firstComment": "📍 O que fazer em Bombinhas: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê iria de escuna ou pelo píer, no seu tempo? ⛵",
   "status": "pendente",
   "revision": 3,
-  "contentHash": "10f05c2fbddd779b",
+  "contentHash": "79f112bbde9b9e90",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-3d496e61-video-35-ilha-porto-belo.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-d071934e-video-35-ilha-porto-belo-capa.jpg"
@@ -15,7 +15,7 @@
     "path": "/destinos/bombinhas/o-que-fazer",
     "label": "O que fazer em Bombinhas"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -120,5 +120,10 @@
       "description": "Ilha de Porto Belo, do lado de Bombinhas: já foi ponto clandestino de caça à baleia, e hoje dá pra visitar.\n\n• Só se chega de barco. Um deles sai do píer no centro de Porto Belo, em uns 10 minutos.\n• Comprada em 1826, ganhou uma armação de baleia clandestina: o óleo virava luz e argamassa.\n• Hoje é particular e aberta à visita: três prainhas de mar sem ondas, com restaurante e caiaque. Caixa térmica e caixa de som são proibidas.\n• Trilha de uns 1.300 m, perto de 1 h, com inscrições antigas na pedra. É paga à parte.\n\nEm alguns passeios de escuna, você fica só 1h30 na ilha, e só a trilha leva quase uma hora. Quer as duas coisas com calma? Vá pelo píer de Porto Belo.\n\nCombine o horário da volta antes de desembarcar: com mar agitado, pode não ter saída.\n\nRoteiro de viagem grátis: roteirosc.com.br",
       "publishAt": "2027-01-01T17:45:00-03:00"
     }
+  },
+  "scriptApproved": {
+    "hash": "c65c42eb4d91560b",
+    "revision": 3,
+    "at": "2027-01-01T16:23:26-03:00"
   }
 }
