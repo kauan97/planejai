@@ -29,6 +29,8 @@ Estado em `.cache/automacao/` (`state.json`, rondas e relatórios). Ensaio sem e
 
 ## O que o Claude faz ao acordar
 
+**Aprovação sempre pelo painel (01/01/2027, tech lead):** pergunta que precisa do ok dele vai para o `/admin` (reel: `stage` pendente; pedido: `preciso --msg`, que toca o sino), além do chat. Ele nem sempre está perto do PC.
+
 **Vídeo vai para a sessão de vídeos (31/12/2026, tech lead):** PAINEL (ajuste de reel), VERSÃO FINAL, PAUTAS e pedido do `/admin/pedidos` que mexe num reel não são feitos pela sessão do watcher. Ela repassa o item, com o id do post e o texto do pedido, à sessão "Automação videos" (`ListAgents` e `SendMessage`) e segue com o resto. Sem essa sessão aberta, a do watcher faz o trabalho e avisa o tech lead.
 
 0. **PEDIDOS AO CLAUDE:** `npm run -s pedidos-claude -- ver <id>`, depois `status <id> lido`. Atende pelas regras do [desenho](desenho-pedidos-claude.md) e fecha com `status <id> feito|publicado --commit <sha>|preciso|recusado --msg "…"`.
