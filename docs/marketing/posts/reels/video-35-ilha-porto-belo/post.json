@@ -4,18 +4,18 @@
   "publishAt": "2027-01-01T17:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Bombinhas: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê iria de escuna ou pelo píer, no seu tempo? ⛵",
-  "status": "pendente",
-  "revision": 3,
-  "contentHash": "79f112bbde9b9e90",
+  "status": "aprovado",
+  "revision": 4,
+  "contentHash": "c941e10c6df220a1",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-3d496e61-video-35-ilha-porto-belo.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-d071934e-video-35-ilha-porto-belo-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-93e02f7d-video-35-ilha-porto-belo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-1ce32537-video-35-ilha-porto-belo-capa.jpg"
   },
   "link": {
     "path": "/destinos/bombinhas/o-que-fazer",
     "label": "O que fazer em Bombinhas"
   },
-  "phase": "roteiro-ok",
+  "phase": "final",
   "script": {
     "lines": [
       {
@@ -100,6 +100,11 @@
     ],
     "pauta": "2027-01-01"
   },
+  "scriptApproved": {
+    "hash": "c65c42eb4d91560b",
+    "revision": 3,
+    "at": "2027-01-01T16:23:26-03:00"
+  },
   "type": "reel",
   "video": "video-35-ilha-porto-belo.mp4",
   "cover": "video-35-ilha-porto-belo-capa.jpg",
@@ -121,9 +126,5 @@
       "publishAt": "2027-01-01T17:45:00-03:00"
     }
   },
-  "scriptApproved": {
-    "hash": "c65c42eb4d91560b",
-    "revision": 3,
-    "at": "2027-01-01T16:23:26-03:00"
-  }
+  "approvedAt": "2027-01-01T16:49:56-03:00"
 }
