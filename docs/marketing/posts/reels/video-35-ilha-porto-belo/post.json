@@ -4,13 +4,17 @@
   "publishAt": "2027-01-01T17:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Bombinhas: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê iria de escuna ou pelo píer, no seu tempo? ⛵",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 4,
   "contentHash": "c941e10c6df220a1",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-93e02f7d-video-35-ilha-porto-belo.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-35-ilha-porto-belo-1ce32537-video-35-ilha-porto-belo-capa.jpg"
   },
+  "approvedAt": "2027-01-01T16:49:56-03:00",
+  "publishedAt": "2027-01-01T17:45:40-03:00",
+  "mediaId": "18118562336524185",
+  "permalink": "https://www.instagram.com/reel/DhqtAcsIFNa/",
   "link": {
     "path": "/destinos/bombinhas/o-que-fazer",
     "label": "O que fazer em Bombinhas"
@@ -113,18 +117,30 @@
     "youtube": {
       "title": "Ilha de Porto Belo: 10 min de barco, trilha e praia",
       "description": "Ilha de Porto Belo, do lado de Bombinhas: já foi ponto clandestino de caça à baleia, e hoje dá pra visitar.\n\n• Só se chega de barco. Um deles sai do píer no centro de Porto Belo, em uns 10 minutos.\n• Comprada em 1826, ganhou uma armação de baleia clandestina: o óleo virava luz e argamassa.\n• Hoje é particular e aberta à visita: três prainhas de mar sem ondas, com restaurante e caiaque. Caixa térmica e caixa de som são proibidas.\n• Trilha de uns 1.300 m, perto de 1 h, com inscrições antigas na pedra. É paga à parte.\n\nEm alguns passeios de escuna, você fica só 1h30 na ilha, e só a trilha leva quase uma hora. Quer as duas coisas com calma? Vá pelo píer de Porto Belo.\n\nCombine o horário da volta antes de desembarcar: com mar agitado, pode não ter saída.\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2027-01-01T17:45:00-03:00"
+      "publishAt": "2027-01-01T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "pP82SPD1KUk",
+      "permalink": "https://www.youtube.com/shorts/pP82SPD1KUk",
+      "publishedAt": "2027-01-01T17:45:40-03:00"
     },
     "facebook": {
       "title": "Ilha de Porto Belo: 10 min de barco, trilha e praia",
       "description": "Ilha de Porto Belo, do lado de Bombinhas: já foi ponto clandestino de caça à baleia, e hoje dá pra visitar.\n\n• Só se chega de barco. Um deles sai do píer no centro de Porto Belo, em uns 10 minutos.\n• Comprada em 1826, ganhou uma armação de baleia clandestina: o óleo virava luz e argamassa.\n• Hoje é particular e aberta à visita: três prainhas de mar sem ondas, com restaurante e caiaque. Caixa térmica e caixa de som são proibidas.\n• Trilha de uns 1.300 m, perto de 1 h, com inscrições antigas na pedra. É paga à parte.\n\nEm alguns passeios de escuna, você fica só 1h30 na ilha, e só a trilha leva quase uma hora. Quer as duas coisas com calma? Vá pelo píer de Porto Belo.\n\nCombine o horário da volta antes de desembarcar: com mar agitado, pode não ter saída.\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2027-01-01T17:45:00-03:00"
+      "publishAt": "2027-01-01T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "1199178189638210",
+      "permalink": "https://www.facebook.com/reel/1199178189638210",
+      "publishedAt": "2027-01-01T17:45:40-03:00"
     },
     "tiktok": {
       "title": "Ilha de Porto Belo: 10 min de barco, trilha e praia",
       "description": "Ilha de Porto Belo, do lado de Bombinhas: já foi ponto clandestino de caça à baleia, e hoje dá pra visitar.\n\n• Só se chega de barco. Um deles sai do píer no centro de Porto Belo, em uns 10 minutos.\n• Comprada em 1826, ganhou uma armação de baleia clandestina: o óleo virava luz e argamassa.\n• Hoje é particular e aberta à visita: três prainhas de mar sem ondas, com restaurante e caiaque. Caixa térmica e caixa de som são proibidas.\n• Trilha de uns 1.300 m, perto de 1 h, com inscrições antigas na pedra. É paga à parte.\n\nEm alguns passeios de escuna, você fica só 1h30 na ilha, e só a trilha leva quase uma hora. Quer as duas coisas com calma? Vá pelo píer de Porto Belo.\n\nCombine o horário da volta antes de desembarcar: com mar agitado, pode não ter saída.\n\nRoteiro de viagem grátis: roteirosc.com.br",
-      "publishAt": "2027-01-01T17:45:00-03:00"
+      "publishAt": "2027-01-01T17:45:00-03:00",
+      "status": "publicado",
+      "mediaId": "6b381283bb0f54f22da4ba93",
+      "permalink": "https://tiktok.com/@roteiro_sc/video/7725945515338124564",
+      "publishedAt": "2027-01-01T17:45:40-03:00"
     }
   },
-  "approvedAt": "2027-01-01T16:49:56-03:00"
+  "mediaRemovedAt": "2027-01-01T17:56:18-03:00"
 }
