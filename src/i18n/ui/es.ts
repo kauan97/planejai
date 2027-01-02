@@ -7,6 +7,12 @@ import type { UiText } from "./pt";
 
 const s = (n: number) => (n === 1 ? "" : "s");
 
+/** "hospedagem, comida e transporte": what is true of a list, first letter in capitals. */
+const sentence = (items: (string | false)[], and: string) => {
+  const all = items.filter((x): x is string => Boolean(x));
+  return all.length > 1 ? `${all.slice(0, -1).join(", ")} ${and} ${all[all.length - 1]}` : (all[0] ?? "");
+};
+
 export const ui: UiText = {
   common: {
     people: (n: number) => `${n} persona${s(n)}`,
@@ -415,7 +421,14 @@ export const ui: UiText = {
     simpler: "Alojamiento y comidas más simples",
     saves: (value: string) => `Unos R$ ${value} menos que “La que más va con vos”`,
     overTitle: (place: string) => `Tu presupuesto y la cuenta de ${place}`,
-    title: "3 versiones de tu viaje",
+    title: "Elegí un itinerario para abrir",
+    free: "Es gratis, sin registrarte, y podés cambiar todo.",
+    preview: "Paseos como:",
+    perPerson: (value: string) => `unos ${value} por persona`,
+    estimate: "Gasto estimado del viaje:",
+    included: (has: { lodging: boolean; meals: boolean; transport: boolean; activities: boolean }, tickets: boolean) =>
+      `Suma de ${sentence([has.lodging && "alojamiento", has.meals && "comida", has.transport && "transporte", has.activities && "paseos"], "y")}. Le pagás directo a cada uno.${tickets ? " Puede haber entradas aparte." : ""}`,
+    fits: "Entra en tu presupuesto",
     /** Who the prices are for: said in full, so a wrong count is noticed. */
     party: (adults: number, kids: number, seniors: number) =>
       [adults ? `${adults} adulto${s(adults)}` : "", seniors ? `${seniors} mayor${seniors === 1 ? "" : "es"}` : "", kids ? `${kids} chico${s(kids)}` : "sin chicos"].filter(Boolean).join(", "),
@@ -424,7 +437,7 @@ export const ui: UiText = {
     days: (n: number) => `${n} ${n === 1 ? "día" : "días"}`,
     from: (origin: string) => `saliendo de ${origin}`,
     upTo: (budget: string) => `hasta R$ ${budget}`,
-    note: "Lugares y clima reales; los precios, en reales brasileños (R$), son rangos de ejemplo, no cotizaciones.",
+    note: "Lugares y clima reales; los precios, en reales brasileños (R$), son estimaciones, no cotizaciones.",
     tight: (budget: string) => `Justo: la versión más barata queda un poco por encima de tus R$ ${budget}.`,
     missing: (value: string) => `Faltan unos R$ ${value} para la opción más económica`,
     barelyFits: "La opción más económica entra, por poco",
@@ -449,8 +462,8 @@ export const ui: UiText = {
     local: "Ya estás en el destino",
     flight: "Avión",
     road: (bus: boolean, hours: number) => `${bus ? "Micro" : "Auto"}, ~${hours} h`,
-    seeAnyway: "Ver igual",
-    see: "Ver el itinerario día por día",
+    seeAnyway: "Abrir gratis igual",
+    see: "Abrir itinerario gratis",
     adjust: "Cambiar mis respuestas",
   },
   itinerary: {

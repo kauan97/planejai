@@ -1286,8 +1286,24 @@
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.suggestCard > a:last-child {
-  margin-top: auto;
+/* The estimate reads as information, not as the price of something for sale (02/01/2027). */
+.estimate {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Side by side: what is inside, the button and the details line up across the cards. */
+@media (min-width: 900px) {
+  .suggestCard {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+  }
+
+  .suggestCard > * {
+    align-content: start;
+  }
 }
 
 .suggestCard[data-top] {
@@ -2672,7 +2688,7 @@
 /* Suggestions: aligned prices across cards, recommended one stands out. */
 @media (min-width: 900px) {
   .suggestCard h2 + p {
-    min-height: 4.5em;
+    min-height: 3em;
   }
 }
 

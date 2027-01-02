@@ -6,6 +6,12 @@ import type { BusPlan } from "../../prototype/origins";
 
 const s = (n: number) => (n === 1 ? "" : "s");
 
+/** "hospedagem, comida e transporte": what is true of a list, first letter in capitals. */
+const sentence = (items: (string | false)[], and: string) => {
+  const all = items.filter((x): x is string => Boolean(x));
+  return all.length > 1 ? `${all.slice(0, -1).join(", ")} ${and} ${all[all.length - 1]}` : (all[0] ?? "");
+};
+
 export const ui = {
   common: {
     people: (n: number) => `${n} pessoa${s(n)}`,
@@ -421,7 +427,16 @@ export const ui = {
     simpler: "Hospedagem e refeições mais simples",
     saves: (value: string) => `Cerca de R$ ${value} a menos que a “Mais a sua cara”`,
     overTitle: (place: string) => `Seu orçamento e a conta de ${place}`,
-    title: "3 versões da sua viagem",
+    title: "Escolha um roteiro para abrir",
+    /** The next tap is not a purchase (02/01/2027). */
+    free: "É grátis, sem cadastro, e dá para mudar tudo.",
+    preview: "Passeios como:",
+    perPerson: (value: string) => `cerca de ${value} por pessoa`,
+    estimate: "Gasto estimado da viagem:",
+    /** A sum of what the trip costs and who gets the money: a bare list read as what a package includes (02/01/2027). */
+    included: (has: { lodging: boolean; meals: boolean; transport: boolean; activities: boolean }, tickets: boolean) =>
+      `Soma de ${sentence([has.lodging && "hospedagem", has.meals && "comida", has.transport && "transporte", has.activities && "passeios"], "e")}. Você paga direto a cada um.${tickets ? " Pode haver ingressos à parte." : ""}`,
+    fits: "Cabe no seu orçamento",
     /** Who the prices are for: said in full, so a wrong count is noticed. */
     party: (adults: number, kids: number, seniors: number) =>
       [adults ? `${adults} adulto${s(adults)}` : "", seniors ? `${seniors} idoso${seniors === 1 ? "" : "s"}` : "", kids ? `${kids} criança${s(kids)}` : "sem crianças"].filter(Boolean).join(", "),
@@ -430,7 +445,7 @@ export const ui = {
     days: (n: number) => `${n} ${n === 1 ? "dia" : "dias"}`,
     from: (origin: string) => `saindo de ${origin}`,
     upTo: (budget: string) => `até R$ ${budget}`,
-    note: "Lugares e clima reais; preços são faixas de exemplo, não cotações.",
+    note: "Lugares e clima reais; preços são estimativas, não cotações.",
     tight: (budget: string) => `Apertado: a versão mais barata fica um pouco acima dos seus R$ ${budget}.`,
     missing: (value: string) => `Faltam cerca de R$ ${value} para a opção mais em conta`,
     barelyFits: "A opção mais em conta cabe, por pouco",
@@ -456,8 +471,8 @@ export const ui = {
     local: "Já está no destino",
     flight: "Avião",
     road: (bus: boolean, hours: number) => `${bus ? "Ônibus" : "Carro"}, ~${hours} h`,
-    seeAnyway: "Ver mesmo assim",
-    see: "Ver roteiro dia a dia",
+    seeAnyway: "Abrir grátis mesmo assim",
+    see: "Abrir roteiro grátis",
     adjust: "Ajustar minhas respostas",
   },
   itinerary: {

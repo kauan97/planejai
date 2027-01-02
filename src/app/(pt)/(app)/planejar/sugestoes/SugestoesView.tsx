@@ -7,6 +7,7 @@ import Link from "next/link";
 import { budgetFit, budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
 import { localOriginName } from "@/prototype/origins";
 import { buildCombo, comboCosts } from "@/prototype/combo";
+import { previewPlaces } from "@/prototype/preview-places";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
@@ -43,19 +44,28 @@ function computeSuggestions(raw: RawSearchParams, lang: Lang) {
   // Card price = the itinerary's own estimate (same number the roteiro shows before any edit).
   // Combined trip: each card is the whole trip with that version in the first city (combo.ts).
   const combos = new Map(versions.map((v) => [v.id, buildCombo(trip, v)]));
-  const costsOf = new Map(versions.map((v) => { const c = combos.get(v.id); return [v.id, c ? comboCosts(trip, c) : itineraryCosts(trip, buildItinerary(trip, v))]; }));
-  return { trip, destino, current, reason, versions, combos, costsOf, plan: budgetPlan(trip, versions) };
+  const costsOf = new Map<string, ReturnType<typeof itineraryCosts>>();
+  const daysOf: ReturnType<typeof buildItinerary>["days"][] = [];
+  for (const v of versions) {
+    const combo = combos.get(v.id);
+    const itinerary = combo ?? buildItinerary(trip, v);
+    costsOf.set(v.id, combo ? comboCosts(trip, combo) : itineraryCosts(trip, itinerary));
+    daysOf.push(itinerary.days);
+  }
+  const places = previewPlaces(daysOf);
+  const previewOf = new Map(versions.map((v, i) => [v.id, places[i]!]));
+  return { trip, destino, current, reason, versions, combos, costsOf, previewOf, plan: budgetPlan(trip, versions) };
 }
 
 /** The 3 versions and the budget check, computed in the browser (destination data already loaded). */
 export function SugestoesView({ raw }: { raw: RawSearchParams }) {
-  /** The version whose "Ver roteiro dia a dia" was tapped: its button spins until the itinerary opens. */
+  /** The version whose "Abrir roteiro grátis" was tapped: its button spins until the itinerary opens. */
   const [opening, setOpening] = useState<string | null>(null);
   const { lang, t, T, path } = useI18n();
   const S = t.suggestions;
   // Memoized (30/12/2026): the spinner's own state used to run the engine again inside the tap, before the paint
   // (485 of the 568 ms of that tap, CPU 6x slower).
-  const { trip, destino, current, reason, versions, combos, costsOf, plan } = useMemo(() => computeSuggestions(raw, lang), [raw, lang]);
+  const { trip, destino, current, reason, versions, combos, costsOf, previewOf, plan } = useMemo(() => computeSuggestions(raw, lang), [raw, lang]);
   const placeName = (id: DestinationId) => (id === "urubici" ? S.serra : destinationOf(id).name);
   const cost = (v: (typeof versions)[number]) => costsOf.get(v.id)!;
   const origin = originOf(trip);
@@ -86,6 +96,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const maybeOf = (v: (typeof versions)[number]) => {
     const fit = budgetFit(cost(v).total, trip.orcamento);
     return fit?.kind === "maybe" ? fit.overTop : 0;
+  };
+  /** What the estimate counts, and only that: no lodging for who sleeps at home, no tickets when none has a price. */
+  const includedOf = (v: (typeof versions)[number]) => {
+    const has = (...keys: string[]) => cost(v).lines.some((l) => keys.includes(l.key) && l.value > 0);
+    return S.included({ lodging: has("lodging"), meals: has("meals"), transport: has("arrival", "local", "transfer"), activities: has("activities") }, cost(v).unpriced.length > 0);
+  };
+  /** Two reasons at most: why this price, and where to stay (the last one the engine gives). */
+  const reasonsOf = (v: (typeof versions)[number]) => {
+    const all = v.reasons.filter((r) => r !== T.version.noneFits && !(saving > 0 && v.id === cheapest?.id && r === T.version.cheapest));
+    return all.length > 2 ? [all[0]!, all[all.length - 1]!] : all;
   };
   /** A cheaper category than the recommended one: the card says what changes, the price alone looks like a free gain. */
   const simplerOf = (v: (typeof versions)[number]) =>
@@ -148,6 +168,10 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
 
       <header className={s.stackSm}>
         <h1 className={s.h2}>{over ? S.overTitle(dest.shortName) : S.title}</h1>
+        {/* People stopped here thinking the next tap was a purchase (02/01/2027). */}
+        <p className={s.small} style={{ margin: 0 }}>
+          {S.free}
+        </p>
         <div className={s.metaRow}>
           <span>
             <Icon name="users" size={16} />
@@ -173,10 +197,6 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </span>
           ) : null}
         </div>
-        <span className={s.noteLine}>
-          <Icon name="info" size={14} />
-          {S.note}
-        </span>
       </header>
 
       {plan && plan.level === "tight" && (
@@ -272,80 +292,66 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
       <div className={s.suggestGrid}>
         {shown.map((v, i) => {
           const badge = badgeOf(v, i);
+          const preview = previewOf.get(v.id);
           return (
           <article key={v.id} className={`${s.card} ${s.stack} ${s.suggestCard} ${s.enter}`} data-top={(!over && i === 0) || undefined} style={{ ["--i" as string]: i }}>
-            {/* Same slot in every card so prices line up across the grid; without a badge it is there but not visible. */}
-            <span className={`${s.badgeSun} ${badge ? "" : s.badgeSlot}`} style={{ width: "fit-content" }} aria-hidden={!badge || undefined}>
-              <Icon name={badge?.icon ?? "users"} size={14} />
-              {badge?.text ?? S.best}
-            </span>
-            <div className={s.stackSm} style={{ gap: 2 }}>
-              <h2 className={s.h3}>{v.title}</h2>
-              <p className={`${s.muted} ${s.small}`} style={{ margin: 0 }}>
-                {v.pitch}
-              </p>
-              {combos.get(v.id) && (
-                <p className={`${s.small} ${s.comboBand}`} style={{ margin: "6px 0 0" }}>
-                  <Icon name="route" size={16} />
-                  <span>{S.comboLine(combos.get(v.id)!.combo.legs.map((l) => S.comboNights(l.name, l.nights)).join(" → "))}</span>
+            <div className={s.stackSm}>
+              {/* Same slot in every card so prices line up across the grid; without a badge it is there but not visible. */}
+              <span className={`${s.badgeSun} ${badge ? "" : s.badgeSlot}`} style={{ width: "fit-content" }} aria-hidden={!badge || undefined}>
+                <Icon name={badge?.icon ?? "users"} size={14} />
+                {badge?.text ?? S.best}
+              </span>
+              <div className={s.stackSm} style={{ gap: 2 }}>
+                <h2 id={`versao-${v.id}`} className={s.h3}>
+                  {v.title}
+                </h2>
+                <p className={`${s.muted} ${s.small}`} style={{ margin: 0 }}>
+                  {v.pitch}
+                </p>
+                {combos.get(v.id) && (
+                  <p className={`${s.small} ${s.comboBand}`} style={{ margin: "6px 0 0" }}>
+                    <Icon name="route" size={16} />
+                    <span>{S.comboLine(combos.get(v.id)!.combo.legs.map((l) => S.comboNights(l.name, l.nights)).join(" → "))}</span>
+                  </p>
+                )}
+              </div>
+              {preview && preview.length > 0 && (
+                <p className={s.small} style={{ margin: 0 }}>
+                  <strong>{S.preview}</strong> {preview.join(", ")}
+                </p>
+              )}
+              <div className={s.stackSm} style={{ gap: 2 }}>
+                <p style={{ margin: 0 }}>
+                  <span className={s.small}>{S.estimate}</span> <strong className={s.estimate}>{rangeLabel(exampleRange(cost(v).total))}</strong>
+                </p>
+                {people > 1 && <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>{S.perPerson(rangeLabel(exampleRange(cost(v).perPerson)))}</p>}
+                <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                  {includedOf(v)}
+                </p>
+                {budgetFit(cost(v).total, trip.orcamento)?.kind === "fits" && (
+                  <p className={s.small} style={{ margin: 0 }}>
+                    {S.fits}
+                  </p>
+                )}
+              </div>
+              {cost(v).gap !== null && cost(v).gap! > 0 && (
+                <div className={s.overLine}>
+                  <Icon name="info" size={14} />
+                  {S.over(fmt(cost(v).gap!))}
+                </div>
+              )}
+              {maybeOf(v) > 0 && (
+                <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                  {S.mayExceed(fmt(maybeOf(v)))}
                 </p>
               )}
             </div>
-
-            <div className={s.row} style={{ alignItems: "baseline" }}>
-              <span className={s.price}>{rangeLabel(exampleRange(cost(v).total))}</span>
-              <span className={`${s.small} ${s.muted}`}>
-                {rangeLabel(exampleRange(cost(v).perPerson))} {t.common.perPerson}
-              </span>
-            </div>
-            {saving > 0 && v.id === cheapest?.id && (
-              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
-                {S.saves(fmt(saving))}
-              </p>
-            )}
-            {simplerOf(v) && (
-              <p className={s.small} style={{ margin: 0 }}>
-                {simplerOf(v)}
-              </p>
-            )}
-            {cost(v).gap !== null && cost(v).gap! > 0 && (
-              <div className={s.overLine}>
-                <Icon name="info" size={14} />
-                {S.over(fmt(cost(v).gap!))}
-              </div>
-            )}
-            {maybeOf(v) > 0 && (
-              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
-                {S.mayExceed(fmt(maybeOf(v)))}
-              </p>
-            )}
-            {cost(v).unpriced.length > 0 && (
-              <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
-                {S.unpriced(cost(v).unpriced.length)}
-              </p>
-            )}
-
-            <div className={s.row}>
-              <span className={s.badge}>
-                <Icon name={ARRIVAL_ICON[v.arrival.mode] ?? "mapPin"} size={14} />
-                {v.arrival.mode === "local" ? S.local : v.arrival.mode === "flight" ? S.flight : S.road(v.arrival.mode === "bus", Math.round(v.arrival.hours))}
-              </span>
-              <span className={s.badge}>{T.local[v.local]}</span>
-            </div>
-
-            <ul className={`${s.checklist} ${s.small}`}>
-              {v.reasons.filter((r) => r !== T.version.noneFits && !(saving > 0 && v.id === cheapest?.id && r === T.version.cheapest)).map((r) => (
-                <li key={r}>
-                  <Icon name="check" size={16} />
-                  {r}
-                </li>
-              ))}
-            </ul>
 
             <Link
               className={`${!over && i === 0 ? s.btn : s.btnGhost} ${s.btnBlock} ${opening === v.id ? s.linkBusy : ""}`}
               href={`${path("/roteiro")}?${tripQuery(trip, { versao: v.id })}`}
               aria-busy={opening === v.id || undefined}
+              aria-describedby={`versao-${v.id}`}
               onClick={(e) => {
                 // The recommended itinerary: what "Desfazer alterações" goes back to.
                 rememberOriginal(tripQuery(trip, { versao: v.id }));
@@ -358,10 +364,43 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               {over ? S.seeAnyway : S.see}
               <Icon name="chevronRight" size={18} />
             </Link>
+
+            <div className={s.stackSm}>
+              <div className={s.row}>
+                <span className={s.badge}>
+                  <Icon name={ARRIVAL_ICON[v.arrival.mode] ?? "mapPin"} size={14} />
+                  {v.arrival.mode === "local" ? S.local : v.arrival.mode === "flight" ? S.flight : S.road(v.arrival.mode === "bus", Math.round(v.arrival.hours))}
+                </span>
+                <span className={s.badge}>{T.local[v.local]}</span>
+              </div>
+              <ul className={`${s.checklist} ${s.small}`}>
+                {reasonsOf(v).map((r) => (
+                  <li key={r}>
+                    <Icon name="check" size={16} />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              {saving > 0 && v.id === cheapest?.id && (
+                <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+                  {S.saves(fmt(saving))}
+                </p>
+              )}
+              {simplerOf(v) && (
+                <p className={s.small} style={{ margin: 0 }}>
+                  {simplerOf(v)}
+                </p>
+              )}
+            </div>
           </article>
           );
         })}
       </div>
+
+      <span className={s.noteLine}>
+        <Icon name="info" size={14} />
+        {S.note}
+      </span>
 
       <Link className={s.linkBtn} href={`${path("/planejar")}?${query}`} transitionTypes={["back"]}>
         <Icon name="arrowLeft" size={16} />
