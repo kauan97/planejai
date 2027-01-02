@@ -1,0 +1,138 @@
+{
+  "id": "video-36-carnaval-floripa",
+  "caption": "Manda pra quem vai dividir a casa no Carnaval: folia ou sossego? 🎉\nCarnaval 2027 em Floripa: onde ficam os shows grátis e onde dá pra descansar.\n\n🎤 São 9 arenas com show de graça: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul.\n🎶 Os shows grandes são na Arena Central, de 6 a 9 de fevereiro: Bloco dos Sujos com Dazaranha (sáb), Bloco do Uni com Kevin O Chris (dom), Pop Gay com Luísa Sonza (seg) e Inimigos do Fim (ter). Horários ainda não divulgados.\n🌙 Quer fugir do agito? Daniela, Praia do Forte e Armação não têm arena. Mas bloco de bairro pode passar (em 2026 teve na Daniela): pergunte na hospedagem.\n🚌 Vai pro Centro? Deixe o carro: em 2026, a Av. Paulo Fontes fechou nos dias de arena e teve ônibus extra.\n🍾 Garrafa de vidro não entra nas arenas.\n📅 A terça, 9 de fevereiro, não é feriado nacional: confirme a sua folga antes de reservar a volta.\n\nE a abertura é antes: o Berbigão do Boca sai na sexta, 29 de janeiro, a partir das 12h, no Largo da Alfândega.\n\nIlustração do Roteiro SC; mapa © colaboradores do OpenStreetMap.\n\nAmanhã: dica nova de SC. Siga o Roteiro SC para mais dicas.\n\n📍 Carnaval 2027 em Florianópolis: roteirosc.com.br/ig\n\n#carnaval2027 #florianopolis #floripa #carnavalfloripa #santacatarina",
+  "publishAt": "2027-01-02T11:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Carnaval 2027 em Florianópolis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, vai de folia ou de sossego no Carnaval? 🎉",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/carnaval",
+    "label": "Carnaval 2027 em Florianópolis"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Carnaval em Floripa: dá pra cair na folia ou passar longe dela. Quem decide é o bairro."
+      },
+      {
+        "id": "bairros",
+        "text": "São 9 arenas com show de graça: Centro, Lagoa, Ingleses, Canasvieiras, Campeche e mais."
+      },
+      {
+        "id": "centro",
+        "text": "Os shows grandes são na Arena Central, do dia 6 ao dia 9 de fevereiro, com Dazaranha, Kevin O Chris e Luísa Sonza."
+      },
+      {
+        "id": "sossego",
+        "text": "Quer fugir do agito? Daniela, Praia do Forte e Armação não têm arena. Mas pode passar bloco: pergunte na hospedagem."
+      },
+      {
+        "id": "chegar",
+        "text": "Vai pro Centro? Deixe o carro: no ano passado, a Paulo Fontes fechou e teve ônibus extra."
+      },
+      {
+        "id": "vidro",
+        "text": "Vai pra arena? Deixe a garrafa de vidro em casa: ela não entra."
+      },
+      {
+        "id": "terca",
+        "text": "E olhe a volta: a terça, dia 9, não é feriado nacional. Confirme a sua folga antes de reservar."
+      },
+      {
+        "id": "site",
+        "text": "No site do Roteiro SC, diga quem vai e o que curte, e receba o roteiro dia a dia em PDF."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Cenas, personagens, palco, calendário e mapa ilustrados",
+        "credit": "Roteiro SC; contorno da ilha © colaboradores do OpenStreetMap (ODbL)"
+      },
+      {
+        "label": "Telas do site no celular",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Correio SC: 9 arenas com entrada gratuita, Arena Central de 6 a 9/2 (Sujos, Uni, Pop Gay, Inimigos do Fim), Berbigão do Boca em 29/1",
+        "url": "https://www.correiosc.com.br/carnaval-2027-florianopolis-shows-gratuitos-nove-arenas/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "SCTODODIA: Carnaval 2027, proibição de recipientes de vidro nas arenas",
+        "url": "https://sctd.com.br/variedades/carnaval-de-florianopolis-2027-tera-luisa-sonza-e-kevin-o-chris/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "ND Mais: é proibida a entrada de garrafas de vidro, com pontos de entrega nos acessos",
+        "url": "https://ndmais.com.br/turismo/carnaval-2027-em-florianopolis/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "Jornal Trindade: Florianópolis lança o Carnaval 2027",
+        "url": "https://jornaltrindade.com.br/florianopolis-lanca-carnaval-2027/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "SCTODODIA (11/02/2026): bloqueio da Av. Paulo Fontes nos dias da Arena Centro em 2026",
+        "url": "https://sctd.com.br/geral/carnaval-altera-transito-em-florianopolis-entre-12-e-17-de-fevereiro/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "NSC Total (13/02/2026): horários extras de ônibus e bloco na Praia da Daniela em 2026",
+        "url": "https://www.nsctotal.com.br/entretenimento/carnaval-2026-em-florianopolis-horarios-blocos-onibus-arenas-e-onde-curtir-na-capital",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "InfoMoney: Carnaval 2027, terça 9/2, não é feriado nacional",
+        "url": "https://www.infomoney.com.br/brasil/quando-e-carnaval-2027/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "OpenStreetMap: contorno da Ilha de Santa Catarina e da Lagoa da Conceição",
+        "url": "https://www.openstreetmap.org/copyright",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "Roteiro SC: Carnaval 2027 em Florianópolis",
+        "url": "https://roteirosc.com.br/destinos/florianopolis/carnaval",
+        "date": "2027-01-02"
+      }
+    ],
+    "pauta": "2027-01-02"
+  },
+  "type": "reel",
+  "video": "video-36-carnaval-floripa.mp4",
+  "cover": "video-36-carnaval-floripa-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Carnaval 2027 em Floripa: folia ou sossego?",
+      "description": "Carnaval 2027 em Floripa: onde ficam os shows grátis e onde dá pra descansar.\n\n• 9 arenas com show de graça: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul.\n• Arena Central, de 6 a 9 de fevereiro: Dazaranha (sáb), Kevin O Chris (dom), Luísa Sonza (seg) e Inimigos do Fim (ter). Horários ainda não divulgados.\n• Sem arena: Daniela, Praia do Forte e Armação. Bloco de bairro pode passar: pergunte na hospedagem.\n• Centro: deixe o carro. Em 2026, a Av. Paulo Fontes fechou nos dias de arena e teve ônibus extra.\n• Garrafa de vidro não entra nas arenas.\n• A terça, 9/2, não é feriado nacional: confirme a folga antes de reservar a volta.\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T11:45:00-03:00"
+    },
+    "facebook": {
+      "title": "Carnaval 2027 em Floripa: folia ou sossego?",
+      "description": "Carnaval 2027 em Floripa: onde ficam os shows grátis e onde dá pra descansar.\n\n• 9 arenas com show de graça: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul.\n• Arena Central, de 6 a 9 de fevereiro: Dazaranha (sáb), Kevin O Chris (dom), Luísa Sonza (seg) e Inimigos do Fim (ter). Horários ainda não divulgados.\n• Sem arena: Daniela, Praia do Forte e Armação. Bloco de bairro pode passar: pergunte na hospedagem.\n• Centro: deixe o carro. Em 2026, a Av. Paulo Fontes fechou nos dias de arena e teve ônibus extra.\n• Garrafa de vidro não entra nas arenas.\n• A terça, 9/2, não é feriado nacional: confirme a folga antes de reservar a volta.\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T11:45:00-03:00"
+    },
+    "tiktok": {
+      "title": "Carnaval 2027 em Floripa: folia ou sossego?",
+      "description": "Carnaval 2027 em Floripa: onde ficam os shows grátis e onde dá pra descansar.\n\n• 9 arenas com show de graça: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul.\n• Arena Central, de 6 a 9 de fevereiro: Dazaranha (sáb), Kevin O Chris (dom), Luísa Sonza (seg) e Inimigos do Fim (ter). Horários ainda não divulgados.\n• Sem arena: Daniela, Praia do Forte e Armação. Bloco de bairro pode passar: pergunte na hospedagem.\n• Centro: deixe o carro. Em 2026, a Av. Paulo Fontes fechou nos dias de arena e teve ônibus extra.\n• Garrafa de vidro não entra nas arenas.\n• A terça, 9/2, não é feriado nacional: confirme a folga antes de reservar a volta.\n\nRoteiro de viagem grátis: roteirosc.com.br",
+      "publishAt": "2027-01-02T11:45:00-03:00"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-36-carnaval-floripa-1cd8071e-video-36-carnaval-floripa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-36-carnaval-floripa-e7544df7-video-36-carnaval-floripa-capa.jpg"
+  },
+  "contentHash": "e594c3886953ee03"
+}

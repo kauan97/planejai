@@ -1,0 +1,78 @@
+{
+  "dia": "2027-01-02",
+  "geradaEm": "2027-01-02T03:30:00-03:00",
+  "candidatas": [
+    {
+      "id": "carnaval-2027-floripa-folia-ou-sossego",
+      "tema": "Carnaval 2027 em Floripa: onde ficam os shows grátis e onde dá pra descansar",
+      "gancho": "Carnaval em Floripa: dá pra cair na folia ou passar longe dela. Quem decide é o bairro.",
+      "porQueAgora": "Tema 16 aprovado pelo tech lead em 01/01 (nota: dicas mais caprichadas e úteis). O Carnaval é em 9/2 e a reserva se decide em janeiro; vale até 9/2/2027. Formato ilustrado (o 35 foi mapa 3D). Manda para: quem vai dividir a casa no Carnaval, porque o bairro decide se é folia ou sossego.",
+      "fatos": [
+        {
+          "texto": "9 arenas com show gratuito: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul.",
+          "fonte": {
+            "label": "Correio SC: 9 arenas com entrada gratuita, Arena Central de 6 a 9/2 (Sujos, Uni, Pop Gay, Inimigos do Fim), Berbigão do Boca em 29/1",
+            "url": "https://www.correiosc.com.br/carnaval-2027-florianopolis-shows-gratuitos-nove-arenas/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Arena Central de 6 a 9/2: Sujos (Dazaranha), Uni (Kevin O Chris), Pop Gay (Luísa Sonza), Inimigos do Fim.",
+          "fonte": {
+            "label": "Correio SC: 9 arenas com entrada gratuita, Arena Central de 6 a 9/2 (Sujos, Uni, Pop Gay, Inimigos do Fim), Berbigão do Boca em 29/1",
+            "url": "https://www.correiosc.com.br/carnaval-2027-florianopolis-shows-gratuitos-nove-arenas/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Recipientes de vidro proibidos nas arenas.",
+          "fonte": {
+            "label": "ND Mais: é proibida a entrada de garrafas de vidro, com pontos de entrega nos acessos",
+            "url": "https://ndmais.com.br/turismo/carnaval-2027-em-florianopolis/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Em 2026, a Av. Paulo Fontes fechou nos dias da Arena Centro.",
+          "fonte": {
+            "label": "SCTODODIA (11/02/2026): bloqueio da Av. Paulo Fontes nos dias da Arena Centro em 2026",
+            "url": "https://sctd.com.br/geral/carnaval-altera-transito-em-florianopolis-entre-12-e-17-de-fevereiro/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Em 2026, houve horários extras de ônibus e bloco na Praia da Daniela.",
+          "fonte": {
+            "label": "NSC Total (13/02/2026): horários extras de ônibus e bloco na Praia da Daniela em 2026",
+            "url": "https://www.nsctotal.com.br/entretenimento/carnaval-2026-em-florianopolis-horarios-blocos-onibus-arenas-e-onde-curtir-na-capital",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Terça de Carnaval (9/2) não é feriado nacional.",
+          "fonte": {
+            "label": "InfoMoney: Carnaval 2027, terça 9/2, não é feriado nacional",
+            "url": "https://www.infomoney.com.br/brasil/quando-e-carnaval-2027/",
+            "date": "2027-01-02"
+          }
+        }
+      ],
+      "guia": "/destinos/florianopolis/carnaval",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 4,
+        "variedade": 5,
+        "imagem": 4
+      }
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2027-01-02T11:45:00-03:00",
+      "candidata": "carnaval-2027-floripa-folia-ou-sossego",
+      "post": "video-36-carnaval-floripa"
+    }
+  ],
+  "reserva": null
+}
