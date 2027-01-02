@@ -6,11 +6,16 @@
   "firstComment": "📍 Floripa sem carro: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já foi de barco ou encarou a trilha? ⛴️🥾",
   "status": "pendente",
   "revision": 1,
+  "contentHash": "106bf83d33fbeae3",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-ba551dfc-video-37-costa-da-lagoa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-2275ebd1-video-37-costa-da-lagoa-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/sem-carro",
     "label": "Floripa sem carro"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -120,9 +125,9 @@
       "description": "Costa da Lagoa, em Floripa: lá não entra carro, e são dois barcos diferentes.\n\n• O barco de linha sai do Centrinho da Lagoa, ao lado da ponte, e leva uns 40 minutos até a Costa.\n• Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas é outra cooperativa e não vai pro Centrinho.\n• Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa.\n• Do ponto 16, uma caminhada curta leva até uma cachoeira.\n• A trilha sai do Canto dos Araçás, pela mata: reserve umas 2h30, vá de manhã e volte de barco.\n• Veja a hora do último barco antes de almoçar: o do Rio Vermelho ia até as 17h e só aceitava dinheiro (NSC, fev/2026). Confirme no dia.\n\nRoteiro de viagem grátis: roteirosc.com.br"
     }
   },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-ba551dfc-video-37-costa-da-lagoa.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-2275ebd1-video-37-costa-da-lagoa-capa.jpg"
-  },
-  "contentHash": "3dd98e0c4279034e"
+  "scriptApproved": {
+    "hash": "f2476bfcee35196a",
+    "revision": 1,
+    "at": "2027-01-02T13:48:03-03:00"
+  }
 }
