@@ -14,7 +14,7 @@ import { useI18n } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
 import { tripQuery } from "@/prototype/query";
 import { orderVersions } from "@/prototype/version-order";
-import { CORE_KEYS } from "@/prototype/core-keys";
+import { QUIZ_KEYS } from "@/prototype/core-keys";
 import { chooseDestination, cityReason } from "@/prototype/choose-destination";
 import { destinoOf, recommendDestination } from "@/prototype/recommend";
 import { Icon, type IconName } from "../../_ui/Icon";
@@ -178,7 +178,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             {S.party(trip.adultos, trip.criancas.length, trip.idosos)}
             {/* The number of people sets the price: a wrong one is fixed here, before choosing (26/12/2026). `ja`: the questions
                 were answered, so "Continuar" comes straight back here. */}
-            <Link className={s.link} style={{ paddingBlock: 6, marginBlock: -6 }} href={`${path("/planejar")}?${tripQuery(trip, { ja: CORE_KEYS.join(",") })}#${WHO_ANCHOR}`} aria-label={S.changePartyLabel} transitionTypes={["back"]}>
+            <Link className={s.link} style={{ paddingBlock: 6, marginBlock: -6 }} href={`${path("/planejar")}?${tripQuery(trip, { ja: QUIZ_KEYS.join(",") })}#${WHO_ANCHOR}`} aria-label={S.changePartyLabel} transitionTypes={["back"]}>
               {S.changeParty}
             </Link>
           </span>

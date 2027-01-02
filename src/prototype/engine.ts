@@ -420,10 +420,17 @@ function assumedDeparture(leave: number, beforeMain: number, legs: ArrivalLeg[])
   return { leaveAt: clock(leave), legs, assumed: true, ...(beforeMain > 0 && ride < 24 * 60 ? { rideFrom: clock(ride) } : {}) };
 }
 
+/** The own car stays home when the way there is by plane or bus (02/01/2027): they rent one. */
+function ownCarStaysHome(t: TripParams, arrival: Arrival): boolean {
+  return t.locomocao === "own_car" && (arrival.mode === "flight" || arrival.mode === "bus");
+}
+
 function localTransportFor(t: TripParams, arrival: Arrival, cheap: boolean, baseRegion: string): Version["local"] {
-  if (t.locomocao !== "any" && t.locomocao !== "unknown") return t.locomocao as Version["local"];
+  if (t.locomocao !== "any" && t.locomocao !== "unknown" && !ownCarStaysHome(t, arrival)) return t.locomocao as Version["local"];
   if (arrival.mode === "own_car") return "own_car";
   const { transport } = D.destination;
+  // They want a car and fly or take the bus: a rented one.
+  if (t.locomocao === "own_car") return "rental_car";
   // Mountain towns: no Uber, almost no bus. Without a car the trip does not work.
   if (transport.car === "required") return "rental_car";
   // Five bus fares each way cost more than a car split by the group, and a pushchair on a city bus is a hard day (simulated users, 27/12/2026).
@@ -735,7 +742,8 @@ export function buildVersions(t: TripParams): Version[] {
       local,
       costs: costsFor(t, category, arrival, local, a.lodgingFactor ?? 1),
       // The new base already says it in the pitch; with an own booking there is nothing to choose.
-      reasons: [...(hotel || (stay?.archetype === a && !ready.includes(a)) ? [] : wantedNote(base.geo)), reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
+      // A choice that had to change comes first: the card shows the first and the last.
+      reasons: [...(ownCarStaysHome(t, arrival) ? [V.ownCarStays] : []), ...(hotel || (stay?.archetype === a && !ready.includes(a)) ? [] : wantedNote(base.geo)), reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
     };
   };
 

@@ -27,7 +27,7 @@ describe("marriage proposal", () => {
 
 describe("quiz after Conte sua viagem", () => {
   it("asks only the questions the text did not answer", () => {
-    expect(pendingQuiz("florianopolis", parseAnswered("ocasiao,ritmo,hack")).map((q) => q.key)).toEqual(["lugares", "noite"]);
-    expect(pendingQuiz("florianopolis", parseAnswered(undefined))).toHaveLength(4);
+    expect(pendingQuiz("florianopolis", parseAnswered("ocasiao,ritmo,hack")).map((q) => q.key)).toEqual(["lugares", "noite", "comida", "locomocao", "evitar"]);
+    expect(pendingQuiz("florianopolis", parseAnswered(undefined))).toHaveLength(7);
   });
 });

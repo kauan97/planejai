@@ -38,7 +38,8 @@ export function FlipCard({
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(target);
-      onTurned?.(target);
+      // After the commit: the new face is not in the page yet, and the caller moves the focus into it.
+      requestAnimationFrame(() => onTurned?.(target));
       return;
     }
     // The card's top must be on screen for the turn to be seen: bring it up first (no animation).

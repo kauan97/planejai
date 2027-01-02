@@ -1870,6 +1870,24 @@
   }
 }
 
+/* Two answer buttons next to "Voltar" on a phone: only its arrow stays, so "Tanto faz" and "Me recomende" keep one line. */
+@media (max-width: 480px) {
+  .quizBar:has(.actions) .backBtn {
+    padding: 0 16px;
+  }
+  .quizBar:has(.actions) .backBtn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .quizBar .actions button {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}
+
 /* Destination picker in the trip form */
 .destGrid {
   display: grid;
@@ -5628,6 +5646,7 @@
 
 .tuneSectionTitle {
   margin: 4px 0 0;
+  scroll-margin-top: 76px; /* the fixed header, when "Ajustar" comes straight here */
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -6722,6 +6741,28 @@
   to {
     background-position: -200% 0;
   }
+}
+
+/* "Suas respostas … Ajustar" (02/01/2027): one line above the days. */
+.answers {
+  display: block;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.answers span {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 /* "Você pediu" (28/12/2026): one quiet line on top of the days, the rest behind a tap. */

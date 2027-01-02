@@ -47,7 +47,7 @@ for (const r of run(`SELECT via, SUM(CASE WHEN event='inicio' THEN n END) AS ini
 // Where people leave between the form and the itinerary (events since 13/12/2026): each step over the one before.
 const step = Object.fromEntries(run(`SELECT event, SUM(n) AS n FROM events WHERE day >= date('now','-28 day') AND day >= '2026-12-14' GROUP BY event`).map((r) => [r.event, r.n]));
 const picks = Object.fromEntries(run(`SELECT detail, SUM(n) AS n FROM clicks WHERE (detail LIKE 'pergunta-%' OR detail LIKE 'versao-%') AND day >= date('now','-28 day') GROUP BY detail`).map((r) => [r.detail, r.n]));
-const funnel = [["formulário", step.inicio], ...[1, 2, 3, 4].map((n) => [`pergunta ${n}`, picks[`pergunta-${n}`]]), ["sugestões", step.sugestoes], ["escolheu uma", step.escolha], ["PDF/compart.", (step.pdf ?? 0) + (step.compartilhar ?? 0)]];
+const funnel = [["formulário", step.inicio], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [`pergunta ${n}`, picks[`pergunta-${n}`]]), ["sugestões", step.sugestoes], ["escolheu uma", step.escolha], ["PDF/compart.", (step.pdf ?? 0) + (step.compartilhar ?? 0)]];
 console.log("\nOnde as pessoas param (28 dias, desde 14/12/2026; % sobre quem abriu o formulário):");
 if (!step.quiz && !step.sugestoes) console.log("  sem dados ainda");
 else for (const [name, n] of funnel) console.log(`  ${name.padEnd(14)} ${String(n ?? 0).padStart(5)}  ${pct(n ?? 0, step.inicio)}`);

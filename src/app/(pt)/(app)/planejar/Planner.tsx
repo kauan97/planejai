@@ -10,7 +10,8 @@ import { loadOriginClient } from "@/prototype/load-client";
 import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
 import type { TripParams } from "@/prototype/params";
 import { tripQuery } from "@/prototype/query";
-import { pendingQuiz, SKIP_FROM, toggleOption } from "@/prototype/quiz";
+import { partyOf, pendingQuiz, SKIP_FROM, toggleOption } from "@/prototype/quiz";
+import { forgetTune } from "@/prototype/tune-memory";
 import { formatDay } from "@/i18n/day-format";
 import { useI18n } from "@/i18n/context";
 import type { UiText } from "@/i18n/ui/pt";
@@ -61,7 +62,7 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   const [picked, setPicked] = useState<string | null>(null);
   const update = (patch: Partial<TripParams>) => setTrip((t) => ({ ...t, ...patch }));
 
-  const QUIZ = pendingQuiz(trip.destino, answered, lang, { adultos: trip.adultos + trip.idosos, criancas: trip.criancas });
+  const QUIZ = pendingQuiz(trip.destino, answered, lang, partyOf(initial));
   // Load "Montando" ahead (its code and static shell), so the step after the last answer never shows a blank page.
   const buildingPath = path("/planejar/montando");
   useEffect(() => router.prefetch(buildingPath), [router, buildingPath]);
@@ -74,6 +75,8 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   }, []);
   const ja = answered.length ? answered.join(",") : undefined;
   const go = (next: TripParams, nextStep: number) => {
+    // Answered here with "Tanto faz" (or nothing marked): an older mark from "Personalizar" must not come back.
+    if (step > 0) forgetTune(QUIZ[step - 1]!.key, next);
     const forward = { transitionTypes: ["forward"] };
     if (nextStep > QUIZ.length) router.push(`${path("/planejar/montando")}?${tripQuery(next)}`, forward);
     else router.push(`${path("/planejar")}?${tripQuery(next, { passo: String(nextStep), ja })}`, { scroll: true, ...forward });

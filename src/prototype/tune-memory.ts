@@ -67,6 +67,20 @@ function stored(now: number): Values {
   }
 }
 
+/** The quiz asked `key` again and the answer was "tanto faz": drops only that one, so `withTuneMemory` does not bring it back. */
+export function forgetTune(key: keyof TripParams, trip: TripParams, now = Date.now()): void {
+  const values = stored(now);
+  if (!(key in values) || key in valuesOf(trip)) return;
+  delete values[key as TuneKey];
+  try {
+    const { at } = JSON.parse(localStorage.getItem(KEY)!) as { at: number };
+    if (Object.keys(values).length) localStorage.setItem(KEY, JSON.stringify({ at, values }));
+    else localStorage.removeItem(KEY);
+  } catch {
+    // Storage blocked: nothing was kept either.
+  }
+}
+
 /** Same conditions that make Personalizar show the question (tuneQuiz): an answer it would hide must not shape the trip. */
 const APPLIES: Partial<Record<TuneKey, (t: TripParams) => boolean>> = {
   gratis: (t) => t.categoria === "economico" || t.categoria === "mochileiro" || t.orcamento !== undefined,

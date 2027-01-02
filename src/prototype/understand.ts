@@ -407,8 +407,8 @@ function understandPt(input: string, today: string): Understood {
     trip.volta = v;
     chips.push(`Volta ${v === "manha" ? "de manhã" : v === "tarde" ? "à tarde" : "à noite"}`);
   }
-  if (has(text, /\b(alugar (um )?carro|aluga (um )?carro|carro alugado|locar (um )?carro)\b/)) [(trip.locomocao = "rental_car"), chips.push("Carro alugado")];
-  else if (has(text, /\b(uber|99|aplicativo)\b/)) [(trip.locomocao = "ride_hailing"), chips.push("Uber/99")];
+  if (has(text, /\b(alugar (um )?carro|aluga (um )?carro|carro alugado|locar (um )?carro)\b/)) [(trip.locomocao = "rental_car"), answered.add("locomocao"), chips.push("Carro alugado")];
+  else if (has(text, /\b(uber|99|aplicativo)\b/)) [(trip.locomocao = "ride_hailing"), answered.add("locomocao"), chips.push("Uber/99")];
 
   // ---- Category ("sem muito luxo, mas confortável" is comfort, not luxury).
   if (has(text, /\b(mochil\w*|hostel|albergue|o mais barato possivel|casa dividida)\b/)) [(trip.categoria = "mochileiro"), chips.push("Mochileiro")];
@@ -426,7 +426,7 @@ function understandPt(input: string, today: string): Understood {
   if (avoids(text, "(mar (agitado|grosso|bravo)|ondas?( fortes?)?)")) evitar.push("rough_sea");
   // "Não bebo", "sem álcool", "não gosto de cerveja" (tech lead, 13/12/2026). "Não bebo café" is not about alcohol.
   if (has(text, /\bnao (bebo|bebe|bebemos|bebem)\b(?! (cafe|leite|refri\w*|agua|suco))/) || avoids(text, "(cervej\\w*|vinhos?|vinicolas?|alcool|bebidas? alcoolicas?|chopp?e?)")) evitar.push("alcohol");
-  if (evitar.length) [(trip.evitar = evitar), chips.push(`Sem: ${evitar.map((e) => AVOID_LABEL[e]).join(", ")}`)];
+  if (evitar.length) [(trip.evitar = evitar), answered.add("evitar"), chips.push(`Sem: ${evitar.map((e) => AVOID_LABEL[e]).join(", ")}`)];
   // Cut the avoided things out, so they do not count as interests below.
   const liked = text.replace(new RegExp(`\\b${NEGATION_BEFORE}( \\w+){0,3}? (trilhas?|caminhadas?|praias? lotadas?|mar \\w+|ondas?)\\b`, "g"), " ");
 
@@ -451,7 +451,7 @@ function understandPt(input: string, today: string): Understood {
     if (!genericBeach) answered.add("lugares");
     chips.push(trip.lugares.map((l) => LUGAR_LABEL[l]).join(", "));
   } else if (genericBeach) chips.push("Praia (o quiz pergunta qual)");
-  if (has(text, /\b(comidas?|culinaria|pratos?) (locais|local|tipic\w*|da regiao|regional|regionais)\b/)) trip.comida = ["local"];
+  if (has(text, /\b(comidas?|culinaria|pratos?) (locais|local|tipic\w*|da regiao|regional|regionais)\b/)) [(trip.comida = ["local"]), answered.add("comida")];
   const restricoes: NonNullable<TripParams["restricoes"]> = [];
   if (has(text, /\bvegan\w*\b/)) restricoes.push("vegan");
   else if (has(text, /\bvegetarian\w*\b/)) restricoes.push("vegetarian");

@@ -13,11 +13,12 @@ export const PACKED: Record<string, { emoji: string; label: string }> = {
   conhece: { emoji: "📷", label: "câmera" },
   ocasiao: { emoji: "🎁", label: "uma surpresa" },
   evitar: { emoji: "☂️", label: "guarda-chuva" },
+  inclui: { emoji: "🎟️", label: "uma vontade" },
 };
 /** The same items on the Spanish screens. */
 const PACKED_ES: Record<string, string> = {
   lugares: "protector solar", ritmo: "zapatillas cómodas", horario: "despertador", comida: "apetito", noite: "ropa para la noche",
-  locomocao: "mapa", badalado: "anteojos de sol", conhece: "cámara", ocasiao: "una sorpresa", evitar: "paraguas",
+  locomocao: "mapa", badalado: "anteojos de sol", conhece: "cámara", ocasiao: "una sorpresa", evitar: "paraguas", inclui: "unas ganas",
 };
 
 const STICKER_COLORS = ["var(--accent)", "var(--brand)", "#e76f51", "#8ab17d", "#6c8ebf"];

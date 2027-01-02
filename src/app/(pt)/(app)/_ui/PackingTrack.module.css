@@ -169,8 +169,9 @@
   }
 }
 
-/* After .pop (same specificity): past the middle the label opens to the left of the suitcase. */
+/* After .pop (same specificity): past the middle the label sits beside the suitcase, never over the skip link above. */
 .popLeft {
   left: auto;
-  right: -4px;
+  right: calc(100% + 6px);
+  bottom: 8px;
 }

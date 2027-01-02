@@ -104,7 +104,7 @@ import type { Lang } from "@/i18n/lang";
 import type { UiText } from "@/i18n/ui/pt";
 import { tripQuery } from "@/prototype/query";
 import { rememberTune, tuneSignature } from "@/prototype/tune-memory";
-import { byTunePriority, toggleOption, tunePriority, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
+import { answersRecap, byTunePriority, toggleOption, tunePriority, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
 import type { TripParams } from "@/prototype/params";
 import { destinoOf } from "@/prototype/recommend";
 import { asked, type Asked } from "@/prototype/asked";
@@ -1085,7 +1085,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   /** Opened from "Ajuda": the whole tour, not the first visit's three steps. */
   const [tourFull, setTourFull] = useState(false);
   /** "Alterar orçamento" (Orçamento block) opens the back on the budget field instead of the title. */
-  const tuneFocus = useRef<"title" | "budget" | "travel">("title");
+  const tuneFocus = useRef<"title" | "budget" | "travel" | "taste">("title");
   const onTuneTurned = useCallback((face: "front" | "back") => {
     // Focus follows the turn: the back's title (or the budget field), or the toggle when coming back.
     const id =
@@ -1095,9 +1095,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           ? "personalizar-orcamento"
           : tuneFocus.current === "travel"
             ? "tune-h-travel"
-            : "personalizar-titulo";
+            : tuneFocus.current === "taste"
+              ? "tune-h-taste"
+              : "personalizar-titulo";
+    const taste = face === "back" && tuneFocus.current === "taste";
     tuneFocus.current = "title";
-    document.getElementById(id)?.focus({ preventScroll: true });
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    // "Suas respostas · Ajustar": straight to those questions, past the budget.
+    if (taste) target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     // Back on the days: now rebuild with what was marked (after the turn, so the animation stays smooth).
     // Closed before the opening turn ended: "back" settles first, and what was marked waits for the front.
     if (face === "back") return;
@@ -1118,6 +1124,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
         ?.scrollIntoView({ behavior: "smooth", block: "start" }),
     );
   };
+  const answersLine = (
+    <AnswersLine
+      words={answersRecap(trip, version.local, lang)}
+      onEdit={() => {
+        tuneFocus.current = "taste";
+        tuneFromTop();
+      }}
+    />
+  );
   /** "Mudar horário de ida e volta" (Chegada and the way home): the back of the card, on its "Ida e volta" block. */
   const editTravel = () => {
     tuneFocus.current = "travel";
@@ -1966,6 +1981,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           {wide && modeRow}
           {/* After any edit, one quiet line to go back (the toast with the same link leaves after a few seconds). */}
 
+          {/* Their answers and the way to change them (02/01/2027): without this line the itinerary read as
+              generic. On phones it comes after day 1, which must stay on the first screen. */}
+          {!viewOnly && daysReady && !tuneOpen && wide && answersLine}
           {/* What they asked for, first thing: the day of each ask, or why it is out (28/12/2026). */}
           {!viewOnly && daysReady && !(!wide && view === "map") && (
             <AskedLines items={asks} ideas={itinerary.unplaced.length > 0} />
@@ -2013,8 +2031,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               front={itinerary.days.map((day, dayIndex) => {
                 const f = forecast?.days.get(day.date);
                 return (
+                  <Fragment key={day.number}>
                   <section
-                    key={day.number}
                     id={`dia-${day.number}`}
                     className={`${s.card} ${s.day} ${dayIndex < 2 ? s.enter : ""} ${isDayOpen(day.number) ? "" : s.dayCollapsed}`}
                     style={{ ["--i" as string]: dayIndex + 1 }}
@@ -2761,6 +2779,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       </div>
                     )}
                   </section>
+                  {!viewOnly && daysReady && !wide && dayIndex === 0 && answersLine}
+                  </Fragment>
                 );
               })}
             />
@@ -3675,6 +3695,19 @@ const priceText = (tag: PriceTag, T: DomainText) =>
 const ASKED_SHOWN = 3;
 /** Tips of a day that stay in sight; one more alone never hides behind a tap. */
 const TIPS_SHOWN = 2;
+/** "Suas respostas: sem pressa, comida típica · Ajustar": the whole line opens Personalizar. Without answers the
+    button right above is enough. */
+function AnswersLine({ words, onEdit }: { words: string[]; onEdit: () => void }) {
+  const { t } = useI18n();
+  const I = t.itinerary;
+  if (!words.length) return null;
+  return (
+    <button type="button" className={`${s.answers} ${s.noPrint}`} data-qa-answers="" onClick={onEdit}>
+      <strong>{I.answers}</strong> {words.join(", ")}{"\u00a0· "}<span>{I.answersEdit}</span>
+    </button>
+  );
+}
+
 /** "Você pediu": each ask with a link to its day; what did not fit says why. Nothing asked, nothing shown. */
 function AskedLines({ items, ideas }: { items: Asked[]; ideas: boolean }) {
   const { t, lang } = useI18n();

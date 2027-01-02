@@ -4,7 +4,8 @@
  */
 import { DESTINATION_IDS, DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { DEFAULTS } from "@/prototype/query";
-import { coreQuiz } from "@/prototype/quiz";
+import { CORE_KEYS, coreQuiz, partyOf } from "@/prototype/quiz";
+import { decodeTrip } from "@/prototype/trip";
 import { BOOKING_KIND_LABEL, BUDGET_LABEL, monthLabel, programLabel } from "@/app/admin/labels";
 import { answerValue, sessions, SLOT_LABEL, type JourneyEventRow, type Stage } from "./journey";
 
@@ -217,7 +218,10 @@ export function actions(rows: JourneyEventRow[]): Action[] {
 
 export type QuizAnswer = { key: string; title: string; options: { value: string; label: string; emoji: string; chosen: boolean }[]; note: string | null };
 
-/** The 4 questions with the person's answers marked, from the last page that carries them. */
+/**
+ * The questions with the person's answers marked, from the last page that carries them. The ones added on 02/01/2027
+ * only show when the visit answered or reached them: an older visit, of 4 questions, did not skip anything.
+ */
 export function quizAnswers(rows: JourneyEventRow[]): QuizAnswer[] {
   const answered = (r: JourneyEventRow) => isPage(r, "/planejar/(sugestoes|montando)");
   const list = [...rows].reverse();
@@ -225,7 +229,13 @@ export function quizAnswers(rows: JourneyEventRow[]): QuizAnswer[] {
   if (!page) return [];
   const q = new URLSearchParams(page.q ?? "");
   const raw = q.get("destino") ?? DEFAULTS.destino;
-  return coreQuiz(isDest(raw) ? raw : "auto", "pt").map((s) => {
+  const destino = isDest(raw) ? raw : "auto";
+  const screens = coreQuiz(destino, "pt", partyOf(decodeTrip(Object.fromEntries(q))));
+  // Only one of the two is asked, and a pregnant traveler is never in the data: the answer tells which it was.
+  if (q.get("evitar") && !q.get("inclui")) screens[screens.length - 1] = coreQuiz(destino, "pt").at(-1)!;
+  const reached = Math.max(0, ...rows.filter(isQuiz).map((r) => Number(new URLSearchParams(r.q ?? "").get("passo"))));
+  const shown = screens.filter((s, i) => i < CORE_KEYS.length || q.get(s.key) || reached > i);
+  return shown.map((s) => {
     const v = (q.get(s.key) ?? "").split(",").filter(Boolean);
     const options = s.options.map((o) => ({ value: o.value, label: o.label, emoji: o.emoji, chosen: v.includes(o.value) }));
     const note = options.some((o) => o.chosen) ? null : v.includes("unknown") ? "Respondeu “não sei”" : isQuiz(page) && page.kind === "pagina" && !answered(page) ? "Sem resposta até aqui" : "Tanto faz, ou pulou";

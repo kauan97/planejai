@@ -335,6 +335,7 @@ export const ui = {
     conhece: "Na primeira vez entram os clássicos. Se já conhece, eu fujo deles.",
     ocasiao: "Se for especial, eu capricho no jantar e na vista.",
     evitar: "O que marcar aqui sai do roteiro.",
+    inclui: "Marque só o que faz questão. Eu tento encaixar no melhor dia.",
     } as Partial<Record<string, string>>,
     fallback: "Uma toquinha e seguimos.",
     formFilled: "Confira o que entendi e complete o que faltou. O resto eu resolvo.",
@@ -609,6 +610,9 @@ export const ui = {
     ideasTitle: "Ideias para encaixar",
     seeIdeas: "Ver Ideias",
     asked: "Você pediu:",
+    /** The quiz answers in one line, with the way to change them (02/01/2027): few people found Personalizar. */
+    answers: "Suas respostas:",
+    answersEdit: "Ajustar",
     askedDay: (n: number) => `dia ${n}`,
     askedMore: (n: number) => `Mais ${n}`,
     askedMissing: "Ficou de fora:",

@@ -342,10 +342,11 @@ describe("metrics", () => {
     expect(by.q2).toMatchObject({ pessoas: 0, rate: 0, medianSecs: null });
     expect(by.roteiro).toMatchObject({ pessoas: 2, medianSecs: 150 });
     expect(by.pdf).toMatchObject({ pessoas: 1, medianSecs: null });
-    expect(rows.map((r) => r.step)).toEqual(["form", "f-origem", "f-quem", "f-quando", "f-extras", "f-continuar", "q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"]);
+    expect(rows.map((r) => r.step)).toEqual(["form", "f-origem", "f-quem", "f-quando", "f-extras", "f-continuar", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"]);
     // Through the beacon: the step and its seconds come from readEvent.
     const h = new Headers({ origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0" });
     expect(stepOf("quiz", "pergunta-4")).toBe("q4");
+    expect(stepOf("quiz", "pergunta-7")).toBe("q7");
     expect(stepOf("dica", null)).toBeNull();
     expect(stepOf("formulario", "f-quem")).toBe("f-quem");
     expect(stepOf("formulario", "f-outro")).toBeNull();

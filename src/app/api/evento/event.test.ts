@@ -43,7 +43,7 @@ describe("booking clicks", () => {
     const V = "k3f9ab12cd34";
     expect(readEvent({ e: "quiz", d: "pergunta-3", v: V, s: 75 }, H, "roteirosc.com.br")).toMatchObject({ step: "q3", visitor: V, secs: 75 });
     expect(readEvent({ e: "escolha", d: "versao-2", v: V, s: 120 }, H, "roteirosc.com.br")).toMatchObject({ step: "escolha", visitor: V, secs: 120 });
-    expect(readEvent({ e: "quiz", d: "pergunta-7", v: V, s: 75 }, H, "roteirosc.com.br")).toMatchObject({ step: null, visitor: null, secs: null });
+    expect(readEvent({ e: "quiz", d: "pergunta-8", v: V, s: 75 }, H, "roteirosc.com.br")).toMatchObject({ step: null, visitor: null, secs: null });
     expect(readEvent({ e: "dica", v: V, s: 10 }, H, "roteirosc.com.br")).toMatchObject({ step: null, visitor: null, secs: null });
     // Nonsense seconds are dropped, the step stays.
     expect(readEvent({ e: "pdf", v: V, s: 999_999 }, H, "roteirosc.com.br")).toMatchObject({ step: "pdf", visitor: V, secs: null });

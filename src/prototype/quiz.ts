@@ -1,10 +1,13 @@
 /**
  * The 10 preference questions (the spec's screen 1, "Quem vai?", lives in the form). Since 09/11/2026
- * the quiz asks only the 4 that shape the versions most (CORE_KEYS); the other 6 are a fine-tuning
- * panel in the itinerary, where each answer recomputes the trip on the spot.
+ * the quiz asked only the 4 that shape the versions most (CORE_KEYS); since 02/01/2027 it also asks food, getting
+ * around and one of "Incluir"/"Nada disso" (QUIZ_KEYS, up to 7 screens), because few people opened the panel. All but
+ * the 4 stay in the itinerary's fine-tuning panel, where each answer recomputes the trip on the spot.
  * Every single-choice screen offers "Tanto faz"; some also "Não sei" (= recommend for me).
  */
-import { CORE_KEYS } from "./core-keys";
+import { comboPair, noCarChosen } from "./combo-pairs";
+import { CORE_KEYS, QUIZ_KEYS } from "./core-keys";
+import { MIN_INCLUDES, quizIncludes } from "./quiz-includes";
 import { DESTINATIONS } from "../data/destinations";
 import type { TripParams } from "./params";
 import type { Cuisine, Include } from "./trip";
@@ -20,7 +23,19 @@ export type QuizOption = {
 };
 
 /** Who goes: some answers only make sense for some groups ("Primeira viagem com bebê" needs a baby). */
-export type Party = { adultos: number; criancas: readonly number[] };
+export type Party = { adultos: number; criancas: readonly number[] } & Partial<Pick<TripParams, "gest" | "pet" | "mobilidade" | "evitar" | "chegada" | "com">>;
+
+/** The group as the quiz sees it: every screen that counts questions must use this, or the counts differ. */
+export const partyOf = (trip: Pick<TripParams, "adultos" | "idosos" | "criancas"> & Partial<Party>): Party => ({
+  adultos: trip.adultos + trip.idosos,
+  criancas: trip.criancas,
+  gest: trip.gest,
+  pet: trip.pet,
+  mobilidade: trip.mobilidade,
+  evitar: trip.evitar,
+  chegada: trip.chegada,
+  com: trip.com,
+});
 
 /** Next selection after a tap on a multi-choice screen (quiz and "Personalizar" share it). */
 export function toggleOption(screen: QuizScreen, selected: readonly string[], value: string): string[] {
@@ -314,15 +329,54 @@ export function pendingQuiz(destino: TripParams["destino"], answered: readonly s
 }
 
 /** `ja` in the URL: the quiz keys the free text answered ("lugares,ocasiao"). Unknown keys are ignored. */
-export const parseAnswered = (raw: string | undefined): string[] => (raw ?? "").split(",").filter((k) => (CORE_KEYS as readonly string[]).includes(k));
+export const parseAnswered = (raw: string | undefined): string[] => (raw ?? "").split(",").filter((k) => (QUIZ_KEYS as readonly string[]).includes(k));
 
-/** The 4 quiz screens for a destination, in CORE_KEYS order. */
-export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
-  const all = quizFor(destino, lang, party);
-  return CORE_KEYS.map((key) => all.find((q) => q.key === key)!);
+/**
+ * "Como vão se locomover": nobody is asked twice, nor offered what would undo an earlier choice. Arriving in their own
+ * car settles it (null); by plane or bus there is no own car; a pair of cities that needs a car drops the ways without one.
+ */
+function wayAround(q: QuizScreen, destino: TripParams["destino"], party: Party | undefined): QuizScreen | null {
+  if (party?.chegada === "own_car") return null;
+  const noOwnCar = party?.chegada === "flight" || party?.chegada === "bus";
+  const needsCar = destino !== "auto" && party?.com ? comboPair(destino, party.com)?.needsCar : false;
+  return { ...q, options: q.options.filter((o) => !(noOwnCar && o.value === "own_car") && !(needsCar && noCarChosen(o.value))) };
 }
 
-/** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
+/** The quiz screens for a destination and a group: the 4 of CORE_KEYS, then food, getting around and one last wish. */
+export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
+  const all = quizFor(destino, lang, party);
+  const of = (key: keyof TripParams) => all.find((q) => q.key === key)!;
+  const around = wayAround(of("locomocao"), destino, party);
+  const includes = party ? quizIncludes(destino, party) : [];
+  const wish = TUNE_EXTRA[lang].inclui;
+  const last = includes.length >= MIN_INCLUDES ? { ...wish, options: wish.options.filter((o) => includes.includes(o.value as Include)) } : of("evitar");
+  return [...CORE_KEYS.map(of), of("comida"), ...(around ? [around] : []), last];
+}
+
+/**
+ * What the itinerary's recap shows: only what "Personalizar" can change, since the line ends in "Ajustar" (02/01/2027).
+ * What to avoid comes first, it is what builds trust; `inclui` is out because "Você pediu" already lists it.
+ */
+const RECAP_KEYS = ["evitar", "comida", "locomocao"] as const;
+const WITHOUT: Record<Lang, string> = { pt: "sem ", es: "sin " };
+
+/**
+ * The traveler's own answers in a few words, one per question. "Tanto faz" says nothing, and neither does a way of
+ * moving around this version does not use (`local`).
+ */
+export function answersRecap(trip: TripParams, local: string, lang: Lang = "pt"): string[] {
+  const screens = quizFor(trip.destino, lang);
+  return RECAP_KEYS.flatMap((key) => {
+    if (key === "locomocao" && trip.locomocao !== local) return [];
+    const value = trip[key];
+    const first = Array.isArray(value) ? (value as string[])[0] : String(value);
+    const label = first === "none" ? undefined : screens.find((q) => q.key === key)?.options.find((o) => o.value === first)?.label;
+    if (!label) return [];
+    const inline = label.startsWith("Uber") ? label : label.charAt(0).toLowerCase() + label.slice(1);
+    return [key === "evitar" ? WITHOUT[lang] + inline : inline];
+  });
+}
+
 /** What the living "Personalizar" options look at (the trip itself): who goes, how they move, how long, how much. */
 export type TuneContext = Party &
   Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha" | "ritmo" | "noite" | "evitar">> & {
@@ -391,7 +445,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     inclui: {
       key: "inclui",
       title: "Também gostaria de visitar",
-      subtitle: "Um de cada, entre os lugares e passeios que conferimos.",
+      subtitle: "Até 3, um de cada. Alguns passeios são pagos.",
       multi: { max: 3 },
       options: [
         { value: "colonial_cafe", label: "Café colonial", emoji: "☕" },
@@ -459,7 +513,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     inclui: {
       key: "inclui",
       title: "También me gustaría visitar",
-      subtitle: "Uno de cada, entre los lugares y paseos que revisamos.",
+      subtitle: "Hasta 3, uno de cada. Algunos paseos son pagos.",
       multi: { max: 3 },
       options: [
         { value: "colonial_cafe", label: "Café colonial", emoji: "☕" },
@@ -479,7 +533,7 @@ const FULL_DAY_WITH_BAR: Record<Lang, string> = { pt: "Não, dias cheios e bar a
 const NAP_MAX_AGE = 5;
 
 /**
- * The "Personalizar" panel: the 6 questions the short quiz leaves out, plus the living options (04/12/2026)
+ * The "Personalizar" panel: the 6 questions besides CORE_KEYS (three are also in the quiz), plus the living options (04/12/2026)
  * that only show when they apply to this trip: free places first (budget trips), trail level (destination
  * chosen), no driving after dark (by car), the kids' nap (child up to 5) and one lighter day (5+ days).
  * Without a context (old callers, tests) only the 6 base questions.

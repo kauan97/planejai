@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { decodeTrip } from "./trip";
-import { rememberTune, TUNE_MEMORY_MS, tuneSignature, withTuneMemory } from "./tune-memory";
+import { forgetTune, rememberTune, TUNE_MEMORY_MS, tuneSignature, withTuneMemory } from "./tune-memory";
 
 const T0 = Date.UTC(2026, 11, 29, 12);
 /** The browser's storage, in memory (the tests run in Node). */
@@ -23,6 +23,19 @@ describe("what Personalizar marked survives a trip back to the quiz", () => {
       semcozinha: "japanese,seafood",
       evitar: "alcohol",
     });
+  });
+
+  it("forgets only the question the quiz asked again and got tanto faz", () => {
+    rememberTune(trip({ comida: "local", evitar: "alcohol" }), T0);
+    forgetTune("comida", trip({ comida: "local" }), T0 + 1); // still marked: nothing to forget
+    forgetTune("lugares", trip({}), T0 + 1); // not a Personalizar question
+    expect(withTuneMemory({}, T0 + 1)).toEqual({ comida: "local", evitar: "alcohol" });
+    forgetTune("comida", trip({}), T0 + 1);
+    expect(withTuneMemory({}, T0 + 1)).toEqual({ evitar: "alcohol" });
+    expect(withTuneMemory({}, T0 + TUNE_MEMORY_MS + 1)).toEqual({}); // the clock did not restart
+    rememberTune(trip({ comida: "local" }), T0);
+    forgetTune("comida", trip({}), T0);
+    expect(store.size).toBe(0);
   });
 
   it("expires three hours after the last change", () => {

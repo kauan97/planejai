@@ -202,7 +202,7 @@ describe("Spanish quiz", () => {
         expect(text.filter((s) => PORTUGUESE.test(s))).toEqual([]);
       });
     }
-    expect(coreQuiz("florianopolis", "es")).toHaveLength(4);
+    expect(coreQuiz("florianopolis", "es")).toHaveLength(7);
     expect(tuneQuiz("urubici", "es").find((q) => q.key === "locomocao")!.title).toBe("¿Cómo te vas a mover en Urubici?");
   });
 });

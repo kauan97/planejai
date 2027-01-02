@@ -79,13 +79,13 @@ export type FormCard = (typeof FORM_CARDS)[number];
 const isFormCard = (d: string | null): d is FormCard => (FORM_CARDS as readonly (string | null)[]).includes(d);
 
 /** The steps between the form and the PDF, in order (the form itself is `starts`). */
-export const FORM_STEPS = [...FORM_CARDS, "q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"] as const;
+export const FORM_STEPS = [...FORM_CARDS, "q1", "q2", "q3", "q4", "q5", "q6", "q7", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"] as const;
 export type FormStep = (typeof FORM_STEPS)[number];
 
 /** Which step an event marks: a card of the form by its name, a quiz question by its number, the rest by the event. */
 export function stepOf(event: string, detail: string | null): FormStep | null {
   if (event === "quiz") {
-    const n = detail?.match(/^pergunta-([1-4])$/)?.[1];
+    const n = detail?.match(/^pergunta-([1-7])$/)?.[1];
     return n ? (`q${n}` as FormStep) : null;
   }
   if (event === "formulario") return isFormCard(detail) ? detail : null;

@@ -9,7 +9,7 @@ import { strollName } from "@/prototype/text";
 import { DESTINATIONS } from "@/data/destinations";
 import { localOriginName, localRegion, searchOrigins } from "@/prototype/origins";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
-import { pendingQuiz } from "@/prototype/quiz";
+import { partyOf, pendingQuiz } from "@/prototype/quiz";
 import { understand } from "@/prototype/understand";
 import { clearTell, readTellDraft, saveTell, saveTellDraft } from "./tell-store";
 import { glideToTell, TELL_ID } from "./tell-glide";
@@ -123,7 +123,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     const complete = Boolean(de) && u.trip.dias !== undefined && who && u.kidsWithoutAge === 0;
     // A window of months or "só em feriadão": the form lists the periods to pick from, so it is never skipped.
     const choosesDates = (u.trip.meses?.length ?? 0) > 1 || u.trip.feriado === true;
-    const skipForm = complete && !choosesDates && pendingQuiz(trip.destino, u.answered).length > 0;
+    const skipForm = complete && !choosesDates && pendingQuiz(trip.destino, u.answered, lang, partyOf(trip)).length > 0;
     // via=texto: only a form opened from a text shows the "Entendi" card (an old summary never leaks into a new trip).
     router.push(`${path("/planejar")}?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja, via: "texto" })}`, { transitionTypes: ["forward"] });
   };

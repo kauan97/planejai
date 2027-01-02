@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coreQuiz, QUIZ, quizFor, tuneQuiz, byTunePriority, tunePriority } from "./quiz";
+import { answersRecap, coreQuiz, pendingQuiz, type Party, QUIZ, quizFor, tuneQuiz, byTunePriority, tunePriority } from "./quiz";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -30,14 +30,46 @@ describe("quizFor", () => {
 });
 
 describe("short quiz and fine-tuning", () => {
-  it("asks 4 questions in the quiz and leaves the other 6 for the itinerary, none lost", () => {
+  it("keeps the other 6 questions in the itinerary, whatever the quiz asks", () => {
     for (const d of ["florianopolis", "urubici", "auto"] as const) {
-      const core = coreQuiz(d).map((q) => q.key);
+      const core = coreQuiz(d).map((q) => q.key).slice(0, 4);
       const tune = tuneQuiz(d).map((q) => q.key);
       expect(core).toEqual(["lugares", "ritmo", "noite", "ocasiao"]);
       expect(tune).toHaveLength(6);
       expect([...core, ...tune].sort()).toEqual(QUIZ.map((q) => q.key).sort());
     }
+  });
+
+  const couple: Party = { adultos: 2, criancas: [] };
+  const keys = (d: Parameters<typeof coreQuiz>[0], party: Party) => coreQuiz(d, "pt", party).map((q) => q.key);
+  const ways = (d: Parameters<typeof coreQuiz>[0], party: Party) => coreQuiz(d, "pt", party).find((q) => q.key === "locomocao")?.options.map((o) => o.value);
+
+  it("asks 7 questions at most, the last one being a wish when the city has 2+ kinds for the group", () => {
+    const first = ["lugares", "ritmo", "noite", "ocasiao", "comida", "locomocao"];
+    expect(keys("florianopolis", couple)).toEqual([...first, "inclui"]);
+    expect(keys("garopaba", couple)).toEqual([...first, "evitar"]);
+    expect(keys("urubici", { adultos: 2, criancas: [6] })).toEqual([...first, "evitar"]);
+    expect(keys("auto", couple)).toEqual([...first, "evitar"]);
+    const wish = coreQuiz("blumenau", "pt", { adultos: 2, criancas: [12] }).at(-1)!;
+    expect(wish.options.map((o) => o.value).sort()).toEqual(["adventure", "colonial_cafe"]);
+  });
+
+  it("never asks how to move what the arrival already settled, nor offers a way the pair of cities cannot take", () => {
+    expect(keys("florianopolis", { ...couple, chegada: "own_car" })).not.toContain("locomocao");
+    expect(ways("florianopolis", { ...couple, chegada: "flight" })).not.toContain("own_car");
+    expect(ways("florianopolis", couple)).toContain("own_car");
+    expect(ways("florianopolis", { ...couple, com: "urubici" })).toEqual(["own_car", "rental_car"]);
+  });
+
+  it("recaps the answers in a few words, and says nothing for tanto faz or about the pregnancy", () => {
+    expect(answersRecap({ ...DEFAULTS, locomocao: "ride_hailing", evitar: ["queues"] }, "ride_hailing")).toEqual(["sem fila", "Uber / 99"]);
+    // A way this version does not use is not claimed; what "Personalizar" cannot change is not shown (nor a proposal spoiled).
+    expect(answersRecap({ ...DEFAULTS, locomocao: "public_transit" }, "rental_car")).toEqual([]);
+    expect(answersRecap({ ...DEFAULTS, lugares: ["nature"], ritmo: "relaxed", ocasiao: "proposal", gest: true }, "rental_car")).toEqual([]);
+  });
+
+  it("does not swap the last question for another one when the text already answered it", () => {
+    expect(pendingQuiz("florianopolis", ["inclui"], "pt", couple).map((q) => q.key)).not.toContain("evitar");
   });
 
   it("keeps the destination-specific options in the fine-tuning too", () => {

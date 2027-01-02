@@ -8,7 +8,8 @@ import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { DEFAULT_ORIGIN_OF } from "@/i18n/lang";
 import { tripQuery } from "@/prototype/query";
-import { parseAnswered, pendingQuiz } from "@/prototype/quiz";
+import { parseAnswered, partyOf, pendingQuiz } from "@/prototype/quiz";
+import { withTuneMemory } from "@/prototype/tune-memory";
 import { Icon } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
 import { Planner } from "./Planner";
@@ -24,7 +25,9 @@ export function PlanejarClient() {
   const params = useSearchParams();
   const { lang, t, path } = useI18n();
   const raw = Object.fromEntries(params);
-  const fromUrl = withLang(decodeTrip(raw), lang);
+  const passo = Number(raw.passo);
+  // In the quiz, what was marked in "Personalizar" a while ago comes already selected: the questions are the same.
+  const fromUrl = withLang(decodeTrip(passo > 0 ? withTuneMemory(raw) : raw), lang);
   // Back from a trip whose city we picked: the form shows "Me recomende" again, unless the traveler already tied the
   // trip to that city (a place they do not want to miss, or their own hotel).
   const reopen = fromUrl.rec && !fromUrl.quero.length && !fromUrl.hosp;
@@ -39,9 +42,8 @@ export function PlanejarClient() {
     // A hash (#datas, "Escolher outras datas") still glides to its card.
     if (!location.hash) window.scrollTo(0, 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const passo = Number(raw.passo);
   const answered = parseAnswered(raw.ja);
-  const QUIZ = pendingQuiz(trip.destino, answered, lang);
+  const QUIZ = pendingQuiz(trip.destino, answered, lang, partyOf(trip));
   const step = Number.isInteger(passo) && passo >= 0 && passo <= QUIZ.length ? passo : 0;
   useEffect(() => {
     if (step > 0) track("quiz", raw.destino, `quiz:${step}`, `pergunta-${step}`);

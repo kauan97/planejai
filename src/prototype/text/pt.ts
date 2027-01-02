@@ -105,6 +105,7 @@ export const pt = {
     bestFit: (budget: string) => `A melhor categoria que cabe nos seus R$ ${budget}`,
     noneFits: "Nenhuma categoria cabe no orçamento informado",
     cheapest: "A versão mais em conta",
+    ownCarStays: "Com essa ida, o carro próprio fica em casa: lá vocês usam um alugado",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base em ${name} (${region})` : `Base em ${name}`),
     stayTitle: (name: string) => `Base em ${name}`,

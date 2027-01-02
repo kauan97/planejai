@@ -116,7 +116,7 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: card.includes("Curitiba") && card.includes("5 dias") && onQuiz, detail: card.replace(/\n+/g, " | ").slice(0, 160) };
   });
   let questions = 0;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 9; i++) {
     if (!(await b.ev(`location.pathname.endsWith("/planejar")`))) break;
     questions++;
     const at = await b.ev("location.pathname + location.search");
@@ -126,7 +126,7 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await wait(400);
   }
   await wait(6000);
-  await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 3 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
+  await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 6 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
 
   // 02/12: back home, the text is still in the field; sent empty, the form opens with nothing from the old text.
   await b.go("/");
@@ -264,6 +264,8 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Escolher datas flexíveis")?.click()`);
     await b.until(`[...${card}.querySelectorAll("button")].some((x) => x.textContent.trim() === "Só em feriadão")`);
     await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Só em feriadão")?.click()`);
+    // The month that comes selected may have no long weekend left (January, 02/01/2027): a whole semester always has one.
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "1º semestre")?.click()`);
     const cards = await b.until(`${card}.querySelectorAll("[role=radiogroup] [role=radio]").length > 0`);
     const checked = await b.until(`!!${card}.querySelector("[role=radio][aria-checked=true]")`);
     await b.ev(`${card}.scrollIntoView({ block: "start" })`);
@@ -906,14 +908,14 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   // 28/12/2026: tickets with our coupon. Every seller link is ours, marked as an ad, and never on a page without one.
   for (const [path, min] of [["/destinos/balneario-camboriu/com-criancas", 1], ["/destinos/balneario-camboriu/parque-unipraias", 1]]) {
     await b.go(path);
-    await check(b, `Ingressos: ${path} com link nosso, cupom e aviso de publicidade`, async () => {
+    await check(b, `Ingressos: ${path} com link nosso, cupom e aviso de parceiro`, async () => {
       const sel = `a[href*="parksnet.com.br"], a[href^="/i/"]`;
       const links = await b.ev(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((a) => ({ href: a.getAttribute("href"), rel: a.rel }))`);
       const ours = links.every((l) => /bookingAgency=8017|^\/i\/[a-z0-9-]+\?de=ig(&interno=1)?$/.test(l.href) && /sponsored/.test(l.rel) && /nofollow/.test(l.rel));
       const text = await b.ev(`document.querySelector("main").innerText`);
       await b.ev(`document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({ block: "center" })`);
       await wait(300);
-      return { ok: links.length >= min && ours && /ROTEIROSC/.test(text) && /Publicidade/.test(text) && (await b.ev(overflow)) <= 0, detail: `${links.length} links · todos nossos ${ours}` };
+      return { ok: links.length >= min && ours && /ROTEIROSC/.test(text) && /link de parceiro/i.test(text) && (await b.ev(overflow)) <= 0, detail: `${links.length} links · todos nossos ${ours}` };
     });
   }
   await b.go("/destinos/balneario-camboriu/praia-de-taquarinhas");

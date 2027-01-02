@@ -143,6 +143,7 @@ export const es: DomainText = {
     bestFit: (budget: string) => `La mejor categoría que entra en tus R$ ${budget}`,
     noneFits: "Ninguna categoría entra en el presupuesto",
     cheapest: "La versión más económica",
+    ownCarStays: "Con esa ida, el auto propio queda en casa: allá usan uno alquilado",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base en ${name} (${region})` : `Base en ${name}`),
     stayTitle: (name: string) => `Base en ${name}`,
