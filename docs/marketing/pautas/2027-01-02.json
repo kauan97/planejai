@@ -65,6 +65,110 @@
         "variedade": 5,
         "imagem": 4
       }
+    },
+    {
+      "id": "serra-do-rio-do-rastro-mirante",
+      "tema": "Serra do Rio do Rastro: 284 curvas, o mirante do topo e a hora certa de subir",
+      "gancho": "Subiu a Serra do Rio do Rastro à tarde e não viu nada? A neblina costuma fechar o mirante.",
+      "porQueAgora": "Tema sugerido e aprovado pelo tech lead no chat em 02/01 para 17h45. Mapa 3D (o 36 é ilustrado). Vale o ano todo. Manda para: quem vai pra serra de carro comigo, porque a hora de subir decide se a vista aparece.",
+      "fatos": [
+        {
+          "texto": "284 curvas na SC-390, entre Lauro Müller (pé) e Bom Jardim da Serra (topo).",
+          "fonte": {
+            "label": "NSC Total (10/01/2026, atualizada 27/03/2026): Serra do Rio do Rastro, tudo que você precisa saber",
+            "url": "https://www.nsctotal.com.br/?p=7775099",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Mirante no alto, a cerca de 1.460 m (a NSC fala em 1.421 m de altitude da serra); parada gratuita.",
+          "fonte": {
+            "label": "Correio Braziliense (29/12/2026): mirante a 1.460 m, neblina à tarde, parada gratuita",
+            "url": "https://www.correiobraziliense.com.br/cbradar/do-mirante-a-1-460-metros-da-para-ver-o-mar-a-mais-de-100-km-a-cidade-no-alto-da-serra-do-rio-do-rastro-chegou-a-10-graus-negativos-em-2025/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "A neblina costuma fechar o mirante à tarde; a NSC recomenda percorrer entre 10h e 14h.",
+          "fonte": {
+            "label": "NSC Total (10/01/2026, atualizada 27/03/2026): Serra do Rio do Rastro, tudo que você precisa saber",
+            "url": "https://www.nsctotal.com.br/?p=7775099",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Descida com freio motor (1ª ou 2ª marcha); caminhões e ônibus usam a pista contrária nas curvas fechadas.",
+          "fonte": {
+            "label": "NSC Total (10/01/2026, atualizada 27/03/2026): Serra do Rio do Rastro, tudo que você precisa saber",
+            "url": "https://www.nsctotal.com.br/?p=7775099",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Janeiro no alto da serra: mínima média de 12 °C e máxima de 22 °C.",
+          "fonte": {
+            "label": "NASA POWER 2016–2025 (data/urubici/climate.json): janeiro no alto da serra, mínima média de 12 °C",
+            "url": "https://power.larc.nasa.gov",
+            "date": "2027-01-02"
+          }
+        }
+      ],
+      "guia": "/destinos/urubici/fim-de-semana",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 4,
+        "gancho": 5,
+        "variedade": 5,
+        "imagem": 5
+      }
+    },
+    {
+      "id": "costa-da-lagoa-so-de-barco",
+      "tema": "Costa da Lagoa: o vilarejo de Floripa sem rua, onde só se chega de barco ou trilha",
+      "gancho": "Pegou o barco errado na volta da Costa da Lagoa? Seu carro ficou do outro lado da lagoa.",
+      "porQueAgora": "Pedido do tech lead no chat em 02/01 para 17h45 (tema do estoque). Mapa 3D (o 36 é ilustrado). Vale o ano todo. Manda para: o grupo da viagem, porque voltar pelo barco errado deixa o carro do outro lado.",
+      "fatos": [
+        {
+          "texto": "Barco de linha (Cooperbarco) do trapiche 01, no Centrinho, ao 23; a Coopercosta só faz fretamento entre os trapiches 13 e 23.",
+          "fonte": {
+            "label": "Decreto municipal 19.659/2019 (Florianópolis)",
+            "url": "https://normasbrasil.com.br/norma/decreto-19659-2019-florianopolis_374090.html",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Sem estrada: só barco ou trilha. Do Centrinho, uns 40 min de barco; do Rio Vermelho, travessia curta; volte ao mesmo ponto de onde saiu.",
+          "fonte": {
+            "label": "Viciada em Viajar (06/11/2024)",
+            "url": "https://viciadaemviajar.com/costa-da-lagoa-da-conceicao/",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Cooperbarco sai do trapiche do Centrinho, ao lado da ponte; trilha do Canto dos Araçás pela mata, ~2h30; ir a pé de manhã e voltar de barco.",
+          "fonte": {
+            "label": "Melhores Destinos: Costa da Lagoa",
+            "url": "https://guia.melhoresdestinos.com.br/costa-da-lagoa-florianopolis.html",
+            "date": "2027-01-02"
+          }
+        },
+        {
+          "texto": "Coopercosta (Rio Vermelho) das 9h às 17h, só dinheiro; Cooperbarco sai da Costa até 21h30 em dia útil e 21h no fim de semana, com Pix, débito e dinheiro.",
+          "fonte": {
+            "label": "NSC Total (01/02/2026)",
+            "url": "https://www.nsctotal.com.br/cotidiano/como-e-e-quanto-custa-o-transporte-de-barco-para-a-costa-da-lagoa-em-florianopolis",
+            "date": "2027-01-02"
+          }
+        }
+      ],
+      "guia": "/destinos/florianopolis/sem-carro",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 4,
+        "gancho": 5,
+        "variedade": 4,
+        "imagem": 4
+      }
     }
   ],
   "escolhidas": [
@@ -72,7 +176,12 @@
       "slot": "2027-01-02T11:45:00-03:00",
       "candidata": "carnaval-2027-floripa-folia-ou-sossego",
       "post": "video-36-carnaval-floripa"
+    },
+    {
+      "slot": "2027-01-02T17:45:00-03:00",
+      "candidata": "costa-da-lagoa-so-de-barco",
+      "post": "video-37-costa-da-lagoa"
     }
   ],
-  "reserva": null
+  "reserva": "serra-do-rio-do-rastro-mirante"
 }
