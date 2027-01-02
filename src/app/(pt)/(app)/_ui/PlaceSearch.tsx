@@ -3,13 +3,16 @@
 import { useId, useState, type Ref } from "react";
 import type { CatalogEntry } from "@/prototype/engine";
 import { normalizeName } from "@/prototype/origins";
+import { matchesParkWord } from "@/prototype/park-search";
 import { useI18n } from "@/i18n/context";
 import s from "../toolStyles";
 
 const MAX_RESULTS = 8;
 
 const SIGHTS = new Set(["beach", "trail", "attraction"]);
-function searchRank(e: CatalogEntry, q: string): number {
+function searchRank(e: CatalogEntry, q: string, words: string[]): number {
+  // "parque": the parks people travel for come before the town squares that have the word in their names.
+  if (!e.source && words.every((w) => matchesParkWord(e, w))) return -1;
   const prefix = normalizeName(e.name).startsWith(q) ? 0 : 10;
   // Search-only last; Overture (often with a Foursquare twin) before Foursquare-only.
   const kind = e.source === "foursquare" ? 4 : e.source ? 3 : e.stroll ? 0 : SIGHTS.has(e.kind) ? 1 : 2;
@@ -49,7 +52,7 @@ export function PlaceSearch({
   placeholder?: string;
   /** The surrounding card already says it ("Tem algo que você não quer perder?"): label for screen readers only. */
   hideLabel?: boolean;
-  /** Line under the empty field; defaults to the generic search hint. */
+  /** Line under the empty field; defaults to the generic search hint, and "" leaves it out. */
   hint?: string;
 }) {
   const { t, T } = useI18n();
@@ -64,12 +67,12 @@ export function PlaceSearch({
         .filter(filter)
         .filter((e) => {
           const name = normalizeName(e.name).split(" ");
-          return words.every((w) => name.some((n) => n.startsWith(w)));
+          return words.every((w) => name.some((n) => n.startsWith(w)) || matchesParkWord(e, w));
         })
         // Since the Foursquare-confirmed restaurants joined the catalog (hundreds of "… Jurerê" names), the
         // sights must not drown: name starting with the query first, then walks and sights, then food,
         // then search-only places. Stable sort keeps the catalog order inside each group.
-        .map((e) => ({ e, rank: searchRank(e, normalizeName(query)) }))
+        .map((e) => ({ e, rank: searchRank(e, normalizeName(query), words) }))
         .sort((a, b) => a.rank - b.rank)
         .map((x) => x.e)
         .slice(0, MAX_RESULTS)

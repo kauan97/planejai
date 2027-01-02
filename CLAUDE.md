@@ -171,7 +171,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - ★ nos botões com link de afiliado, com o texto "parceiro do Roteiro SC" para leitor de tela;
   - `rel="sponsored"`;
   - a linha "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis" é a identificação exigida pelo CDC/CONAR: não remover sem nova decisão;
-  - nada de afiliado no PDF. Nos guias, nas páginas de lugar e no bloco "Ingressos" da home, só ingresso de atração, onde fizer sentido (28/12/2026, [docs/desenho-ingressos-afiliados.md](docs/desenho-ingressos-afiliados.md));
+  - nada de afiliado no PDF, com uma exceção desde 02/01/2027: o QR de ingresso das paradas do próprio roteiro, sempre por `/i/<id>?de=pdf`. Nos guias, nas páginas de lugar e no bloco "Ingressos" da home, só ingresso de atração, onde fizer sentido (28/12/2026, [docs/desenho-ingressos-afiliados.md](docs/desenho-ingressos-afiliados.md));
   - reel que fala de atração com cupom ou link nosso diz isso no vídeo, no comentário fixado e na legenda; a marca de publicidade aparece **uma vez só** (31/12/2026: a palavra em tudo afasta o público): "#publi" no fim da legenda e uma etiqueta pequena "parceria" na cena do cupom, nada no comentário nem nas descrições das outras redes; no vídeo, a dica vem primeiro, o cupom entra breve e suave logo depois dela, e o recorte do site fica perto do final; o cupom pode ser citado no gancho, e o reel nunca pode parecer propaganda; a cena do cupom é sempre animada, com a atração e um ingresso em movimento; a arte de cada story de cupom é nossa (28/12/2026);
   - o motor nunca importa `booking.ts` ou `affiliates.ts` (teste);
   - estado dos programas em `docs/plano-monetizacao.md`.

@@ -161,8 +161,9 @@ import {
 } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
-import { isInternal, track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
+import { track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
 import { journey } from "../_ui/journey";
+import { useTicketTap } from "../_ui/ticket-tap";
 import { readTracker } from "../_ui/day-read";
 import { INSTAGRAM, SITE } from "@/app/site";
 
@@ -3888,6 +3889,14 @@ const PrintView = memo(function PrintView({
     : longQr && onlineUrl
       ? { svg: longQr, url: onlineUrl, label: P.openOnline }
       : null;
+  // Tickets of the sights in this trip, once each. Through /i, not straight to the seller: paper outlives the offer,
+  // and an expired one lands on /ig instead of a dead coupon.
+  const ticketStops = [...new Map(itinerary.days.flatMap((d, i) => d.stops.map((x) => ({ place: x.place, day: i + 1, offer: placeTicket(x.place.tags) })))
+    .filter((x) => x.offer).reverse().map((x) => [x.place.id, x])).values()].reverse().map(({ place: p, day, offer }) => {
+    const url = `${SITE.url}/i/${p.id}?de=pdf`;
+    return { id: p.id, name: p.name, day, coupon: offer?.coupon ?? null, url, svg: qrTick ? qrSvg(url) : null };
+  });
+  const ticketCoupon = ticketStops.find((x) => x.coupon)?.coupon;
   const brief = tripBrief(trip, itinerary, { edited });
   // A generic reason ("Perto da sua hospedagem…", "Mirante para ver o sol se pôr") is printed once, not on every day.
   const seenWhy = new Set<string>();
@@ -4279,6 +4288,27 @@ const PrintView = memo(function PrintView({
         )}
       </section>
 
+      {ticketStops.length > 0 && (
+        <section className={s.pBlock}>
+          <h2>{P.tickets}</h2>
+          <p className={s.pMeta}>
+            {P.ticketsScan} {ticketCoupon && <>{P.ticketsCoupon} <strong>{ticketCoupon}</strong>. </>}
+            {P.ticketsPartner}
+          </p>
+          <ul className={s.pTickets}>
+            {ticketStops.map((x) => (
+              <li key={x.id}>
+                {x.svg && <span className={s.pQrCode} dangerouslySetInnerHTML={{ __html: x.svg }} />}
+                <span>
+                  <strong>{x.name}</strong>
+                  <a href={x.url}>{t.stop.day(x.day)} · {P.ticketBuy}</a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <footer className={s.pFooter}>
         {coverQr ? (
           <div className={s.pQr}>
@@ -4397,6 +4427,7 @@ function StopView({
   const { place } = stop;
   const { lang, t, T } = useI18n();
   const X = t.stop;
+  const { opening, tap } = useTicketTap("roteiro");
   const site = websiteOf(place);
   const ticketed = placeTicket(place.tags);
   const ticket: BookingLink | null = ticketed
@@ -4499,10 +4530,11 @@ function StopView({
             <NewTab />
           </a>
           {ticket && (
-            <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={X.ticket} star
+            <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={opening === place.id ? () => X.ticketOpening : X.ticket} star
               onTap={ticketed ? () => {
-                countTicket(place.id, ticketed.seller);
-                journey("ingresso", { d: place.name });
+                const first = tap(place.id, ticketed.seller);
+                if (first) journey("ingresso", { d: place.name });
+                return first;
               } : undefined} />
           )}
           {ticket && ticketed && (
@@ -5594,14 +5626,6 @@ function Offers({
   );
 }
 
-/** Which sight's ticket was tapped (ticket_clicks): a daily count, nothing about the person. */
-function countTicket(place: string, seller: string) {
-  if (isInternal()) return;
-  try {
-    navigator.sendBeacon?.("/api/ingresso", new Blob([JSON.stringify({ place, seller, source: "roteiro" })], { type: "text/plain" }));
-  } catch {}
-}
-
 /**
  * `star`: reservation buttons mark a partner link with ★ (tech lead, 05/12/2026); the plain "Reservar no X" links
  * in "Antes de ir" do not.
@@ -5621,7 +5645,8 @@ function OfferLink({
   text?: ((label: string) => string) | undefined;
   star?: boolean;
   where?: "lista";
-  onTap?: (() => void) | undefined;
+  /** False: a repeated tap, already counted. */
+  onTap?: (() => boolean) | undefined;
 }) {
   const { t } = useI18n();
   const partner = star && l.affiliate;
@@ -5636,7 +5661,7 @@ function OfferLink({
           : "nofollow noopener noreferrer"
       }
       onClick={() => {
-        onTap?.();
+        if (onTap?.() === false) return;
         track(
           "reserva",
           new URLSearchParams(window.location.search).get("destino") ??

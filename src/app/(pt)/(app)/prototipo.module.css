@@ -2839,6 +2839,14 @@
   list-style: none;
 }
 
+.ticketTiles img {
+  aspect-ratio: 16 / 10;
+}
+
+.ticketTiles .ticketTileCredit {
+  aspect-ratio: 16 / 10;
+}
+
 .ticketTiles > li {
   position: relative;
 }
@@ -2882,6 +2890,63 @@
   display: block;
   line-height: 1.3;
   overflow-wrap: break-word;
+}
+
+/* The pick above the tabs: the photo beside the text, so it takes half the height of a full card. */
+.ticketFeatured {
+  position: relative;
+}
+
+/* As wide as one of the two columns below it. */
+@media (min-width: 900px) {
+  .ticketFeatured {
+    max-width: calc(50% - 5px);
+  }
+}
+
+.homeTickets .ticketBy {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+/* Both texts in one cell: the resting one, unseen, keeps the button's width. */
+.tapLabel {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.tapLabel > * {
+  grid-area: 1 / 1;
+}
+
+.tapLabel > :first-child {
+  visibility: hidden;
+}
+
+.ticketFeatured .ticketTile {
+  flex-direction: row;
+  border: 2px solid var(--accent);
+}
+
+.ticketFeatured .ticketTile img {
+  width: 44%;
+  max-width: 260px;
+  flex: none;
+}
+
+.ticketFeatured .ticketTileText {
+  justify-content: center;
+  gap: 10px;
+}
+
+.ticketFeatured strong {
+  font-size: 18px;
+}
+
+.ticketFeatured .ticketTileCredit {
+  inset: 2px auto auto 2px;
+  width: min(44%, 260px);
 }
 
 /* Keyboard focus must not land under the app bar and the sticky coupon. */

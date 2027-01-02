@@ -80,8 +80,9 @@ A Parksnet vende BC, Penha, Pomerode, Gaspar e Itapema. Não achamos nada dela e
 | --- | --- |
 | Roteiro | O botão de ingresso que já existe na parada, agora com a Parksnet |
 | Guias | Um botão no cartão da atração, gerado pelo id do lugar, sem mexer no texto do guia |
+| PDF (02/01/2027) | Bloco "Ingressos da sua viagem", com um QR por atração do roteiro, o dia e o cupom escrito; some sem atração com oferta válida. Origem `pdf` |
 | Página do lugar | Um botão abaixo do texto, nunca na faixa de fatos |
-| Home (só em português) | Bloco "Ingressos em Santa Catarina" depois do hero, com uma aba por cidade (BC já aberta), imagem em cada atração e o cupom fixo no topo enquanto a pessoa rola, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home` |
+| Home (só em português) | Bloco "Ingressos em Santa Catarina" depois do hero, com uma aba por cidade (BC já aberta), imagem em cada atração e o cupom fixo no topo enquanto a pessoa rola, e uma linha no hero que leva a ele. Serve a quem clica no link do site na bio querendo o cupom. Medido com a origem `home`. Desde 02/01/2027, o Beto Carrero World abre o bloco num cartão maior, acima das abas: escolha editorial, não por comissão |
 | `/ig` | Sem ingressos desde 30/12/2026 (tech lead); `/ig#ingressos` de stories antigos leva ao bloco da home |
 
 Entra todo guia que lista uma atração com oferta válida e a página de lugar dela. Fica de fora o `onde-ficar` (quem lê quer hospedagem). Desde 29/12/2026, o `3-dias` de BC entra, a pedido do tech lead: o seo-critic tinha recomendado deixar os exemplos de roteiro sem botão (28/12/2026). Seção de texto que fala de uma atração usa o campo `ingressos` do bloco `texto` (até 4 ids, um cartão com um cupom e um botão por atração); só entra a atração que combina com o assunto da seção (bondinho e roda-gigante nunca no plano B de chuva). O aviso completo aparece uma vez por guia, acima da primeira lista com ingresso; cada cartão mantém "link de parceiro".
@@ -166,7 +167,7 @@ Reel e story continuam passando pela sua aprovação no `/admin`. O custo é zer
 
 ## Medição
 
-Tabela nova `ticket_clicks`: dia, atração, vendedor, origem (roteiro, guia, story, reel, `/ig`) e contagem, sem dado pessoal. A venda real vem do painel da Parksnet.
+Tabela nova `ticket_clicks`: dia, atração, vendedor, origem (roteiro, guia, story, reel, `/ig`) e contagem, sem dado pessoal. A venda real vem do painel da Parksnet. **Desde 02/01/2027, toques repetidos na mesma atração em 30 min contam um só** (o botão mostra "Abrindo…"); os números anteriores incluem repetições.
 
 **Quanto esperar:** ainda não dá para estimar receita, porque não sabemos a comissão. O roteirobc.com.br declara 4.023 visitas e 937 cliques em ingresso em novembro de 2026; nós tivemos 33 roteiros em 7 dias. No começo, o dinheiro deve vir dos stories e dos ingressos de valor alto (Beto Carrero, combos, passaportes).
 

@@ -5,12 +5,20 @@ import { TICKET_IMAGE } from "@/prototype/ticket-image-size";
 import { ticketDay, type TicketOffer } from "@/prototype/tickets";
 import { CopyCoupon } from "./CopyCoupon";
 import { Icon } from "./Icon";
-import { isInternal } from "./track";
+import { TapLabel } from "./TapLabel";
+import { useTicketTap } from "./ticket-tap";
 import s from "../prototipo.module.css";
 
 /** `credit`: the photo's "i", rendered on the server; none on a drawing. */
 export type HomeTicket = { id: string; name: string; offer: TicketOffer; image?: string | undefined; credit?: ReactNode };
 export type HomeTicketCity = { city: string; tickets: HomeTicket[] };
+
+/**
+ * The one shown above the tabs (tech lead, 02/01/2027): the state's biggest park was only behind the "Penha" tab, and
+ * who visits Balneário Camboriú does not know it is there. An editorial pick, never by commission. It stays in its
+ * tab too: hiding the card when that tab opens would pull the tabs from under the finger.
+ */
+const FEATURED = { id: "beto-carrero-world", line: "Em Penha, perto de Balneário Camboriú. Reserve o dia inteiro." };
 
 /** What is still on sale today, on this device; a city with nothing left loses its tab. */
 function useValid(cities: HomeTicketCity[]) {
@@ -45,21 +53,17 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
   const { valid, area, codeOf } = useValid(cities);
   const [chosen, setChosen] = useState<string | null>(null);
   const tabs = useRef<HTMLDivElement>(null);
+  const { opening, tap } = useTicketTap("home");
   if (!valid.length) return null;
   const selected = Math.max(0, valid.findIndex((c) => c.city === chosen));
   const all = valid.flatMap((c) => c.tickets);
+  const featured = valid.length > 1 ? all.find((t) => t.id === FEATURED.id) : undefined;
   // One code for every ticket: said once, above the tabs. Otherwise each ticket shows its own.
   const codes = new Set(all.map(codeOf));
   const shared = codes.size === 1 ? [...codes][0]! : null;
   // Same for the seller: named once in the line above the tabs.
   const sellers = new Set(all.map((t) => t.offer.label));
   const seller = sellers.size === 1 ? [...sellers][0]! : null;
-  const count = (t: HomeTicket) => {
-    if (isInternal()) return;
-    try {
-      navigator.sendBeacon?.("/api/ingresso", new Blob([JSON.stringify({ place: t.id, seller: t.offer.seller, source: "home" })], { type: "text/plain" }));
-    } catch {}
-  };
   const onKey = (e: KeyboardEvent) => {
     const last = valid.length - 1;
     const to = { ArrowRight: selected === last ? 0 : selected + 1, ArrowLeft: selected === 0 ? last : selected - 1, Home: 0, End: last }[e.key];
@@ -78,10 +82,27 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
           <CopyCoupon code={shared} icon={<Icon name="ticketPercent" size={24} />} />
         </div>
       )}
-      <p className={`${s.small} ${s.muted}`}>
-        {shared && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}
-        {seller && `Venda pela ${seller}. `}★ Links de parceiro, que ajudam a manter o Roteiro SC grátis.
-      </p>
+      <p className={`${s.small} ${s.muted}`}>★ Links de parceiro, que ajudam a manter o Roteiro SC grátis.</p>
+      {featured && (
+        <div className={s.ticketFeatured}>
+          <a className={s.ticketTile} href={featured.offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => tap(featured.id, featured.offer.seller)}>
+            {featured.image && <img src={featured.image} {...TICKET_IMAGE} alt="" loading="lazy" decoding="async" />}
+            <span className={s.ticketTileText}>
+              <span>
+                <strong>
+                  <span aria-hidden="true">★ </span>
+                  {featured.name}
+                </strong>
+                <span className={`${s.small} ${s.muted}`}>{FEATURED.line}</span>
+                <span className={s.srOnly}>, parceiro do Roteiro SC, abre em nova aba</span>
+              </span>
+              <span className={s.homeTicketGo} aria-hidden="true"><TapLabel opening={opening === featured.id}>Ver ingresso</TapLabel></span>
+            </span>
+          </a>
+          {featured.credit && <div className={s.ticketTileCredit}>{featured.credit}</div>}
+        </div>
+      )}
+      {featured && <p className={s.ticketBy}>Por cidade</p>}
       {valid.length > 1 && (
         <div ref={tabs} className={s.ticketTabs} role="tablist" aria-label="Ingressos por cidade" onKeyDown={onKey}>
           {valid.map((c, i) => (
@@ -98,7 +119,7 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
               const own = shared ? null : codeOf(t);
               return (
                 <li key={t.id}>
-                  <a className={s.ticketTile} href={t.offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => count(t)}>
+                  <a className={s.ticketTile} href={t.offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => tap(t.id, t.offer.seller)}>
                     {t.image && <img src={t.image} {...TICKET_IMAGE} alt="" loading="lazy" decoding="async" />}
                     <span className={s.ticketTileText}>
                       <span>
@@ -109,7 +130,7 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
                         {(!seller || own) && <span className={`${s.small} ${s.muted}`}>{[!seller && t.offer.label, own && `cupom ${own}`].filter(Boolean).join(" · ")}</span>}
                         <span className={s.srOnly}>, parceiro do Roteiro SC, abre em nova aba</span>
                       </span>
-                      <span className={s.homeTicketGo} aria-hidden="true">Ver ›</span>
+                      <span className={s.homeTicketGo} aria-hidden="true"><TapLabel opening={opening === t.id}>Ver ingresso</TapLabel></span>
                     </span>
                   </a>
                   {t.credit && <div className={s.ticketTileCredit}>{t.credit}</div>}
@@ -119,6 +140,15 @@ export function HomeTickets({ cities }: { cities: HomeTicketCity[] }) {
           </ul>
         </div>
       ))}
+      <p className={s.srOnly} role="status">
+        {opening && `Abrindo ${all.find((t) => t.id === opening)?.name ?? ""}`}
+      </p>
+      {(shared || seller) && (
+        <p className={`${s.small} ${s.muted}`}>
+          {seller && `Venda pela ${seller}. `}
+          {shared && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho."}
+        </p>
+      )}
     </section>
   );
 }

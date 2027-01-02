@@ -3,15 +3,9 @@
 import { useEffect, useState } from "react";
 import { ticketDay, type TicketOffer } from "@/prototype/tickets";
 import { CopyCoupon } from "../../(app)/_ui/CopyCoupon";
-import { isInternal } from "../../(app)/_ui/track";
+import { TapLabel } from "../../(app)/_ui/TapLabel";
+import { useTicketTap } from "../../(app)/_ui/ticket-tap";
 import s from "../../(app)/prototipo.module.css";
-
-const count = (place: string, seller: TicketOffer["seller"]) => {
-  if (isInternal()) return;
-  try {
-    navigator.sendBeacon?.("/api/ingresso", new Blob([JSON.stringify({ place, seller, source: "guia" })], { type: "text/plain" }));
-  } catch {}
-};
 
 /**
  * The sight's ticket on a guide or place page (docs/desenho-ingressos-afiliados.md). The offer comes from the server;
@@ -21,17 +15,21 @@ const count = (place: string, seller: TicketOffer["seller"]) => {
  */
 export function TicketButton({ place, name, offer, short = false }: { place: string; name: string; offer: TicketOffer; short?: boolean }) {
   const [today, setToday] = useState<string | null>(null);
+  const { opening, tap } = useTicketTap("guia");
   useEffect(() => setToday(ticketDay()), []);
   if (today && today > offer.until) return null;
   const coupon = offer.coupon && offer.couponUntil && (!today || today <= offer.couponUntil) ? offer.coupon : null;
   return (
     <div className={s.ticketCard}>
       {coupon && <CopyCoupon code={coupon} />}
-      <a className={s.ticketBuy} href={offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => count(place, offer.seller)}>
+      <a className={s.ticketBuy} href={offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => tap(place, offer.seller)}>
         <span aria-hidden="true">★ </span>
-        Ver ingresso{!short && ` (${offer.label})`}
+        <TapLabel opening={opening === place}>{`Ver ingresso${short ? "" : ` (${offer.label})`}`}</TapLabel>
         <span className={s.srOnly}> de {name}, parceiro do Roteiro SC, abre em nova aba</span>
       </a>
+      <span className={s.srOnly} role="status">
+        {opening && `Abrindo ${name}`}
+      </span>
       <p className={s.ticketNote} data-nosnippet="">
         {short ? `${offer.label} · link de parceiro` : <>{coupon && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}Link de parceiro, que ajuda a manter o Roteiro SC grátis.</>}
       </p>
@@ -42,6 +40,7 @@ export function TicketButton({ place, name, offer, short = false }: { place: str
 /** Tickets of the sights a text block talks about: one card, one coupon, a named button for each sight. */
 export function TicketList({ tickets }: { tickets: { place: string; name: string; offer: TicketOffer }[] }) {
   const [today, setToday] = useState<string | null>(null);
+  const { opening, tap } = useTicketTap("guia");
   useEffect(() => setToday(ticketDay()), []);
   const valid = tickets.filter((t) => !today || today <= t.offer.until);
   if (valid.length === 0) return null;
@@ -53,13 +52,16 @@ export function TicketList({ tickets }: { tickets: { place: string; name: string
       <strong className={s.ticketTitle}>{valid.length > 1 ? "Ingressos" : "Ingresso"}</strong>
       {coupon && <CopyCoupon code={coupon} />}
       {valid.map(({ place, name, offer }) => (
-        <a key={place} className={s.ticketBuy} href={offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => count(place, offer.seller)}>
+        <a key={place} className={s.ticketBuy} href={offer.url} target="_blank" rel="sponsored nofollow noopener" onClick={() => tap(place, offer.seller)}>
           <span aria-hidden="true">★ </span>
           <span className={s.srOnly}>Ver ingresso de </span>
-          {name}
+          <TapLabel opening={opening === place}>{name}</TapLabel>
           <span className={s.srOnly}>, parceiro do Roteiro SC, abre em nova aba</span>
         </a>
       ))}
+      <span className={s.srOnly} role="status">
+        {opening && `Abrindo ${valid.find((t) => t.place === opening)?.name ?? ""}`}
+      </span>
       <p className={s.ticketNote} data-nosnippet="">
         Pela {[...new Set(valid.map((t) => t.offer.label))].join(" e ")}. {coupon && "O cupom já vai no link; se o desconto não aparecer, cole no carrinho. "}★ Link de parceiro, que ajuda a manter o Roteiro SC grátis.
       </p>

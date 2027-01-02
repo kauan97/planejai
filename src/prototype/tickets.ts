@@ -7,7 +7,7 @@
 import { AFFILIATES } from "./affiliates";
 
 export const TICKET_MAX_AGE_DAYS = 30;
-export const TICKET_SOURCES = ["roteiro", "guia", "home", "ig", "story", "reel"] as const;
+export const TICKET_SOURCES = ["roteiro", "guia", "home", "ig", "story", "reel", "pdf"] as const;
 export type TicketSource = (typeof TICKET_SOURCES)[number];
 
 export type SellerId = "parksnet" | "civitatis";

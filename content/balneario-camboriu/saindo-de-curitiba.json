@@ -85,7 +85,8 @@
     {
       "tipo": "texto",
       "titulo": "Bate e volta de Curitiba ao Beto Carrero: dá, mas pesa",
-      "md": "Fazer tudo no mesmo dia é possível. Para chegar perto da abertura, a saída é de madrugada. Depois de um dia inteiro andando no parque, vêm mais três horas de estrada, à noite, com a serra no fim.\n\nO problema é quem dirige a volta: é a mesma pessoa que passou o dia em fila e montanha-russa. Se for de carro, divida a direção entre dois adultos e pare no caminho se bater sono. Criança que dorme na volta continua na cadeirinha ou no assento de elevação, no banco de trás, até os 10 anos, salvo se já tiver 1,45 m (Código de Trânsito, art. 64). Se ninguém quiser pegar a BR-376 de noite e cansado, a excursão resolve."
+      "md": "Fazer tudo no mesmo dia é possível. Para chegar perto da abertura, a saída é de madrugada. Depois de um dia inteiro andando no parque, vêm mais três horas de estrada, à noite, com a serra no fim.\n\nO problema é quem dirige a volta: é a mesma pessoa que passou o dia em fila e montanha-russa. Se for de carro, divida a direção entre dois adultos e pare no caminho se bater sono. Criança que dorme na volta continua na cadeirinha ou no assento de elevação, no banco de trás, até os 10 anos, salvo se já tiver 1,45 m (Código de Trânsito, art. 64). Se ninguém quiser pegar a BR-376 de noite e cansado, a excursão resolve.",
+      "ingressos": ["beto-carrero-world"]
     },
     {
       "tipo": "texto",

@@ -11,6 +11,15 @@
 
 O repositório é **github.com/kauan97/planejai** (privado ou público conforme a configuração do GitHub; primeiro commit em 30/11/2026). Uma sessão do Claude Code carrega o `CLAUDE.md` sozinha; este arquivo traz o resto.
 
+### 02/01/2027: ingressos, 2º lote (no ar)
+
+- **Motivo:** primeira venda pelo nosso link em 01/01, depois de uma pessoa tocar várias vezes no mesmo botão.
+- **"Abrindo…"** no toque, na home, nos guias e no roteiro, e toque repetido conta uma vez só em `ticket_clicks` (`_ui/ticket-tap.ts`). Comparar com antes de 02/01 exige esse desconto.
+- **Beto Carrero World** em destaque acima das abas da home e com botão em mais três guias de BC (texto, título e URL dos guias sem mudança).
+- **"Algum lugar imperdível":** até 3 parques como sugestão de um toque, e a busca por "parque", "zoológico" ou "aquário" acha o lugar pelo tipo (`park-search.ts`). A ordem é notoriedade, nunca comissão.
+- **QR de ingresso no PDF** (decisão do tech lead, muda a regra "nada de afiliado no PDF"): só das atrações do roteiro, por `/i/<id>?de=pdf`.
+- **Validade:** as ofertas somem sozinhas por volta de 27/01/2027 se ninguém conferir de novo.
+
 ### 01/01/2027: reels sem contador de dicas e sem "a mais importante" de fórmula (pedido #14)
 - **Decisão do tech lead:** o contador de dicas ("1/4", "N/5", número na pílula, "5 praias" no título) faz a pessoa sair antes; sai de todos os reels novos. "A dica mais importante tá no final" e "Agora, a mais importante:" só quando a última dica for de fato bem mais importante (segurança, multa, algo que estraga a viagem).
 - **Onde ficou:** CLAUDE.md (regra "Final cheio"), [padrao-reels.md](marketing/padrao-reels.md), a pauta de reels e a skill `reel-mapa`. A sessão de vídeos foi avisada. Reels já publicados ou aprovados não mudam.

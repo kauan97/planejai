@@ -66,7 +66,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
    - Passeios da Civitatis só no menu ⋯ das paradas com produto correspondente (lista curada).
    - **Nunca na faixa de fatos da página de lugar** ("Acesso livre", "~1h30 de visita", "Ver no mapa"): o fato não pode parecer venda (`revenue-strategist`, 06/12/2026). Candidato do mês 4–6, junto com os guias: um link de passeio abaixo do texto, só para atrações com produto Civitatis na lista curada.
 3. **Celular:** no máximo 2 botões por bloco.
-4. **PDF:** sem afiliado; só o link de volta ao site. Desde 06/12/2026 o PDF tem QR e link curto (`/r/<código>`, `via=qr`): é canal de volta ao roteiro online, onde ficam as reservas. Se um dia quisermos monetizar o PDF, o caminho é "Reservar pelo roteiro online", não link de afiliado impresso.
+4. **PDF:** desde 02/01/2027 (tech lead), um bloco "Ingressos da sua viagem" depois do orçamento, só com as atrações que estão no roteiro: QR e link por `/i/<id>?de=pdf`, para o papel não levar a oferta vencida. Fora isso, sem afiliado; só o link de volta ao site. Desde 06/12/2026 o PDF tem QR e link curto (`/r/<código>`, `via=qr`): é canal de volta ao roteiro online, onde ficam as reservas. Se um dia quisermos monetizar o PDF, o caminho é "Reservar pelo roteiro online", não link de afiliado impresso.
 5. **Guias e páginas de lugar:** desde 28/12/2026, ingresso de atração liberado onde fizer sentido ([desenho-ingressos-afiliados.md](desenho-ingressos-afiliados.md)); os outros afiliados seguem fora. Antes: sem afiliado por enquanto. **O roteiro ganha os links já:** ele não é indexado, então o Google não o avalia (domínio novo + monetização é o pior cenário para a avaliação de qualidade do Google). Reavaliar em 4–6 semanas com o Search Console, começando por 3–5 guias fortes, com até 1 link por seção.
 6. **Aviso** (revisto em 05/12/2026; o texto de 03/12 acima dos botões saiu):
    - ★ nos botões de reserva dos blocos com link de afiliado, com "parceiro do Roteiro SC" para leitor de tela;
@@ -122,7 +122,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 
 - Ordenar por comissão.
 - Pop-up, interstitial, banner fixo, urgência falsa ou "a partir de R$" sem fonte.
-- Afiliado no PDF; nos guias, qualquer afiliado que não seja ingresso de atração (28/12/2026).
+- Afiliado no PDF além do QR de ingresso das paradas do roteiro (02/01/2027); nos guias, qualquer afiliado que não seja ingresso de atração (28/12/2026).
 - Script de afiliado que reescreve links (o "drive" da Travelpayouts).
 - Lomadee, Skyscanner ou Kayak agora.
 - Seguro viagem doméstico.

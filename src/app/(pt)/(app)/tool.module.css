@@ -2043,6 +2043,35 @@
   background: color-mix(in srgb, var(--brand) 18%, transparent);
 }
 
+/* Parks of the city, one tap each: dashed until chosen, like every other "add" of the tool. */
+.mustParks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mustParks > span {
+  flex-basis: 100%;
+}
+
+.mustParks button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 55%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mustParks button:hover {
+  background: var(--brand-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mustChips li,
   .mustCard,
@@ -4489,6 +4518,31 @@
 
   .pCheck li::before {
     content: "☐  ";
+    color: #0b6fa4;
+  }
+
+  /* Tickets of the trip's own stops: one code each, side by side. */
+  .pTickets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8pt 18pt;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pTickets li {
+    display: flex;
+    align-items: center;
+    gap: 7pt;
+    width: calc((100% - 36pt) / 3);
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .pTickets a {
+    display: block;
+    font-size: 8pt;
     color: #0b6fa4;
   }
 

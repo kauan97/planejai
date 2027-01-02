@@ -17,7 +17,8 @@ describe("tickets on the home", () => {
     expect(real.length).toBeGreaterThan(0);
     const out = renderToStaticMarkup(<HomeTickets cities={ticketsByCity(real).map((c) => ({ city: c.city, tickets: c.tickets.map((t) => ({ ...t, image: ticketPhoto(t.id)?.src })) }))} />);
     const links = out.match(/<a [^>]+>/g)!;
-    expect(links).toHaveLength(real.length);
+    // Every ticket in its city's tab, plus the featured one above the tabs.
+    expect(links).toHaveLength(real.length + 1);
     for (const a of links) {
       expect(a).toMatch(/link\.parksnet\.com\.br\/roteirosc\/[^"]+bookingAgency=8017&amp;cupom=ROTEIROSC"/);
       expect(a).toContain('rel="sponsored nofollow noopener"');
@@ -40,6 +41,17 @@ describe("tickets on the home", () => {
     expect([...out.matchAll(/<div id="ingressos-cidade-\d"([^>]*)>/g)].map((m) => m[1]!.includes("hidden"))).toEqual([false, true]);
     expect(out.indexOf("ROTEIROSC")).toBeLessThan(out.indexOf('role="tablist"'));
     expect(out.match(/<img [^>]*width="560" height="420"[^>]*loading="lazy"/g)).toHaveLength(2);
+  });
+  it("Beto Carrero World shows above the tabs, outside the closed Penha panel, and leaves with its offer", () => {
+    const cities = (until: string) => [
+      { city: "Balneário Camboriú", tickets: [{ id: "fg-big-wheel", name: "Roda", offer: offer() }] },
+      { city: "Pomerode", tickets: [{ id: "zoo", name: "Zoo", offer: offer() }] },
+      ...(until ? [{ city: "Penha", tickets: [{ id: "beto-carrero-world", name: "Beto Carrero World", offer: offer() }] }] : []),
+    ];
+    const out = renderToStaticMarkup(<HomeTickets cities={cities("x")} />);
+    expect(out.indexOf("Beto Carrero World")).toBeLessThan(out.indexOf('role="tablist"'));
+    expect(out).toContain("Em Penha, perto de Balneário Camboriú");
+    expect(renderToStaticMarkup(<HomeTickets cities={cities("")} />)).not.toContain("Beto Carrero");
   });
   it("a single city needs no tabs and names the block", () => {
     expect(html([offer()])).not.toContain('role="tab');

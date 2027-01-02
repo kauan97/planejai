@@ -6,6 +6,7 @@ import { catalogOf, type CatalogEntry } from "@/prototype/engine";
 import { loadDestinationClient, loadExtrasClient } from "@/prototype/load-client";
 import { extrasLoaded, isLoaded } from "@/prototype/registry";
 import { MAX_REQUESTS as MAX_MUST } from "@/prototype/trip";
+import { parkSuggestions } from "@/prototype/park-search";
 import { useI18n } from "@/i18n/context";
 import { strollName } from "@/prototype/text";
 import { DESTINATIONS } from "@/data/destinations";
@@ -47,6 +48,7 @@ export function MustSee({ destino, value, onChange }: { destino: DestinationId |
     const e = byId.get(id);
     return !e ? "…" : e.stroll && destino !== "auto" ? strollName(lang, e.name, DESTINATIONS[destino].shortName) : e.name;
   };
+  const parks = parkSuggestions(catalog ?? []).filter((e) => !value.includes(e.id));
   const searchRef = useRef<HTMLInputElement>(null);
   const [said, setSaid] = useState("");
   // Closed by default: one line under "Para onde?", so the required fields stay in view. Open once used.
@@ -100,7 +102,7 @@ export function MustSee({ destino, value, onChange }: { destino: DestinationId |
     );
 
   return (
-    <div id="nao-perder-corpo" className={`${s.card} ${s.stackSm} ${s.mustCard}`} role="group" aria-labelledby="nao-perder">
+    <div id="nao-perder-corpo" tabIndex={-1} className={`${s.card} ${s.stackSm} ${s.mustCard}`} role="group" aria-labelledby="nao-perder">
       <div>
         <span id="nao-perder" className={s.label}>
           {M.title}
@@ -128,10 +130,11 @@ export function MustSee({ destino, value, onChange }: { destino: DestinationId |
             </ul>
           )}
           {value.length < MAX_MUST ? (
+            <>
             <PlaceSearch
               label={M.search}
               hideLabel
-              hint={M.examples}
+              hint={parks.length > 0 ? "" : M.examples}
               inputRef={searchRef}
               placeholder={failed ? M.failed : M.placeholder}
               catalog={catalog ?? []}
@@ -141,6 +144,29 @@ export function MustSee({ destino, value, onChange }: { destino: DestinationId |
                 setSaid(M.added(e.stroll ? strollName(lang, e.name, DESTINATIONS[destino].shortName) : e.name));
               }}
             />
+            {parks.length > 0 && (
+              <div className={s.mustParks} role="group" aria-labelledby="nao-perder-parques">
+                <span id="nao-perder-parques" className={`${s.small} ${s.muted}`}>
+                  {M.parks}
+                </span>
+                {parks.map((e) => (
+                  <button
+                    key={e.id}
+                    type="button"
+                    aria-label={t.add.pick(e.name)}
+                    onClick={() => {
+                      onChange([...value, e.id]);
+                      setSaid(M.added(e.name));
+                      // The chip leaves the row: focus goes to the card, not to the search, which would open the phone's keyboard.
+                      requestAnimationFrame(() => document.getElementById("nao-perder-corpo")?.focus({ preventScroll: true }));
+                    }}
+                  >
+                    <span aria-hidden>+</span> {e.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            </>
           ) : (
             <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
               {M.max(MAX_MUST)}
