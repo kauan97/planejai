@@ -1,0 +1,128 @@
+{
+  "id": "video-37-costa-da-lagoa",
+  "caption": "Manda pro grupo da viagem: quem volta pelo barco errado deixa o carro do outro lado da lagoa. ⛴️\n⛴️ O barco de linha sai do Centrinho da Lagoa, ao lado da ponte, e leva uns 40 minutos até a Costa.\n🔁 Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas é outra cooperativa e não vai pro Centrinho.\n🐟 Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa.\n💧 Do ponto 16, uma caminhada curta leva até uma cachoeira.\n🥾 A trilha sai do Canto dos Araçás, pela mata: reserve umas 2h30, vá de manhã e volte de barco.\n🕔 Veja a hora do último barco antes de almoçar: o do Rio Vermelho ia até as 17h e só aceitava dinheiro (NSC, fev/2026). Confirme no dia.\n\nFotos: Alex Caceres (Unsplash), Mx. Granger (Wikimedia Commons, CC0). Mapa © colaboradores do OpenStreetMap; Copernicus Sentinel 2026.\n\nAmanhã: Serra do Rio do Rastro. Siga o Roteiro SC para mais dicas.\n\n📍 Floripa sem carro: roteirosc.com.br/ig\n\n#costadalagoa #lagoadaconceicao #florianopolis #floripa #santacatarina",
+  "publishAt": "2027-01-02T17:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Floripa sem carro: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já foi de barco ou encarou a trilha? ⛴️🥾",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/sem-carro",
+    "label": "Floripa sem carro"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Pegou o barco errado na volta da Costa da Lagoa? Seu carro ficou do outro lado da lagoa."
+      },
+      {
+        "id": "barco",
+        "text": "Lá não entra carro: é barco ou trilha. O barco de linha sai do Centrinho, ao lado da ponte, e leva uns 40 minutos."
+      },
+      {
+        "id": "almoco",
+        "text": "Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa."
+      },
+      {
+        "id": "volta",
+        "text": "Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas esse barco não vai pro Centrinho."
+      },
+      {
+        "id": "cach",
+        "text": "Do ponto 16, uma caminhada curta leva até uma cachoeira."
+      },
+      {
+        "id": "trilha",
+        "text": "Prefere andar? A trilha sai do Canto dos Araçás, pela mata. Reserve umas 2h30, vá de manhã e volte de barco."
+      },
+      {
+        "id": "cedo",
+        "text": "Agora, a mais importante: veja a hora do último barco antes de almoçar. O do Rio Vermelho vai até as 5 da tarde e só aceita dinheiro."
+      },
+      {
+        "id": "site",
+        "text": "Pra encaixar a Costa no seu dia, no site do Roteiro SC você monta o roteiro e baixa em PDF."
+      },
+      {
+        "id": "cta",
+        "text": "Compartilhe com seus amigos! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Barco de linha na Lagoa e barcos no trapiche da Costa",
+        "credit": "Alex Caceres / Unsplash"
+      },
+      {
+        "label": "Cachoeira e trilha da Costa da Lagoa",
+        "credit": "Mx. Granger / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Mapa 3D, linha do barco, trilha e pinos",
+        "credit": "Roteiro SC; © colaboradores do OpenStreetMap (ODbL); Copernicus Sentinel 2026; Terrain Tiles (AWS)"
+      },
+      {
+        "label": "Telas do site no celular",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Decreto municipal 19.659/2019: Cooperbarco do trapiche 01 ao 23; Coopercosta só fretamento entre 13 e 23",
+        "url": "https://normasbrasil.com.br/norma/decreto-19659-2019-florianopolis_374090.html",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "NSC Total (01/02/2026): Coopercosta (Rio Vermelho) das 9h às 17h, só dinheiro; Cooperbarco até 21h30 (útil) e 21h (fim de semana)",
+        "url": "https://www.nsctotal.com.br/cotidiano/como-e-e-quanto-custa-o-transporte-de-barco-para-a-costa-da-lagoa-em-florianopolis",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "Viciada em Viajar (06/11/2024): sem estrada, ~40 min do Centrinho, volte ao ponto de onde saiu, cachoeira no ponto 16",
+        "url": "https://viciadaemviajar.com/costa-da-lagoa-da-conceicao/",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "Melhores Destinos: saída ao lado da ponte, trilha do Canto dos Araçás ~2h30, ir a pé e voltar de barco, restaurantes",
+        "url": "https://guia.melhoresdestinos.com.br/costa-da-lagoa-florianopolis.html",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "OpenStreetMap: linha de barco Centrinho–Costa da Lagoa, Caminho da Costa da Lagoa, trapiches e cachoeira",
+        "url": "https://www.openstreetmap.org/way/975783256",
+        "date": "2027-01-02"
+      },
+      {
+        "label": "Guia Roteiro SC: Floripa sem carro",
+        "url": "https://roteirosc.com.br/destinos/florianopolis/sem-carro",
+        "date": "2027-01-02"
+      }
+    ],
+    "pauta": "2027-01-02"
+  },
+  "type": "reel",
+  "video": "video-37-costa-da-lagoa.mp4",
+  "cover": "video-37-costa-da-lagoa-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Costa da Lagoa: o barco certo pra voltar",
+      "description": "Costa da Lagoa, em Floripa: lá não entra carro, e são dois barcos diferentes.\n\n• O barco de linha sai do Centrinho da Lagoa, ao lado da ponte, e leva uns 40 minutos até a Costa.\n• Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas é outra cooperativa e não vai pro Centrinho.\n• Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa.\n• Do ponto 16, uma caminhada curta leva até uma cachoeira.\n• A trilha sai do Canto dos Araçás, pela mata: reserve umas 2h30, vá de manhã e volte de barco.\n• Veja a hora do último barco antes de almoçar: o do Rio Vermelho ia até as 17h e só aceitava dinheiro (NSC, fev/2026). Confirme no dia.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "facebook": {
+      "title": "Costa da Lagoa: o barco certo pra voltar",
+      "description": "Costa da Lagoa, em Floripa: lá não entra carro, e são dois barcos diferentes.\n\n• O barco de linha sai do Centrinho da Lagoa, ao lado da ponte, e leva uns 40 minutos até a Costa.\n• Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas é outra cooperativa e não vai pro Centrinho.\n• Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa.\n• Do ponto 16, uma caminhada curta leva até uma cachoeira.\n• A trilha sai do Canto dos Araçás, pela mata: reserve umas 2h30, vá de manhã e volte de barco.\n• Veja a hora do último barco antes de almoçar: o do Rio Vermelho ia até as 17h e só aceitava dinheiro (NSC, fev/2026). Confirme no dia.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    },
+    "tiktok": {
+      "title": "Costa da Lagoa: o barco certo pra voltar",
+      "description": "Costa da Lagoa, em Floripa: lá não entra carro, e são dois barcos diferentes.\n\n• O barco de linha sai do Centrinho da Lagoa, ao lado da ponte, e leva uns 40 minutos até a Costa.\n• Saiu do Rio Vermelho? Volte pra lá: a travessia é curta, mas é outra cooperativa e não vai pro Centrinho.\n• Vá pra almoçar: tem restaurante de frutos do mar na beira da lagoa.\n• Do ponto 16, uma caminhada curta leva até uma cachoeira.\n• A trilha sai do Canto dos Araçás, pela mata: reserve umas 2h30, vá de manhã e volte de barco.\n• Veja a hora do último barco antes de almoçar: o do Rio Vermelho ia até as 17h e só aceitava dinheiro (NSC, fev/2026). Confirme no dia.\n\nRoteiro de viagem grátis: roteirosc.com.br"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-ba551dfc-video-37-costa-da-lagoa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-37-costa-da-lagoa-2275ebd1-video-37-costa-da-lagoa-capa.jpg"
+  },
+  "contentHash": "3dd98e0c4279034e"
+}
