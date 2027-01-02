@@ -350,7 +350,9 @@ export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", part
   const includes = party ? quizIncludes(destino, party) : [];
   const wish = TUNE_EXTRA[lang].inclui;
   const last = includes.length >= MIN_INCLUDES ? { ...wish, options: wish.options.filter((o) => includes.includes(o.value as Include)) } : of("evitar");
-  return [...CORE_KEYS.map(of), of("comida"), ...(around ? [around] : []), last];
+  // A single way left is not a question (tech lead, 02/01/2027: by bus to Urubici, only "Carro alugado"). Nothing is
+  // assumed for the traveler: it stays "Tanto faz" and the itinerary explains how to get around.
+  return [...CORE_KEYS.map(of), of("comida"), ...(around ? [around] : []), last].filter((q) => q.options.length >= 2);
 }
 
 /**

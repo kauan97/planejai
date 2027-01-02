@@ -3,7 +3,7 @@
 import { localToday } from "@/prototype/today";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { addTransitionType, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { candidatePeriods, peaksOf, tripEnd, type Period } from "@/prototype/dates";
 import { holidayCountryOf, originById } from "@/prototype/origins";
 import { loadOriginClient } from "@/prototype/load-client";
@@ -44,6 +44,20 @@ export const FORM_SEEN_KEY = "planejai:form-seen";
 
 /** `where`, `who`, `when`, `budget`: next to the card titles (06/12/2026, ux-critic), decorative (the words say it). */
 export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode; pointer: ReactNode; where: ReactNode; who: ReactNode; when: ReactNode; budget: ReactNode };
+/**
+ * Moves between the form and the questions without the network (02/01/2027): it is the same static page, only the query
+ * changes, and `router.push` asked the server for it on every question (1 s on 4G, ~7 s on a bad signal, with the button
+ * looking dead). Next keeps `useSearchParams` in step with the native history.
+ */
+function goToStep(href: string, direction: "forward" | "back") {
+  // A second tap on the question already leaving: the same address twice in the history would make Back look dead.
+  if (new URL(href, window.location.href).search === window.location.search) return;
+  startTransition(() => {
+    addTransitionType(direction);
+    window.history.pushState(null, "", href);
+  });
+}
+
 type Props = {
   initial: TripParams;
   step: number;
@@ -77,13 +91,12 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   const go = (next: TripParams, nextStep: number) => {
     // Answered here with "Tanto faz" (or nothing marked): an older mark from "Personalizar" must not come back.
     if (step > 0) forgetTune(QUIZ[step - 1]!.key, next);
-    const forward = { transitionTypes: ["forward"] };
-    if (nextStep > QUIZ.length) router.push(`${path("/planejar/montando")}?${tripQuery(next)}`, forward);
-    else router.push(`${path("/planejar")}?${tripQuery(next, { passo: String(nextStep), ja })}`, { scroll: true, ...forward });
+    if (nextStep > QUIZ.length) router.push(`${path("/planejar/montando")}?${tripQuery(next)}`, { transitionTypes: ["forward"] });
+    else goToStep(`${path("/planejar")}?${tripQuery(next, { passo: String(nextStep), ja })}`, "forward");
   };
 
   /** Previous question (the first one goes back to the form), keeping every answer given so far. */
-  const back = () => router.push(`${path("/planejar")}?${tripQuery(trip, step > 1 ? { passo: String(step - 1), ja } : { ja })}`, { scroll: true, transitionTypes: ["back"] });
+  const back = () => goToStep(`${path("/planejar")}?${tripQuery(trip, step > 1 ? { passo: String(step - 1), ja } : { ja })}`, "back");
 
   if (step === 0) return <TripForm trip={trip} update={update} onNext={() => go(trip, 1)} guide={guide} icons={icons} />;
 

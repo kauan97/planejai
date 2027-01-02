@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { answersRecap, coreQuiz, pendingQuiz, type Party, QUIZ, quizFor, tuneQuiz, byTunePriority, tunePriority } from "./quiz";
 import type { TripParams } from "./params";
+import { LISTED_IDS } from "@/data/destinations";
 import { DEFAULTS } from "./query";
 
 const values = (destino: Parameters<typeof quizFor>[0], key: string) => quizFor(destino).find((q) => q.key === key)!.options.map((o) => o.value);
@@ -59,6 +60,21 @@ describe("short quiz and fine-tuning", () => {
     expect(ways("florianopolis", { ...couple, chegada: "flight" })).not.toContain("own_car");
     expect(ways("florianopolis", couple)).toContain("own_car");
     expect(ways("florianopolis", { ...couple, com: "urubici" })).toEqual(["own_car", "rental_car"]);
+  });
+
+  it("never asks a question with a single way out, in any city, pair, group or arrival", () => {
+    const cities = [...LISTED_IDS, "auto"] as const;
+    const groups: Party[] = [couple, { adultos: 1, criancas: [] }, { adultos: 2, criancas: [1] }, { adultos: 2, criancas: [6, 12] }, { ...couple, gest: true }];
+    for (const d of cities)
+      for (const com of [undefined, ...LISTED_IDS.filter((c) => c !== d && d !== "auto")])
+        for (const chegada of [undefined, "flight", "bus", "own_car"] as const)
+          for (const g of groups)
+            for (const lang of ["pt", "es"] as const)
+              for (const q of coreQuiz(d, lang, { ...g, ...(com ? { com } : {}), ...(chegada ? { chegada } : {}) }))
+                expect(q.options.length, `${d}+${com} ${chegada} ${q.key}`).toBeGreaterThanOrEqual(2);
+    // By bus to the mountains the only way left was "Carro alugado" (tech lead, 02/01/2027).
+    expect(keys("urubici", { ...couple, chegada: "bus" })).not.toContain("locomocao");
+    expect(keys("urubici", couple)).toContain("locomocao");
   });
 
   it("recaps the answers in a few words, and says nothing for tanto faz or about the pregnancy", () => {

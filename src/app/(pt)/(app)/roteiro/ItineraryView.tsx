@@ -226,6 +226,11 @@ export const noteEdit = (text: string, anchor: string | null = null) => {
 const ALL_DAYS_KEY = "planejai:dias-abertos";
 /** Marks the history entry added while Personalizar is open. */
 const TUNE_ENTRY = "roteiroTune";
+const onTuneEntry = () => typeof window !== "undefined" && window.history.state?.[TUNE_ENTRY] === true;
+/** A tap this close to the end of the opening turn is still the second half of a double tap. */
+const SECOND_TAP_MS = 300;
+/** The button answers again after this even if the end of the turn is never reported (animation cancelled). */
+const TURN_LIMIT_MS = 2000;
 
 type BookItem = {
   text: string;
@@ -997,7 +1002,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     }
   });
   /** "Personalizar" turns the days over like a flash card: preferences on the back. */
-  const [tuneOpen, setTuneOpen] = useState(false);
+  // Reloaded (or mounted again) with Personalizar open: it comes back open, never to the days by itself (02/01/2027).
+  const [tuneOpen, setTuneOpen] = useState(() => !viewOnly && onTuneEntry());
   /**
    * Personalizar edits a draft (tech lead, 08/12/2026: rebuilding on every tap froze the screen). Chips and the
    * budget write the would-be /roteiro href here; the engine runs once, when the card turns back to the days
@@ -1015,7 +1021,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
    * Everything below the days (ideas, Resumo, Orçamento, checklist, rating) leaves while Personalizar is open and
    * only comes back with the days on screen, already rebuilt (tech lead, 13/12/2026): it is about the old trip.
    */
-  const [daysReady, setDaysReady] = useState(true);
+  const [daysReady, setDaysReady] = useState(!tuneOpen);
   useEffect(() => {
     if (tuneApplying.current) setDaysReady(true);
   }, [itinerary]);
@@ -1042,12 +1048,17 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
    * and lost what was marked). Opening adds a history entry with the same address; every way of closing goes back over
    * it, so Back and the buttons end in the same place and the next Back leaves the itinerary as usual.
    */
-  const tuneEntry = useRef<"none" | "open" | "leaving">("none");
+  const tuneEntry = useRef<"none" | "open" | "leaving">(tuneOpen ? "open" : "none");
+  /** When the opening turn ended (until then, its time limit): a second tap made before that must not close the card. */
+  const tuneTurnedAt = useRef(0);
   const openTune = () => {
     if (tuneEntry.current === "none") {
       // Going back over the entry does not jump: the page restores no scroll (RoteiroClient).
-      window.history.pushState({ [TUNE_ENTRY]: true }, "", window.location.href);
+      // Next's own state goes along: without it, Next treats the same address as a navigation, and a tab opened before a
+      // deploy can reload the whole page, closing the card that had just turned (02/01/2027).
+      window.history.pushState({ ...window.history.state, [TUNE_ENTRY]: true }, "", window.location.href);
       tuneEntry.current = "open";
+      tuneTurnedAt.current = performance.now() + TURN_LIMIT_MS;
     }
     applyOnTurn.current = null; // reopened before the turn back ended: the draft goes on from here
     setView("list"); // phones: Personalizar turns the days over, so they must be on screen
@@ -1057,6 +1068,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   };
   const turnToDays = () => {
     tuneEntry.current = "none";
+    tuneTurnedAt.current = 0;
     applyOnTurn.current = budgetFlush.current?.() ?? tuneDraft;
     // Kept at the tap too: on a slow phone the person may leave before the new itinerary renders (29/12/2026).
     if (applyOnTurn.current && !viewOnly) {
@@ -1071,17 +1083,27 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     tuneEntry.current = "leaving";
     window.history.back();
   };
+  /** The toolbar button. A phone slow to answer gets a second tap, which used to turn the card right back (02/01/2027). */
+  const toggleTune = (tappedAt: number) => {
+    if (!tuneOpen) openTune();
+    else if (tappedAt > tuneTurnedAt.current + SECOND_TAP_MS) closeTune();
+  };
   const onBack = useEffectEvent((e: PopStateEvent) => {
-    if (tuneEntry.current !== "none") turnToDays();
+    const state = e.state as Record<string, unknown> | null;
+    if (tuneEntry.current !== "none") {
+      // Still on the entry of Personalizar, or on a #section of it (no state): nobody went back.
+      if (tuneEntry.current === "open" && (!state || state[TUNE_ENTRY])) return;
+      turnToDays();
+    }
     // Forward into an entry left behind: its address is the trip before the changes, so step back to the current one.
-    else if ((e.state as Record<string, unknown> | null)?.[TUNE_ENTRY]) window.history.back();
+    else if (state?.[TUNE_ENTRY]) window.history.back();
   });
   useEffect(() => {
     const listen = (e: PopStateEvent) => onBack(e);
     window.addEventListener("popstate", listen);
     return () => window.removeEventListener("popstate", listen);
   }, []);
-  const [tourOpen, setTourOpen] = useFirstTour(!viewOnly);
+  const [tourOpen, setTourOpen] = useFirstTour(!viewOnly, () => tuneEntry.current !== "none");
   /** Opened from "Ajuda": the whole tour, not the first visit's three steps. */
   const [tourFull, setTourFull] = useState(false);
   /** "Alterar orçamento" (Orçamento block) opens the back on the budget field instead of the title. */
@@ -1106,7 +1128,10 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     if (taste) target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     // Back on the days: now rebuild with what was marked (after the turn, so the animation stays smooth).
     // Closed before the opening turn ended: "back" settles first, and what was marked waits for the front.
-    if (face === "back") return;
+    if (face === "back") {
+      if (tuneEntry.current === "open") tuneTurnedAt.current = performance.now();
+      return;
+    }
     const href = applyOnTurn.current;
     applyOnTurn.current = null;
     if (href && href !== location.pathname + location.search) {
@@ -1947,7 +1972,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                 trip={draftTrip}
                 open={tuneOpen}
                 pendingChanges={draftTrip !== trip && tripQuery(draftTrip) !== tripKey}
-                onToggle={() => (tuneOpen ? closeTune() : openTune())}
+                onToggle={toggleTune}
                 icon={<Icon name="sliders" size={16} />}
               />
             )}
@@ -5166,7 +5191,7 @@ function TuneToggle({
   open: boolean;
   /** Choices marked in the open card that the days do not show yet: the button says it applies them. */
   pendingChanges: boolean;
-  onToggle: () => void;
+  onToggle: (tappedAt: number) => void;
   icon: ReactNode;
 }) {
   const { t } = useI18n();
@@ -5187,7 +5212,7 @@ function TuneToggle({
       aria-expanded={open}
       aria-controls="personalizar"
       aria-label={open ? (pendingChanges ? t.tune.apply : t.tune.done) : t.tune.aria(answered, screens.length)}
-      onClick={onToggle}
+      onClick={(e) => onToggle(e.timeStamp)}
     >
       {icon}
       {open ? (pendingChanges ? t.tune.apply : t.tune.done) : t.tune.label}

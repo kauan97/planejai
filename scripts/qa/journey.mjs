@@ -120,9 +120,12 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     if (!(await b.ev(`location.pathname.endsWith("/planejar")`))) break;
     questions++;
     const at = await b.ev("location.pathname + location.search");
+    const heading = await b.ev(`document.querySelector("h1")?.innerText ?? ""`);
     await b.ev(`(() => { const b = [...document.querySelectorAll("button")].find((x) => /Continuar|Tanto faz/.test(x.textContent)); b?.click(); })()`);
     // The next screen (or "Montando") can take a while to compile in dev: wait for the URL to change.
     await b.until(`location.pathname + location.search !== ${JSON.stringify(at)}`, 15000);
+    // The question itself follows the address by a moment: a tap before that would count the same one twice.
+    await b.until(`!location.pathname.endsWith("/planejar") || document.querySelector("h1")?.innerText !== ${JSON.stringify(heading)}`, 5000);
     await wait(400);
   }
   await wait(6000);
@@ -173,6 +176,34 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.until(`location.search.includes("passo=1")`, 15000);
     return { ok: await b.ev(`new URLSearchParams(location.search).get("criancas") === "7"`), detail: await b.ev("location.search") };
   });
+  // 02/01/2027: on a weak connection each question waited for the server (7 s on the tech lead's phone). Offline, the quiz
+  // must go on up to the last question; and a question with one single way out (Urubici by bus: only a rented car) is skipped.
+  for (const [city, query] of [["Florianópolis", "destino=florianopolis&dias=4"], ["Urubici de ônibus", "destino=urubici&dias=4&chegada=bus"]])
+    await check(b, `Quiz sem rede: cada pergunta troca na hora (${city})`, async () => {
+      await b.go(`/planejar?de=4106902&adultos=2&${query}&passo=1`, 1500);
+      const title = `document.querySelector("h1")?.innerText ?? ""`;
+      await b.until(`[...document.querySelectorAll("main button")].some((x) => /Continuar|Tanto faz/.test(x.textContent))`, 20000);
+      await wait(1500);
+      const single = `document.querySelectorAll("main [aria-pressed], main [role=radio]").length < 2`;
+      const offline = (on) => b.send("Network.emulateNetworkConditions", { offline: on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+      const seen = [await b.ev(title)];
+      let stuck = false;
+      let alone = await b.ev(single);
+      await offline(true);
+      while (!stuck && seen.length < 8 && !/visitar/.test(seen.at(-1))) {
+        // Twice: a second tap on the question already leaving must not add an entry to the history.
+        await b.ev(`(() => { const x = [...document.querySelectorAll("main button")].find((y) => /Continuar|Tanto faz/.test(y.textContent)); x?.click(); setTimeout(() => x?.click(), 60); })()`);
+        stuck = !(await b.until(`(${title}) !== ${JSON.stringify(seen.at(-1))}`, 3000));
+        await wait(700);
+        if (!stuck) seen.push(await b.ev(title));
+        alone ||= await b.ev(single);
+      }
+      await b.ev("history.back()");
+      const back = await b.until(`(${title}) === ${JSON.stringify(seen.at(-2))}`, 3000);
+      await offline(false);
+      const asksCar = seen.some((x) => /locomover/.test(x));
+      return { ok: !stuck && !alone && back && seen.length >= 4 && asksCar === (city === "Florianópolis"), detail: `${seen.join(" > ")} · voltar ${back}` };
+    });
   await b.go("/planejar/sugestoes?destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto");
   await b.until(`!!document.querySelector("a[href*='#quem']")`, 20000);
   await check(b, "Sugestões: quem vai e Mudar, que volta ao cartão Quem vai", async () => {
@@ -373,7 +404,8 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.shot("roteiro-dica-personalizar");
     await b.ev(`${tip}?.querySelector("button")?.click()`);
     const opened = await b.until(`!${tip} && document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "true"`, 5000);
-    await wait(1200);
+    await b.until(`!/ToBack/.test(document.querySelector("[class*=flipInner]").className)`, 5000);
+    await wait(600);
     await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
     await b.until(`document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "false"`, 5000);
     await wait(800);
@@ -622,12 +654,26 @@ const AT_HOME = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   // 02/12: "Desfazer alterações" after a preference too (not only after swaps), back to the recommended trip.
   await b.go(ITINERARY, 12000);
   await b.until(`[...document.querySelectorAll("button")].some((x) => /Personalizar/.test(x.textContent))`, 15000);
+  // 02/01/2027: a second tap while the card is still turning turned it right back to the days.
+  await check(b, "Personalizar: toque duplo abre e fica aberto", async () => {
+    const button = `document.querySelector("#personalizar-botao")`;
+    const still = (open) => b.until(`${button}?.getAttribute("aria-expanded") === "${open}" && !/ToBack|ToFront/.test(document.querySelector("[class*=flipInner]").className)`, 8000);
+    await b.ev(`${button}.click()`);
+    await wait(120);
+    await b.ev(`${button}.click()`);
+    const opened = await still(true);
+    await wait(900);
+    const stays = await b.ev(`${button}.getAttribute("aria-expanded") === "true"`);
+    await b.ev(`${button}.click()`);
+    return { ok: opened && stays && (await still(false)), detail: `abriu ${opened} · ficou ${stays}` };
+  });
   const before = await b.ev("location.search");
   await b.ev(`[...document.querySelectorAll("button")].find((x) => /Personalizar/.test(x.textContent))?.click()`);
   await wait(900);
   await b.ev(`(() => { const chips = [...document.querySelectorAll("#personalizar [aria-pressed=false]")]; chips[0]?.click(); })()`);
   // 08/12: Personalizar edits a draft; the itinerary is rebuilt only when the card turns back ("Ver roteiro").
-  await wait(300);
+  await b.until(`!/ToBack/.test(document.querySelector("[class*=flipInner]").className)`, 5000);
+  await wait(600);
   const draftOnly = await b.ev(`location.search === ${JSON.stringify(before)}`);
   await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
   await b.until(`location.search !== ${JSON.stringify(before)}`, 8000);

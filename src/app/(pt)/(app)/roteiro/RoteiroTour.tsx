@@ -66,6 +66,8 @@ const markSeen = (completed = false) => {
 /** Opens the tour by itself on the first itinerary of this device (not on a shared, view-only link). */
 export function useFirstTour(
   enabled: boolean,
+  /** Something else took over the screen meanwhile (Personalizar open): the tour waits for the next itinerary. */
+  isBusy: () => boolean = () => false,
 ): [boolean, (open: boolean) => void] {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -74,10 +76,11 @@ export function useFirstTour(
     const startY = window.scrollY;
     const timer = window.setTimeout(() => {
       if (Math.abs(window.scrollY - startY) > 80) return; // already reading: try again on the next itinerary
+      if (isBusy()) return;
       setOpen(true);
     }, 1500);
     return () => window.clearTimeout(timer);
-  }, [enabled]);
+  }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
   return [open, setOpen];
 }
 

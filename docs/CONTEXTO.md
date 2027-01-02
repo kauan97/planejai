@@ -11,6 +11,14 @@
 
 O repositório é **github.com/kauan97/planejai** (privado ou público conforme a configuração do GitHub; primeiro commit em 30/11/2026). Uma sessão do Claude Code carrega o `CLAUDE.md` sozinha; este arquivo traz o resto.
 
+### 02/01/2027 (4): Personalizar que voltava sozinho, quiz lento no celular e pergunta de uma opção só
+
+- **Quiz:** cada pergunta fazia um pedido ao servidor (`router.push` na mesma tela) e só trocava depois: ~1 s em 4G, ~7 s com sinal ruim, com o botão parecendo morto. Agora a troca é no aparelho (`goToStep` em `Planner.tsx`, histórico nativo) e funciona até sem rede. Toque repetido na pergunta que já está saindo não duplica o histórico. Só a passagem para "Montando" usa a rede.
+- **Personalizar:** o card abria e voltava ao roteiro. Não foi reproduzido; a causa mais provável é o segundo toque num celular lento, que fechava o card. Agora o toque durante a virada (e até 300 ms depois) é ignorado, com limite de 2 s. Também foram cobertos: recarga da página com ele aberto (volta aberto), evento de histórico sem estado e o tour da 1ª visita abrindo por cima.
+- **Pergunta com menos de 2 opções não aparece** (`coreQuiz`), em qualquer cidade, par ou idioma. Ex.: Urubici de ônibus só oferecia carro alugado na locomoção. Nada é presumido na resposta: o motor decide como em "Tanto faz".
+- **Testes:** um teste percorre todas as cidades e pares; a jornada ganhou "Quiz sem rede" (Florianópolis e Urubici de ônibus) e "Personalizar: toque duplo abre e fica aberto".
+- **Lição:** navegação entre estados da mesma tela não pode depender de rede; testar com a rede cortada.
+
 ### 02/01/2027: ingressos, 2º lote (no ar)
 
 - **Motivo:** primeira venda pelo nosso link em 01/01, depois de uma pessoa tocar várias vezes no mesmo botão.
