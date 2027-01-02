@@ -77,14 +77,22 @@
     "id": "beto-carrero-world",
     "place": "Penha",
     "title": "Beto Carrero World",
-    "tip": "Antes de ir, cadastre o ingresso no app BCW+: dá para agendar atrações e ver o horário dos shows.",
+    "tip": "Fila virtual grátis no app do parque: a agenda abre 5 dias antes.",
     "photo": {
       "file": "foto-beto-carrero.jpg",
-      "position": "36% 50%",
-      "credit": "HVL / Wikimedia Commons (CC BY 4.0), recortada"
+      "position": "37% 0%",
+      "credit": "HVL / Wikimedia Commons (CC BY 4.0), recortada",
+      "size": "auto 116%"
     },
     "coupon": "ROTEIROSC",
-    "art": "beto-carrero-world-180762e2e5.jpg"
+    "art": "beto-carrero-world-3e688874ad.jpg",
+    "headline": [
+      "Vai ao Beto Carrero?",
+      "A fila virtual é grátis",
+      "e abre só 5 dias antes"
+    ],
+    "detail": "É no app do parque, o BCW+",
+    "ask": "Ainda sem ingresso?"
   },
   {
     "id": "complexo-turistico-cristo-luz",

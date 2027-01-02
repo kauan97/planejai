@@ -11,6 +11,11 @@
 
 O repositório é **github.com/kauan97/planejai** (privado ou público conforme a configuração do GitHub; primeiro commit em 30/11/2026). Uma sessão do Claude Code carrega o `CLAUDE.md` sozinha; este arquivo traz o resto.
 
+### 02/01/2027 (5): arte nova do story do Beto Carrero (no ar)
+
+- A arte antiga parecia anúncio forçado (tech lead). A nova traz a dica da fila virtual em cima da foto limpa, uma linha com o cupom e "parceria" uma vez, pequena.
+- No `story-art.mjs`, a entrada de `ticket-stories.json` com `headline`, `detail` e `ask` usa esse layout; as outras artes seguem iguais. Se funcionar, dá para levar às demais.
+
 ### 02/01/2027 (4): Personalizar que voltava sozinho, quiz lento no celular e pergunta de uma opção só
 
 - **Quiz:** cada pergunta fazia um pedido ao servidor (`router.push` na mesma tela) e só trocava depois: ~1 s em 4G, ~7 s com sinal ruim, com o botão parecendo morto. Agora a troca é no aparelho (`goToStep` em `Planner.tsx`, histórico nativo) e funciona até sem rede. Toque repetido na pergunta que já está saindo não duplica o histórico. Só a passagem para "Montando" usa a rede.

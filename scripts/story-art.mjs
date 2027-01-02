@@ -60,6 +60,27 @@ ${s.photo ? '<div class="shade"></div>' : ""}
 <div class="coupon"><small>Desconto no ingresso<br>com o cupom</small><b>${esc(coupon)}</b></div></div>
 ${creditOf(s) ? `<div class="credit">${s.sights ? "Fotos" : "Foto"}: ${esc(creditOf(s))}</div>` : ""}`;
 
+/** A tip first, with the look of a plain story (tech lead, 02/01/2027: the other layout read as a forced ad). The coupon is
+ * one quiet line over the link sticker, and "parceria" identifies the partnership once. */
+const tipHtml = (s, coupon) => `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(${FONT})}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;font-family:Inter,sans-serif;color:#10283a;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(${b64(`docs/marketing/stories/${s.photo.file}`, "image/jpeg")}) ${s.photo.position}/${s.photo.size ?? "cover"} no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,30,48,.1) 0,rgba(5,30,48,0) 30%,rgba(5,30,48,0) 58%,rgba(5,30,48,.55) 82%,rgba(5,30,48,.6) 100%)}
+.top{position:absolute;left:72px;right:72px;top:270px}
+.line span{background:#fff;border-radius:20px;padding:8px 26px 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1{font-size:74px;line-height:1.38;font-weight:800;letter-spacing:-2px}
+.top p{font-size:42px;line-height:1.55;font-weight:600;margin-top:22px}.top p span{border-radius:14px;padding:6px 20px 9px}
+.main{position:absolute;left:72px;right:72px;bottom:${1920 - (SAFE_BOTTOM - STICKER)}px;color:#fff;text-align:center;text-shadow:0 2px 12px #000a}
+.coupon{font-size:42px;line-height:1.35;font-weight:600}.coupon b{font-weight:800;color:#ffd37a}
+.credit{position:absolute;left:72px;right:72px;top:${SAFE_BOTTOM + 8}px;display:flex;justify-content:space-between;font-size:22px;color:#fff;opacity:.9;text-shadow:0 1px 6px #000c}
+.credit{align-items:center}.credit b{font-size:26px;font-weight:600;background:#0008;border-radius:10px;padding:4px 14px}
+</style><div class="bg"></div><div class="shade"></div>
+<div class="top"><h1 class="line"><span>${s.headline.map(esc).join("<br>")}</span></h1><p class="line"><span>${esc(s.detail)}</span></p></div>
+<div class="main"><div class="coupon">${esc(s.ask)}<br>O cupom é <b>${esc(coupon)}</b></div></div>
+<div class="credit"><span>Foto: ${esc(s.photo.credit)}</span><b>parceria</b></div>`;
+
 const couponOf = new Map(
   TOURS.flatMap((f) => {
     const { programs, links } = JSON.parse(readFileSync(f, "utf8"));
@@ -77,7 +98,7 @@ try {
     const [coupon] = coupons;
     if (!coupon || coupons.size > 1) throw new Error(`${s.id}: sem cupom único em tours.json`);
     const sights = s.sights?.map((t) => ({ ...stories.find((x) => x.id === t.id), ...t }));
-    await page.setContent(html({ ...s, sights }, coupon), { waitUntil: "load" });
+    await page.setContent(s.headline ? tipHtml(s, coupon) : html({ ...s, sights }, coupon), { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     const box = await page.evaluate(() => {
       const r = (q) => document.querySelector(q).getBoundingClientRect();
